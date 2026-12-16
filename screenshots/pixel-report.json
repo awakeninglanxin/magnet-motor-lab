@@ -1,0 +1,126 @@
+{
+  "screenshots": {
+    "desktop-1280x720.png": {
+      "size": [
+        1280,
+        720
+      ],
+      "luminanceStd": 99.88,
+      "nonBackgroundPct": 68.41,
+      "saturatedColourPct": 9.07,
+      "uniqueColorsSample": 16837,
+      "pass": true
+    },
+    "desktop-1440-arrows.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.92,
+      "nonBackgroundPct": 62.96,
+      "saturatedColourPct": 10.37,
+      "uniqueColorsSample": 21088,
+      "pass": true
+    },
+    "desktop-1440-driven.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.83,
+      "nonBackgroundPct": 62.8,
+      "saturatedColourPct": 10.22,
+      "uniqueColorsSample": 20936,
+      "pass": true
+    },
+    "desktop-1440-gap10.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 97.84,
+      "nonBackgroundPct": 62.16,
+      "saturatedColourPct": 9.95,
+      "uniqueColorsSample": 20817,
+      "pass": true
+    },
+    "desktop-1440-hypothesis-control.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.99,
+      "nonBackgroundPct": 62.79,
+      "saturatedColourPct": 10.34,
+      "uniqueColorsSample": 20975,
+      "pass": true
+    },
+    "desktop-1440-phase-mixed.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.53,
+      "nonBackgroundPct": 62.77,
+      "saturatedColourPct": 10.38,
+      "uniqueColorsSample": 21503,
+      "pass": true
+    },
+    "desktop-1440-reset.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.94,
+      "nonBackgroundPct": 62.78,
+      "saturatedColourPct": 10.24,
+      "uniqueColorsSample": 20768,
+      "pass": true
+    },
+    "desktop-1440-tuned.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.81,
+      "nonBackgroundPct": 62.77,
+      "saturatedColourPct": 10.26,
+      "uniqueColorsSample": 20972,
+      "pass": true
+    },
+    "desktop-1440.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 96.79,
+      "nonBackgroundPct": 62.75,
+      "saturatedColourPct": 10.32,
+      "uniqueColorsSample": 21276,
+      "pass": true
+    },
+    "mobile-390-panel-open.png": {
+      "size": [
+        780,
+        1688
+      ],
+      "luminanceStd": 74.96,
+      "nonBackgroundPct": 97.35,
+      "saturatedColourPct": 25.62,
+      "uniqueColorsSample": 18721,
+      "pass": true
+    },
+    "mobile-390.png": {
+      "size": [
+        780,
+        1688
+      ],
+      "luminanceStd": 89.57,
+      "nonBackgroundPct": 39.88,
+      "saturatedColourPct": 2.41,
+      "uniqueColorsSample": 9628,
+      "pass": true
+    }
+  },
+  "ok": true
+}

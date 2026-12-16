@@ -1,0 +1,42 @@
+{
+  "page": "index.html",
+  "bytes": 811957,
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "html结构",
+      "ok": true,
+      "detail": "</html>=1 canvas=3"
+    },
+    {
+      "name": "JS语法",
+      "ok": true,
+      "detail": "2 个内联块全过"
+    },
+    {
+      "name": "CDN依赖",
+      "ok": true,
+      "detail": {
+        "外部资源": [],
+        "阻塞渲染的": [],
+        "说明": "有外部脚本时，离线打开会白屏；建议 vendor 到本地"
+      }
+    },
+    {
+      "name": "尺寸自适应",
+      "ok": true,
+      "detail": "有 resize/ResizeObserver"
+    },
+    {
+      "name": "WebGL上下文",
+      "ok": true,
+      "detail": "出现 getContext('webgl'|'webgl2')"
+    },
+    {
+      "name": "设备像素比",
+      "ok": true,
+      "detail": "处理了 devicePixelRatio"
+    }
+  ]
+}

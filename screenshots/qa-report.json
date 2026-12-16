@@ -1,0 +1,1007 @@
+{
+  "url": "index.html",
+  "startedAt": "2026-12-16T15:01:28.515Z",
+  "desktop": {
+    "inner": [
+      1440,
+      1000
+    ],
+    "doc": [
+      1440,
+      1000
+    ],
+    "overflowX": false,
+    "overflowY": false,
+    "htmlScrollbars": false,
+    "webgl": "ok",
+    "revision": "160",
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "rects": {
+      "brand": {
+        "x": 28,
+        "y": 22,
+        "w": 400,
+        "h": 263.9,
+        "bottom": 285.9,
+        "right": 428
+      },
+      "hud": {
+        "x": 24,
+        "y": 740.2,
+        "w": 720,
+        "h": 239.8,
+        "bottom": 980,
+        "right": 744
+      },
+      "panel": {
+        "x": 958,
+        "y": 16,
+        "w": 466,
+        "h": 968,
+        "bottom": 984,
+        "right": 1424
+      },
+      "toggle": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "right": 0
+      }
+    },
+    "panel": {
+      "clientHeight": 249,
+      "scrollHeight": 1632,
+      "canScroll": true
+    },
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说模式 · 隐源 τ隐供能中 镜头回正 中心转子 · 夹心盘 +5.8rpm 转角 θ +37.0° 动能 K 5.8mJ 机械能 E 5.8mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +0.5 µJ 假说隐源 W隐 7.10 mJ 仿真时钟 0.8 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 72,670",
+    "telemetry": {
+      "theta": 0.677587023045925,
+      "w": 0.6365988842855845,
+      "t": 0.8494999999999618,
+      "playing": true,
+      "guard": false,
+      "rpm": 6.079071552050177,
+      "K_mJ": 6.484130231578417,
+      "U_mJ": 1.4496310796802137e-14,
+      "E_mJ": 6.484130231578432,
+      "heat_mJ": 1.4888841819736156,
+      "work_mJ": 0,
+      "hypWork_mJ": 7.972406165531684,
+      "initialE_mJ": 1.5806002242552825e-14,
+      "hypothesisMode": true,
+      "hypTorque_mNm": 28,
+      "residual_uJ": 0.6082480203490823,
+      "statorMagnets": 16,
+      "rotorMagnets": 8,
+      "particles": 24,
+      "pairs": 128,
+      "statorLayers": 2,
+      "statorShellMeshes": 5,
+      "triangles": 72670,
+      "fps": 20
+    },
+    "params": {
+      "statorCount": 8,
+      "rotorCount": 8,
+      "pattern": "alt-radial",
+      "globalPhaseDeg": 180,
+      "pairPhasesDeg": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "pairIndex": 0,
+      "phaseDeg": 22.5,
+      "br": 1.3,
+      "gapMm": 120,
+      "damping": 0.012,
+      "drive": 0,
+      "initialRpm": 0,
+      "simSpeed": 1,
+      "showArrows": false,
+      "hypothesisMode": true,
+      "hypTorque": 0.028,
+      "fieldSlice": "right",
+      "showField3D": true
+    },
+    "field": {
+      "grid": 160,
+      "maxSlice_mT": 265.49887020615654,
+      "minColor_mT": 0.16751846210776797,
+      "sliceXWorld": 0.6,
+      "contours": 5,
+      "arrows": 64,
+      "arrowSamples": 132,
+      "arrowMax_mT": 18.560284493974088
+    },
+    "fieldCanvas": {
+      "w": 400,
+      "h": 318,
+      "pxW": 400,
+      "pxH": 318
+    },
+    "objects": {
+      "statorLayers": 2,
+      "statorMagnets": [
+        8,
+        8
+      ],
+      "rotorMagnets": 8,
+      "arrows": [
+        8,
+        8,
+        8
+      ],
+      "arrowsVisible": [
+        false,
+        false,
+        false
+      ],
+      "ringMeshes": 5,
+      "layerX": [
+        -0.6,
+        0.6
+      ],
+      "rotorX": 0,
+      "pairRotationX": [
+        1.5708,
+        4.7124
+      ],
+      "pairRotationDeltaDeg": -180
+    },
+    "errors": []
+  },
+  "mobile": {
+    "closed": {
+      "inner": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "doc": [
+        390,
+        844
+      ],
+      "overflowX": false,
+      "rects": {
+        "brand": {
+          "x": 16,
+          "y": 15,
+          "w": 294,
+          "h": 73,
+          "bottom": 88,
+          "right": 310
+        },
+        "hud": {
+          "x": 10,
+          "y": 617.9,
+          "w": 370,
+          "h": 216.1,
+          "bottom": 834,
+          "right": 380
+        },
+        "toggle": {
+          "x": 314,
+          "y": 12,
+          "w": 64,
+          "h": 32,
+          "bottom": 44,
+          "right": 378
+        },
+        "panel": {
+          "x": 402,
+          "y": 12,
+          "w": 366,
+          "h": 820,
+          "bottom": 832,
+          "right": 768
+        }
+      },
+      "panelInert": true,
+      "panelOpen": false,
+      "toggleDisplay": "flex",
+      "telemetry": {
+        "theta": 0.4787992926078132,
+        "w": 0.36678119238273366,
+        "t": 0.45600000000000035,
+        "playing": true,
+        "guard": false,
+        "rpm": 3.5025023880510897,
+        "K_mJ": 2.1524550893711982,
+        "U_mJ": 1.7366867390228303e-14,
+        "E_mJ": 2.1524550893712155,
+        "heat_mJ": 0.2559853622044234,
+        "work_mJ": 0,
+        "hypWork_mJ": 2.408238437107823,
+        "initialE_mJ": 1.5806002242552825e-14,
+        "hypothesisMode": true,
+        "hypTorque_mNm": 28,
+        "residual_uJ": 0.20201446780014967,
+        "statorMagnets": 16,
+        "rotorMagnets": 8,
+        "particles": 24,
+        "pairs": 128,
+        "statorLayers": 2,
+        "statorShellMeshes": 5,
+        "triangles": 72670,
+        "fps": 0
+      },
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0.012,
+        "drive": 0,
+        "initialRpm": 0,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": true,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      }
+    },
+    "open": {
+      "x": 12,
+      "y": 12,
+      "w": 366,
+      "h": 820,
+      "right": 378,
+      "bottom": 832,
+      "inert": false,
+      "open": true,
+      "expanded": "true",
+      "bodyClass": "ready webgl-ok panel-open",
+      "scrollHeight": 1676,
+      "clientHeight": 97
+    }
+  },
+  "interactions": {
+    "hypothesisInitial": {
+      "uiOn": true,
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0.012,
+        "drive": 0,
+        "initialRpm": 0,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": true,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      },
+      "telemetry": {
+        "theta": 2.096409584829453,
+        "w": 1.3296703745210803,
+        "t": 2.2494999999999186,
+        "playing": false,
+        "guard": false,
+        "rpm": 12.697416767272902,
+        "K_mJ": 28.288372878064482,
+        "U_mJ": 1.4496310796802137e-14,
+        "E_mJ": 28.288372878064497,
+        "heat_mJ": 19.408866175952944,
+        "work_mJ": 0,
+        "hypWork_mJ": 47.69458639503876,
+        "initialE_mJ": 1.5806002242552825e-14,
+        "hypothesisMode": true,
+        "hypTorque_mNm": 28,
+        "residual_uJ": 2.6526589786621257,
+        "statorMagnets": 16,
+        "rotorMagnets": 8,
+        "particles": 24,
+        "pairs": 128,
+        "statorLayers": 2,
+        "statorShellMeshes": 5,
+        "triangles": 72670,
+        "fps": 20
+      },
+      "hypWorkText": "47.69",
+      "status": "假说模式 · 隐源 τ隐供能中"
+    },
+    "hypothesisRun30s": {
+      "steps": 60000,
+      "time_s": 30,
+      "guard": false,
+      "minRpm": 0.004177817256175236,
+      "maxRpm": 22.281402513817156,
+      "finalRpm": 22.281402513817156,
+      "revolutions": 10.150747138617163,
+      "E_mJ": 87.10884735465247,
+      "heat_mJ": 1698.6956945354964,
+      "hypWork_mJ": 1785.796374670027,
+      "work_mJ": 0,
+      "initialE_mJ": 1.5806002242552825e-14,
+      "residual_uJ": 8.167220121813035,
+      "expectedSteadyRpm": 22.28169203286535
+    },
+    "hypothesisOff": {
+      "param": false,
+      "uiOn": false
+    },
+    "anti": {
+      "globalPhaseDeg": 180,
+      "phases": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "initialE_mJ": 1.5806002242552825e-14,
+      "torque": {
+        "max_mNm": 4.879946208824482e-10,
+        "atDeg": 277.00000000000006,
+        "atInitial_mNm": 8.701374673823066e-11
+      },
+      "pairOpposite": true
+    },
+    "fieldDefault": {
+      "field": {
+        "grid": 160,
+        "maxSlice_mT": 265.5874887934477,
+        "minColor_mT": 0.16757437665627678,
+        "sliceXWorld": 0.6,
+        "contours": 5,
+        "arrows": 64,
+        "arrowSamples": 132,
+        "arrowMax_mT": 16.825377702500806
+      },
+      "show3D": true,
+      "arrowVisible": true,
+      "arrowCount": 64
+    },
+    "fieldAt": {
+      "T": [
+        0.00013002,
+        0.26824,
+        -0.00066481
+      ],
+      "mT": 268.244
+    },
+    "fieldMid": {
+      "slice": "mid",
+      "sliceXWorld": 0,
+      "maxSlice_mT": 119.458,
+      "badge": "YZ 截面 · x = +0.0 mm"
+    },
+    "field3dOff": {
+      "param": false,
+      "visible": false,
+      "arrows": 0
+    },
+    "field3dOn": {
+      "param": true,
+      "visible": true,
+      "arrows": 64,
+      "samples": 132,
+      "arrowMax_mT": 15.779
+    },
+    "initialRpm22": {
+      "param": 22,
+      "rpm": 22,
+      "initialE_mJ": 84.9225,
+      "K_mJ": 84.9225,
+      "work_mJ": 0,
+      "heat_mJ": 0,
+      "theta": 0.3927
+    },
+    "initialRpmReset": {
+      "param": 0,
+      "rpm": 0,
+      "initialE_mJ": 1.5806002242552825e-14
+    },
+    "sameMode": {
+      "globalPhaseDeg": 0,
+      "phases": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initialE_mJ": 32.445113164017144,
+      "torque": {
+        "max_mNm": 126.67345405148752,
+        "atDeg": 67.5,
+        "atInitial_mNm": -126.6734540510722
+      }
+    },
+    "count9": {
+      "param": 9,
+      "perLayer": [
+        9,
+        9
+      ],
+      "particles": 26,
+      "pairs": 144,
+      "phaseLen": 9,
+      "pairOptions": 9
+    },
+    "rotorCount9": {
+      "param": 9,
+      "rotor": 9,
+      "particles": 25,
+      "pairs": 144
+    },
+    "pattern": {
+      "param": "alt-tangential",
+      "config": "alt-tangential"
+    },
+    "phase0": {
+      "param": 0,
+      "initialE_mJ": 0,
+      "theta": 0
+    },
+    "energyConserve": {
+      "E0": 117.36757592183488,
+      "E1": 117.2509429656769,
+      "heat": 0,
+      "residual_uJ": -116.63295615799152,
+      "driftPct": 0.09937408627716876
+    },
+    "freeDecay": {
+      "initialE_mJ": 32.445113164017144,
+      "afterE_mJ": 0.0004462828787922128,
+      "heat_mJ": 32.44468739192514,
+      "rpm": -0.04221064775728835,
+      "residual_uJ": 0.02051078679242522,
+      "t": 29.999999999975433
+    },
+    "drive": {
+      "drive_mNm": 300,
+      "E_mJ": 9028.92520105892,
+      "work_mJ": 40354.48733208823,
+      "heat_mJ": 31358.34352935112,
+      "rpm": 226.74624200124086,
+      "residual_uJ": 336.2851577932702
+    },
+    "global180": {
+      "globalPhaseDeg": 180,
+      "phases": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "initialE_mJ": 1.5806002242552825e-14
+    },
+    "singlePair": {
+      "pairIndex": 2,
+      "phases": [
+        180,
+        180,
+        0,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "rotDeltaSelected": 0,
+      "rotDeltaOther": -180,
+      "initialE_mJ": 4.055639145502148
+    },
+    "syncPhase": {
+      "phases": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "initialE_mJ": 1.5806002242552825e-14
+    },
+    "antiKickDecay": {
+      "initialAfterKick_mJ": 84.92246275781775,
+      "afterE_mJ": 0.0011034471990728544,
+      "rpm": 0.07930255302705017,
+      "heat_mJ": 84.91339867963968,
+      "work_mJ": 84.92246275781774,
+      "residual_uJ": -7.960630979005341,
+      "t": 15.00000000000684
+    },
+    "arrowsVisible": {
+      "layers": [
+        true,
+        true
+      ],
+      "rotor": true,
+      "counts": [
+        8,
+        8,
+        8
+      ]
+    },
+    "dragged": {
+      "yawChanged": true,
+      "pitch": -0.08
+    },
+    "wheel": {
+      "zoomBefore": 1,
+      "zoomAfter": 1.3021281963008942,
+      "changed": true
+    },
+    "cameraReset": {
+      "yaw": -0.26,
+      "zoom": 1
+    },
+    "playButton": {
+      "before": true,
+      "after": false,
+      "label": "继续"
+    },
+    "resumeButton": {
+      "after": true,
+      "label": "暂停"
+    },
+    "kickButton": {
+      "dOmega": 2.3038346126325147,
+      "dWork": 0.08492246275781774,
+      "playing": true
+    },
+    "resetButton": {
+      "t": 0,
+      "w": 0,
+      "theta": 0.39269908169872414,
+      "playing": true
+    },
+    "gap10": {
+      "param": 10,
+      "layerX": [
+        -0.05,
+        0.05
+      ],
+      "layerSpanWorld": 0.1,
+      "ringX": 0.324,
+      "rotorX": 0,
+      "initialE_mJ": 9.889067464353142e-14
+    },
+    "gapRestored": {
+      "param": 120,
+      "layerX": [
+        -0.6,
+        0.6
+      ]
+    }
+  },
+  "screenshots": {
+    "desktop": "screenshots/desktop-1440.png",
+    "desktopHypControl": "screenshots/desktop-1440-hypothesis-control.png",
+    "desktopArrows": "screenshots/desktop-1440-arrows.png",
+    "desktopReset": "screenshots/desktop-1440-reset.png",
+    "desktopGap10": "screenshots/desktop-1440-gap10.png",
+    "desktopPhaseMixed": "screenshots/desktop-1440-phase-mixed.png",
+    "desktopTuned": "screenshots/desktop-1440-tuned.png",
+    "desktopDriven": "screenshots/desktop-1440-driven.png",
+    "short": "screenshots/desktop-1280x720.png",
+    "mobileClosed": "screenshots/mobile-390.png",
+    "mobileOpen": "screenshots/mobile-390-panel-open.png"
+  },
+  "fieldPixels": {
+    "w": 400,
+    "h": 318,
+    "uniqueQuantized": 592,
+    "nonDarkRatio": 0.79
+  },
+  "plans": {
+    "ideal": {
+      "id": "ideal",
+      "active": true,
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0,
+        "drive": 0,
+        "initialRpm": 22,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": false,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      },
+      "tuneText": "方案①已应用：8/8枚 · 8对对望180° · c=0、τ=0、ω₀=22 rpm。对称反相 U≡常数 ⇒ 净磁力矩≈0；理想无耗散下恒速22 rpm一直转（不是永动机）。",
+      "tuneTitle": "锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx120mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。",
+      "tuneClass": "tune-line is-good",
+      "measurement": {
+        "range_mJ": 2.1242118791353627e-14,
+        "qPeak_mNm": 4.126425103050113e-10,
+        "theta0_deg": 22.5,
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "initialRpm": 22,
+        "damping": 0,
+        "drive": 0
+      },
+      "run": {
+        "steps": 120000,
+        "time_s": 60,
+        "guardHit": false,
+        "minRpm": 21.99999999999106,
+        "maxRpm": 22.000000000004363,
+        "revolutions": 22.00000000000201,
+        "E0_mJ": 84.92246275781775,
+        "E1_mJ": 84.9224627577649,
+        "initialE_mJ": 84.92246275781775,
+        "heat_mJ": 0,
+        "work_mJ": 0,
+        "residual_uJ": -5.284661597215745e-08,
+        "finalRpm": 21.999999999993154
+      }
+    },
+    "driven": {
+      "id": "driven",
+      "active": true,
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0.005,
+        "drive": 0.01,
+        "initialRpm": 0,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": false,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      },
+      "tuneText": "方案④已应用：8/8枚 · 对望180° · c=5 mN·m·s/rad、τext=+10 mN·m、ω₀=0。稳态 ω=τ/c=2 rad/s≈19.10 rpm；必须持续输入外功 W外>0，不是单次拨动。",
+      "tuneTitle": "锁定结构不变；c=5mN·m·s/rad，τext=+10mN·m，initialRpm=0。由于Q≈0：ω(t)=ω∞(1−exp(−ct/I))，ω∞=τ/c=2rad/s=19.10rpm，机械时间常数I/c=6.4s；HUD累计外功持续增长。",
+      "tuneClass": "tune-line",
+      "measurement": {
+        "range_mJ": 2.1242118791353627e-14,
+        "qPeak_mNm": 4.126425103050113e-10,
+        "theta0_deg": 22.5,
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "initialRpm": 0,
+        "damping": 0.005,
+        "drive": 0.01
+      },
+      "run": {
+        "steps": 120000,
+        "time_s": 60,
+        "guardHit": false,
+        "minRpm": 0.001492077591499502,
+        "maxRpm": 19.096973855210837,
+        "revolutions": 17.06174176791933,
+        "E0_mJ": 1.5806002242552825e-14,
+        "E1_mJ": 63.98914770131772,
+        "initialE_mJ": 1.5806002242552825e-14,
+        "heat_mJ": 1008.029204307132,
+        "work_mJ": 1072.0158523347645,
+        "residual_uJ": 2.499673685180115,
+        "finalRpm": 19.096973855210837
+      }
+    },
+    "minimum": {
+      "id": "minimum",
+      "active": true,
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0,
+        "drive": 0,
+        "initialRpm": 0.5,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": false,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      },
+      "tuneText": "方案②已应用：8/8枚 · 对望180° · c=0、τ=0、ω₀=0.5 rpm（最小非零档）。净磁力矩≈0，所以极小初速也能理想匀速一直转。",
+      "tuneTitle": "锁定结构不变；仅设置 c=0、τext=0、initialRpm=0.5 rpm（滑块step=0.5的最小非零档）。由于 U≡常数，无需越过任何磁势垒，恒速0.5rpm。",
+      "tuneClass": "tune-line is-good",
+      "measurement": {
+        "range_mJ": 2.1242118791353627e-14,
+        "qPeak_mNm": 4.126425103050113e-10,
+        "theta0_deg": 22.5,
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "initialRpm": 0.5,
+        "damping": 0,
+        "drive": 0
+      },
+      "run": {
+        "steps": 60000,
+        "time_s": 30,
+        "guardHit": false,
+        "minRpm": 0.49999999999876965,
+        "maxRpm": 0.5000000000035675,
+        "revolutions": 0.2500000000004161,
+        "E0_mJ": 0.04386490844930184,
+        "E1_mJ": 0.04386490844977596,
+        "initialE_mJ": 0.04386490844930184,
+        "heat_mJ": 0,
+        "work_mJ": 0,
+        "residual_uJ": 4.741216100279111e-10,
+        "finalRpm": 0.5000000000026834
+      }
+    },
+    "glide": {
+      "id": "glide",
+      "active": true,
+      "params": {
+        "statorCount": 8,
+        "rotorCount": 8,
+        "pattern": "alt-radial",
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "pairIndex": 0,
+        "phaseDeg": 22.5,
+        "br": 1.3,
+        "gapMm": 120,
+        "damping": 0.0005,
+        "drive": 0,
+        "initialRpm": 80,
+        "simSpeed": 1,
+        "showArrows": false,
+        "hypothesisMode": false,
+        "hypTorque": 0.028,
+        "fieldSlice": "right",
+        "showField3D": true
+      },
+      "tuneText": "方案③已应用：8/8枚 · 对望180° · c=0.5 mN·m·s/rad、τ=0、ω₀=80 rpm。转速按 ω=80·exp(−t/64s) 衰减（约44.4s减半）；有限滑行，不是永久解。",
+      "tuneTitle": "锁定结构不变；c取最小正档0.5mN·m·s/rad，initialRpm取最大80rpm。无磁力矩：ω(t)=80exp(−ct/I)=80exp(−t/64s)，半衰期I·ln2/c≈44.36s，t=120s约12.27rpm，最终趋于停止。",
+      "tuneClass": "tune-line is-warn",
+      "measurement": {
+        "range_mJ": 2.1242118791353627e-14,
+        "qPeak_mNm": 4.126425103050113e-10,
+        "theta0_deg": 22.5,
+        "globalPhaseDeg": 180,
+        "pairPhasesDeg": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "initialRpm": 80,
+        "damping": 0.0005,
+        "drive": 0
+      },
+      "run": {
+        "steps": 240000,
+        "time_s": 120,
+        "guardHit": false,
+        "minRpm": 12.268307491034381,
+        "maxRpm": 79.99937500000001,
+        "revolutions": 72.24657424547586,
+        "E0_mJ": 1122.9416563017223,
+        "E1_mJ": 26.408669633456274,
+        "initialE_mJ": 1122.9416563017223,
+        "heat_mJ": 1096.5287033532757,
+        "work_mJ": 0,
+        "residual_uJ": -4.283314990426862,
+        "finalRpm": 12.268307491034381
+      }
+    }
+  },
+  "short": {
+    "inner": [
+      1280,
+      720
+    ],
+    "overflowX": false,
+    "brand": {
+      "x": 28,
+      "y": 16,
+      "w": 400,
+      "h": 99.40625
+    },
+    "hud": {
+      "x": 24,
+      "y": 501.765625,
+      "w": 720,
+      "h": 198.234375,
+      "bottom": 700
+    },
+    "panelBody": {
+      "client": 141,
+      "scroll": 1596
+    },
+    "telemetry": {
+      "theta": 0.7454542956648027,
+      "w": 0.699973039707669,
+      "t": 0.9509999999999507,
+      "playing": true,
+      "guard": false,
+      "rpm": 6.684250158032103,
+      "K_mJ": 7.839396101081503,
+      "U_mJ": 1.4639838626473445e-14,
+      "E_mJ": 7.839396101081516,
+      "heat_mJ": 2.0335854125674713,
+      "work_mJ": 0,
+      "hypWork_mJ": 9.872246179772313,
+      "initialE_mJ": 1.5806002242552825e-14,
+      "hypothesisMode": true,
+      "hypTorque_mNm": 28,
+      "residual_uJ": 0.7353338766589307,
+      "statorMagnets": 16,
+      "rotorMagnets": 8,
+      "particles": 24,
+      "pairs": 128,
+      "statorLayers": 2,
+      "statorShellMeshes": 5,
+      "triangles": 72670,
+      "fps": 22
+    },
+    "params": {
+      "statorCount": 8,
+      "rotorCount": 8,
+      "pattern": "alt-radial",
+      "globalPhaseDeg": 180,
+      "pairPhasesDeg": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "pairIndex": 0,
+      "phaseDeg": 22.5,
+      "br": 1.3,
+      "gapMm": 120,
+      "damping": 0.012,
+      "drive": 0,
+      "initialRpm": 0,
+      "simSpeed": 1,
+      "showArrows": false,
+      "hypothesisMode": true,
+      "hypTorque": 0.028,
+      "fieldSlice": "right",
+      "showField3D": true
+    }
+  },
+  "console": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "finishedAt": "2026-12-16T15:01:56.651Z"
+}

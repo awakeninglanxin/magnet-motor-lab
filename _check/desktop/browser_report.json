@@ -1,0 +1,134 @@
+{
+  "page": "index.html",
+  "browser": "Google Chrome (local test runner)",
+  "chrome": "Chrome/159.0.8154.58",
+  "settleMs": 3000,
+  "viewport": {
+    "mode": "desktop",
+    "innerW": 1258,
+    "innerH": 646
+  },
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "JS运行期",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "WebGL上下文",
+      "ok": true,
+      "detail": {
+        "canvas": 3,
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    },
+    {
+      "name": "画面非空",
+      "ok": true,
+      "detail": {
+        "frames": 24,
+        "samples": [
+          {
+            "i": 0,
+            "uniqColors": 734,
+            "nonblankRatio": 0.1912,
+            "via": "raf"
+          },
+          {
+            "i": 1,
+            "uniqColors": 3011,
+            "nonblankRatio": 1,
+            "via": "raf"
+          },
+          {
+            "i": 2,
+            "uniqColors": 220,
+            "nonblankRatio": 0.2515,
+            "via": "raf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "横向溢出",
+      "ok": true,
+      "detail": {
+        "docW": 1258,
+        "clientW": 1258
+      }
+    },
+    {
+      "name": "外部资源",
+      "ok": true,
+      "softFail": false,
+      "detail": []
+    },
+    {
+      "name": "整页截图",
+      "ok": true,
+      "detail": {
+        "bytes": 541009,
+        "file": "page.png"
+      }
+    }
+  ],
+  "diag": {
+    "canvasCount": 3,
+    "innerW": 1258,
+    "innerH": 646,
+    "dpr": 1,
+    "docW": 1258,
+    "clientW": 1258,
+    "overflowX": false,
+    "frames": 24,
+    "canvases": [
+      {
+        "i": 0,
+        "cssW": 1258,
+        "cssH": 646,
+        "bufW": 1258,
+        "bufH": 646
+      },
+      {
+        "i": 1,
+        "cssW": 406,
+        "cssH": 192,
+        "bufW": 406,
+        "bufH": 192
+      },
+      {
+        "i": 2,
+        "cssW": 684,
+        "cssH": 54,
+        "bufW": 684,
+        "bufH": 54
+      }
+    ],
+    "samples": [
+      {
+        "i": 0,
+        "uniqColors": 734,
+        "nonblankRatio": 0.1912,
+        "via": "raf"
+      },
+      {
+        "i": 1,
+        "uniqColors": 3011,
+        "nonblankRatio": 1,
+        "via": "raf"
+      },
+      {
+        "i": 2,
+        "uniqColors": 220,
+        "nonblankRatio": 0.2515,
+        "via": "raf"
+      }
+    ],
+    "errors": [],
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+}

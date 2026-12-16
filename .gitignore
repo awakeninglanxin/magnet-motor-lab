@@ -1,0 +1,10 @@
+# Local-only research references (third-party source notes; not redistributed)
+Kryon磁动机原理原版传导版本汇总.md
+双缝干涉、涡旋穿缝与磁场耦合.pdf
+
+# Local QA scratch output / editor and OS files
+tools/qa-run.json
+tools/pixel-run.json
+tools/.chrome-profile-qa/
+.DS_Store
+Thumbs.db

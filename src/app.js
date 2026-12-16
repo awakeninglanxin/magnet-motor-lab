@@ -1,0 +1,1505 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SANDWICH ROTOR / RING STATOR DIPOLE LAB — v2.2 (side-view, per-pair adjustable stator phase)
+   - Geometry from the reference video: ONE transparent annular acrylic stator ring,
+     with TWO layers of outer magnets embedded near its two faces, and ONE central
+     transparent rotor disc sandwiched between those layers. Clear stands + steel shaft.
+     Default: 8 magnets per stator layer (2 layers) + 8 rotor magnets; magnets are thin
+     discs (outer 9.5 mm, rotor 9.5 mm, diameters 31 / 21 mm). Facing stator pairs across
+     the two layers are in anti-phase (180° electrical): their moments are opposite.
+   - Physics: 2 × 8 × 8 = 128 pairwise point dipoles between the fixed stator layers and
+     the single moving rotor. U(θ), Q = −dU/dθ, I_r θ̈ = Q − c θ̇ + τext. Viscous bearing.
+   - No over-unity: no external input => finite potential/kinetic energy decays to heat
+     and the rotor comes to rest in a potential well.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const RAD = Math.PI / 180;
+  const DEG = 180 / Math.PI;
+  const RPM = TAU / 60;                 // rad/s per rpm
+  const MU0 = 4e-7 * Math.PI;
+  const K_DIPOLE = MU0 / (4 * Math.PI); // 1e-7
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const canvas = $('#scene');
+  const loader = $('#loader');
+  const errorLayer = $('#errorLayer');
+
+  function fatal(message) {
+    $('#errorText').textContent = message;
+    errorLayer.classList.add('is-show');
+    loader.style.display = 'none';
+    document.body.dataset.webgl = 'fail';
+  }
+
+  if (typeof THREE === 'undefined') {
+    fatal('three.js 没有加载成功。请确认供应商脚本已嵌入，或用支持 WebGL 的浏览器重新打开本页。');
+    return;
+  }
+
+  // A real WebGL context is required. The probe creates it before THREE's renderer;
+  // the renderer receives the same canvas and reuses the context.
+  let probe = null;
+  try { probe = canvas.getContext('webgl2') || canvas.getContext('webgl'); } catch (_) { probe = null; }
+  if (!probe) {
+    fatal('这个浏览器 / 环境没有可用的 WebGL2 或 WebGL。三维偶极场无法渲染。请换桌面 Chrome / Edge，或在浏览器设置中开启硬件加速后重开本页。');
+    return;
+  }
+
+  /* ───────────────────────────── renderer / scene ───────────────────────────── */
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (err) {
+    fatal('WebGL 渲染器初始化失败：' + (err && err.message ? err.message : err));
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  // Procedural studio environment — no network textures.
+  (function makeEnvironment() {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.34, '#eef4ff'); g.addColorStop(0.6, '#cbdaf2'); g.addColorStop(1, '#8198c0');
+    x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+    x.filter = 'blur(26px)';
+    x.fillStyle = 'rgba(255,255,255,0.98)'; x.fillRect(95, 48, 280, 148); x.fillRect(610, 36, 260, 120);
+    x.fillStyle = 'rgba(140,177,255,0.9)'; x.fillRect(720, 300, 225, 86);
+    x.fillStyle = 'rgba(255,198,155,0.7)'; x.fillRect(60, 320, 180, 80);
+    x.filter = 'none';
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const env = pmrem.fromEquirectangular(tex).texture;
+      scene.environment = env;
+      tex.dispose(); pmrem.dispose();
+    } catch (_) { /* env is an enhancement only */ }
+  })();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa9b7d5, 1.25));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.45);
+  keyLight.position.set(-4.8, 6.8, 6.2);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.left = -4.2; keyLight.shadow.camera.right = 4.2;
+  keyLight.shadow.camera.top = 4.2; keyLight.shadow.camera.bottom = -3.8;
+  keyLight.shadow.camera.near = 0.5; keyLight.shadow.camera.far = 22;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.015;
+  keyLight.target.position.set(0, -0.3, 0);
+  scene.add(keyLight, keyLight.target);
+  const fillLight = new THREE.DirectionalLight(0xa9c4ff, 1.15); fillLight.position.set(5.5, 2.3, 4.5); scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0xfff1d8, 1.35); rimLight.position.set(-3.6, 3.1, -5.2); scene.add(rimLight);
+
+  /* ───────────────────────────── constants / geometries ───────────────────────────── */
+  // 1 world unit = 100 mm in the physical model.
+  // v2 structure (after side-view review): ONE transparent annular stator,
+  // two magnet layers embedded in it (same angular phase, both sides),
+  // and ONE central rotor sandwiched between the layers.
+  const GEO = {
+    statorOuterR: 1.42, statorBoreR: 0.99,
+    rotorR: 0.92, rotorDiscT: 0.18,
+    outerOrbit: 1.17, rotorOrbit: 0.68,
+    outerMagR: 0.155, outerMagT: 0.095,
+    rotorMagR: 0.105, rotorMagT: 0.095,
+    ringMargin: 0.10, // extra half-width beyond the outer magnet faces
+    supportX: 1.56,
+    baseTop: -1.22
+  };
+  const PHYS_CONST = {
+    outerOrbitM: 0.117, rotorOrbitM: 0.068,
+    outerVolume: Math.PI * 0.0155 * 0.0155 * 0.0095,
+    rotorVolume: Math.PI * 0.0105 * 0.0105 * 0.0095,
+    Irotor: 0.0320,
+    maxOmega: 260 // rad/s numerical guard
+  };
+
+  const rig = new THREE.Group();
+  rig.name = 'sandwich-stator-rotor-bench';
+  scene.add(rig);
+
+  // Materials.
+  // Acrylic panes use Standard (not clearcoat Physical) materials: they are large
+  // overdraw surfaces and the cheaper shader keeps software WebGL responsive.
+  const matGlassDisc = new THREE.MeshStandardMaterial({
+    color: 0xd9e8ff, transparent: true, opacity: 0.17, roughness: 0.08, metalness: 0.0,
+    envMapIntensity: 1.3, side: THREE.FrontSide, depthWrite: false
+  });
+  const matGlassSupport = new THREE.MeshStandardMaterial({
+    color: 0xe3efff, transparent: true, opacity: 0.115, roughness: 0.07, metalness: 0.0,
+    envMapIntensity: 1.2, side: THREE.FrontSide, depthWrite: false
+  });
+  const matGlassBase = new THREE.MeshStandardMaterial({
+    color: 0xe7f1ff, transparent: true, opacity: 0.24, roughness: 0.08, metalness: 0.0,
+    envMapIntensity: 1.15, side: THREE.FrontSide, depthWrite: false
+  });
+  const matGlassRing = new THREE.MeshStandardMaterial({
+    color: 0xd9e9ff, transparent: true, opacity: 0.18, roughness: 0.075, metalness: 0.0,
+    envMapIntensity: 1.25, side: THREE.FrontSide, depthWrite: false
+  });
+  const matGlassEdge = new THREE.LineBasicMaterial({ color: 0xaec9ec, transparent: true, opacity: 0.66 });
+  const matRim = new THREE.MeshStandardMaterial({ color: 0xbfd7f8, transparent: true, opacity: 0.62, roughness: 0.16, metalness: 0.26, envMapIntensity: 1.3 });
+  const matMagnetRed = new THREE.MeshPhysicalMaterial({ color: 0xe33143, metalness: 0.46, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.13, envMapIntensity: 1.1 });
+  const matMagnetBlue = new THREE.MeshPhysicalMaterial({ color: 0x2346e8, metalness: 0.46, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.13, envMapIntensity: 1.1 });
+  const matChrome = new THREE.MeshPhysicalMaterial({ color: 0xd5e0ef, metalness: 1.0, roughness: 0.13, envMapIntensity: 1.3 });
+  const matSteel = new THREE.MeshStandardMaterial({ color: 0x8f9eb2, metalness: 0.92, roughness: 0.22, envMapIntensity: 1.0 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x111a2a, metalness: 0.7, roughness: 0.32 });
+  const matShaft = new THREE.MeshStandardMaterial({ color: 0x1e2735, metalness: 0.88, roughness: 0.2 });
+  const matPin = new THREE.MeshStandardMaterial({ color: 0x66768e, metalness: 0.95, roughness: 0.25 });
+  const matRedCollar = new THREE.MeshStandardMaterial({ color: 0xef3850, metalness: 0.3, roughness: 0.35, emissive: 0x2b0005, emissiveIntensity: 0.35 });
+  const matBearingGlass = new THREE.MeshStandardMaterial({ color: 0xd3e6ff, transparent: true, opacity: 0.36, roughness: 0.1, metalness: 0.1, envMapIntensity: 1.3 });
+
+  const shared = {};
+  shared.matRed = matMagnetRed; shared.matBlue = matMagnetBlue;
+
+  // Rounded rectangle shape (XY plane, centered).
+  function roundedRectShape(w, h, r) {
+    const s = new THREE.Shape();
+    const x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y);
+    s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+
+  function halfDiscGeometry(r, depth, positive) {
+    const s = new THREE.Shape();
+    if (positive) {
+      s.moveTo(0, -r);
+      s.absarc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      s.lineTo(0, -r);
+    } else {
+      s.moveTo(0, r);
+      s.absarc(0, 0, r, Math.PI / 2, Math.PI * 1.5, false);
+      s.lineTo(0, r);
+    }
+    const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 20 });
+    g.translate(0, 0, -depth / 2);
+    g.rotateY(Math.PI / 2); // extrusion axis -> world X; positive local X -> world -Z (red half)
+    return g;
+  }
+
+  function makeMagGeo(radius, depth) {
+    const red = halfDiscGeometry(radius, depth, true);
+    const blue = halfDiscGeometry(radius, depth, false);
+    const pin = new THREE.CylinderGeometry(radius * 0.23, radius * 0.23, depth * 1.055, 20);
+    pin.rotateZ(Math.PI / 2);
+    return { red, blue, pin, r: radius };
+  }
+  const magGeo = {
+    outer: makeMagGeo(GEO.outerMagR, GEO.outerMagT),
+    rotor: makeMagGeo(GEO.rotorMagR, GEO.rotorMagT)
+  };
+
+  /* ───────────────────────────── static bench geometry ───────────────────────────── */
+  // Ground shadow catcher (the background is CSS; alpha canvas).
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: 0x1e3457, opacity: 0.2 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.60; ground.receiveShadow = true; rig.add(ground);
+
+  // Transparent base slab with beveled edges.
+  (function makeBase() {
+    const shape = roundedRectShape(4.10, 2.16, 0.24);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.024, bevelSize: 0.024, bevelSegments: 2, curveSegments: 18 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, -1.36, 0);
+    const mesh = new THREE.Mesh(geo, matGlassBase); mesh.receiveShadow = true; mesh.castShadow = true; mesh.renderOrder = 1; rig.add(mesh);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), matGlassEdge); edges.renderOrder = 2; rig.add(edges);
+    // Four rubber feet with a chrome trim ring.
+    const footPos = [[-1.62, -0.73], [1.62, -0.73], [-1.62, 0.73], [1.62, 0.73]];
+    for (const [x, z] of footPos) {
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.22, 32), matDark);
+      foot.position.set(x, -1.49, z); foot.castShadow = true; foot.receiveShadow = true; rig.add(foot);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.163, 0.017, 10, 32), matChrome);
+      ring.rotation.x = Math.PI / 2; ring.position.set(x, -1.392, z); rig.add(ring);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.028, 32), matSteel);
+      cap.position.set(x, -1.372, z); cap.castShadow = true; rig.add(cap);
+    }
+  })();
+
+  // Transparent upright supports (parallel to rotor planes, axis = X).
+  for (const sx of [-GEO.supportX, GEO.supportX]) {
+    const pivot = new THREE.Group(); pivot.position.set(sx, 0, 0);
+    const shape = roundedRectShape(1.36, 2.50, 0.48);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.022, bevelSegments: 2, curveSegments: 22 });
+    geo.translate(0, 0, -0.06); geo.rotateY(Math.PI / 2);
+    const mesh = new THREE.Mesh(geo, matGlassSupport); mesh.position.y = -0.02; mesh.renderOrder = 2; pivot.add(mesh);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), matGlassEdge); edges.position.y = -0.02; edges.renderOrder = 3; pivot.add(edges);
+    // Clear flange + chrome bearing stack + dark inner seal.
+    const flange = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.062, 18, 80), matBearingGlass); flange.rotation.y = Math.PI / 2; flange.position.x = -0.025; flange.renderOrder = 4; pivot.add(flange);
+    const chrome = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.04, 16, 64), matChrome); chrome.rotation.y = Math.PI / 2; chrome.position.x = -0.03; chrome.castShadow = true; pivot.add(chrome);
+    const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.19, 48), matSteel); innerRing.rotation.z = Math.PI / 2; innerRing.position.x = -0.02; pivot.add(innerRing);
+    const seal = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.021, 12, 48), matDark); seal.rotation.y = Math.PI / 2; seal.position.x = -0.08; pivot.add(seal);
+    rig.add(pivot);
+  }
+
+  // Horizontal steel shaft + end caps and the small red position collar from the video.
+  (function makeShaft() {
+    const shaftGeo = new THREE.CylinderGeometry(0.046, 0.046, 4.12, 40); shaftGeo.rotateZ(Math.PI / 2);
+    const shaft = new THREE.Mesh(shaftGeo, matShaft); shaft.castShadow = true; rig.add(shaft);
+    for (const sx of [-2.065, 2.065]) {
+      const end = new THREE.Mesh(new THREE.SphereGeometry(0.056, 20, 14), matSteel); end.position.x = sx; end.castShadow = true; rig.add(end);
+    }
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.061, 0.061, 0.052, 28), matRedCollar); collar.rotation.z = Math.PI / 2; collar.position.x = -1.91; rig.add(collar);
+    const collar2 = new THREE.Mesh(new THREE.CylinderGeometry(0.061, 0.061, 0.028, 28), matRedCollar); collar2.rotation.z = Math.PI / 2; collar2.position.x = -1.86; rig.add(collar2);
+    const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.03, 24), matSteel); trim.rotation.z = Math.PI / 2; trim.position.x = -2.0; rig.add(trim);
+  })();
+
+  /* ───────────────────────────── stator ring + central rotor ───────────────────────────── */
+  // v2 (corrected from side-view): stator = ONE thick annular acrylic ring.
+  // Two magnet layers sit near its two faces. The central rotor is sandwiched between them.
+  const statorLayers = [];
+  for (const sx of [-1, 1]) {
+    const layer = new THREE.Group();
+    layer.name = 'stator-layer-' + (sx > 0 ? 'plus' : 'minus');
+    layer.userData.sign = sx;
+    layer.magnets = new THREE.Group(); layer.magnets.name = layer.name + '-magnets';
+    layer.arrows = new THREE.Group(); layer.arrows.name = layer.name + '-dipole-arrows'; layer.arrows.visible = false;
+    layer.add(layer.magnets, layer.arrows);
+    rig.add(layer);
+    statorLayers.push(layer);
+  }
+
+  const statorShell = new THREE.Group(); statorShell.name = 'annular-acrylic-stator'; rig.add(statorShell);
+  let statorShellMeshes = 0;
+  function rebuildStatorShell(halfWidth) {
+    for (const ch of [...statorShell.children]) { if (ch.geometry) ch.geometry.dispose(); }
+    statorShell.clear();
+    // Annulus profile, extruded along X. This is a hollow drum with a real bore.
+    const s = new THREE.Shape();
+    s.absarc(0, 0, GEO.statorOuterR, 0, TAU, false);
+    const hole = new THREE.Path();
+    hole.absarc(0, 0, GEO.statorBoreR, 0, TAU, true);
+    s.holes.push(hole);
+    const depth = halfWidth * 2;
+    const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 96, steps: 1 });
+    g.translate(0, 0, -depth / 2); g.rotateY(Math.PI / 2);
+    const body = new THREE.Mesh(g, matGlassRing); body.renderOrder = 4; body.receiveShadow = false; statorShell.add(body);
+    // Crisp acrylic edges on both faces (outer rim + bore rim).
+    for (const xx of [-halfWidth, halfWidth]) {
+      for (const rr of [GEO.statorOuterR, GEO.statorBoreR]) {
+        const tor = new THREE.Mesh(new THREE.TorusGeometry(rr, rr === GEO.statorBoreR ? 0.009 : 0.012, 8, 160), matRim);
+        tor.rotation.y = Math.PI / 2; tor.position.x = xx; tor.renderOrder = 5; statorShell.add(tor);
+      }
+    }
+    statorShellMeshes = statorShell.children.length;
+  }
+
+  const rotorVisual = {};
+  (function buildCentralRotorVisual() {
+    const pivot = new THREE.Group(); pivot.name = 'center-rotor';
+    const radius = GEO.rotorR, thick = GEO.rotorDiscT;
+    const discGeo = new THREE.CylinderGeometry(radius, radius, thick, 112, 1, false); discGeo.rotateZ(Math.PI / 2);
+    const disc = new THREE.Mesh(discGeo, matGlassDisc); disc.renderOrder = 6; pivot.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.018, 10, 180), matRim); rim.rotation.y = Math.PI / 2; rim.renderOrder = 7; pivot.add(rim);
+    const engrave = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.86, 0.0038, 6, 160), new THREE.MeshBasicMaterial({ color: 0xc6dcff, transparent: true, opacity: 0.45 })); engrave.rotation.y = Math.PI / 2; engrave.position.x = -thick / 2 - 0.003; pivot.add(engrave);
+    const hubR = 0.195;
+    const flange = new THREE.Mesh(new THREE.TorusGeometry(hubR, 0.055, 16, 72), matBearingGlass); flange.rotation.y = Math.PI / 2; flange.renderOrder = 8; pivot.add(flange);
+    const chrome = new THREE.Mesh(new THREE.TorusGeometry(hubR * 0.72, 0.045, 16, 64), matChrome); chrome.rotation.y = Math.PI / 2; chrome.position.x = -thick / 2 - 0.02; chrome.castShadow = true; pivot.add(chrome);
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(hubR * 0.49, hubR * 0.49, 0.2, 40), matSteel); core.rotation.z = Math.PI / 2; core.position.x = -thick / 2 - 0.08; pivot.add(core);
+    const dark = new THREE.Mesh(new THREE.TorusGeometry(hubR * 0.31, 0.03, 12, 48), matDark); dark.rotation.y = Math.PI / 2; dark.position.x = -thick / 2 - 0.13; pivot.add(dark);
+    const magnets = new THREE.Group(); magnets.name = 'rotor-magnets'; pivot.add(magnets);
+    const arrows = new THREE.Group(); arrows.name = 'rotor-dipole-arrows'; arrows.visible = false; pivot.add(arrows);
+    rig.add(pivot);
+    rotorVisual.pivot = pivot; rotorVisual.magnets = magnets; rotorVisual.arrows = arrows;
+  })();
+
+  /* ───────────────────────────── magnetic physics ───────────────────────────── */
+  function dipoleUnit(base, index, pattern) {
+    if (pattern === 'halbach') return [0, Math.cos(2 * base), Math.sin(2 * base)];
+    const sign = index % 2 === 0 ? 1 : -1;
+    if (pattern === 'alt-tangential') return [0, -Math.sin(base) * sign, Math.cos(base) * sign];
+    return [0, Math.cos(base) * sign, Math.sin(base) * sign];
+  }
+
+  const physics = {
+    Ns: 8, Nr: 8, pattern: 'alt-radial', Umin: 0, layerHalfM: 0.06,
+    stator: [], rotorBase: [], mo: 0, mr: 0,
+    configure(p, skipUmin) {
+      this.Ns = p.statorCount; this.Nr = p.rotorCount; this.pattern = p.pattern;
+      this.layerHalfM = p.gapMm / 2000; // half the centre-to-centre layer spacing, metres
+      this.mo = p.br * PHYS_CONST.outerVolume / MU0;
+      this.mr = p.br * PHYS_CONST.rotorVolume / MU0;
+      this.rotorBase = Array.from({ length: this.Nr }, (_, l) => TAU * l / this.Nr);
+      this.stator = [];
+      for (const side of [-1, 1]) {
+        for (let j = 0; j < this.Ns; j++) {
+          const b = TAU * j / this.Ns, u = dipoleUnit(b, j, this.pattern);
+          const phaseRad = side === 1 ? (p.pairPhasesDeg[j] ?? 180) * RAD : 0;
+          const cp = Math.cos(phaseRad), sp = Math.sin(phaseRad);
+          const uy = u[1] * cp - u[2] * sp, uz = u[1] * sp + u[2] * cp;
+          this.stator.push({
+            x: side * this.layerHalfM,
+            y: PHYS_CONST.outerOrbitM * Math.cos(b), z: PHYS_CONST.outerOrbitM * Math.sin(b),
+            uy, uz, my: uy * this.mo, mz: uz * this.mo
+          });
+        }
+      }
+      if (!skipUmin) this.Umin = this.findUmin();
+    },
+    potential(theta) {
+      const cd = Math.cos(theta), sd = Math.sin(theta);
+      let sum = 0;
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], a = b + theta;
+        const y = PHYS_CONST.rotorOrbitM * Math.cos(a), z = PHYS_CONST.rotorOrbitM * Math.sin(a);
+        const u = dipoleUnit(b, l, this.pattern);
+        const uy = u[1] * cd - u[2] * sd, uz = u[1] * sd + u[2] * cd;
+        for (let s = 0; s < this.stator.length; s++) {
+          const st = this.stator[s];
+          const rx = -st.x, ry = y - st.y, rz = z - st.z;
+          const r2 = rx * rx + ry * ry + rz * rz;
+          const r = Math.sqrt(r2), invr = 1 / r, invr3 = invr / r2;
+          const uu = uy * st.uy + uz * st.uz;
+          const ur1 = (uy * ry + uz * rz) * invr;
+          const ur2 = (st.uy * ry + st.uz * rz) * invr;
+          sum += (uu - 3 * ur1 * ur2) * invr3;
+        }
+      }
+      return K_DIPOLE * this.mo * this.mr * sum;
+    },
+    torque(theta) {
+      const h = 1e-5;
+      return -(this.potential(theta + h) - this.potential(theta - h)) / (2 * h);
+    },
+    findUmin() {
+      let best = Infinity;
+      const N = 1440;
+      for (let i = 0; i < N; i++) {
+        const v = this.potential(TAU * i / N);
+        if (v < best) best = v;
+      }
+      return best;
+    },
+    mechEnergy(theta, w) {
+      const U = this.potential(theta) - this.Umin;
+      const K = 0.5 * PHYS_CONST.Irotor * w * w;
+      return { K, U, total: K + U };
+    },
+    // Display-only magnetostatic field of the same point-dipole model.
+    // SI inputs/outputs: x,y,z in metres, B in tesla. The tiny softening length
+    // removes the r⁻³ singularity at a sample sitting on a point dipole; it is not
+    // part of the torque/potential calculation.
+    prepareField(theta) {
+      const key = this.pattern + '|' + this.Nr + '|' + this.mr + '|' + theta;
+      if (this._fieldKey === key) return;
+      const cd = Math.cos(theta), sd = Math.sin(theta), rr = [];
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], a = b + theta, u = dipoleUnit(b, l, this.pattern);
+        const uy = u[1] * cd - u[2] * sd, uz = u[1] * sd + u[2] * cd;
+        rr.push({ y: PHYS_CONST.rotorOrbitM * Math.cos(a), z: PHYS_CONST.rotorOrbitM * Math.sin(a), my: uy * this.mr, mz: uz * this.mr });
+      }
+      this._fieldRotor = rr; this._fieldKey = key;
+    },
+    fieldAt(x, y, z, theta, soft) {
+      this.prepareField(theta);
+      const soft2 = (soft === undefined ? 0.014 : soft) ** 2;
+      let bx = 0, by = 0, bz = 0;
+      const addDipole = (px, py, pz, mx, my, mz) => {
+        const rx = x - px, ry = y - py, rz = z - pz;
+        const r2 = rx * rx + ry * ry + rz * rz + soft2;
+        const invr = 1 / Math.sqrt(r2), invr3 = invr / r2;
+        const mr = mx * rx + my * ry + mz * rz;
+        const f = K_DIPOLE * invr3;
+        bx += f * (3 * mr * rx / r2 - mx);
+        by += f * (3 * mr * ry / r2 - my);
+        bz += f * (3 * mr * rz / r2 - mz);
+      };
+      for (let i = 0; i < this.stator.length; i++) {
+        const st = this.stator[i];
+        addDipole(st.x, st.y, st.z, 0, st.my, st.mz);
+      }
+      const rr = this._fieldRotor;
+      for (let i = 0; i < rr.length; i++) {
+        const r = rr[i];
+        addDipole(0, r.y, r.z, 0, r.my, r.mz);
+      }
+      return [bx, by, bz];
+    }
+  };
+
+  /* ───────────────────────────── parameter / state model ───────────────────────────── */
+  const params = {
+    statorCount: 8, rotorCount: 8, pattern: 'alt-radial',
+    globalPhaseDeg: 180, pairPhasesDeg: Array(8).fill(180), pairIndex: 0,
+    phaseDeg: 22.5,
+    br: 1.3, gapMm: 120, damping: 0.012, drive: 0, initialRpm: 0, simSpeed: 1, showArrows: false,
+    hypothesisMode: true, hypTorque: 0.028,
+    fieldSlice: 'right', showField3D: true
+  };
+  const sim = {
+    theta: 22.5 * RAD, w: 0,
+    heat: 0, work: 0, hypWork: 0, t: 0, initialE: 0, playing: true, guard: false
+  };
+  const hist = { t: [], mech: [], heat: [], work: [], hyp: [] };
+  const H_STEP = 0.0005;
+  let maxSteps = 220;
+  let lastSampleT = -1;
+
+  function sampleHistory(force) {
+    if (!force && hist.t.length && sim.t - lastSampleT < 0.04) return;
+    const e = physics.mechEnergy(sim.theta, sim.w);
+    hist.t.push(sim.t); hist.mech.push(e.total * 1000); hist.heat.push(sim.heat * 1000); hist.work.push(sim.work * 1000); hist.hyp.push(sim.hypWork * 1000);
+    lastSampleT = sim.t;
+    while (hist.t.length > 700 || (hist.t.length > 2 && hist.t[0] < sim.t - 24)) {
+      hist.t.shift(); hist.mech.shift(); hist.heat.shift(); hist.work.shift(); hist.hyp.shift();
+    }
+  }
+
+  function resetSim() {
+    sim.theta = params.phaseDeg * RAD;
+    sim.w = params.initialRpm * RPM; sim.heat = 0; sim.work = 0; sim.hypWork = 0; sim.t = 0; sim.guard = false;
+    sim.initialE = physics.mechEnergy(sim.theta, sim.w).total;
+    hist.t.length = 0; hist.mech.length = 0; hist.heat.length = 0; hist.work.length = 0; hist.hyp.length = 0;
+    lastSampleT = -1;
+    sampleHistory(true);
+    lastHudDraw = -1e9;
+  }
+
+  function physicsStep(h) {
+    const q = physics.torque(sim.theta);
+    const oldW = sim.w;
+    const tauHyp = params.hypothesisMode ? params.hypTorque : 0;
+    const newW = oldW + ((q - params.damping * oldW + params.drive + tauHyp) / PHYS_CONST.Irotor) * h;
+    if (Math.abs(newW) > PHYS_CONST.maxOmega) {
+      sim.guard = true; sim.playing = false; syncPlayButton();
+      return;
+    }
+    sim.w = newW;
+    sim.theta += newW * h;
+    sim.heat += params.damping * 0.5 * (oldW * oldW + newW * newW) * h;
+    sim.work += params.drive * 0.5 * (oldW + newW) * h;
+    sim.hypWork += tauHyp * 0.5 * (oldW + newW) * h;
+    sim.t += h;
+    if (Math.abs(sim.theta) > 1e4) sim.theta -= Math.floor(sim.theta / TAU) * TAU;
+  }
+
+  function rebuildMagnets() {
+    for (const layer of statorLayers) { layer.magnets.clear(); layer.arrows.clear(); }
+    rotorVisual.magnets.clear(); rotorVisual.arrows.clear();
+    const addOne = (mParent, aParent, base, i, N, orbit, geoms, phaseRad) => {
+      const u = dipoleUnit(base, i, params.pattern);
+      const posY = orbit * Math.cos(base), posZ = orbit * Math.sin(base);
+      const grp = new THREE.Group();
+      grp.position.set(0, posY, posZ);
+      grp.rotation.x = Math.atan2(u[1], -u[2]) + (phaseRad || 0);
+      const red = new THREE.Mesh(geoms.red, matMagnetRed); red.castShadow = true; red.receiveShadow = true;
+      const blue = new THREE.Mesh(geoms.blue, matMagnetBlue); blue.castShadow = true; blue.receiveShadow = true;
+      const pin = new THREE.Mesh(geoms.pin, matPin); pin.castShadow = true;
+      grp.add(red, blue, pin);
+      mParent.add(grp);
+      const dir = new THREE.Vector3(u[0], u[1], u[2]);
+      const origin = new THREE.Vector3(0, posY, posZ).addScaledVector(dir, geoms.r * 1.22);
+      const arrow = new THREE.ArrowHelper(dir, origin, geoms.r * 2.6, 0xffe294, geoms.r * 0.82, geoms.r * 0.48);
+      arrow.line.material.opacity = 0.92; arrow.line.material.transparent = true;
+      arrow.cone.material.opacity = 0.92; arrow.cone.material.transparent = true;
+      aParent.add(arrow);
+    };
+    // Two stator layers: same count, same angular phase, placed near the two faces of the annulus.
+    for (let li = 0; li < statorLayers.length; li++) {
+      const layer = statorLayers[li];
+      for (let j = 0; j < params.statorCount; j++) {
+        const phaseRad = li === 1 ? (params.pairPhasesDeg[j] ?? 180) * RAD : 0;
+        addOne(layer.magnets, layer.arrows, TAU * j / params.statorCount, j, params.statorCount, GEO.outerOrbit, magGeo.outer, phaseRad);
+      }
+      layer.arrows.visible = params.showArrows;
+    }
+    // One central rotor layer, sandwiched between them.
+    for (let l = 0; l < params.rotorCount; l++) addOne(rotorVisual.magnets, rotorVisual.arrows, TAU * l / params.rotorCount, l, params.rotorCount, GEO.rotorOrbit, magGeo.rotor, 0);
+    rotorVisual.arrows.visible = params.showArrows;
+  }
+
+  function applyGapPositions() {
+    const half = params.gapMm / 200; // world units: (mm / 1000 m) / 0.1 m per unit / 2
+    statorLayers[0].position.x = -half;
+    statorLayers[1].position.x = half;
+    rebuildStatorShell(half + GEO.ringMargin);
+  }
+
+  /* ───────────────────────────── camera / orbit ───────────────────────────── */
+  const mqMobile = window.matchMedia('(max-width: 1180px)');
+  const view = { W: 1, H: 1, P: 0, B: 0, fullW: 1, fullH: 1, fit: 12 };
+  const orbit = { yaw: -0.26, pitch: 0.12, zoom: 1, target: new THREE.Vector3(0, -0.02, 0) };
+  const DEFAULT_ORBIT = { yaw: -0.26, pitch: 0.12, zoom: 1 };
+
+  function updateProjection() {
+    const W = window.innerWidth, H = window.innerHeight;
+    const panelVisible = !mqMobile.matches;
+    const hudRect = $('#hud').getBoundingClientRect();
+    const panelRect = $('#panel').getBoundingClientRect();
+    const B = clamp(Math.round(H - hudRect.top + 10), 0, Math.round(H * 0.45));
+    const P = panelVisible ? clamp(Math.round(W - panelRect.left + 16), 0, Math.round(W * 0.42)) : 0;
+    view.W = W; view.H = H; view.P = P; view.B = B;
+    view.fullW = W + P; view.fullH = H + B;
+    camera.aspect = view.fullW / view.fullH;
+    camera.setViewOffset(view.fullW, view.fullH, P, B, W, H);
+    camera.updateProjectionMatrix();
+    const visW = Math.max(120, W - P), visH = Math.max(120, H - B);
+    const tan = Math.tan(camera.fov * RAD * 0.5);
+    const halfW = 2.66, halfH = 1.62, margin = 0.90;
+    view.fit = Math.max(halfW * view.fullH / (tan * margin * visW), halfH * view.fullH / (tan * margin * visH), 1);
+  }
+
+  function updateCamera() {
+    const d = view.fit * orbit.zoom;
+    const cp = Math.cos(orbit.pitch), sp = Math.sin(orbit.pitch);
+    camera.position.set(
+      orbit.target.x + Math.sin(orbit.yaw) * cp * d,
+      orbit.target.y + sp * d,
+      orbit.target.z + Math.cos(orbit.yaw) * cp * d
+    );
+    camera.lookAt(orbit.target);
+  }
+
+  function resetOrbit() {
+    orbit.yaw = DEFAULT_ORBIT.yaw; orbit.pitch = DEFAULT_ORBIT.pitch; orbit.zoom = DEFAULT_ORBIT.zoom;
+    updateCamera();
+  }
+
+  const drag = { active: false, id: null, x: 0, y: 0 };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    drag.active = true; drag.id = e.pointerId; drag.x = e.clientX; drag.y = e.clientY;
+    canvas.classList.add('is-dragging');
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    canvas.focus({ preventScroll: true });
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag.active || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.x = e.clientX; drag.y = e.clientY;
+    orbit.yaw -= dx * 0.0062;
+    orbit.pitch = clamp(orbit.pitch + dy * 0.0052, -0.08, 1.22);
+    updateCamera();
+  });
+  const endDrag = (e) => {
+    if (!drag.active || (e && e.pointerId !== drag.id)) return;
+    drag.active = false; drag.id = null; canvas.classList.remove('is-dragging');
+  };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', () => { drag.active = false; drag.id = null; canvas.classList.remove('is-dragging'); });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    orbit.zoom = clamp(orbit.zoom * Math.exp(e.deltaY * 0.0011), 0.56, 1.85);
+    updateCamera();
+  }, { passive: false });
+  canvas.addEventListener('dblclick', () => resetOrbit());
+  canvas.addEventListener('keydown', (e) => {
+    let used = true;
+    if (e.key === 'ArrowLeft') orbit.yaw -= 0.08;
+    else if (e.key === 'ArrowRight') orbit.yaw += 0.08;
+    else if (e.key === 'ArrowUp') orbit.pitch = clamp(orbit.pitch + 0.06, -0.08, 1.22);
+    else if (e.key === 'ArrowDown') orbit.pitch = clamp(orbit.pitch - 0.06, -0.08, 1.22);
+    else if (e.key === '+' || e.key === '=') orbit.zoom = clamp(orbit.zoom * 0.94, 0.56, 1.85);
+    else if (e.key === '-' || e.key === '_') orbit.zoom = clamp(orbit.zoom / 0.94, 0.56, 1.85);
+    else if (e.key === 'Home' || e.key === '0') resetOrbit();
+    else used = false;
+    if (used) { e.preventDefault(); updateCamera(); }
+  });
+
+  /* ───────────────────────────── UI bindings / panel ───────────────────────────── */
+  const ui = {
+    statorCount: $('#statorCount'), rotorCount: $('#rotorCount'), pattern: $('#pattern'),
+    globalPhase: $('#globalPhase'), pairIndex: $('#pairIndex'), pairPhase: $('#pairPhase'), syncPhaseBtn: $('#syncPhaseBtn'), phase: $('#phase'),
+    br: $('#br'), gap: $('#gap'), damping: $('#damping'), initialRpm: $('#initialRpm'), drive: $('#drive'), simSpeed: $('#simSpeed'),
+    showArrows: $('#showArrows'), panel: $('#panel'), scrim: $('#scrim'), panelToggle: $('#panelToggle'),
+    closePanel: $('#closePanel'), btnPlay: $('#btnPlay'), btnPlayText: $('#btnPlayText'), btnKick: $('#btnKick'),
+    btnReset: $('#btnReset'), btnCameraReset: $('#btnCameraReset'), hud: $('#hud'), status: $('#statusBadge'),
+    rpmRotor: $('#rpmRotor'), rotorAngle: $('#rotorAngle'), kineticEnergy: $('#kineticEnergy'), mechEnergy: $('#mechEnergy'),
+    closureErr: $('#closureErr'), simClock: $('#simClock'), fpsVal: $('#fpsVal'), triVal: $('#triVal'),
+    energyChart: $('#energyChart'), driveNote: $('#driveNote'), phaseHint: $('#phaseHint'),
+    statorCountOut: $('#statorCountOut'), rotorCountOut: $('#rotorCountOut'), patternOut: $('#patternOut'),
+    globalPhaseOut: $('#globalPhaseOut'), pairPhaseOut: $('#pairPhaseOut'), phaseSummary: $('#phaseSummary'),
+    fieldCanvas: $('#fieldCanvas'), fieldBadge: $('#fieldBadge'), fieldMin: $('#fieldMin'), fieldMax: $('#fieldMax'),
+    fieldSlice: $('#fieldSlice'), showField3D: $('#showField3D'),
+    hypothesisMode: $('#hypothesisMode'), hypTorque: $('#hypTorque'), hypTorqueOut: $('#hypTorqueOut'), hypWorkVal: $('#hypWorkVal'),
+    phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
+    driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
+    btnTune: $('#btnTune'), tuneStatus: $('#tuneStatus'), planBtns: $$('.plan-btn')
+  };
+
+  const PATTERN_LABEL = { 'alt-radial': '交替径向', 'alt-tangential': '交替切向', 'halbach': 'Halbach 型' };
+
+  function paintRange(el) {
+    if (!el || el.type !== 'range') return;
+    const min = Number(el.min), max = Number(el.max), val = Number(el.value);
+    el.style.setProperty('--p', (((val - min) / (max - min)) * 100).toFixed(2) + '%');
+  }
+
+  function setSignedText(el, value, decimals, unit) {
+    const s = Number(value).toFixed(decimals);
+    el.textContent = (value > 0 ? '+' : value < 0 ? '−' : '') + Math.abs(value).toFixed(decimals) + (unit || '');
+  }
+
+  function syncControlUI(resetLinked) {
+    const phases = params.pairPhasesDeg;
+    if (ui.pairIndex.options.length !== params.statorCount) {
+      ui.pairIndex.innerHTML = Array.from({ length: params.statorCount }, (_, i) => `<option value="${i}">第 ${i + 1} 对</option>`).join('');
+    }
+    if (params.pairIndex >= params.statorCount) params.pairIndex = 0;
+    ui.pairIndex.value = String(params.pairIndex);
+    const curPhase = phases[params.pairIndex] ?? 180;
+    const uniform = phases.every((v) => Math.abs(v - phases[0]) < 1e-6);
+    let summaryText;
+    if (uniform) {
+      const label = Math.abs(phases[0] - 180) < 1e-6 ? '反相' : (Math.abs(phases[0]) < 1e-6 || Math.abs(phases[0] - 360) < 1e-6) ? '同相' : '斜相';
+      summaryText = `当前：${params.statorCount} 对全部 ${phases[0]}° ${label}。`;
+    } else {
+      const counts = new Map();
+      for (const v of phases) counts.set(v, (counts.get(v) || 0) + 1);
+      summaryText = '当前混合：' + [...counts.entries()].map(([v, n]) => `${n} 对 ${v}°`).join(' · ') + '。';
+    }
+    ui.phaseSummary.textContent = summaryText;
+    ui.statorCountOut.textContent = params.statorCount + ' 枚';
+    ui.rotorCountOut.textContent = params.rotorCount + ' 枚';
+    ui.patternOut.textContent = PATTERN_LABEL[params.pattern] || params.pattern;
+    ui.globalPhaseOut.textContent = params.globalPhaseDeg.toFixed(0) + '° · ' + (uniform ? '全部一致' : '已单独调整');
+    ui.pairPhaseOut.textContent = curPhase.toFixed(0) + '°';
+    ui.pairPhase.value = curPhase;
+    ui.phaseOut.textContent = params.phaseDeg.toFixed(1) + '°';
+    ui.brOut.textContent = params.br.toFixed(2) + ' T';
+    ui.gapOut.textContent = params.gapMm + ' mm';
+    ui.dampingOut.textContent = (params.damping * 1000).toFixed(1) + ' mN·m·s/rad';
+    ui.initialRpmOut.textContent = params.initialRpm.toFixed(1) + ' rpm';
+    ui.hypTorqueOut.textContent = (params.hypTorque * 1000 >= 0 ? '+' : '−') + Math.abs(params.hypTorque * 1000).toFixed(0) + ' mN·m';
+    ui.driveOut.textContent = (params.drive * 1000 >= 0 ? '+' : '−') + Math.abs(params.drive * 1000).toFixed(0) + ' mN·m';
+    ui.simSpeedOut.textContent = '×' + params.simSpeed.toFixed(2);
+    ui.phaseHint.textContent = '相对两层外圈的零相位。半齿距参考 = 180°/N转子 = ' + (180 / params.rotorCount).toFixed(1) + '°；不是视频实测值。';
+    if (resetLinked) {
+      ui.statorCount.value = params.statorCount; ui.rotorCount.value = params.rotorCount; ui.pattern.value = params.pattern;
+      ui.globalPhase.value = params.globalPhaseDeg;
+      ui.phase.value = params.phaseDeg; ui.br.value = params.br; ui.gap.value = params.gapMm;
+      ui.damping.value = params.damping * 1000; ui.initialRpm.value = params.initialRpm; ui.drive.value = params.drive * 1000; ui.simSpeed.value = params.simSpeed;
+      ui.hypTorque.value = params.hypTorque * 1000; ui.hypothesisMode.checked = params.hypothesisMode;
+    }
+    for (const el of [ui.statorCount, ui.rotorCount, ui.phase, ui.br, ui.gap, ui.damping, ui.initialRpm, ui.drive, ui.simSpeed, ui.globalPhase, ui.pairPhase, ui.hypTorque]) paintRange(el);
+    ui.showArrows.checked = params.showArrows;
+    ui.fieldSlice.value = params.fieldSlice;
+    ui.showField3D.checked = params.showField3D;
+    updateDriveNote();
+  }
+
+  function updateDriveNote() {
+    let text, warn = false;
+    const allAnti = params.pairPhasesDeg.every((v) => Math.abs(v - 180) < 1e-6);
+    const allSame = params.pairPhasesDeg.every((v) => Math.abs(v) < 1e-6 || Math.abs(v - 360) < 1e-6);
+    const hypActive = params.hypothesisMode && Math.abs(params.hypTorque) > 1e-9;
+    if (hypActive) {
+      text = '<b>假说模式 ON · τ隐 = +' + (params.hypTorque * 1000).toFixed(0) + ' mN·m（人为隐源）</b>：不是已验证的多维取能，也不是磁力矩。它的功单独记 W隐；账本 E−E0 = W外 + W隐 − Q热 + 残差。关掉假说模式后回到标准物理。';
+      warn = true;
+    } else if (params.drive === 0 && params.damping === 0) {
+      text = '<b>无耗散 c=0、无外驱 τ=0</b>：机械能守恒。初始拨动动能超过全部磁势垒时可持续转动（速度随势能起伏）；它靠理想零摩擦与一次性初动能，不会对外输出净能量。';
+    } else if (params.drive === 0) {
+      if (allAnti) text = '<b>全部配对 180° 反相（原视频）</b>：成对磁体磁矩反向，严格对称的点偶极在中面逐项相消，净磁力矩 ≈ 0。无外能不拨动就静止；拨动后只按粘滞阻尼衰减。';
+      else if (allSame) text = '<b>全部配对 0° 同相（对照）</b>：有齿槽势能井（峰值约 126.7 mN·m）；初始势能最终变成热，中心转子停在井底。不会永动。';
+      else text = '<b>配对相位已改动</b>：不再是全 180° 的对称抵消。磁势能面、净转矩与势能井会随统一/单对相位改变；完整能量账本仍守恒，无外能只会把初始势能变为热。';
+    } else if (params.damping === 0) {
+      text = '<b>阻尼 = 0 且驱动 ≠ 0</b>：外功持续注入，能量无界增长；触达数值保护限速会停机。这不是永动。';
+      warn = true;
+    } else {
+      text = '<b>外部驱动 ' + (params.drive * 1000 > 0 ? '+' : '−') + Math.abs(params.drive * 1000).toFixed(0) + ' mN·m</b>：能量来自外部输入；驱动功变为热耗与动能，输出不会超过输入。';
+      if (allAnti) text += ' 当前全部 180° 反相下净磁力矩 ≈ 0，外驱只用来克服阻尼。';
+    }
+    ui.driveNote.innerHTML = text;
+    ui.driveNote.classList.toggle('is-warn', warn);
+  }
+
+  function syncPlayButton() {
+    if (sim.playing) {
+      ui.btnPlayText.textContent = '暂停'; ui.btnPlay.querySelector('.ico').textContent = 'Ⅱ'; ui.btnPlay.classList.remove('is-paused');
+    } else {
+      ui.btnPlayText.textContent = sim.guard ? '已限速' : '继续'; ui.btnPlay.querySelector('.ico').textContent = sim.guard ? '!' : '▶'; ui.btnPlay.classList.toggle('is-paused', !sim.guard);
+    }
+    ui.btnPlay.setAttribute('aria-pressed', String(!sim.playing));
+  }
+
+  // Structural / initial-condition changes reset the initial state.
+  function configurePhysicsAndReset() {
+    const wasGuard = sim.guard;
+    physics.configure(params);
+    resetSim();
+    if (wasGuard) sim.playing = true;
+    syncPlayButton();
+  }
+
+  function bindControls() {
+    ui.statorCount.addEventListener('input', () => {
+      params.statorCount = +ui.statorCount.value;
+      params.pairPhasesDeg = Array(params.statorCount).fill(params.globalPhaseDeg);
+      if (params.pairIndex >= params.statorCount) params.pairIndex = 0;
+      syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.rotorCount.addEventListener('input', () => {
+      params.rotorCount = +ui.rotorCount.value; syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.pattern.addEventListener('change', () => {
+      params.pattern = ui.pattern.value; syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.globalPhase.addEventListener('input', () => {
+      params.globalPhaseDeg = +ui.globalPhase.value;
+      params.pairPhasesDeg = Array(params.statorCount).fill(params.globalPhaseDeg);
+      syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.pairIndex.addEventListener('change', () => {
+      params.pairIndex = +ui.pairIndex.value; syncControlUI();
+    });
+    ui.pairPhase.addEventListener('input', () => {
+      params.pairPhasesDeg[params.pairIndex] = +ui.pairPhase.value;
+      syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.syncPhaseBtn.addEventListener('click', () => {
+      params.pairPhasesDeg = Array(params.statorCount).fill(params.globalPhaseDeg);
+      syncControlUI(); rebuildMagnets(); configurePhysicsAndReset();
+    });
+    ui.phase.addEventListener('input', () => {
+      params.phaseDeg = +ui.phase.value; syncControlUI(); configurePhysicsAndReset();
+    });
+    ui.br.addEventListener('input', () => {
+      params.br = +ui.br.value; syncControlUI(); configurePhysicsAndReset();
+    });
+    ui.gap.addEventListener('input', () => {
+      params.gapMm = +ui.gap.value; applyGapPositions(); syncControlUI(); configurePhysicsAndReset();
+    });
+    ui.damping.addEventListener('input', () => {
+      params.damping = +ui.damping.value / 1000; syncControlUI(); updateDriveNote();
+    });
+    ui.initialRpm.addEventListener('input', () => {
+      params.initialRpm = +ui.initialRpm.value; syncControlUI(); resetSim(); syncPlayButton(); lastHudDraw = -1e9;
+    });
+    ui.drive.addEventListener('input', () => {
+      params.drive = +ui.drive.value / 1000; syncControlUI(); updateDriveNote();
+    });
+    ui.hypTorque.addEventListener('input', () => {
+      params.hypTorque = +ui.hypTorque.value / 1000; syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
+    });
+    ui.hypothesisMode.addEventListener('change', () => {
+      params.hypothesisMode = ui.hypothesisMode.checked; syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
+    });
+    ui.simSpeed.addEventListener('input', () => {
+      params.simSpeed = +ui.simSpeed.value; syncControlUI();
+    });
+    ui.showArrows.addEventListener('change', () => {
+      params.showArrows = ui.showArrows.checked;
+      for (const layer of statorLayers) layer.arrows.visible = params.showArrows;
+      rotorVisual.arrows.visible = params.showArrows;
+    });
+    ui.fieldSlice.addEventListener('change', () => {
+      params.fieldSlice = ui.fieldSlice.value;
+      updateFieldVisuals(true);
+    });
+    ui.showField3D.addEventListener('change', () => {
+      params.showField3D = ui.showField3D.checked;
+      updateFieldVisuals(true);
+    });
+    ui.drive.addEventListener('change', () => { lastHudDraw = -1e9; });
+  }
+
+  function kick() {
+    const before = 0.5 * PHYS_CONST.Irotor * sim.w * sim.w;
+    sim.w += 22 * RPM;
+    const after = 0.5 * PHYS_CONST.Irotor * sim.w * sim.w;
+    sim.work += after - before;
+    if (sim.guard) { sim.guard = false; sim.playing = true; }
+    else if (!sim.playing) { sim.playing = true; }
+    syncPlayButton();
+    lastHudDraw = -1e9;
+  }
+
+  function onPlayPause() {
+    if (sim.guard) {
+      // reset guard state; if the user lowered drive/damping this will run normally again
+      sim.guard = false; sim.playing = true;
+    } else {
+      sim.playing = !sim.playing;
+    }
+    syncPlayButton();
+    lastHudDraw = -1e9;
+  }
+
+  ui.btnPlay.addEventListener('click', onPlayPause);
+  ui.btnKick.addEventListener('click', kick);
+  ui.btnTune.addEventListener('click', () => applyTunePlan('ideal'));
+  ui.planBtns.forEach((b) => b.addEventListener('click', () => applyTunePlan(b.dataset.plan)));
+  ui.btnReset.addEventListener('click', () => {
+    if (sim.guard) sim.playing = true;
+    sim.guard = false; resetSim(); syncPlayButton(); lastHudDraw = -1e9;
+  });
+  ui.btnCameraReset.addEventListener('click', resetOrbit);
+
+  // panel drawer for tablet / mobile
+  let panelOpen = false;
+  function setPanel(open) {
+    panelOpen = !!open;
+    ui.panel.classList.toggle('open', panelOpen);
+    document.body.classList.toggle('panel-open', panelOpen);
+    ui.panelToggle.setAttribute('aria-expanded', String(panelOpen));
+    if (mqMobile.matches) ui.panel.inert = !panelOpen; else ui.panel.inert = false;
+  }
+  function syncMode() {
+    if (!mqMobile.matches) {
+      ui.panel.classList.remove('open'); document.body.classList.remove('panel-open'); panelOpen = false;
+      ui.panelToggle.setAttribute('aria-expanded', 'false'); ui.panel.inert = false;
+    } else {
+      ui.panel.inert = !panelOpen;
+    }
+    updateProjection(); updateCamera();
+  }
+  ui.panelToggle.addEventListener('click', () => setPanel(!panelOpen));
+  ui.closePanel.addEventListener('click', () => setPanel(false));
+  ui.scrim.addEventListener('click', () => setPanel(false));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panelOpen && mqMobile.matches) setPanel(false);
+    if ((e.code === 'Space') && !e.repeat) {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (!/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(tag)) { e.preventDefault(); onPlayPause(); }
+    }
+  });
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', syncMode); else mqMobile.addListener(syncMode);
+
+  /* ───────────────────────────── HUD rendering ───────────────────────────── */
+  const g2d = ui.energyChart.getContext('2d');
+  let lastHudDraw = -1e9;
+  let fps = 0, fpsFrames = 0, fpsAcc = 0;
+
+  function drawEnergyGraph() {
+    const rect = ui.energyChart.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(rect.width * dpr), ph = Math.round(rect.height * dpr);
+    if (ui.energyChart.width !== pw || ui.energyChart.height !== ph) { ui.energyChart.width = pw; ui.energyChart.height = ph; }
+    g2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g2d.clearRect(0, 0, rect.width, rect.height);
+    if (hist.t.length < 2) return;
+    const padL = 34, padR = 5, padT = 8, padB = 12;
+    const pw2 = rect.width - padL - padR, ph2 = rect.height - padT - padB;
+    let maxV = 0.02, minV = 0;
+    for (let i = 0; i < hist.t.length; i++) {
+      maxV = Math.max(maxV, hist.mech[i], hist.heat[i], hist.work[i], hist.hyp[i]);
+      minV = Math.min(minV, hist.heat[i], hist.work[i], hist.hyp[i]);
+    }
+    const yMax = maxV * 1.16;
+    const yMin = minV < 0 ? minV * 1.16 : 0;
+    const ySpan = yMax - yMin;
+    const t0 = Math.max(0, hist.t[hist.t.length - 1] - 24), t1 = Math.max(hist.t[hist.t.length - 1], t0 + 0.05);
+    const g = g2d;
+    // grid
+    g.font = '500 8.5px Bahnschrift, "Segoe UI", sans-serif';
+    g.textBaseline = 'middle'; g.textAlign = 'right';
+    for (let k = 0; k <= 2; k++) {
+      const y = padT + ph2 * (1 - k / 2);
+      g.strokeStyle = 'rgba(151, 186, 245, 0.10)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(padL, y + 0.5); g.lineTo(rect.width - padR, y + 0.5); g.stroke();
+      g.fillStyle = 'rgba(128, 151, 182, 0.9)';
+      g.fillText((yMin + ySpan * k / 2).toFixed(k === 0 ? (yMin < 0 ? 1 : 0) : 1), padL - 5, y);
+    }
+    const X = (t) => padL + ((t - t0) / (t1 - t0)) * pw2;
+    const Y = (v) => padT + ph2 * (1 - (Math.min(v, yMax) - yMin) / ySpan);
+    const first = hist.t.findIndex((t) => t >= t0); const start = first < 0 ? 0 : first;
+    const drawSeries = (arr, color, width, fill) => {
+      g.beginPath();
+      for (let i = start; i < hist.t.length; i++) { const x = X(hist.t[i]), y = Y(arr[i]); if (i === start) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = color; g.lineWidth = width; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
+      if (fill) {
+        g.lineTo(X(hist.t[hist.t.length - 1]), padT + ph2); g.lineTo(X(hist.t[start]), padT + ph2); g.closePath();
+        const gr = g.createLinearGradient(0, padT, 0, padT + ph2);
+        gr.addColorStop(0, 'rgba(101,227,255,0.18)'); gr.addColorStop(1, 'rgba(101,227,255,0.0)');
+        g.fillStyle = gr; g.fill();
+      }
+    };
+    drawSeries(hist.mech, '#65e3ff', 1.7, true);
+    drawSeries(hist.heat, '#ffb05d', 1.6, false);
+    drawSeries(hist.work, '#bda8ff', 1.4, false);
+    drawSeries(hist.hyp, '#ff8fd8', 1.6, false);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(122, 147, 182, 0.8)';
+    g.fillText('t / s  →', padL + 2, rect.height - 5);
+    g.textAlign = 'right'; g.fillText(t1.toFixed(1), rect.width - padR, rect.height - 5);
+  }
+
+  function statusInfo() {
+    if (sim.guard) return { text: '数值保护停机', cls: 'is-warn' };
+    if (!sim.playing) return { text: '已暂停', cls: 'is-idle' };
+    if (params.hypothesisMode && Math.abs(params.hypTorque) > 1e-9) return { text: '假说模式 · 隐源 τ隐供能中', cls: 'is-warn' };
+    if (params.drive !== 0) return { text: '外部驱动中', cls: '' };
+    const e = physics.mechEnergy(sim.theta, sim.w);
+    if (params.pairPhasesDeg.every((v) => Math.abs(v - 180) < 1e-6) && Math.abs(sim.w) < 0.02) return { text: '全对 180° 反相 · 净磁力矩≈0', cls: 'is-idle' };
+    if (params.damping === 0 && params.drive === 0 && Math.abs(sim.w) > 0.02) return { text: '无耗散 · 机械能守恒', cls: '' };
+    if (e.total * 1000 < 0.03 && Math.abs(sim.w) < 0.015) return { text: '已锁定 · 势能井底', cls: 'is-idle' };
+    return { text: '自由衰减', cls: '' };
+  }
+
+  function fmtSigned(v, d) { const s = Math.abs(v).toFixed(d); return (v > 0 ? '+' : v < 0 ? '−' : '') + s; }
+
+  function updateHud(now) {
+    if (now - lastHudDraw < 90) return;
+    lastHudDraw = now;
+    const rpm = sim.w / RPM;
+    ui.rpmRotor.textContent = fmtSigned(rpm, 1);
+    let angle = sim.theta * DEG;
+    angle = ((angle + 180) % 360 + 360) % 360 - 180;
+    ui.rotorAngle.textContent = fmtSigned(angle, 1);
+    const e = physics.mechEnergy(sim.theta, sim.w);
+    ui.kineticEnergy.textContent = (e.K * 1000).toFixed(1);
+    ui.mechEnergy.textContent = (e.total * 1000).toFixed(1);
+    const residual = e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat);
+    ui.closureErr.textContent = fmtSigned(residual * 1e6, 1);
+    ui.hypWorkVal.textContent = (sim.hypWork * 1000).toFixed(2);
+    ui.simClock.textContent = sim.t.toFixed(1);
+    ui.fpsVal.textContent = fps ? String(fps) : '—';
+    ui.triVal.textContent = renderer.info.render.triangles ? renderer.info.render.triangles.toLocaleString('en-US') : '—';
+    const st = statusInfo();
+    if (ui.status.textContent !== st.text) ui.status.textContent = st.text;
+    ui.status.className = 'status-pill ' + st.cls;
+    drawEnergyGraph();
+  }
+
+  /* ───────────────────── 2D |B| cloud map + 3D field glyphs ───────────────────── */
+  // The reference clip is a 2D scalar magnetostatic map: |B| rendered with a rainbow
+  // palette and iso-lines. Here B is the superposition of the SAME point dipoles
+  // that generate U(theta) (no FE mesh, no new force law). The 3D glyph layer is
+  // sampled from the same field in the left-hand three.js world.
+  const FIELD_N = 160, FIELD_HALF = 1.66, FIELD_DECADES = 3.2;
+  const FIELD_STOPS = [
+    [0.00, 3, 4, 15], [0.10, 11, 15, 61], [0.22, 19, 27, 216], [0.32, 0, 107, 255],
+    [0.44, 0, 216, 245], [0.55, 29, 255, 193], [0.65, 97, 255, 85], [0.75, 217, 255, 46],
+    [0.84, 255, 208, 46], [0.92, 255, 122, 33], [1.00, 255, 51, 43]
+  ];
+  const FIELD_LUT = new Uint8Array(256 * 3);
+  (function buildFieldLut() {
+    for (let i = 0; i < 256; i++) {
+      const t = i / 255; let k = 0;
+      while (k < FIELD_STOPS.length - 2 && t > FIELD_STOPS[k + 1][0]) k++;
+      const a = FIELD_STOPS[k], b = FIELD_STOPS[k + 1];
+      const f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+      FIELD_LUT[i * 3] = Math.round(a[1] + (b[1] - a[1]) * f);
+      FIELD_LUT[i * 3 + 1] = Math.round(a[2] + (b[2] - a[2]) * f);
+      FIELD_LUT[i * 3 + 2] = Math.round(a[3] + (b[3] - a[3]) * f);
+    }
+  })();
+  const fieldWork = { mag: new Float32Array(FIELD_N * FIELD_N), norm: new Float32Array(FIELD_N * FIELD_N) };
+  const fieldOff = document.createElement('canvas'); fieldOff.width = FIELD_N; fieldOff.height = FIELD_N;
+  const fieldOffCtx = fieldOff.getContext('2d');
+  const fieldCtx = ui.fieldCanvas.getContext('2d');
+  const fieldStats = { grid: FIELD_N, maxSlice_mT: 0, minColor_mT: 0, sliceXWorld: 0.6, contours: 5, arrows: 0, arrowSamples: 0, arrowMax_mT: 0 };
+  let fieldLastSig = '';
+  let lastFieldFrame = -1e9;
+
+  function fieldSliceXWorld() {
+    const half = params.gapMm / 200;
+    return params.fieldSlice === 'left' ? -half : params.fieldSlice === 'mid' ? 0 : half;
+  }
+  function fieldSignature() {
+    return [params.fieldSlice, params.statorCount, params.rotorCount, params.pattern,
+      params.pairPhasesDeg.join(','), params.br, params.gapMm, sim.theta.toFixed(4)].join('|');
+  }
+  function fmtFieldValue(v) {
+    if (!isFinite(v)) return '—';
+    if (v >= 100) return v.toFixed(0);
+    if (v >= 10) return v.toFixed(1);
+    if (v >= 1) return v.toFixed(2);
+    if (v >= 0.1) return v.toFixed(3);
+    return v.toExponential(1);
+  }
+
+  function drawFieldMap(force) {
+    const sig = fieldSignature();
+    if (!force && sig === fieldLastSig) return;
+    const rect = ui.fieldCanvas.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    const N = FIELD_N, mags = fieldWork.mag, norm = fieldWork.norm;
+    const xWorld = fieldSliceXWorld(), xM = xWorld * 0.1;
+    let hi = 0;
+    for (let iy = 0; iy < N; iy++) {
+      const yW = FIELD_HALF * (1 - 2 * (iy + 0.5) / N);
+      for (let ix = 0; ix < N; ix++) {
+        const zW = FIELD_HALF * (2 * (ix + 0.5) / N - 1);
+        const b = physics.fieldAt(xM, yW * 0.1, zW * 0.1, sim.theta, 0.014);
+        const mT = Math.hypot(b[0], b[1], b[2]) * 1000;
+        mags[iy * N + ix] = mT;
+        if (mT > hi) hi = mT;
+      }
+    }
+    if (!(hi > 1e-9)) hi = 1e-6;
+    const lo = hi / Math.pow(10, FIELD_DECADES);
+    const img = fieldOffCtx.createImageData(N, N), px = img.data;
+    for (let i = 0; i < N * N; i++) {
+      const v = mags[i];
+      let t = 0;
+      if (v > hi * 1e-8) t = clamp((Math.log10(v / hi) + FIELD_DECADES) / FIELD_DECADES, 0, 1);
+      norm[i] = t;
+      const k = Math.min(255, Math.max(0, Math.round(t * 255))) * 3;
+      px[i * 4] = FIELD_LUT[k]; px[i * 4 + 1] = FIELD_LUT[k + 1]; px[i * 4 + 2] = FIELD_LUT[k + 2]; px[i * 4 + 3] = 255;
+    }
+    fieldOffCtx.putImageData(img, 0, 0);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+    if (ui.fieldCanvas.width !== cw || ui.fieldCanvas.height !== ch) { ui.fieldCanvas.width = cw; ui.fieldCanvas.height = ch; }
+    const g = fieldCtx;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, rect.width, rect.height);
+    g.fillStyle = '#02040c'; g.fillRect(0, 0, rect.width, rect.height);
+    const side = Math.min(rect.width, rect.height), ox = (rect.width - side) / 2, oy = (rect.height - side) / 2;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(fieldOff, ox, oy, side, side);
+    const sx = side / (2 * FIELD_HALF), cx = ox + side / 2, cy = oy + side / 2;
+    const pxOf = (z, y) => [cx + z * sx, cy - y * sx];
+
+    // faint measurement grid + centre crosshair, as in a 2D field solver viewport
+    g.save(); g.lineWidth = 0.6; g.strokeStyle = 'rgba(174,213,255,0.075)'; g.beginPath();
+    for (let q = -1.5; q <= 1.501; q += 0.5) {
+      const gx = cx + q * sx, gy = cy - q * sx;
+      g.moveTo(gx, oy); g.lineTo(gx, oy + side); g.moveTo(ox, gy); g.lineTo(ox + side, gy);
+    }
+    g.stroke(); g.strokeStyle = 'rgba(205,232,255,0.16)'; g.beginPath();
+    g.moveTo(cx, oy); g.lineTo(cx, oy + side); g.moveTo(ox, cy); g.lineTo(ox + side, cy); g.stroke();
+    g.restore();
+
+    // marching-squares iso-lines at five |B| levels (log-normalised colour coordinate)
+    const MS = [
+      [], [[3, 0]], [[0, 1]], [[3, 1]], [[1, 2]], [[3, 0], [1, 2]], [[0, 2]], [[3, 2]],
+      [[2, 3]], [[0, 2]], [[0, 1], [2, 3]], [[1, 2]], [[1, 3]], [[0, 1]], [[3, 0]], []
+    ];
+    const levels = [0.34, 0.48, 0.62, 0.75, 0.87];
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    for (let li = 0; li < levels.length; li++) {
+      const lev = levels[li]; g.beginPath();
+      for (let iy = 0; iy < N - 1; iy++) for (let ix = 0; ix < N - 1; ix++) {
+        const i0 = iy * N + ix;
+        const v0 = norm[i0], v1 = norm[i0 + 1], v2 = norm[i0 + N + 1], v3 = norm[i0 + N];
+        const mask = (v0 >= lev ? 1 : 0) | (v1 >= lev ? 2 : 0) | (v2 >= lev ? 4 : 0) | (v3 >= lev ? 8 : 0);
+        const pairs = MS[mask]; if (!pairs.length) continue;
+        const edge = (e) => {
+          if (e === 0) return [ix + (lev - v0) / (v1 - v0), iy];
+          if (e === 1) return [ix + 1, iy + (lev - v1) / (v2 - v1)];
+          if (e === 2) return [ix + (lev - v3) / (v2 - v3), iy + 1];
+          return [ix, iy + (lev - v0) / (v3 - v0)];
+        };
+        for (let p = 0; p < pairs.length; p++) {
+          const a = edge(pairs[p][0]), b = edge(pairs[p][1]);
+          g.moveTo(ox + side * (a[0] + 0.5) / N, oy + side * (a[1] + 0.5) / N);
+          g.lineTo(ox + side * (b[0] + 0.5) / N, oy + side * (b[1] + 0.5) / N);
+        }
+      }
+      g.strokeStyle = 'rgba(218,244,255,' + (0.2 + li * 0.035).toFixed(3) + ')';
+      g.lineWidth = 0.68; g.stroke();
+    }
+    g.restore();
+
+    // transparent physical outlines: annulus, bore, central rotor and magnet footprints
+    g.save();
+    const circle = (radius) => { g.beginPath(); g.arc(cx, cy, radius * sx, 0, TAU); g.stroke(); };
+    g.lineWidth = 1.1; g.strokeStyle = 'rgba(204,234,255,0.58)'; circle(GEO.statorOuterR);
+    g.lineWidth = 0.85; g.strokeStyle = 'rgba(190,224,255,0.40)'; circle(GEO.statorBoreR); circle(GEO.rotorR);
+    g.fillStyle = 'rgba(214,235,255,0.06)'; g.beginPath(); g.arc(cx, cy, GEO.rotorR * sx, 0, TAU); g.fill();
+    g.lineWidth = 0.8; g.strokeStyle = 'rgba(255,241,206,0.54)';
+    for (let j = 0; j < physics.Ns; j++) {
+      const st = physics.stator[physics.Ns + j];
+      const p = pxOf(st.z, st.y);
+      g.beginPath(); g.arc(p[0], p[1], GEO.outerMagR * sx, 0, TAU); g.stroke();
+    }
+    g.strokeStyle = 'rgba(215,240,255,0.52)';
+    for (let l = 0; l < physics.Nr; l++) {
+      const a = physics.rotorBase[l] + sim.theta;
+      const p = pxOf(PHYS_CONST.rotorOrbitM / 0.1 * Math.sin(a), PHYS_CONST.rotorOrbitM / 0.1 * Math.cos(a));
+      g.beginPath(); g.arc(p[0], p[1], GEO.rotorMagR * sx, 0, TAU); g.stroke();
+    }
+    g.restore();
+
+    ui.fieldBadge.textContent = 'YZ 截面 · x = ' + (xWorld >= 0 ? '+' : '') + (xWorld * 100).toFixed(1) + ' mm';
+    ui.fieldMin.textContent = fmtFieldValue(lo) + ' mT';
+    ui.fieldMax.textContent = fmtFieldValue(hi) + ' mT';
+    fieldStats.grid = N; fieldStats.maxSlice_mT = hi; fieldStats.minColor_mT = lo; fieldStats.sliceXWorld = xWorld;
+    fieldLastSig = sig;
+  }
+
+  const FIELD_VEC_DECADES = 1.8;
+  const fieldSamples = [];
+  for (const xx of [-0.9, 0, 0.9]) {
+    for (let iy = -3; iy <= 3; iy++) for (let iz = -3; iz <= 3; iz++) {
+      const yy = iy * 0.4, zz = iz * 0.4, rr = Math.hypot(yy, zz);
+      if (rr >= 0.27 && rr <= 1.63) fieldSamples.push([xx, yy, zz]);
+    }
+  }
+  function makeFieldArrowGeometry() {
+    const shaft = new THREE.CylinderGeometry(0.027, 0.027, 0.70, 5, 1, false); shaft.translate(0, 0.35, 0);
+    const head = new THREE.ConeGeometry(0.075, 0.30, 7, 1, false); head.translate(0, 0.85, 0);
+    const sh = shaft.toNonIndexed(), hd = head.toNonIndexed();
+    const sp = sh.attributes.position.array, hp = hd.attributes.position.array;
+    const arr = new Float32Array(sp.length + hp.length); arr.set(sp, 0); arr.set(hp, sp.length);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    sh.dispose(); hd.dispose(); shaft.dispose(); head.dispose();
+    return geo;
+  }
+  const fieldArrowMesh = new THREE.InstancedMesh(
+    makeFieldArrowGeometry(),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }),
+    fieldSamples.length
+  );
+  fieldArrowMesh.name = 'dipole-field-vectors-3d'; fieldArrowMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  fieldArrowMesh.frustumCulled = false; fieldArrowMesh.renderOrder = 12; fieldArrowMesh.count = 0;
+  rig.add(fieldArrowMesh);
+  fieldStats.arrowSamples = fieldSamples.length;
+  const fieldVecOrder = Array.from({ length: fieldSamples.length }, (_, i) => i);
+  const fieldVecStore = { b: new Float32Array(fieldSamples.length * 3), mag: new Float32Array(fieldSamples.length) };
+  const _Y_AXIS = new THREE.Vector3(0, 1, 0), _q = new THREE.Quaternion(), _m4 = new THREE.Matrix4();
+  const _pos = new THREE.Vector3(), _scale = new THREE.Vector3(), _dir = new THREE.Vector3(), _col = new THREE.Color();
+
+  function updateFieldVectors() {
+    if (!params.showField3D) { fieldArrowMesh.visible = false; fieldStats.arrows = 0; return; }
+    fieldArrowMesh.visible = true;
+    const n = fieldSamples.length, bs = fieldVecStore.b, mags = fieldVecStore.mag; let maxMag = 0;
+    for (let i = 0; i < n; i++) {
+      const s = fieldSamples[i];
+      const b = physics.fieldAt(s[0] * 0.1, s[1] * 0.1, s[2] * 0.1, sim.theta, 0.018);
+      bs[i * 3] = b[0]; bs[i * 3 + 1] = b[1]; bs[i * 3 + 2] = b[2];
+      const mag = Math.hypot(b[0], b[1], b[2]); mags[i] = mag; if (mag > maxMag) maxMag = mag;
+    }
+    if (!(maxMag > 1e-15)) maxMag = 1e-15;
+    let active = 0;
+    fieldVecOrder.sort((a, b) => mags[b] - mags[a]);
+    for (let k = 0; k < fieldVecOrder.length && active < 64; k++) {
+      const i = fieldVecOrder[k];
+      const mag = mags[i]; if (!(mag > maxMag * 1e-8)) continue;
+      const t = clamp((Math.log10(mag / maxMag) + FIELD_VEC_DECADES) / FIELD_VEC_DECADES, 0, 1);
+      if (t < 0.35) continue;
+      const L = 0.065 + 0.16 * t;
+      _dir.set(bs[i * 3], bs[i * 3 + 1], bs[i * 3 + 2]).normalize();
+      _q.setFromUnitVectors(_Y_AXIS, _dir);
+      _pos.set(fieldSamples[i][0], fieldSamples[i][1], fieldSamples[i][2]);
+      _m4.compose(_pos, _q, _scale.set(L, L, L));
+      fieldArrowMesh.setMatrixAt(active, _m4);
+      const ki = Math.min(255, Math.max(0, Math.round(t * 255))) * 3;
+      _col.setRGB(FIELD_LUT[ki] / 255, FIELD_LUT[ki + 1] / 255, FIELD_LUT[ki + 2] / 255, THREE.SRGBColorSpace);
+      fieldArrowMesh.setColorAt(active, _col); active++;
+    }
+    fieldArrowMesh.count = active;
+    fieldArrowMesh.instanceMatrix.needsUpdate = true;
+    if (fieldArrowMesh.instanceColor) fieldArrowMesh.instanceColor.needsUpdate = true;
+    fieldStats.arrows = active; fieldStats.arrowMax_mT = maxMag * 1000;
+  }
+  function updateFieldVisuals(force) {
+    lastFieldFrame = performance.now();
+    drawFieldMap(force); updateFieldVectors();
+  }
+
+  /* ───────────────────── one-click ideal sustained-rotation tuner ───────────────────── */
+  // Physical scope: c=0, tau_ext=0, conservative point-dipole dynamics only.
+  // One initial speed is supplied at a chosen starting angle. A solution is accepted if
+  //   E0 = U(theta0) + 1/2 I w0^2 > Umax
+  // over the complete rotor cycle. This is an ideal frictionless coasting orbit, not an
+  // energy-producing motor. The tuner maximises magnetic peak-to-peak potential range
+  // subject to a fixed nudge budget and a fractional minimum-kinetic-energy safety margin.
+  const TUNE = {
+    safety: 0.20, minRange_mJ: 20, maxPeakRpm: 220,
+    patterns: ['alt-radial', 'alt-tangential', 'halbach'],
+    counts: Array.from({ length: 13 }, (_, i) => i + 4),
+    gaps: [10, 30, 60, 90, 120, 160],
+    brs: [0.3, 0.6, 0.9, 1.3, 1.8],
+    screenAngles: 90, refineAngles: 720
+  };
+  const tuneState = { running: false, applied: false, last: null, lastMs: 0, scanned: 0, feasible: 0 };
+
+  function tuneAllowedTheta() {
+    const arr = [];
+    for (let d = 0; d <= 90 + 1e-9; d += 1.5) arr.push(d);
+    return arr;
+  }
+  function assessTunedCandidate(c, sampleCount, phases) {
+    const trial = Object.assign({}, c, { pairPhasesDeg: phases || c.pairPhasesDeg, damping: 0, drive: 0, initialRpm: 0 });
+    physics.configure(trial, true);
+    let umin = Infinity, umax = -Infinity;
+    for (let k = 0; k < sampleCount; k++) {
+      const v = physics.potential(k * TAU / sampleCount);
+      if (v < umin) umin = v; if (v > umax) umax = v;
+    }
+    const allowed = tuneAllowedTheta(); let bestU = -Infinity, bestTheta = 0;
+    for (const deg of allowed) {
+      const v = physics.potential(deg * RAD);
+      if (v > bestU) { bestU = v; bestTheta = deg; }
+    }
+    const range = Math.max(0, umax - umin), dU = Math.max(0, umax - bestU);
+    const requiredRpm = Math.sqrt(2 * Math.max(0, dU + TUNE.safety * range) / PHYS_CONST.Irotor) / RPM;
+    const peakRpm = Math.sqrt(2 * Math.max(0, dU + range + TUNE.safety * range) / PHYS_CONST.Irotor) / RPM;
+    return { range_mJ: range * 1000, requiredRpm, peakRpm, theta0: bestTheta, umin, umax, bestU };
+  }
+
+  function searchSustainedSolution(budgetRpm) {
+    const tStart = performance.now();
+    const budget = clamp(+budgetRpm || 22, 0.5, 80);
+    const Kbudget = 0.5 * PHYS_CONST.Irotor * Math.pow(budget * RPM, 2);
+    const coarse = [];
+    let scanned = 0, feasible = 0;
+    try {
+      for (const pat of TUNE.patterns) for (const Ns of TUNE.counts) for (const Nr of TUNE.counts) for (const gap of TUNE.gaps) {
+        const c = {
+          statorCount: Ns, rotorCount: Nr, pattern: pat, globalPhaseDeg: 0,
+          pairPhasesDeg: new Array(Ns).fill(0), pairIndex: 0, phaseDeg: 0,
+          br: 1.3, gapMm: gap, damping: 0, drive: 0, simSpeed: 1, showArrows: false, initialRpm: 0
+        };
+        physics.configure(c, true); scanned++;
+        let umin = Infinity, umax = -Infinity;
+        for (let k = 0; k < TUNE.screenAngles; k++) {
+          const v = physics.potential(k * TAU / TUNE.screenAngles);
+          if (v < umin) umin = v; if (v > umax) umax = v;
+        }
+        if (!(umax > umin)) continue;
+        let bestU = -Infinity, bestTheta = 0;
+        for (const deg of tuneAllowedTheta()) {
+          const v = physics.potential(deg * RAD);
+          if (v > bestU) { bestU = v; bestTheta = deg; }
+        }
+        const r13 = umax - umin;
+        for (const br of TUNE.brs) {
+          const scale = Math.pow(br / 1.3, 2), range = r13 * scale;
+          if (range * 1000 < TUNE.minRange_mJ) continue;
+          const dU = Math.max(0, umax - bestU) * scale;
+          const Kneed = dU + TUNE.safety * range;
+          if (Kneed > Kbudget * (1 + 1e-9)) continue;
+          const peakRpm = Math.sqrt(2 * Math.max(0, dU + range + TUNE.safety * range) / PHYS_CONST.Irotor) / RPM;
+          if (peakRpm > TUNE.maxPeakRpm) continue;
+          feasible++;
+          coarse.push(Object.assign({}, c, {
+            br, theta0: bestTheta, range_mJ: range * 1000, requiredRpm: Math.sqrt(2 * Kneed / PHYS_CONST.Irotor) / RPM, peakRpm,
+            globalPhaseDeg: 0, pairPhasesDeg: new Array(Ns).fill(0), initialRpm: budget
+          }));
+        }
+      }
+    } finally { physics.configure(params); }
+    coarse.sort((a, b) => b.range_mJ - a.range_mJ || a.requiredRpm - b.requiredRpm);
+    let best = null;
+    for (const c of coarse.slice(0, 28)) {
+      const r = assessTunedCandidate(c, TUNE.refineAngles);
+      c.range_mJ = r.range_mJ; c.requiredRpm = r.requiredRpm; c.peakRpm = r.peakRpm; c.theta0 = r.theta0;
+      c.phaseDeg = r.theta0;
+      if (r.peakRpm > TUNE.maxPeakRpm) continue;
+      const rounded = Math.min(80, Math.ceil(r.requiredRpm * 2 - 1e-9) / 2);
+      if (r.requiredRpm > budget + 1e-6 || rounded > budget + 1e-6) continue;
+      c.initialRpm = rounded;
+      if (!best || c.range_mJ > best.range_mJ + 1e-7) best = c;
+    }
+    let phaseMutations = 0;
+    if (best) {
+      // Explicitly test single-pair phase adjustments (the individual-phase control).
+      // Keep a mutation only when it improves the feasible potential-range objective.
+      let phases = best.pairPhasesDeg.slice(), baseBest = best.range_mJ;
+      for (let j = 0; j < best.statorCount; j++) {
+        let bestPhase = phases[j];
+        for (const delta of [30, 60, 90, 120, 180, 240, 270, 300, 330]) {
+          const trialPhases = phases.slice(); trialPhases[j] = (trialPhases[j] + delta) % 360;
+          const r = assessTunedCandidate(best, 240, trialPhases); phaseMutations++;
+          if (r.requiredRpm <= budget + 1e-6 && r.range_mJ > baseBest + 0.01) { baseBest = r.range_mJ; bestPhase = trialPhases[j]; phases = trialPhases; }
+        }
+        phases[j] = bestPhase;
+      }
+      best.pairPhasesDeg = phases;
+      const rr = assessTunedCandidate(best, TUNE.refineAngles);
+      Object.assign(best, { range_mJ: rr.range_mJ, requiredRpm: rr.requiredRpm, peakRpm: rr.peakRpm, theta0: rr.theta0, phaseDeg: rr.theta0 });
+      const rounded = Math.min(80, Math.ceil(rr.requiredRpm * 2 - 1e-9) / 2);
+      best.initialRpm = rounded; best.phaseMutations = phaseMutations;
+    }
+    tuneState.lastMs = performance.now() - tStart; tuneState.scanned = scanned; tuneState.feasible = feasible;
+    if (!best) physics.configure(params);
+    return best;
+  }
+
+  function applyTunedCandidate(c) {
+    params.pattern = c.pattern; params.statorCount = c.statorCount; params.rotorCount = c.rotorCount;
+    params.globalPhaseDeg = c.globalPhaseDeg; params.pairPhasesDeg = c.pairPhasesDeg.slice(); params.pairIndex = 0;
+    params.phaseDeg = c.theta0; params.br = c.br; params.gapMm = c.gapMm;
+    params.damping = 0; params.drive = 0; params.initialRpm = c.initialRpm; params.simSpeed = 1;
+    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim();
+    sim.playing = true; syncPlayButton(); updateFieldVisuals(true);
+    tuneState.applied = true;
+  }
+
+  function setTuneStatus(text, cls) {
+    ui.tuneStatus.textContent = text;
+    ui.tuneStatus.className = 'tune-line' + (cls ? ' ' + cls : '');
+  }
+
+  async function onTuneClick() {
+    if (tuneState.running) return;
+    tuneState.running = true; ui.btnTune.disabled = true;
+    setTuneStatus('搜索中：3种排布 × 4–16枚 × 6档 Δx × 5档 Br + 单对相位试探…', '');
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const budget = params.initialRpm > 0.01 ? params.initialRpm : 22;
+    let c = null;
+    try { c = searchSustainedSolution(budget); }
+    catch (err) { console.error('Tune failed', err); }
+    tuneState.running = false; ui.btnTune.disabled = false;
+    if (!c) {
+      tuneState.applied = false;
+      setTuneStatus('未找到：初速预算 ' + budget.toFixed(1) + ' rpm 下，无 ΔU≥20 mJ 且安全余量≥20% 的解；请提高「初始拨动速度」后再试。', 'is-warn');
+      return;
+    }
+    applyTunedCandidate(c);
+    tuneState.last = Object.assign({}, c, { budgetRpm: budget, ms: tuneState.lastMs, scanned: tuneState.scanned, feasible: tuneState.feasible });
+    const label = PATTERN_LABEL[c.pattern] || c.pattern;
+    setTuneStatus('已应用：' + c.statorCount + '/' + c.rotorCount + ' 枚 · ' + label + ' · 0°同相 · Br ' + c.br.toFixed(2) + ' T · Δx ' + c.gapMm + ' mm · θ₀ ' + c.theta0 + '° · ω₀ ' + c.initialRpm.toFixed(1) + ' rpm · c=0 · τ=0 · ΔU ' + c.range_mJ.toFixed(1) + ' mJ · Kmin/R=20%', 'is-good');
+    ui.tuneStatus.title = '扫描 ' + tuneState.scanned + ' 组基几何，可行组合 ' + tuneState.feasible + '，耗时 ' + tuneState.lastMs.toFixed(0) + ' ms；单对相位试探 ' + (c.phaseMutations || 0) + ' 次；峰值转速约 ' + c.peakRpm.toFixed(1) + ' rpm。理想 c=0、τext=0，能量全部来自一次性初动能，不对外输出净能量。';
+  }
+
+  /* ───────── v2.5: four one-click schemes locked to the video structure ───────── */
+  // Locked for every scheme: Ns=8 (per axial layer), Nr=8, alt-radial, and all
+  // eight one-to-one facing pairs across the two layers = 180°. theta0=22.5°,
+  // Br=1.3 T, gap=120 mm. Only c, tau_ext and initial omega are chosen.
+  // At this exact mirror+anti-phase symmetry, U(theta)=constant and Q(theta)=0.
+  const PLAN_SPECS = {
+    ideal: {
+      id: 'ideal', title: '① 无耗散 · 标准拨动', damping: 0, drive: 0, initialRpm: 22,
+      statusClass: 'is-good',
+      statusText: '方案①已应用：8/8枚 · 8对对望180° · c=0、τ=0、ω₀=22 rpm。对称反相 U≡常数 ⇒ 净磁力矩≈0；理想无耗散下恒速22 rpm一直转（不是永动机）。',
+      detail: '锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx120mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。'
+    },
+    minimum: {
+      id: 'minimum', title: '② 极小扰动 · 恒速', damping: 0, drive: 0, initialRpm: 0.5,
+      statusClass: 'is-good',
+      statusText: '方案②已应用：8/8枚 · 对望180° · c=0、τ=0、ω₀=0.5 rpm（最小非零档）。净磁力矩≈0，所以极小初速也能理想匀速一直转。',
+      detail: '锁定结构不变；仅设置 c=0、τext=0、initialRpm=0.5 rpm（滑块step=0.5的最小非零档）。由于 U≡常数，无需越过任何磁势垒，恒速0.5rpm。'
+    },
+    glide: {
+      id: 'glide', title: '③ 微阻尼 · 超长滑行', damping: 0.0005, drive: 0, initialRpm: 80,
+      statusClass: 'is-warn',
+      statusText: '方案③已应用：8/8枚 · 对望180° · c=0.5 mN·m·s/rad、τ=0、ω₀=80 rpm。转速按 ω=80·exp(−t/64s) 衰减（约44.4s减半）；有限滑行，不是永久解。',
+      detail: '锁定结构不变；c取最小正档0.5mN·m·s/rad，initialRpm取最大80rpm。无磁力矩：ω(t)=80exp(−ct/I)=80exp(−t/64s)，半衰期I·ln2/c≈44.36s，t=120s约12.27rpm，最终趋于停止。'
+    },
+    driven: {
+      id: 'driven', title: '④ 外驱稳速 · 19.1 rpm', damping: 0.005, drive: 0.010, initialRpm: 0,
+      statusClass: '',
+      statusText: '方案④已应用：8/8枚 · 对望180° · c=5 mN·m·s/rad、τext=+10 mN·m、ω₀=0。稳态 ω=τ/c=2 rad/s≈19.10 rpm；必须持续输入外功 W外>0，不是单次拨动。',
+      detail: '锁定结构不变；c=5mN·m·s/rad，τext=+10mN·m，initialRpm=0。由于Q≈0：ω(t)=ω∞(1−exp(−ct/I))，ω∞=τ/c=2rad/s=19.10rpm，机械时间常数I/c=6.4s；HUD累计外功持续增长。'
+    }
+  };
+  const planState = { current: null, applied: false, last: null, history: [] };
+  function applyTunePlan(id) {
+    const p = PLAN_SPECS[id]; if (!p) return null;
+    // hard lock to the structure in the reference video
+    params.statorCount = 8; params.rotorCount = 8; params.pattern = 'alt-radial';
+    params.globalPhaseDeg = 180; params.pairPhasesDeg = new Array(8).fill(180); params.pairIndex = 0;
+    params.phaseDeg = 22.5; params.br = 1.3; params.gapMm = 120; params.simSpeed = 1;
+    // tuned dynamics for the selected scheme
+    params.damping = p.damping; params.drive = p.drive; params.initialRpm = p.initialRpm;
+    params.hypothesisMode = false; // all four standard-physics schemes stay unassisted
+    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim();
+    sim.playing = true; syncPlayButton(); updateFieldVisuals(true); lastHudDraw = -1e9;
+    planState.current = id; planState.applied = true;
+    planState.last = {
+      id, title: p.title, damping: p.damping, drive: p.drive, initialRpm: p.initialRpm,
+      lockedStructure: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, facingPairs: 8, pairPhasesDeg: new Array(8).fill(180), br: 1.3, gapMm: 120, phaseDeg: 22.5 }
+    };
+    planState.history.push(planState.last);
+    ui.planBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.plan === id));
+    ui.tuneStatus.className = 'tune-line' + (p.statusClass ? ' ' + p.statusClass : '');
+    ui.tuneStatus.textContent = p.statusText; ui.tuneStatus.title = p.detail;
+    return planState.last;
+  }
+
+  /* ───────────────────────────── main loop ───────────────────────────── */
+  let lastFrame = performance.now();
+  let accumulator = 0;
+  let raf = 0;
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dtReal = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    fpsAcc += dtReal; fpsFrames++;
+    if (fpsAcc >= 0.5) { fps = Math.round(fpsFrames / fpsAcc); fpsFrames = 0; fpsAcc = 0; }
+
+    if (sim.playing) {
+      accumulator += dtReal * params.simSpeed;
+      let steps = 0;
+      while (accumulator >= H_STEP && steps < maxSteps && !sim.guard) {
+        physicsStep(H_STEP); accumulator -= H_STEP; steps++;
+      }
+      if (steps >= maxSteps) accumulator = 0;
+      if (sim.playing) sampleHistory(false);
+    }
+
+    rotorVisual.pivot.rotation.x = sim.theta;
+    if (now - lastFieldFrame >= 190) updateFieldVisuals(false);
+    renderer.render(scene, camera);
+    updateHud(now);
+  }
+
+  function resizeAll() {
+    const W = window.innerWidth, H = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(W, H, false);
+    updateProjection();
+    updateCamera();
+    updateFieldVisuals(true);
+    lastHudDraw = -1e9;
+  }
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(resizeAll);
+  });
+
+  /* ───────────────────────────── boot ───────────────────────────── */
+  function boot() {
+    syncControlUI(true);
+    physics.configure(params);
+    rebuildMagnets();
+    applyGapPositions();
+    resetSim();
+    bindControls();
+    setPanel(false);
+    syncMode();
+    syncPlayButton();
+    resizeAll();
+    updateHud(performance.now());
+    document.body.classList.add('ready', 'webgl-ok');
+    document.body.dataset.webgl = 'ok';
+    raf = requestAnimationFrame(frame);
+
+    // Debug / verification surface (read-only by convention).
+    window.__rotorLab = {
+      version: '2.6.0',
+      renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
+      fieldViz: { drawFieldMap, updateFieldVectors, updateFieldVisuals, fieldStats, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
+      plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
+      threeRevision: THREE.REVISION,
+      resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
+      getTelemetry() {
+        const e = physics.mechEnergy(sim.theta, sim.w);
+        const residual = e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat);
+        return {
+          theta: sim.theta, w: sim.w, t: sim.t, playing: sim.playing, guard: sim.guard,
+          rpm: sim.w / RPM, K_mJ: e.K * 1000, U_mJ: e.U * 1000, E_mJ: e.total * 1000,
+          heat_mJ: sim.heat * 1000, work_mJ: sim.work * 1000, hypWork_mJ: sim.hypWork * 1000, initialE_mJ: sim.initialE * 1000,
+          hypothesisMode: params.hypothesisMode, hypTorque_mNm: params.hypTorque * 1000,
+          residual_uJ: residual * 1e6,
+          statorMagnets: statorLayers.reduce((s, l) => s + l.magnets.children.length, 0),
+          rotorMagnets: rotorVisual.magnets.children.length,
+          particles: statorLayers.reduce((s, l) => s + l.magnets.children.length, 0) + rotorVisual.magnets.children.length,
+          pairs: physics.Ns * 2 * physics.Nr,
+          statorLayers: statorLayers.length, statorShellMeshes,
+          triangles: renderer.info.render.triangles, fps
+        };
+      }
+    };
+  }
+
+  // rAF should already be available; this also covers the rare case where the
+  // script loads before DOM layout has settled (fonts are all system fonts).
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();

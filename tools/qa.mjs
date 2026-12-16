@@ -1,0 +1,346 @@
+#!/usr/bin/env node
+/**
+ * qa.mjs — real headless-Chrome QA for the Dual-Rotor Dipole Lab.
+ * Captures desktop + mobile screenshots, checks layout/runtime/interaction/physics.
+ * Usage: node tools/qa.mjs [--chrome path]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import net from 'node:net';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const TOOLS = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.dirname(TOOLS);
+const SHOTS = path.join(ROOT, 'screenshots');
+fs.mkdirSync(SHOTS, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const argChrome = process.argv.indexOf('--chrome');
+const CHROME = argChrome >= 0 ? process.argv[argChrome + 1] : (process.env.CHROME_PATH || [
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  '/usr/bin/google-chrome', '/usr/bin/chromium'
+].find((p) => fs.existsSync(p)));
+if (!CHROME) throw new Error('Chrome not found; pass --chrome <path>');
+const getPort = () => new Promise((resolve, reject) => {
+  const s = net.createServer(); s.once('error', reject);
+  s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => resolve(p)); });
+});
+
+const port = await getPort();
+const profile = path.join(TOOLS, '.chrome-profile-qa');
+fs.rmSync(profile, { recursive: true, force: true });
+const chrome = spawn(CHROME, [
+  '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run',
+  '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
+  '--disable-sync', '--disable-extensions', '--disable-default-apps',
+  '--force-device-scale-factor=1', '--window-size=1440,1000',
+  `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'
+], { stdio: 'ignore', windowsHide: true });
+
+let ws;
+try {
+  let target = null;
+  for (let i = 0; i < 80 && !target; i++) {
+    try { const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); target = list.find((x) => x.type === 'page'); } catch (_) {}
+    if (!target) await sleep(200);
+  }
+  if (!target) throw new Error('No Chrome page target');
+  ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
+  let seq = 0; const pending = new Map(); const consoleErrors = []; const pageErrors = []; const logErrors = [];
+  ws.addEventListener('message', async (ev) => {
+    let raw = ev.data; if (typeof raw !== 'string') raw = raw instanceof Blob ? await raw.text() : Buffer.from(raw).toString('utf8');
+    const msg = JSON.parse(raw);
+    if (msg.id && pending.has(msg.id)) {
+      const p = pending.get(msg.id); pending.delete(msg.id);
+      if (msg.error) p.reject(new Error(msg.error.message)); else p.resolve(msg.result);
+    } else if (msg.method === 'Runtime.exceptionThrown') pageErrors.push(msg.params.exceptionDetails?.exception?.description || msg.params.exceptionDetails?.text || 'exception');
+    else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') consoleErrors.push(msg.params.args.map((a) => a.value ?? a.description ?? '').join(' '));
+    else if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') logErrors.push(msg.params.entry.text);
+  });
+  const send = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); ws.send(JSON.stringify({ id, method, params })); });
+  const evalJS = async (expression) => {
+    const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) throw new Error((r.exceptionDetails.exception?.description || r.exceptionDetails.text) + '\n' + expression.slice(0, 300));
+    return r.result.value;
+  };
+  const waitFor = async (expr, timeout = 30000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeout) { try { if (await evalJS(expr)) return true; } catch (_) {} await sleep(150); }
+    throw new Error('waitFor timeout: ' + expr);
+  };
+  const setViewport = async (width, height, mobile = false, dsf = 1) => {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dsf, mobile, screenWidth: width, screenHeight: height });
+    if (mobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    else await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  };
+  const shot = async (name) => {
+    const png = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+    const out = path.join(SHOTS, name); fs.writeFileSync(out, Buffer.from(png.data, 'base64')); return out;
+  };
+  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+  const url = pathToFileURL(path.join(ROOT, 'index.html')).href;
+  const report = { url, startedAt: new Date().toISOString(), desktop: {}, mobile: {}, interactions: {}, screenshots: {} };
+
+  /* ── desktop 1440×1000 ── */
+  await setViewport(1440, 1000, false, 1);
+  await send('Page.navigate', { url });
+  await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000).catch(async (e) => { report.bootError = String(e); });
+  await sleep(1400);
+  report.desktop = await evalJS(`(() => {
+    const L = window.__rotorLab, r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return {x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1),bottom:+b.bottom.toFixed(1),right:+b.right.toFixed(1)}; };
+    const de = document.documentElement;
+    const canvas = document.getElementById('scene');
+    return {
+      inner:[innerWidth,innerHeight], doc:[de.scrollWidth,de.scrollHeight], overflowX: de.scrollWidth > innerWidth + 1, overflowY: de.scrollHeight > innerHeight + 1,
+      htmlScrollbars: document.body.scrollWidth > innerWidth + 1,
+      webgl: !!L && document.body.dataset.webgl, revision: window.__rotorLab?.threeRevision,
+      renderer: (()=>{ try { const gl=canvas.getContext('webgl2')||canvas.getContext('webgl'); const ext=gl.getExtension('WEBGL_debug_renderer_info'); return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER); } catch(e){ return String(e); } })(),
+      rects: {brand:r('.brand'), hud:r('.hud'), panel:r('#panel'), toggle:r('#panelToggle')},
+      panel: {clientHeight: document.querySelector('.panel-body').clientHeight, scrollHeight: document.querySelector('.panel-body').scrollHeight, canScroll: document.querySelector('.panel-body').scrollHeight > document.querySelector('.panel-body').clientHeight + 2},
+      hudText: document.querySelector('.hud').innerText.replace(/\\s+/g,' ').slice(0,600),
+      telemetry: L?.getTelemetry(), params: L?JSON.parse(JSON.stringify(L.params)):null,
+      field: L?JSON.parse(JSON.stringify(L.fieldViz.fieldStats)):null,
+      fieldCanvas: (()=>{ const c=document.getElementById('fieldCanvas'), b=c.getBoundingClientRect(); return {w:+b.width.toFixed(1),h:+b.height.toFixed(1),pxW:c.width,pxH:c.height}; })(),
+      objects: L?{
+        statorLayers:L.statorLayers.length,
+        statorMagnets:L.statorLayers.map(l=>l.magnets.children.length),
+        rotorMagnets:L.rotorVisual.magnets.children.length,
+        arrows:L.statorLayers.map(l=>l.arrows.children.length).concat([L.rotorVisual.arrows.children.length]),
+        arrowsVisible:[...L.statorLayers.map(l=>l.arrows.visible), L.rotorVisual.arrows.visible],
+        ringMeshes:L.statorShell.children.length,
+        layerX:L.statorLayers.map(l=>+l.position.x.toFixed(3)),
+        rotorX:+L.rotorVisual.pivot.position.x.toFixed(3),
+        pairRotationX:L.statorLayers.map(l=>+l.magnets.children[0].rotation.x.toFixed(4)),
+        pairRotationDeltaDeg:(()=>{let d=(L.statorLayers[1].magnets.children[0].rotation.x-L.statorLayers[0].magnets.children[0].rotation.x)*180/Math.PI;d=((d+180)%360+360)%360-180;return +d.toFixed(2);})()
+      }:null,
+      errors: window.__errors || []
+    };
+  })()`);
+  report.screenshots.desktop = await shot('desktop-1440.png');
+  report.fieldPixels = await evalJS(`(() => {
+    const c=document.getElementById('fieldCanvas'), g=c.getContext('2d'), w=c.width, h=c.height, d=g.getImageData(0,0,w,h).data;
+    const set=new Set(); let bright=0,n=0;
+    for(let y=0;y<h;y+=4) for(let x=0;x<w;x+=4){const i=(y*w+x)*4; set.add(((d[i]>>3)<<10)|((d[i+1]>>3)<<5)|(d[i+2]>>3)); if(d[i]+d[i+1]+d[i+2]>60)bright++; n++;}
+    return {w,h,uniqueQuantized:set.size,nonDarkRatio:+(bright/n).toFixed(3)};
+  })()`);
+  await evalJS("(()=>{const pb=document.querySelector('.panel-body'),hc=document.getElementById('hypControl');pb.scrollTop=Math.max(0,pb.scrollTop+hc.getBoundingClientRect().top-pb.getBoundingClientRect().top-8);})()");
+  await sleep(220);
+  report.screenshots.desktopHypControl = await shot('desktop-1440-hypothesis-control.png');
+  await evalJS("document.querySelector('.panel-body').scrollTop=0");
+
+  /* ── desktop interactions / physics ── */
+  report.interactions = await evalJS(`(() => {
+    const L = window.__rotorLab; const out = {};
+    // pause the live loop so deterministic stepping is controlled by the test
+    L.sim.playing = false;
+    // v2.6 default-on hypothesis mode: artificial torque, energy must be booked as W_hyp
+    out.hypothesisInitial = {uiOn:document.getElementById('hypothesisMode').checked, params:JSON.parse(JSON.stringify(L.params)), telemetry:L.getTelemetry(), hypWorkText:document.getElementById('hypWorkVal').textContent, status:document.getElementById('statusBadge').textContent};
+    L.resetSim();
+    let hPrev=L.sim.theta,hTotal=0,hMinW=Infinity,hMaxW=-Infinity;
+    for(let i=0;i<60000;i++){L.stepPhysics(0.0005);const w=L.sim.w;if(w<hMinW)hMinW=w;if(w>hMaxW)hMaxW=w;hTotal+=L.sim.theta-hPrev;hPrev=L.sim.theta;}
+    const hEnd=L.getTelemetry();
+    out.hypothesisRun30s={steps:60000,time_s:30,guard:hEnd.guard,minRpm:hMinW/(Math.PI*2/60),maxRpm:hMaxW/(Math.PI*2/60),finalRpm:hEnd.rpm,revolutions:hTotal/(Math.PI*2),E_mJ:hEnd.E_mJ,heat_mJ:hEnd.heat_mJ,hypWork_mJ:hEnd.hypWork_mJ,work_mJ:hEnd.work_mJ,initialE_mJ:hEnd.initialE_mJ,residual_uJ:hEnd.residual_uJ,expectedSteadyRpm:L.params.hypTorque/L.params.damping/(Math.PI*2/60)};
+    const hc=document.getElementById('hypothesisMode'); hc.checked=false; hc.dispatchEvent(new Event('change',{bubbles:true}));
+    out.hypothesisOff={param:L.params.hypothesisMode,uiOn:document.getElementById('hypothesisMode').checked};
+    L.resetSim(); L.sim.playing=false;
+    const torqueStats = () => { let maxQ=0, at=0; for(let i=0;i<720;i++){const th=Math.PI*2*i/720,q=Math.abs(L.physics.torque(th));if(q>maxQ){maxQ=q;at=th*180/Math.PI;}} return {max_mNm:maxQ*1000,atDeg:at,atInitial_mNm:L.physics.torque(22.5*Math.PI/180)*1000}; };
+    // default v2.2: every facing pair across the two stator layers is 180° anti-phase
+    out.anti = {
+      globalPhaseDeg:L.params.globalPhaseDeg, phases:L.params.pairPhasesDeg.slice(),
+      initialE_mJ:L.getTelemetry().initialE_mJ, torque:torqueStats(),
+      pairOpposite:L.physics.stator.slice(0,L.physics.Ns).every((a,j)=>{const b=L.physics.stator[j+L.physics.Ns];return Math.abs(a.uy+b.uy)<1e-12 && Math.abs(a.uz+b.uz)<1e-12;})
+    };
+    // ── field-map / 3D-vector visualization checks ──
+    const fStats=()=>JSON.parse(JSON.stringify(L.fieldViz.fieldStats));
+    out.fieldDefault = {field:fStats(), show3D:L.params.showField3D, arrowVisible:L.fieldViz.fieldArrowMesh.visible, arrowCount:L.fieldViz.fieldArrowMesh.count};
+    const bSample=L.physics.fieldAt(0.06,0.117,0,0.392699,0.014);
+    out.fieldAt = {T:bSample.map(v=>+v.toExponential(4)),mT:+(Math.hypot(bSample[0],bSample[1],bSample[2])*1000).toFixed(3)};
+    const fs=document.getElementById('fieldSlice'); fs.value='mid'; fs.dispatchEvent(new Event('change',{bubbles:true}));
+    out.fieldMid = {slice:L.params.fieldSlice, sliceXWorld:L.fieldViz.fieldStats.sliceXWorld, maxSlice_mT:+L.fieldViz.fieldStats.maxSlice_mT.toFixed(3), badge:document.getElementById('fieldBadge').textContent};
+    fs.value='right'; fs.dispatchEvent(new Event('change',{bubbles:true}));
+    const sw3=document.getElementById('showField3D'); sw3.checked=false; sw3.dispatchEvent(new Event('change',{bubbles:true}));
+    out.field3dOff = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
+    sw3.checked=true; sw3.dispatchEvent(new Event('change',{bubbles:true}));
+    out.field3dOn = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows, samples:L.fieldViz.fieldStats.arrowSamples, arrowMax_mT:+L.fieldViz.fieldStats.arrowMax_mT.toFixed(3)};
+    // adjustable one-time initial speed: kinetic energy must be part of E(0), not external work
+    const ir=document.getElementById('initialRpm'); ir.value='22'; ir.dispatchEvent(new Event('input',{bubbles:true}));
+    const it=L.getTelemetry();
+    out.initialRpm22 = {param:L.params.initialRpm, rpm:+it.rpm.toFixed(3), initialE_mJ:+it.initialE_mJ.toFixed(4), K_mJ:+it.K_mJ.toFixed(4), work_mJ:it.work_mJ, heat_mJ:it.heat_mJ, theta:+it.theta.toFixed(4)};
+    ir.value='0'; ir.dispatchEvent(new Event('input',{bubbles:true}));
+    out.initialRpmReset = {param:L.params.initialRpm, rpm:+L.getTelemetry().rpm.toFixed(6), initialE_mJ:L.getTelemetry().initialE_mJ};
+    // unified global phase: set ALL pairs to 0° same-phase (control case)
+    const gp = document.getElementById('globalPhase'); gp.value = '0'; gp.dispatchEvent(new Event('input',{bubbles:true}));
+    out.sameMode = {globalPhaseDeg:L.params.globalPhaseDeg, phases:L.params.pairPhasesDeg.slice(), initialE_mJ:L.getTelemetry().initialE_mJ, torque:torqueStats()};
+    // structural controls: stator count per layer 8 -> 9 (odd allowed) -> restore 8
+    const sc = document.getElementById('statorCount'); sc.value = '9'; sc.dispatchEvent(new Event('input', {bubbles:true}));
+    out.count9 = {param:L.params.statorCount, perLayer:L.statorLayers.map(l=>l.magnets.children.length), particles:L.getTelemetry().particles, pairs:L.getTelemetry().pairs, phaseLen:L.params.pairPhasesDeg.length, pairOptions:document.getElementById('pairIndex').options.length};
+    sc.value = '8'; sc.dispatchEvent(new Event('input', {bubbles:true}));
+    // central rotor count 8 -> 9 (odd allowed) -> restore
+    const rc = document.getElementById('rotorCount'); rc.value = '9'; rc.dispatchEvent(new Event('input', {bubbles:true}));
+    out.rotorCount9 = {param:L.params.rotorCount, rotor:L.rotorVisual.magnets.children.length, particles:L.getTelemetry().particles, pairs:L.getTelemetry().pairs};
+    rc.value = '8'; rc.dispatchEvent(new Event('input', {bubbles:true}));
+    // pattern switch & restore
+    const pat = document.getElementById('pattern'); pat.value = 'alt-tangential'; pat.dispatchEvent(new Event('change',{bubbles:true}));
+    out.pattern = {param:L.params.pattern, config:L.physics.pattern};
+    pat.value = 'alt-radial'; pat.dispatchEvent(new Event('change',{bubbles:true}));
+    // phase 0 => initialE ≈ 0
+    const ph = document.getElementById('phase'); ph.value = '0'; ph.dispatchEvent(new Event('input',{bubbles:true}));
+    out.phase0 = {param:L.params.phaseDeg, initialE_mJ:L.getTelemetry().initialE_mJ, theta:L.sim.theta};
+    ph.value = '22.5'; ph.dispatchEvent(new Event('input',{bubbles:true}));
+    // damping=0, drive=0, kick and step 1000 ms => energy conservation
+    const dmp = document.getElementById('damping'); dmp.value = '0'; dmp.dispatchEvent(new Event('input',{bubbles:true}));
+    L.resetSim(); L.kick(); L.sim.playing = false;
+    const e0 = L.getTelemetry(); const before = {E:e0.E_mJ, heat:e0.heat_mJ};
+    for (let i=0;i<2000;i++) L.stepPhysics(0.0005);
+    const e1 = L.getTelemetry();
+    out.energyConserve = {E0:e0.E_mJ, E1:e1.E_mJ, heat:e1.heat_mJ, residual_uJ:e1.residual_uJ, driftPct:Math.abs(e1.E_mJ-e0.E_mJ)/Math.max(1e-9,e0.E_mJ)*100};
+    // default damping: free decay until rest
+    dmp.value = '12'; dmp.dispatchEvent(new Event('input',{bubbles:true}));
+    L.resetSim();
+    const f0 = L.getTelemetry();
+    for (let i=0;i<60000;i++) L.stepPhysics(0.0005);
+    const f1 = L.getTelemetry();
+    out.freeDecay = {initialE_mJ:f0.initialE_mJ, afterE_mJ:f1.E_mJ, heat_mJ:f1.heat_mJ, rpm:f1.rpm, residual_uJ:f1.residual_uJ, t:f1.t};
+    // external drive: input work, heat, energy ledger
+    const drv = document.getElementById('drive'); drv.value = '300'; drv.dispatchEvent(new Event('input',{bubbles:true}));
+    L.resetSim();
+    for (let i=0;i<16000;i++) L.stepPhysics(0.0005);
+    const d1 = L.getTelemetry();
+    out.drive = {drive_mNm:L.params.drive*1000, E_mJ:d1.E_mJ, work_mJ:d1.work_mJ, heat_mJ:d1.heat_mJ, rpm:d1.rpm, residual_uJ:d1.residual_uJ};
+    drv.value = '0'; drv.dispatchEvent(new Event('input',{bubbles:true}));
+    // back to all pairs 180° anti-phase, then test single-pair override
+    dmp.value = '12'; dmp.dispatchEvent(new Event('input',{bubbles:true}));
+    gp.value = '180'; gp.dispatchEvent(new Event('input',{bubbles:true}));
+    out.global180 = {globalPhaseDeg:L.params.globalPhaseDeg, phases:L.params.pairPhasesDeg.slice(), initialE_mJ:L.getTelemetry().initialE_mJ};
+    const pi = document.getElementById('pairIndex'); pi.value = '2'; pi.dispatchEvent(new Event('change',{bubbles:true}));
+    const pp = document.getElementById('pairPhase'); pp.value = '0'; pp.dispatchEvent(new Event('input',{bubbles:true}));
+    const rotDeltaAt = (i) => { let d=(L.statorLayers[1].magnets.children[i].rotation.x-L.statorLayers[0].magnets.children[i].rotation.x)*180/Math.PI; d=((d+180)%360+360)%360-180; return +d.toFixed(2); };
+    out.singlePair = {
+      pairIndex:L.params.pairIndex, phases:L.params.pairPhasesDeg.slice(),
+      rotDeltaSelected:rotDeltaAt(2), rotDeltaOther:rotDeltaAt(1), initialE_mJ:L.getTelemetry().initialE_mJ
+    };
+    document.getElementById('syncPhaseBtn').click();
+    out.syncPhase = {phases:L.params.pairPhasesDeg.slice(), initialE_mJ:L.getTelemetry().initialE_mJ};
+    pi.value = '0'; pi.dispatchEvent(new Event('change',{bubbles:true}));
+    // default all-180° anti-phase: only viscous decay of a manual kick
+    L.resetSim(); L.sim.playing = false; L.kick(); L.sim.playing = false;
+    const ak0 = L.getTelemetry();
+    for (let i=0;i<30000;i++) L.stepPhysics(0.0005);
+    const ak1 = L.getTelemetry();
+    out.antiKickDecay = {initialAfterKick_mJ:ak0.E_mJ, afterE_mJ:ak1.E_mJ, rpm:ak1.rpm, heat_mJ:ak1.heat_mJ, work_mJ:ak1.work_mJ, residual_uJ:ak1.residual_uJ, t:ak1.t};
+    // restore default initial state, resume live loop
+    L.resetSim(); L.sim.playing = true;
+    // arrows toggle
+    const arrows = document.getElementById('showArrows'); arrows.checked = true; arrows.dispatchEvent(new Event('change',{bubbles:true}));
+    out.arrowsVisible = {
+      layers:L.statorLayers.map(l=>l.arrows.visible), rotor:L.rotorVisual.arrows.visible,
+      counts:L.statorLayers.map(l=>l.arrows.children.length).concat([L.rotorVisual.arrows.children.length])
+    };
+    // orbit input model test (synthetic pointer events)
+    const yaw0 = L.orbit.yaw, z0 = L.orbit.zoom;
+    const c = document.getElementById('scene');
+    c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:77,button:0,clientX:500,clientY:500}));
+    c.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerId:77,clientX:620,clientY:460}));
+    c.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:77,clientX:620,clientY:460}));
+    out.dragged = {yawChanged: Math.abs(L.orbit.yaw-yaw0)>0.1, pitch:L.orbit.pitch};
+    c.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:240}));
+    out.wheel = {zoomBefore:z0, zoomAfter:L.orbit.zoom, changed:Math.abs(L.orbit.zoom-z0)>0.01};
+    document.getElementById('btnCameraReset').click();
+    out.cameraReset = {yaw:L.orbit.yaw, zoom:L.orbit.zoom};
+    // real button wiring: play/pause, kick impulse, reset state
+    const playBtn = document.getElementById('btnPlay');
+    const playingBefore = L.sim.playing;
+    playBtn.click(); out.playButton = {before:playingBefore, after:L.sim.playing, label:document.getElementById('btnPlayText').textContent};
+    playBtn.click(); out.resumeButton = {after:L.sim.playing, label:document.getElementById('btnPlayText').textContent};
+    const wBeforeKick = L.sim.w, workBeforeKick = L.sim.work;
+    document.getElementById('btnKick').click();
+    out.kickButton = {dOmega:L.sim.w - wBeforeKick, dWork:L.sim.work - workBeforeKick, playing:L.sim.playing};
+    document.getElementById('btnReset').click();
+    out.resetButton = {t:L.sim.t, w:L.sim.w, theta:L.sim.theta, playing:L.sim.playing};
+    // newly requested lower bound: Δx = 10 mm must be valid (outer magnets 9.5 mm thick → 0.5 mm clear)
+    const gapEl = document.getElementById('gap'); gapEl.value = '10'; gapEl.dispatchEvent(new Event('input',{bubbles:true}));
+    out.gap10 = {
+      param:L.params.gapMm, layerX:L.statorLayers.map(l=>+l.position.x.toFixed(4)),
+      layerSpanWorld:+(L.statorLayers[1].position.x-L.statorLayers[0].position.x).toFixed(4),
+      ringX:+(new THREE.Box3().setFromObject(L.statorShell).getSize(new THREE.Vector3()).x).toFixed(4),
+      rotorX:+L.rotorVisual.pivot.position.x.toFixed(4), initialE_mJ:L.getTelemetry().initialE_mJ
+    };
+    gapEl.value = '120'; gapEl.dispatchEvent(new Event('input',{bubbles:true}));
+    out.gapRestored = {param:L.params.gapMm, layerX:L.statorLayers.map(l=>+l.position.x.toFixed(3))};
+    return out;
+  })()`);
+  await sleep(500);
+  report.screenshots.desktopArrows = await shot('desktop-1440-arrows.png');
+  await evalJS("(()=>{const a=document.getElementById('showArrows');a.checked=false;a.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  report.screenshots.desktopReset = await shot('desktop-1440-reset.png');
+  await evalJS("(()=>{const g=document.getElementById('gap');g.value='10';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await sleep(650);
+  report.screenshots.desktopGap10 = await shot('desktop-1440-gap10.png');
+  await evalJS("(()=>{const g=document.getElementById('gap');g.value='120';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await evalJS("(()=>{const pi=document.getElementById('pairIndex');pi.value='2';pi.dispatchEvent(new Event('change',{bubbles:true}));const pp=document.getElementById('pairPhase');pp.value='0';pp.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await sleep(500);
+  report.screenshots.desktopPhaseMixed = await shot('desktop-1440-phase-mixed.png');
+  await evalJS("document.getElementById('syncPhaseBtn').click()");
+  /* ── v2.5: four one-click plans, all locked to 8+8 magnets and eight facing 180° pairs ── */
+  await evalJS(`window.__planQA=function(id,steps){
+    const L=window.__rotorLab; const btn=document.querySelector('.plan-btn[data-plan="'+id+'"]'); btn.click();
+    L.sim.playing=false;
+    const p=JSON.parse(JSON.stringify(L.params));
+    let umin=Infinity,umax=-Infinity,qmax=0;
+    for(let k=0;k<72;k++){const th=k*Math.PI*2/72,v=L.physics.potential(th),q=Math.abs(L.physics.torque(th));if(v<umin)umin=v;if(v>umax)umax=v;if(q>qmax)qmax=q;}
+    L.resetSim(); const e0=L.getTelemetry();
+    let prev=L.sim.theta,total=0,minW=Infinity,maxW=-Infinity,guardHit=false;
+    for(let i=0;i<steps;i++){L.stepPhysics(0.0005);if(L.sim.guard){guardHit=true;break;}const w=L.sim.w;if(w<minW)minW=w;if(w>maxW)maxW=w;total+=L.sim.theta-prev;prev=L.sim.theta;}
+    const e1=L.getTelemetry(); L.sim.playing=true;
+    return {id,active:btn.classList.contains('is-active'),params:p,tuneText:document.getElementById('tuneStatus').textContent,tuneTitle:document.getElementById('tuneStatus').title,tuneClass:document.getElementById('tuneStatus').className,
+      measurement:{range_mJ:(umax-umin)*1000,qPeak_mNm:qmax*1000,theta0_deg:p.phaseDeg,globalPhaseDeg:p.globalPhaseDeg,pairPhasesDeg:p.pairPhasesDeg,initialRpm:p.initialRpm,damping:p.damping,drive:p.drive},
+      run:{steps,time_s:steps*0.0005,guardHit,minRpm:minW/(Math.PI*2/60),maxRpm:maxW/(Math.PI*2/60),revolutions:total/(Math.PI*2),E0_mJ:e0.E_mJ,E1_mJ:e1.E_mJ,initialE_mJ:e1.initialE_mJ,heat_mJ:e1.heat_mJ,work_mJ:e1.work_mJ,residual_uJ:e1.residual_uJ,finalRpm:e1.rpm}};
+  }`);
+  report.plans = {};
+  report.plans.ideal = await evalJS(`window.__planQA('ideal',120000)`);
+  await sleep(500);
+  report.screenshots.desktopTuned = await shot('desktop-1440-tuned.png');
+  report.plans.driven = await evalJS(`window.__planQA('driven',120000)`);
+  await sleep(500);
+  report.screenshots.desktopDriven = await shot('desktop-1440-driven.png');
+  report.plans.minimum = await evalJS(`window.__planQA('minimum',60000)`);
+  report.plans.glide = await evalJS(`window.__planQA('glide',240000)`);
+  // reload to baseline for the short/mobile screenshots
+  await send('Page.navigate', { url });
+  await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);
+  await sleep(700);
+
+  /* ── short laptop 1280×720 ── */
+  await setViewport(1280, 720, false, 1);
+  await sleep(700);
+  report.short = await evalJS(`(() => { const de=document.documentElement; const b=document.querySelector('.brand').getBoundingClientRect(), h=document.querySelector('.hud').getBoundingClientRect(); return {inner:[innerWidth,innerHeight],overflowX:de.scrollWidth>innerWidth+1, brand:{x:b.x,y:b.y,w:b.width,h:b.height},hud:{x:h.x,y:h.y,w:h.width,h:h.height,bottom:h.bottom},panelBody:{client:document.querySelector('.panel-body').clientHeight,scroll:document.querySelector('.panel-body').scrollHeight},telemetry:window.__rotorLab?.getTelemetry(),params:JSON.parse(JSON.stringify(window.__rotorLab.params))}; })()`);
+  report.screenshots.short = await shot('desktop-1280x720.png');
+
+  /* ── mobile 390×844 ── */
+  await setViewport(390, 844, true, 2);
+  await send('Page.navigate', { url });
+  await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 20000);
+  await sleep(900);
+  report.mobile.closed = await evalJS(`(() => { const de=document.documentElement, L=window.__rotorLab; const r=(s)=>{const b=document.querySelector(s).getBoundingClientRect();return {x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1),bottom:+b.bottom.toFixed(1),right:+b.right.toFixed(1)}};
+    return {inner:[innerWidth,innerHeight], dpr:devicePixelRatio, doc:[de.scrollWidth,de.scrollHeight], overflowX:de.scrollWidth>innerWidth+1, rects:{brand:r('.brand'),hud:r('.hud'),toggle:r('#panelToggle'),panel:r('#panel')}, panelInert:document.getElementById('panel').inert, panelOpen:document.getElementById('panel').classList.contains('open'), toggleDisplay:getComputedStyle(document.getElementById('panelToggle')).display, telemetry:L.getTelemetry(), params:JSON.parse(JSON.stringify(L.params))}; })()`);
+  report.screenshots.mobileClosed = await shot('mobile-390.png');
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(450);
+  report.mobile.open = await evalJS(`(() => { const p=document.getElementById('panel'), b=p.getBoundingClientRect(); return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom, inert:p.inert, open:p.classList.contains('open'), expanded:document.getElementById('panelToggle').getAttribute('aria-expanded'), bodyClass:document.body.className, scrollHeight:p.querySelector('.panel-body').scrollHeight, clientHeight:p.querySelector('.panel-body').clientHeight}; })()`);
+  report.screenshots.mobileOpen = await shot('mobile-390-panel-open.png');
+  await evalJS("document.getElementById('closePanel').click()");
+  await sleep(250);
+
+  /* ── mobile: wheel drag via chrome pointer events not required; check layout after panel close ── */
+  report.console = { pageErrors, consoleErrors, logErrors };
+  report.finishedAt = new Date().toISOString();
+  fs.writeFileSync(path.join(SHOTS, 'qa-report.json'), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+} finally {
+  try { ws?.close(); } catch (_) {}
+  try { if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' }); else chrome.kill('SIGKILL'); } catch (_) {}
+  await sleep(600);
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); } catch (_) {}
+}

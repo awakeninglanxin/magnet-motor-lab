@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e7edf8">
+<meta name="description" content="依据参考视频侧视结构校准的夹心磁转子 3D 交互仿真：单只透明圆环定子、两层外圈磁体（对望相位默认 180° 反相，可统一或逐对调）、中间夹一枚转子，支持奇数磁体数，128 对点磁偶极子动力学。">
+<title>夹心磁转子 · 交互仿真台</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="scene" aria-label="夹心磁转子三维仿真：透明圆环定子上有两层外圈磁体，中间夹着一枚透明转子。可拖动旋转视角，滚轮缩放，双击复位镜头。" tabindex="0"></canvas>
+
+<header class="brand">
+  <div class="kicker"><span class="pulse" aria-hidden="true"></span><span>ROTOR LAB / 03</span><span class="slash">/</span><span class="ref">REF 磁动机.mp4 · 3D / 2D 磁场可视化</span></div>
+  <h1>夹心磁转子<span class="subline">SANDWICH ROTOR · 交互仿真台</span></h1>
+  <p class="sub">按原视频侧视图校准：<b>一只透明圆环定子</b>内嵌两层外圈磁体，<b>中间夹一枚转子</b>。同一组点偶极场既驱动力学，也画成 3D 场矢量与右侧 2D |B| 云图。</p>
+  <div class="notice"><span class="bang" aria-hidden="true">!</span><span><b>物理先验：</b>无外能 = 必然衰减；默认「假说隐源」是人为假设项，不是永磁免费能</span></div>
+  <div class="gesture">拖动旋转 <span>·</span> 滚轮缩放 <span>·</span> 双击回正镜头</div>
+</header>
+
+<button class="panel-toggle" id="panelToggle" type="button" aria-controls="panel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg>
+  <span>调参</span>
+</button>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="panel" id="panel" aria-label="仿真参数控制台">
+  <section class="field-card" id="fieldCard" aria-label="二维磁感应强度云图">
+    <div class="field-card-head">
+      <div>
+        <div class="field-card-kicker"><span class="live-dot"></span>2D MAGNETOSTATIC MAP</div>
+        <div class="field-card-title">磁感应云图 <em>|B|</em><span>YZ 截面</span></div>
+      </div>
+      <span class="field-unit">对数色标 · mT</span>
+    </div>
+    <div class="field-canvas-wrap" id="fieldWrap">
+      <canvas id="fieldCanvas" aria-label="当前切面上的磁感应强度大小二维热图、等值线与磁体投影"></canvas>
+      <div class="field-badge" id="fieldBadge">YZ 截面 · x = +60.0 mm</div>
+    </div>
+    <div class="field-legend" aria-hidden="true">
+      <span id="fieldMin">0.01</span>
+      <div class="field-colorbar"></div>
+      <span id="fieldMax">100 mT</span>
+    </div>
+    <div class="field-controls">
+      <div class="field-control">
+        <label for="fieldSlice">2D 切面位置</label>
+        <div class="select-wrap">
+          <select id="fieldSlice" aria-label="二维磁场切面的轴向位置">
+            <option value="right">右外层所在面（+a）</option>
+            <option value="mid">中心转子中面（x = 0）</option>
+            <option value="left">左外层所在面（−a）</option>
+          </select>
+        </div>
+      </div>
+      <label class="switch field-switch"><input id="showField3D" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 场矢量</span></label>
+    </div>
+    <p class="field-note" id="fieldNote">同一套偶极场：右图 = |B| 云图 + 等值线 + 磁体投影；左图叠加 3D 场矢量（蓝→红 = 弱→强）。仅作显示，不改变力矩。</p>
+  </section>
+  <div class="panel-top">
+    <div>
+      <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
+      <h2>参数控制台</h2>
+      <p class="panel-head-meta">结构版本 v2.6：单圆环定子 · 夹心转子 · 2D/3D 场图 · 锁定 8/8 枚与对望 180° 的 4 套方案 · 「假说模式」默认开启（人为隐源，不是已验证物理）。</p>
+    </div>
+    <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <div class="panel-body">
+    <section class="tuner-box" id="tunerBox" aria-label="一键调优方案">
+      <div class="tuner-head">
+        <div>
+          <div class="tuner-kicker">ONE-CLICK TUNE PLANS</div>
+          <h3>一键调优 · 4套方案</h3>
+        </div>
+        <span class="tuner-lock">锁定 8 / 8<br>对望 180°</span>
+      </div>
+      <p class="tuner-desc">固定原视频结构：外圈每层 <b>8</b> 枚、两层对望 <b>8 对均 180° 反相</b>、中间转子 <b>8</b> 枚、交替径向、Br 1.30 T、Δx 120 mm、θ₀ 22.5°。以下只调动力学；点击即应用、重置初态并开始。</p>
+      <div class="tuner-grid">
+        <button class="plan-btn" type="button" data-plan="ideal"><span class="plan-name">① 无耗散 · 标准拨动</span><span class="plan-param">c=0 · τ=0 · ω₀=22 rpm</span><span class="plan-note">理想恒速 22 rpm，一直转</span></button>
+        <button class="plan-btn" type="button" data-plan="minimum"><span class="plan-name">② 极小扰动 · 恒速</span><span class="plan-param">c=0 · τ=0 · ω₀=0.5 rpm</span><span class="plan-note">最小非零档，一直转</span></button>
+        <button class="plan-btn" type="button" data-plan="glide"><span class="plan-name">③ 微阻尼 · 超长滑行</span><span class="plan-param">c=0.5 mN·m·s/rad · ω₀=80 rpm</span><span class="plan-note">衰减慢；有限时长，不是永久</span></button>
+        <button class="plan-btn" type="button" data-plan="driven"><span class="plan-name">④ 外驱稳速 · 19.1 rpm</span><span class="plan-param">c=5 mN·m·s/rad · τext=+10 mN·m</span><span class="plan-note">持续外功维持，不是单次拨动</span></button>
+      </div>
+    </section>
+    <section class="ctrl-section">
+      <h3 class="ctrl-title"><span class="num">01</span> 夹心磁路 <em>GEOMETRY</em></h3>
+      <div class="field-row">
+        <div class="field">
+          <div class="field-head"><label for="statorCount">外圈每层</label><output id="statorCountOut" for="statorCount">8 枚</output></div>
+          <input id="statorCount" type="range" min="4" max="16" step="1" value="8" aria-label="外圈每层磁体数量，可为奇数">
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="rotorCount">中间转子</label><output id="rotorCountOut" for="rotorCount">8 枚</output></div>
+          <input id="rotorCount" type="range" min="4" max="16" step="1" value="8" aria-label="中间转子磁体数量，可为奇数">
+        </div>
+      </div>
+      <p class="ctrl-note">外圈共 <b>两层</b>，同角位、同数量，分别嵌在同一只圆环定子的两侧；中间转子夹在两层之间。两个数量滑块现在都允许<b>奇数</b>（4–16 任意整数）。</p>
+      <div class="field">
+        <div class="field-head"><label for="pattern">极性排布</label><output id="patternOut">交替径向</output></div>
+        <div class="select-wrap">
+          <select id="pattern" aria-label="磁体极性排布">
+            <option value="alt-radial">交替径向 · N/S 沿半径交替</option>
+            <option value="alt-tangential">交替切向 · N/S 沿圆周交替</option>
+            <option value="halbach">Halbach 型 · 磁矩角 2θ</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="globalPhase">全部配对相位 · 统一调</label><output id="globalPhaseOut" for="globalPhase">180° · 全部一致</output></div>
+        <input id="globalPhase" type="range" min="0" max="360" step="5" value="180" aria-label="统一设置所有外圈对望磁体的相位差">
+        <p class="hint">一次设置全部 N 对相向磁体。180° = N↔S 全反相（原视频）；0° / 360° = 同相；90° / 270° = 斜相。</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <div class="field-head"><label for="pairIndex">单独调某一对</label></div>
+          <div class="select-wrap"><select id="pairIndex" aria-label="选择要单独调节的外圈对望磁体编号"></select></div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="pairPhase">该对相位</label><output id="pairPhaseOut" for="pairPhase">180°</output></div>
+          <input id="pairPhase" type="range" min="0" max="360" step="5" value="180" aria-label="单独设置所选外圈对望磁体的相位差">
+        </div>
+      </div>
+      <div class="phase-tools">
+        <p class="hint" id="phaseSummary">当前：8 对全部 180° 反相。</p>
+        <button class="mini-btn" id="syncPhaseBtn" type="button" title="把所有配对相位恢复为上方统一值">全部同步为统一值</button>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="phase">转子初始角 θ₀</label><output id="phaseOut" for="phase">22.5°</output></div>
+        <input id="phase" type="range" min="0" max="90" step="1.5" value="22.5" aria-label="中间转子初始角，度">
+        <p class="hint" id="phaseHint">相对两层外圈的零相位。22.5° 是半齿距参考错位，不是视频可测数据。</p>
+      </div>
+    </section>
+
+    <section class="ctrl-section">
+      <h3 class="ctrl-title"><span class="num">02</span> 磁路 <em>COUPLING</em></h3>
+      <div class="field purple">
+        <div class="field-head"><label for="br">剩磁 Br</label><output id="brOut" for="br">1.30 T</output></div>
+        <input id="br" type="range" min="0.3" max="1.8" step="0.05" value="1.3" aria-label="剩磁 Br，特斯拉">
+        <p class="hint">N42 钕磁约 1.25–1.35 T；偶极矩 <b>m = Br·V/μ0</b>，磁势能 ∝ Br²。</p>
+      </div>
+      <div class="field purple">
+        <div class="field-head"><label for="gap">外层两层间距 Δx</label><output id="gapOut" for="gap">120 mm</output></div>
+        <input id="gap" type="range" min="10" max="160" step="2" value="120" aria-label="两层外圈磁体的轴向间距，毫米">
+        <p class="hint">两层中心面的轴向距离 Δx，已放开到 <b>10–160 mm</b>。外圈磁体厚 9.5 mm，最小 10 mm 仍留 0.5 mm 净间隙；这个值同时决定定子环宽度。</p>
+      </div>
+    </section>
+
+    <section class="ctrl-section">
+      <h3 class="ctrl-title"><span class="num">03</span> 动力学 <em>DYNAMICS</em></h3>
+      <div class="field">
+        <div class="field-head"><label for="damping">轴承阻尼 c</label><output id="dampingOut" for="damping">12.0 mN·m·s/rad</output></div>
+        <input id="damping" type="range" min="0" max="40" step="0.5" value="12" aria-label="中心转子轴承阻尼系数">
+        <p class="hint">作用在中心转子；耗散功率 <b>P热 = c·ω²</b>。调到 0 可看能量守恒。</p>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="initialRpm">初始拨动速度 ω₀</label><output id="initialRpmOut" for="initialRpm">0.0 rpm</output></div>
+        <input id="initialRpm" type="range" min="0" max="80" step="0.5" value="0" aria-label="重置初态时中心转子的初始转速，转每分钟">
+        <p class="hint">一次性的初始转速（重置初态时生效）；其动能计入 E(0)，不记作外功。与「拨一下」+22 rpm 的额外冲量分开。</p>
+      </div>
+      <div class="field warm">
+        <div class="field-head"><label for="drive">外加驱动扭矩 τext</label><output id="driveOut" for="drive">0 mN·m</output></div>
+        <input id="drive" type="range" min="-400" max="400" step="5" value="0" aria-label="中心转子外加驱动扭矩，毫牛米">
+        <p class="hint">只作用中心转子。默认 180° 反相对称时，两层在中面的净磁力矩约 0；切到「0° 同相（对照）」才会出现约 126.7 mN·m 的齿槽峰。不是永动：持续转动需要持续输入功。</p>
+      </div>
+      <div class="drive-note" id="driveNote"></div>
+      <div class="hyp-control" id="hypControl">
+        <div class="hyp-head">
+          <div><div class="hyp-tag">HYPOTHESIS · NON-STANDARD PHYSICS</div><h4>假说模式 · 隐源扭矩 τ隐</h4></div>
+          <label class="switch hyp-switch"><input id="hypothesisMode" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>开启</span></label>
+        </div>
+        <p class="hyp-warning"><b>不是已验证的多维取能，也不是从 Kryon 文件推出的真实漏洞。</b>现有资料没有给出可计算的耦合；这里只把未知隐源抽象为可调外部扭矩，用于 what-if。它的功单独记 <b>W隐</b>；关掉后回到标准守恒模型。</p>
+        <div class="field warm">
+          <div class="field-head"><label for="hypTorque">假说隐源扭矩 τ隐</label><output id="hypTorqueOut" for="hypTorque">+28 mN·m</output></div>
+          <input id="hypTorque" type="range" min="0" max="200" step="1" value="28" aria-label="假说模式人为隐源扭矩，毫牛米">
+          <p class="hint">近似稳态 ω≈τ隐/c（无磁势垒）。默认 c=12 mN·m·s/rad、τ隐=28 mN·m → 约22.3 rpm；若 c=0 会加速到限速停机。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ctrl-section">
+      <h3 class="ctrl-title"><span class="num">05</span> 显示 <em>VIEW</em></h3>
+      <div class="field purple">
+        <div class="field-head"><label for="simSpeed">仿真速度</label><output id="simSpeedOut" for="simSpeed">×1.00</output></div>
+        <input id="simSpeed" type="range" min="0.25" max="2" step="0.05" value="1" aria-label="仿真速度倍率">
+      </div>
+      <div class="switch-row">
+        <label class="switch"><input id="showArrows" type="checkbox"><span class="track" aria-hidden="true"></span><span>显示磁矩箭头（红半 = N 向）</span></label>
+      </div>
+    </section>
+
+    <details class="model-notes">
+      <summary>物理模型与假设 · 点开看公式 <span class="chev" aria-hidden="true"></span></summary>
+      <div class="notes-body">
+        <p>v2.3 几何来自对视频<b>侧视图</b>的判读：<b>一只固定的透明圆环定子</b>，两层外圈磁体同角位嵌在环的两侧（每层 8 枚、轨道半径 117 mm、层间距 120 mm）；<b>中心夹一枚透明盘转子</b>（8 枚磁体、轨道半径 68 mm）。每对对望磁体的电相位差默认 180°，可<b>统一调全部 N 对</b>，也可选第 k 对<b>单独调</b>，改动会同步旋转右层该枚磁体的磁矩并重建 U(θ)。磁体按点磁偶极子处理，不求解有限元场。</p>
+        <span class="formula">U<sub>ij</sub> = (μ₀ / 4πr³) · [ mᵢ·mⱼ − 3(mᵢ·r̂)(mⱼ·r̂) ]</span>
+        <span class="formula">U(θ) = Σ转子i Σ外环j(上层 + 下层) U_ij　　Q = −dU/dθ</span>
+        <span class="formula">I_r·θ̈ = Q − c·θ̇ + τext + τ隐(假说开关)　　(mᵢ = Br·Vᵢ/μ₀)</span>
+        <p>等效转动惯量 I_r = 0.0320 kg·m²；默认 2×8×8 = 128 对磁偶极相互作用。两层外环固定为定子，不参与转动；只对中心转子积分。步长 0.5 ms，能量账本按外驱做功与阻尼产热累计。</p>
+        <p>忽略：磁滞/涡流、盘体离心力、碰摩、磁化饱和、有限尺寸内部场，以及一切“永动”声称。视频能确认的是外观；不能确认它曾物理自转，也不能证明输出大于输入。</p>
+        <p><b>反相的推论：</b>在严格对称的点偶极模型里，左层 (+a, m) 与右层 (−a, −m) 成对反向，中面 x=0 上的磁场逐项相消 ⇒ 净磁力矩 ≈ 0。若关闭假说模式、全部 180°，页面初态静止；点「拨一下」只演示粘滞阻尼衰减。把全部相位调到 0° 会回到有齿槽的 0° 同相；把某一对单独调离 180° 会打破该对称性，净力矩与势能面随设置改变。若真实装置仍有转矩，必须有某种对称性破缺（轴向偏置、层间角错位、两层数量/极性不同等）。</p>
+        <p><b>v2.3 磁场显示（和左列 3D 同源）：</b>每枚磁体的场 <code>B_i = (μ₀/4πr³)[3(m_i·r̂)r̂ − m_i]</code>，对当前全部定子+转子磁矩求和。右侧在 YZ 平面取 160×160 网格，按 |B| 画对数色标热图（约 3.2 个数量级）并用 marching squares 画 5 条等值线；可切换左/中/右轴向切面。左侧 3D 场箭头在 x=−90/0/+90 mm 三层空间格点采样，只绘出最强的一批矢量，长度/颜色随 |B| 变化。为保证偶极中心有限，显示计算加了 14 mm（3D 为18 mm）软化半径；它只影响图，不进入 U(θ)/力矩。该云图是点偶极场的解析叠加后处理，<b>不是有限元网格解</b>。</p>
+        <p><b>v2.4 初始拨动与能量边界：</b>重置初态时中心转子取 <code>ω₀ = initialRpm·2π/60</code>，且 <code>E(0)=U(θ₀)+½Iᵣω₀²</code>（初动能是初始条件，不是外功）。在 <b>c=0、τext=0</b> 的理想保守情形中，若 <code>E(0) &gt; Umax</code>，每个势垒顶仍有余动能，转子会一直同向转动；这是无摩擦+一次初动能的惯性转动，<b>不对外做功，不是永动机</b>。若 c&gt;0 且 τext=0，dE/dt=−cω²&lt;0，任何非零转动最终都会停；若 c&gt;0 且 τext≠0，可存在受迫稳态，但必须有持续外功。</p>
+        <p><b>v2.5 四套一键调优方案（全部锁定原视频结构）：</b>每次应用都强制 <b>外圈每层8枚、两层对望8对全部180°反相、中间转子8枚、交替径向、Br1.30T、Δx120mm、θ₀22.5°</b>。在这个严格镜像反相模型中，每对磁矩反向、轴面镜像，偶极势能 <code>U(θ)=常数</code>（实测数值≈1e-15 J量级）、<code>Q(θ)≈0</code>；因此无论再调 Br/Δx/θ₀，都不会出现净磁力矩。四套方案只改动力学：①c=0、τ=0、ω₀=22rpm → 理想恒速22rpm；②c=0、τ=0、ω₀=0.5rpm → 最小非零档恒速；③c=0.5mN·m·s/rad、τ=0、ω₀=80rpm → ω(t)=80e^(−t/64s)、半速44.36s、有限滑行；④c=5mN·m·s/rad、τext=+10mN·m、ω₀=0 → 稳态ω=τ/c=2rad/s≈19.10rpm，靠持续外功W外维持。前两套是理想无耗散恒速（非永动机）；第三套不是永久解；第四套不是单次拨动解。</p>
+        <p><b>v2.6 假说模式（默认开启）：</b>运动方程人为加入 <code>τ隐 = hypothesisMode ? hypTorque : 0</code>，能量账本把它做的功单独记 <code>W隐 += τ隐ω dt</code>，校验式变为 <code>E−E0 = W外 + W隐 − Q热 + 残差</code>。默认 c=12 mN·m·s/rad、τ隐=+28 mN·m；无磁力矩时解析解 <code>ω(t)=τ隐/c·(1−e^(−ct/Iᵣ))</code>，稳态约2.333rad/s≈22.28rpm；一旦关闭假说模式或τ隐=0，这个“永续”立即消失。这是对未知隐源的唯象占位，不是从 Kryon/Bashar 原文或任何已有实验推导出的真实物理漏洞；没有给出拉氏量耦合、膜/体空间能流、可证伪预言。界面与HUD始终把它单列为假说和外能，不把W隐隐藏起来。四套固定结构方案会自动关闭假说模式，以保持它们各自的边界。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="panel-foot">
+    <div class="tune-line" id="tuneStatus" aria-live="polite">4套方案均锁定 8/8 枚、对望 180°；点上方任一方案即可一键应用。</div>
+    <button class="btn tune" id="btnTune" type="button" title="快捷应用方案①：无耗散、ω₀=22 rpm 的理想恒速转动">✦ 理想匀速</button>
+    <button class="btn primary" id="btnPlay" type="button"><span class="ico" aria-hidden="true">Ⅱ</span><span id="btnPlayText">暂停</span></button>
+    <button class="btn" id="btnKick" type="button" title="给中心转子 +22 rpm 的机械冲量"><span class="ico" aria-hidden="true">↻</span>拨一下</button>
+    <button class="btn" id="btnReset" type="button"><span class="ico" aria-hidden="true">⟲</span>重置初态</button>
+  </div>
+</aside>
+
+<section class="hud" id="hud" aria-label="实时遥测">
+  <div class="hud-head">
+    <div class="hud-title">
+      <span>LIVE TELEMETRY</span>
+      <span class="legend-inline"><i class="pole n"></i>红 N 向</span>
+      <span class="legend-inline"><i class="pole s"></i>蓝 S 向</span>
+    </div>
+    <div class="hud-tools">
+      <span class="status-pill" id="statusBadge">自由衰减</span>
+      <button class="hud-tool" id="btnCameraReset" type="button">镜头回正</button>
+    </div>
+  </div>
+  <div class="telemetry-grid">
+    <div class="telemetry-cell">
+      <div class="t-label"><i aria-hidden="true"></i>中心转子 · 夹心盘</div>
+      <div class="telemetry-value is-cyan"><span id="rpmRotor">0.0</span><small>rpm</small></div>
+    </div>
+    <div class="telemetry-cell">
+      <div class="t-label"><i aria-hidden="true"></i>转角 θ</div>
+      <div class="telemetry-value is-amber"><span id="rotorAngle">+22.5</span><small>°</small></div>
+    </div>
+    <div class="telemetry-cell">
+      <div class="t-label"><i aria-hidden="true"></i>动能 K</div>
+      <div class="telemetry-value is-cyan"><span id="kineticEnergy">0.0</span><small>mJ</small></div>
+    </div>
+    <div class="telemetry-cell">
+      <div class="t-label"><i aria-hidden="true"></i>机械能 E</div>
+      <div class="telemetry-value is-purple"><span id="mechEnergy">0.0</span><small>mJ</small></div>
+    </div>
+  </div>
+  <div class="energy-wrap">
+    <div class="energy-head">
+      <div class="energy-legend">
+        <span class="legend-item"><i class="legend-swatch mech"></i>机械能</span>
+        <span class="legend-item"><i class="legend-swatch heat"></i>累计热耗</span>
+        <span class="legend-item"><i class="legend-swatch work"></i>累计外功</span>
+        <span class="legend-item"><i class="legend-swatch hyp"></i>假说隐源 W隐</span>
+      </div>
+      <span class="energy-axis">E / mJ · 近 24 s</span>
+    </div>
+    <canvas id="energyChart" aria-label="机械能、累计热耗、累计外功与假说隐源累计功随时间变化曲线"></canvas>
+  </div>
+  <div class="hud-foot">
+    <div class="foot-left">
+      <span class="closure">能量账本误差 <b id="closureErr">0.0</b> µJ</span>
+      <span>假说隐源 W隐 <b id="hypWorkVal">0.00</b> mJ</span>
+      <span>仿真时钟 <b id="simClock">0.0</b> s</span>
+      <span>ΔE 是数值残差，不是“额外能量”</span>
+    </div>
+    <div class="foot-right"><span>FPS <b id="fpsVal">—</b></span><span>三角面 <b id="triVal">—</b></span></div>
+  </div>
+</section>
+
+<div id="loader" role="status" aria-live="polite"><div class="load-inner"><div class="spin" aria-hidden="true"></div><div class="load-text">正在装配偶极场 · INITIALIZING ROTOR LAB</div></div></div>
+
+<div class="error-layer" id="errorLayer" role="alert">
+  <div class="error-card">
+    <h2>这台设备的浏览器没能启动 WebGL</h2>
+    <p id="errorText">三维场景需要 WebGL2 / WebGL。请换用桌面 Chrome / Edge，或在浏览器设置中开启硬件加速后重新打开本页。页面不会发送任何数据。</p>
+  </div>
+</div>
+
+<script id="three-vendor">/*__THREE__*/</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
