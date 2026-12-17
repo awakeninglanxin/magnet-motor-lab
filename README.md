@@ -1,6 +1,6 @@
 # 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.15.0）
 
-**打开 [`index.html`](./index.html)**（单文件 **2,494,479 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **2,494,478 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
 **v3.8 三项新增**：①ι扩展扫描把Br与连续相位插值t纳入网格（1125状态），1/12、1/8仍0命中，并验证无量纲ι在全局Br缩放下不变（最大相对差1.61×10⁻⁷）；②将主网格闭合面数跳变的Δx区间局部加密到≤0.002mm，导出154条边界事件CSV，并用持久T编号给出F→T跨格对应；③GIF增加12/18/24/30帧和带符号Bx、|B|+B矢量叠加；物理场具有90°周期（N=24/12时仅6/3个唯一场态），新叠加另画随θ转动的相位刻度，使下半24帧/12帧全唯一。
 
@@ -664,7 +664,7 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 | v3.3–3.10 高密度/遥测 | 默认2.5×：**216条/64探针**、16,596顶点、建立53.7ms（单次；随CPU调度约20–64ms），HUD基准1×80条/6,256顶点/39.1ms；8×624条（496+128）/64探针、51,200顶点、三角面73,056、建立约128–194ms；>1.5×提示金色并封顶64 |
 | **v3.8–3.10 双模+叠加+可变帧GIF** | 4个真实按钮导出：①巡航/abs/18帧 **768,319B**,150ms×18=2700ms,encode5415.1ms,bottom9/field9/raw9；②真机−15rpm/abs/18帧 **775,239B**,220ms×18=3960ms,encode5528.7ms,bottom9/field9；③巡航/signed Bx/24帧 **922,057B**,110ms×24=2640ms,encode5085.7ms,field6/raw6/bottom**24**,Pillow fullUnique24；④巡航/vector/12帧 **525,221B**,220ms×12=2640ms,encode3873.7ms,field3/raw3/bottom**12**,Pillow fullUnique12。全部360×360/loop0/按钮恢复/Blob same；zero-rpm真实模式拒绝且按钮不锁死；`gif_report.json`四模式Pillow统计 |
 | **v3.12 远场延拓默认开启** | 新页/egg快照：checkbox=true,param=true,`farMode=true,maxSteps=3000`,extent=(12,12,12)；默认局部176/176极区闭合，全局**38/40双端回极区**,2/40出界；**8,125点/32,780顶点**，约99ms（v3.9曾默认关，本轮改开）。取消勾选：false/150步/extent(1.72,1.88,1.88)，全局30/40闭合10出界，4,314点/17,536顶点，约63.9ms；重点恢复true与8125点。主状态默认全180为局部176/176闭合、全局32/40闭合8出界（随θ变化）。历史16转子探针：旧默认29/40闭合11出界→远场38/40闭合2出界、局部177/177。终止数由`termination`统计，不把截断当磁漏；`pixel 31/31 PASS` |
-| `static_check.py` | **6/6 PASS**；2,494,479 B 单文件，无外部资源 |
+| `static_check.py` | **6/6 PASS**；2,494,478 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
 | `tools/pixel_check.py` | **31张全 PASS**；lumStd 44.03–100.55，非背景42.14–99.22%，独特色5,619–33,818 |
@@ -675,7 +675,7 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（2,494,479 B；SHA-256 73740689…09676e567；含内嵌四联图data URL）
+├─ index.html                交付单文件（2,494,478 B；SHA-256 953dbebe…102e156a3；含内嵌四联图data URL）
 ├─ index.sha256
 ├─ build.mjs                 src/ + three + gifenc + CSS/JS + gap图 → index.html
 ├─ src/template.html         v3.15.0：OC布局下拉、A/B/C高度/槽位/三环阻尼滑杆与rpm读板；v3.14 Koilon非B场面板、v3.13磁通/终止色/取景/CSV；自适应蛋形调相、双镜像Möbius、GIF、m0/T追踪

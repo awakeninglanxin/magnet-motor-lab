@@ -1,44 +1,44 @@
 {
   "page": "index.html",
-  "bytes": 2494479,
+  "bytes": 2494478,
   "passed": 6,
   "total": 6,
   "checks": [
     {
-      "name": "html结构",
+      "name": "html�ṹ",
       "ok": true,
       "detail": "</html>=1 canvas=6"
     },
     {
-      "name": "JS语法",
+      "name": "JS�﷨",
       "ok": true,
-      "detail": "3 个内联块全过"
+      "detail": "3 ��������ȫ��"
     },
     {
-      "name": "CDN依赖",
+      "name": "CDN����",
       "ok": true,
       "detail": {
-        "外部资源": [
+        "�ⲿ��Դ": [
           "https://studfile.net/preview/8196430/"
         ],
-        "阻塞渲染的": [],
-        "说明": "有外部脚本时，离线打开会白屏；建议 vendor 到本地"
+        "������Ⱦ��": [],
+        "˵��": "���ⲿ�ű�ʱ�����ߴ򿪻���������� vendor ������"
       }
     },
     {
-      "name": "尺寸自适应",
+      "name": "�ߴ�����Ӧ",
       "ok": true,
-      "detail": "有 resize/ResizeObserver"
+      "detail": "�� resize/ResizeObserver"
     },
     {
-      "name": "WebGL上下文",
+      "name": "WebGL������",
       "ok": true,
-      "detail": "出现 getContext('webgl'|'webgl2')"
+      "detail": "���� getContext('webgl'|'webgl2')"
     },
     {
-      "name": "设备像素比",
+      "name": "�豸���ر�",
       "ok": true,
-      "detail": "处理了 devicePixelRatio"
+      "detail": "������ devicePixelRatio"
     }
   ]
 }

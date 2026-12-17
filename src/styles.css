@@ -652,4 +652,3 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 /* v3.15: OC layout controls are disabled while the sandwich-lab layout is active. */
 body:not([data-layout="oc"]) #ocControls { opacity: .42; }
 body[data-layout="oc"] #tunerBox { opacity: .5; }
-
