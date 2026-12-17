@@ -6,18 +6,21 @@
 |---|---|---|
 | `archive-transfer-v315.json` | 归档搬运核对记录（脱敏） | 原始逐文件清单未提交；源与归档各1,261文件/652,133,402B，SHA-256+字节+mtime全部一致；搬后移除源，Git HEAD `38aa348` |
 | `probe_oc_long_run.mjs` | 可移植探针：OC布局无隐源长时衰减 | 从项目根 `node _check/repro/probe_oc_long_run.mjs`。脚本按自身位置定位项目根，不写旧路径；只读index.html、无第三方依赖；Chrome headless+CDP；退出时清理profile。它只读取页面API，不修改index/源码 |
-| `oc-long-run-v315.json` | 上述探针原始输出 | 新归档路径重跑已生成。12个0.5s采样至6s：初始80rpm到末行`rpm=-0.01, rings=[0,0,0], res_uJ=3.3924, guard=false`。仅记录点偶极默认参数结果，**不代表原视频性能或能量收益** |
+| `oc-long-run-v315.json` | v3.15历史输出（旧转子误作D48DIA径向交替） | **冻结不再代表当前物理**：12个0.5s采样至6s，旧末行`rpm=-0.01, rings=[0,0,0], res_uJ=3.3924`。保留用于对照磁化方向纠正前后差异 |
+| `oc-long-run-v319.json` | **当前**v3.19探针输出（D48轴向横卧交替切向 + R834DIA径向孔环） | 12个0.5s采样至6s：首行`.5s rpm=26.381,rings=[-131.7,-20,-147.7],res_uJ=.0974`；末行`6s rpm=.025,rings=[-.1,-.1,-.1],res_uJ=-1.4011,heat_mJ=43.0468,guard=false`。与主QA确定性读数位数略异仅来自探针步进采样方式；仍衰减，**不代表原视频性能或能量收益** |
 | `v315-evidence-summary.json` | v3.15.0归档验证的历史派生摘要 | 保留当时appVersion/ZIP/GIF/OC等数值作历史记录，不再随新版本改写 |
 | `evidence-summary.json` | **当前版本最新本地验证摘要**（v3.16.0起） | `tools/report_sync.py`在QA/pixel后从正式报告重算：appVersion、ZIP/GIF字节、Koilon、转矩台账、OC转态/长时、CSV行数。只读报告，不是独立实验 |
 
 ## 与项目主入口的关系
 
-- 权威端到端回归是项目根 `tools/qa.mjs`（`tools/verify_local.ps1`会调用），它覆盖lab/v3.13通量/终止色/自动取景/CSV、v3.14 Koilon/转矩台账、v3.15 OC布局/自由环/高度调整/6s衰减/切回恢复、v3.16球形默认/包络外伸/参数联动。这里保留的是**按归档要求从临时scratch提升的专项探针和搬运证据**，不取代主QA。
+- 权威端到端回归是项目根 `tools/qa.mjs`（`tools/verify_local.ps1`会调用），它覆盖lab通量/分色/取景/CSV、Koilon球形/联动、转矩台账、OC近地姿态/高度槽位/切回恢复，以及**v3.19逐颗D48轴向横卧/交替切向向量与几何、R834DIA径向带孔环间隙**。这里保留的是按归档要求从临时scratch提升的专项探针和搬运证据，不取代主QA。
 - `probe_oc_long_run.mjs`是工作区原 `v315_long.mjs`的可移植整理版：把旧硬编码ROOT改为`path.resolve(TOOLS,'../..')`，把临时输出改到项目忽略的`_scratch/promoted-probe-out/`，补齐页面导航和finally清理Chrome/profile，输出JSON到stdout。运行示例：
 
 ```powershell
 node _check\repro\probe_oc_long_run.mjs > _check\repro\oc-long-run-v315.json
 ```
+
+注：上面的重定向文件名是v3.15历史复现方式；在当前v3.19源码上运行会得到新物理方向结果，应输出到`oc-long-run-v319.json`，不要覆盖历史v315记录。
 
 ## 不入库的临时材料
 

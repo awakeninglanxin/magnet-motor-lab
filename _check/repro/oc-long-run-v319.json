@@ -1,0 +1,174 @@
+{
+  "probe": "v315-oc-long-run",
+  "method": "fresh page; layoutMode=oc; no hidden source; sim.playing=false; deterministic stepPhysics(0.0005); rows each 0.5s",
+  "rows": [
+    {
+      "t": 0.5,
+      "rpm": 26.381,
+      "rings": [
+        -131.7,
+        -20,
+        -147.7
+      ],
+      "Ksec_mJ": 0.5204,
+      "E_mJ": 2.6461,
+      "res_uJ": 0.0974,
+      "heat_mJ": 37.7229,
+      "guard": false
+    },
+    {
+      "t": 1,
+      "rpm": 6.625,
+      "rings": [
+        -35.9,
+        -26.7,
+        -28.1
+      ],
+      "Ksec_mJ": 0.0368,
+      "E_mJ": -2.3391,
+      "res_uJ": -1.3433,
+      "heat_mJ": 42.7066,
+      "guard": false
+    },
+    {
+      "t": 1.5,
+      "rpm": -2.438,
+      "rings": [
+        5.1,
+        15.1,
+        3.6
+      ],
+      "Ksec_mJ": 0.0035,
+      "E_mJ": -2.4985,
+      "res_uJ": -1.4237,
+      "heat_mJ": 42.8659,
+      "guard": false
+    },
+    {
+      "t": 2,
+      "rpm": -1.796,
+      "rings": [
+        11.6,
+        4.3,
+        9.3
+      ],
+      "Ksec_mJ": 0.0031,
+      "E_mJ": -2.639,
+      "res_uJ": -1.3927,
+      "heat_mJ": 43.0064,
+      "guard": false
+    },
+    {
+      "t": 2.5,
+      "rpm": 0.971,
+      "rings": [
+        -5.4,
+        -1.9,
+        -4.4
+      ],
+      "Ksec_mJ": 0.0007,
+      "E_mJ": -2.6518,
+      "res_uJ": -1.4036,
+      "heat_mJ": 43.0192,
+      "guard": false
+    },
+    {
+      "t": 3,
+      "rpm": 0.912,
+      "rings": [
+        -4.7,
+        -3.3,
+        -3.5
+      ],
+      "Ksec_mJ": 0.0006,
+      "E_mJ": -2.6729,
+      "res_uJ": -1.3999,
+      "heat_mJ": 43.0403,
+      "guard": false
+    },
+    {
+      "t": 3.5,
+      "rpm": -0.484,
+      "rings": [
+        2.1,
+        1.7,
+        1.5
+      ],
+      "Ksec_mJ": 0.0001,
+      "E_mJ": -2.6759,
+      "res_uJ": -1.4016,
+      "heat_mJ": 43.0434,
+      "guard": false
+    },
+    {
+      "t": 4,
+      "rpm": -0.149,
+      "rings": [
+        0.9,
+        0.5,
+        0.7
+      ],
+      "Ksec_mJ": 0,
+      "E_mJ": -2.6786,
+      "res_uJ": -1.401,
+      "heat_mJ": 43.0461,
+      "guard": false
+    },
+    {
+      "t": 4.5,
+      "rpm": 0.219,
+      "rings": [
+        -1.1,
+        -0.7,
+        -0.8
+      ],
+      "Ksec_mJ": 0,
+      "E_mJ": -2.6789,
+      "res_uJ": -1.4011,
+      "heat_mJ": 43.0464,
+      "guard": false
+    },
+    {
+      "t": 5,
+      "rpm": -0.006,
+      "rings": [
+        0,
+        0,
+        0
+      ],
+      "Ksec_mJ": 0,
+      "E_mJ": -2.6792,
+      "res_uJ": -1.4011,
+      "heat_mJ": 43.0467,
+      "guard": false
+    },
+    {
+      "t": 5.5,
+      "rpm": -0.076,
+      "rings": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "Ksec_mJ": 0,
+      "E_mJ": -2.6793,
+      "res_uJ": -1.4011,
+      "heat_mJ": 43.0468,
+      "guard": false
+    },
+    {
+      "t": 6,
+      "rpm": 0.025,
+      "rings": [
+        -0.1,
+        -0.1,
+        -0.1
+      ],
+      "Ksec_mJ": 0,
+      "E_mJ": -2.6793,
+      "res_uJ": -1.4011,
+      "heat_mJ": 43.0468,
+      "guard": false
+    }
+  ]
+}

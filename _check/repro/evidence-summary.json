@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.18.0",
-  "zipBytes": 15051,
+  "appVersion": "3.19.0",
+  "zipBytes": 15047,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-17T13:44:42.579Z"
+    "finishedAt": "2026-12-17T14:08:04.244Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 53.5,
+    "ms": 32.6,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -48,7 +48,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 254.4
+    "elapsedMs": 158.7
   },
   "oc": {
     "slots": [
@@ -66,47 +66,329 @@
       110.76923076923077,
       138.46153846153845
     ],
+    "rotorMagnets": {
+      "magnetization": "axial",
+      "pattern": "alt-tangential",
+      "part": "K&J D48 axial cylinder (NOT D48DIA)",
+      "mode": "alt-tangential",
+      "items": [
+        {
+          "l": 0,
+          "name": "oc-d48-axial-rotor-1",
+          "dotRad": 0,
+          "dotTan": 1,
+          "wantTan": 1,
+          "rotX": 0,
+          "rotWant": 0,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            0.6032500000000001,
+            0
+          ],
+          "u": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": 1,
+          "name": "oc-d48-axial-rotor-2",
+          "dotRad": 0,
+          "dotTan": -1,
+          "wantTan": -1,
+          "rotX": -2.356194490192345,
+          "rotWant": -2.356194490192345,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            0.42656216575078487,
+            0.4265621657507848
+          ],
+          "u": [
+            0,
+            0.7071067811865475,
+            -0.7071067811865476
+          ]
+        },
+        {
+          "l": 2,
+          "name": "oc-d48-axial-rotor-3",
+          "dotRad": 0,
+          "dotTan": 1,
+          "wantTan": 1,
+          "rotX": 1.5707963267948966,
+          "rotWant": 1.5707963267948966,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            3.693840907928205e-17,
+            0.6032500000000001
+          ],
+          "u": [
+            0,
+            -1,
+            6.123233995736766e-17
+          ]
+        },
+        {
+          "l": 3,
+          "name": "oc-d48-axial-rotor-4",
+          "dotRad": 0,
+          "dotTan": -1,
+          "wantTan": -1,
+          "rotX": -0.7853981633974484,
+          "rotWant": -0.7853981633974484,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            -0.4265621657507848,
+            0.42656216575078487
+          ],
+          "u": [
+            0,
+            0.7071067811865476,
+            0.7071067811865475
+          ]
+        },
+        {
+          "l": 4,
+          "name": "oc-d48-axial-rotor-5",
+          "dotRad": 0,
+          "dotTan": 1,
+          "wantTan": 1,
+          "rotX": 3.141592653589793,
+          "rotWant": 3.141592653589793,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            -0.6032500000000001,
+            7.38768181585641e-17
+          ],
+          "u": [
+            0,
+            -1.2246467991473532e-16,
+            -1
+          ]
+        },
+        {
+          "l": 5,
+          "name": "oc-d48-axial-rotor-6",
+          "dotRad": 0,
+          "dotTan": -1,
+          "wantTan": -1,
+          "rotX": 0.7853981633974482,
+          "rotWant": 0.7853981633974482,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            -0.4265621657507849,
+            -0.4265621657507848
+          ],
+          "u": [
+            0,
+            -0.7071067811865475,
+            0.7071067811865477
+          ]
+        },
+        {
+          "l": 6,
+          "name": "oc-d48-axial-rotor-7",
+          "dotRad": 0,
+          "dotTan": 1,
+          "wantTan": 1,
+          "rotX": -1.5707963267948968,
+          "rotWant": -1.570796326794897,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            -1.1081522723784613e-16,
+            -0.6032500000000001
+          ],
+          "u": [
+            0,
+            1,
+            -1.8369701987210297e-16
+          ]
+        },
+        {
+          "l": 7,
+          "name": "oc-d48-axial-rotor-8",
+          "dotRad": 0,
+          "dotTan": -1,
+          "wantTan": -1,
+          "rotX": 2.356194490192345,
+          "rotWant": 2.356194490192345,
+          "redLen": 0.06350000303983694,
+          "blueLen": 0.06350000303983694,
+          "diam": 0.06350000202655792,
+          "center": [
+            0,
+            0.42656216575078476,
+            -0.4265621657507849
+          ],
+          "u": [
+            0,
+            -0.7071067811865477,
+            -0.7071067811865474
+          ]
+        }
+      ]
+    },
+    "statorRings": {
+      "magnetization": "diametric/radial through curved sides",
+      "holder": "loose clearance on screw / no bearing",
+      "boreR": 0.0238125,
+      "innerR": 0.0238125,
+      "screwR": 0.014,
+      "radialClearanceWorld": 0.0098125,
+      "axles": [
+        "oc-ring-clearance-screw",
+        "oc-ring-clearance-screw",
+        "oc-ring-clearance-screw"
+      ],
+      "note": "rotation DOF integrated with viscous damping; radial slide/tilt in loose clearance not integrated"
+    },
+    "groundPose": {
+      "groupLocalX": -0.7,
+      "groupWorld": [
+        -1.554312234475219e-16,
+        -0.7,
+        0
+      ],
+      "rotorWorld": [
+        -1.554312234475219e-16,
+        -0.7,
+        0
+      ],
+      "tableTopYWorld": -0.86,
+      "rotorPlaneYWorld": -0.7,
+      "rotorBottomWorldY": -0.79525,
+      "rotorBottomClearanceWorld": 0.06474999999999997,
+      "rotorPlaneClearanceWorld": 0.16000000000000003,
+      "statorWorldY": [
+        -0.8199999999999997,
+        -0.7000000000000001,
+        -0.5800000000000001
+      ],
+      "ringTubeHalfWorld": 0.01984375,
+      "lowestStatorBottomWorldY": -0.8398437499999998,
+      "lowestStatorBottomClearanceWorld": 0.02015625000000021,
+      "posts": [
+        {
+          "type": "CylinderGeometry",
+          "height": 0.040000000000000036,
+          "radius": 0.019,
+          "y": -0.84,
+          "worldY": -0.84
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.16000000000000003,
+          "radius": 0.019,
+          "y": -0.78,
+          "worldY": -0.78
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7266699999999999,
+          "worldY": -0.7266699999999999
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.28,
+          "radius": 0.019,
+          "y": -0.72,
+          "worldY": -0.72
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.6066699999999999,
+          "worldY": -0.6066699999999999
+        }
+      ]
+    },
     "transient096": {
       "t": 0.96,
-      "thetaDeg": 199.4836,
-      "rpm": 13.2154,
+      "thetaDeg": 189.2711,
+      "rpm": 7.4185,
       "ocRpm": [
-        -43.123,
-        -59.907,
-        -43.028
+        -40.374,
+        -18.981,
+        -31.728
       ],
       "angles": [
-        -790.1355,
-        -599.5036,
-        -399.5656
+        -499.0534,
+        -624.606,
+        -472.3198
       ],
-      "Ksecondary_mJ": 0.096062,
-      "E_mJ": -0.774559,
-      "heat_mJ": 44.816195,
-      "res_uJ": 3.400162,
+      "Ksecondary_mJ": 0.039439,
+      "E_mJ": -2.274406,
+      "heat_mJ": 42.64192,
+      "res_uJ": -1.357799,
       "guard": false
     },
     "longTerm": {
       "t": 6,
-      "rpm": -0.0097,
+      "rpm": 0.0254,
       "ocRpm": [
-        0.044,
-        0.037,
-        0.044
+        -0.111,
+        -0.075,
+        -0.082
       ],
-      "res_uJ": 3.392364,
-      "heat_mJ": 45.554971,
-      "E_mJ": -1.513343,
+      "res_uJ": -1.401081,
+      "heat_mJ": 43.046779,
+      "E_mJ": -2.679308,
       "sustainedNonzero": false,
-      "maxAbsRes_uJ": 3.445055,
+      "maxAbsRes_uJ": 1.417852,
       "guard": false
     }
   },
   "gifBytes": {
-    "cruiseAssumedIdle": 768319,
+    "cruiseAssumedIdle": 770470,
     "actualCurrentRpm": 775328,
-    "signedBx24frames": 925897,
-    "vector12frames": 522399
+    "signedBx24frames": 921922,
+    "vector12frames": 520828
   },
   "csv": {
     "fieldLineCsv": {

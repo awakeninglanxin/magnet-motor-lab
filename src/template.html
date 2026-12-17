@@ -237,7 +237,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.18：OC MPMM转子与三枚定子环整体降到贴近桌板（转子盘中心距台面16mm、盘底6.5mm；最低定子A中心仅4mm、环底约1.8mm），短支柱/低轴；高度A/B/C仍相对转子面独立可调(默认−12/0/+12mm) · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局（水平转子8枚D48DIA / 13槽中3枚自由旋转R834DIA径向环；定子A/B/C高度默认−12/0/+12mm各自可调） · v3.14 Koilon非B场假说层 · 闭合转矩/零增益R_T审计 · 真B面通量/终止分色/自动取景/CSV · 自适应蛋形调相·双镜像Möbius·FFT/m0/F编号/历史·蛋螺旋 · 627+1125格ι扫描·154边界T追踪·ZIP/GIF·假说自激（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.19：修正OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -252,10 +252,10 @@
         <div class="select-wrap">
           <select id="layoutMode" aria-label="切换夹心磁路或OC MPMM水平转子布局">
             <option value="lab">夹心磁路 · 单圆环定子两层 / 中央转子（原布局）</option>
-            <option value="oc">OC MPMM复刻 · 水平转子8枚 / 3枚自由旋转径向环</option>
+            <option value="oc">OC MPMM复刻 · 水平转子8枚D48轴向横卧 / 3枚R834DIA径向带孔环螺杆间隙滑动</option>
           </select>
         </div>
-        <p class="hint">OC依据<a href="https://studfile.net/preview/8196430/" target="_blank" rel="noopener">公开OC MPMM资料</a>与本地图纸39935703：底板8.50×7.75in、半径3.375in的13等分定子槽、转子盘R2.875in、8枚D48DIA；默认取槽位 #0/#4/#8（间隔4/4/5格，非正三角）。<b>转子躺平为水平转盘，三枚定子环高度不同</b>，默认线性梯度−12/0/+12mm，可各自调整。<b>v3.18整组贴近台面</b>：转子盘中心在台面上16.0mm、盘底净空6.48mm；最低A环中心离台面4mm、环底约1.8mm；短支柱低轴，不再高空悬置。高度仍相对转子面，不改变物理动力学。原夹心布局参数在lab模式保留/恢复。</p>
+        <p class="hint">OC依据<a href="https://studfile.net/preview/8196430/" target="_blank" rel="noopener">公开OC MPMM资料</a>与本地图纸39935703：底板8.50×7.75in、半径3.375in的13等分定子槽、转子盘R2.875in、<b>8枚K&amp;J D48轴向充磁圆柱</b>（非D48DIA）。图纸红箭头指N极：每个圆柱<b>横卧平放</b>在八卦形八条边槽的居中中点，轴向沿边方向，N端交替顺/逆时针切向（红=N端、蓝=S端）；不是径向充磁、不是竖立。<b>外圈三枚是R834DIA径向/直径充磁带孔圆环</b>（N/S在相对弧侧），套在非磁性螺杆上靠孔-杆径向间隙可滑动/摆动/转动，<b>没有轴承</b>；本版只对其转动自由度积分。默认槽位 #0/#4/#8（间隔4/4/5格，非正三角）。<b>v3.18整组贴近台面</b>：转子盘中心在台面上16.0mm、盘底净空6.48mm；最低A环中心离台面4mm、环底约1.8mm。高度−12/0/+12mm相对转子面可独立调；原夹心布局参数在lab模式保留/恢复。</p>
       </div>
       <div id="ocControls">
         <div class="field-row">
@@ -269,8 +269,8 @@
           <div class="field"><div class="field-head"><label for="ocSlotC">C 槽位/13</label><output id="ocSlotCOut">#8</output></div><input id="ocSlotC" type="range" min="0" max="12" step="1" value="8" aria-label="OC定子C槽位索引"></div>
         </div>
         <div class="field">
-          <div class="field-head"><label for="ocStatorDamping">自由定子环轴承阻尼</label><output id="ocStatorDampingOut">0.040 mN·m·s/rad</output></div>
-          <input id="ocStatorDamping" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC三个自由旋转定子环的黏性阻尼">
+          <div class="field-head"><label for="ocStatorDamping">定子环间隙滑动/转动阻尼</label><output id="ocStatorDampingOut">0.040 mN·m·s/rad</output></div>
+          <input id="ocStatorDamping" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC三个套在螺杆间隙中的径向充磁定子环的转动黏性阻尼；无轴承；径向滑动/倾斜尚未积分">
         </div>
         <pre class="torus-verify" id="ocReadout">OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。</pre>
         <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，不注入外部驱动或假说功率（切换时自动关闭原假说自激）。不是原视频转速/永续输出实测；当前参数与原始仿真的差异见README §16。</p>

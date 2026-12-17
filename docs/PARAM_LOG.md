@@ -36,3 +36,11 @@ PARAM|OC_CONST.rotorPlaneYWorld|新增显示lift→−0.70 world|v3.18|整组OC�
 PARAM|OC_ORBIT.target.y|−0.24→−0.625 world|v3.18|机型降低后同步下移取景中心，配合原有pitch.62/zoom1.08
 PARAM|OC_CONST.rotorBottomGapWorld|派生→.06475 world|v3.18|转子盘底y−.79525−台面−.86=6.475mm净空；最低定子环底距台面约.018172world=1.817mm
 PARAM|OC视觉支柱高度|.74world量级→.040/.160/.280world|v3.18|A/B/C支柱随降姿缩短，A不再加红套；脚垫薄.012world；中心轴缩短下移
+
+PARAM|OC rotor part/magnetization|D48DIA直径充磁→D48轴向充磁|v3.19|图纸第3页K&J D48×8，红箭头N；D48沿圆柱长轴（平面端N/S），不是D48DIA侧面N/S
+PARAM|physics.pattern (OC)|alt-radial→alt-tangential|v3.19|8颗D48横卧在八卦形八条边槽中点，磁轴/圆柱长轴沿该边切向；N端相对象限切向交替，红N/蓝S
+PARAM|OC rotor visual|竖立半圆片/径向分色→横卧同轴双半圆柱|v3.19|每颗直径.0635长.127world；红半+.z为N、蓝半−.z为S；位置Rr.60325world不变；QA逐颗径向点积0/切向±1
+PARAM|statorBoreRWorld/screw/clearance|新增孔.0238125 / 杆.014 / 间隙.0098125world|v3.19|R834DIA径向带孔环套螺杆，无轴承；真实径向间隙≈.98125mm可滑动/转动；当前只积分转角α_j
+PARAM|OC stator torus tube|.55壁厚近似.021828→精确半壁厚.01984375world|v3.19|孔半径=.0238125吻合图纸；A环底距台改.02015625world≈2.0156mm
+PARAM|ocStatorDamping label|自由定子环轴承阻尼→定子环间隙滑动/转动阻尼|v3.19|无轴承；滑杆仅作用于转动黏滞c_s，不声称已建模径向间隙滑动/倾斜
+PARAM|OC dynamics transient (axial)|旧.96s13.215rpm/全负环→7.4185rpm/环−40.374/−18.981/−31.728|v3.19|轴向切向修正导致瞬态变化；6s≈.0254rpm三环<.12rpm，长时最大残差1.418µJ；仍未持续自转

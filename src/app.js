@@ -131,8 +131,12 @@
 
   // v3.15 OC MPMM replication layout. Blueprint 39935703 (Jason Owens, 2008):
   // base 8.50×7.75in, 13 equally spaced stator holes on R3.375in, rotor disk R2.875in,
-  // 8 D48DIA rotor magnets, 3 diametrically magnetised R834DIA stator rings which are
-  // free to spin on their own axes. World units: 1 world = 100 mm (1 in = 0.254 world).
+  // v3.19: rotor is EIGHT K&J D48 AXIALLY magnetised cylinders (1/4in dia x 1/2in long), lying flat
+  // in the eight octagon-side slots, centred on each side midpoint. Their N ends follow the alternating
+  // tangential arrow pattern in the annotated drawing. NOT D48DIA and NOT radially magnetised.
+  // The 3 outer R834DIA rings are diametrically/radially magnetised annuli (N/S on opposite curved sides).
+  // They are loosely threaded on screws: hole clearance allows rotation and sliding, no bearing is modelled.
+  // World units: 1 world = 100 mm (1 in = 0.254 world).
   // The point-dipole reduction replaces finite rings/cylinders by their centres and
   // volumes; it is a kinematic/dynamic model, not a CAD solution and not evidence of gain.
   const OC_CONST = {
@@ -141,6 +145,9 @@
     statorOrbitWorld: 3.375 * 0.254, statorOrbitM: 0.0254 * 3.375,
     rotorDiscRWorld: 2.875 * 0.254, rotorDiscThickWorld: 0.75 * 0.254,
     rotorMagRWorld: 0.125 * 0.254, rotorMagThickWorld: 0.5 * 0.254,
+    rotorMagnetization: 'axial', rotorMomentPattern: 'alt-tangential', rotorPart: 'K&J D48 axial cylinder (NOT D48DIA)',
+    statorHolder: 'loose clearance on screw / no bearing', statorBoreRWorld: 0.09375 * 0.254, statorScrewRWorld: 0.014,
+    statorRadialClearanceWorld: 0.09375 * 0.254 - 0.014, statorMagnetization: 'diametric/radial through curved sides',
     rotorVolumeM3: Math.PI * Math.pow(0.0254 * 0.125, 2) * (0.0254 * 0.5),
     statorOuterRWorld: 0.25 * 0.254, statorInnerRWorld: 0.09375 * 0.254, statorThickWorld: 0.25 * 0.254,
     statorVolumeM3: Math.PI * (Math.pow(0.0254 * 0.25, 2) - Math.pow(0.0254 * 0.09375, 2)) * (0.0254 * 0.25),
@@ -350,6 +357,14 @@
   const ocVisual = { rotorPivot: null, rotorMagnets: new THREE.Group(), statorPivots: [] };
   const ocBenchGroup = new THREE.Group(); ocBenchGroup.name = 'oc-mpmm-world-table'; ocBenchGroup.visible = false; scene.add(ocBenchGroup);
   const ocPostGroup = new THREE.Group(); ocPostGroup.name = 'oc-mpmm-height-posts';
+  // v3.19 axial rotor magnets: a real D48 is a solid cylinder magnetised through its flat ends.
+  // Split the lying cylinder into red N (+local z) and blue S (-local z) halves; no radial split/pin.
+  function makeOcAxialMagnetGeo(radius, length) {
+    const half = length / 2;
+    const red = new THREE.CylinderGeometry(radius, radius, half, 28, 1, false); red.translate(0, half / 2, 0); red.rotateX(Math.PI / 2);
+    const blue = new THREE.CylinderGeometry(radius, radius, half, 28, 1, false); blue.translate(0, -half / 2, 0); blue.rotateX(Math.PI / 2);
+    return { red, blue };
+  }
   (function buildOcVisualBase() {
     ocVisualGroup.add(ocVisual.rotorMagnets);
     const pivot = new THREE.Group(); pivot.name = 'oc-mpmm-horizontal-rotor-pivot'; ocVisual.rotorPivot = pivot; ocVisualGroup.add(pivot);
@@ -359,14 +374,14 @@
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.25, 36), matSteel); hub.rotation.z = Math.PI / 2; hub.castShadow = true; pivot.add(hub);
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.03, 24), matDark); cap.rotation.z = Math.PI / 2; cap.position.x = 0.14; pivot.add(cap);
     ocVisual.rotorMagnets = new THREE.Group(); ocVisual.rotorMagnets.name = 'oc-mpmm-8-rotor-D48-dipoles'; pivot.add(ocVisual.rotorMagnets);
-    const meanR = (OC_CONST.statorOuterRWorld + OC_CONST.statorInnerRWorld) / 2, tube = Math.max(0.016, (OC_CONST.statorOuterRWorld - OC_CONST.statorInnerRWorld) * 0.55);
+    const meanR = (OC_CONST.statorOuterRWorld + OC_CONST.statorInnerRWorld) / 2, tube = (OC_CONST.statorOuterRWorld - OC_CONST.statorInnerRWorld) / 2;
     for (let j = 0; j < OC_CONST.statorCount; j++) {
       const pg = new THREE.Group(); pg.name = 'oc-mpmm-free-ring-' + 'ABC'[j]; ocVisualGroup.add(pg); ocVisual.statorPivots.push(pg);
       const redG = new THREE.TorusGeometry(meanR, tube, 12, 36, Math.PI); redG.rotateY(Math.PI / 2);
       const blueG = new THREE.TorusGeometry(meanR, tube, 12, 36, Math.PI); blueG.rotateZ(Math.PI); blueG.rotateY(Math.PI / 2);
       const red = new THREE.Mesh(redG, matMagnetRed); red.castShadow = true; const blue = new THREE.Mesh(blueG, matMagnetBlue); blue.castShadow = true;
       red.name = 'oc-ring-red-north-half'; blue.name = 'oc-ring-blue-south-half'; pg.add(red, blue);
-      const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, OC_CONST.statorThickWorld * 1.5, 20), matChrome); axle.rotation.z = Math.PI / 2; pg.add(axle);
+      const axle = new THREE.Mesh(new THREE.CylinderGeometry(OC_CONST.statorScrewRWorld, OC_CONST.statorScrewRWorld, OC_CONST.statorThickWorld * 1.5, 20), matChrome); axle.rotation.z = Math.PI / 2; axle.name = 'oc-ring-clearance-screw'; pg.add(axle);
     }
     // Horizontal acrylic tabletop below the horizontal rotor. Its coordinates are world (not rotated with rig).
     const table = new THREE.Mesh(new THREE.BoxGeometry(OC_CONST.baseWWorld, 0.09, OC_CONST.baseDWorld), matGlassBase); table.position.y = OC_CONST.tableCenterYWorld; table.receiveShadow = true; table.castShadow = true; ocBenchGroup.add(table);
@@ -384,11 +399,12 @@
     if (!isOc) return;
     for (const ch of [...ocVisual.rotorMagnets.children]) { if (ch.geometry) ch.geometry.dispose(); }
     ocVisual.rotorMagnets.clear();
-    const ocRotorGeo = makeMagGeo(OC_CONST.rotorMagRWorld, OC_CONST.rotorMagThickWorld);
+    const ocRotorGeo = makeOcAxialMagnetGeo(OC_CONST.rotorMagRWorld, OC_CONST.rotorMagThickWorld);
     for (let l = 0; l < OC_CONST.rotorCount; l++) {
-      const b = TAU * l / OC_CONST.rotorCount, u = dipoleUnit(b, l, 'alt-radial');
-      const grp = new THREE.Group(); grp.name = 'oc-d48-rotor-' + (l + 1); grp.position.set(0, OC_CONST.rotorOrbitWorld * Math.cos(b), OC_CONST.rotorOrbitWorld * Math.sin(b)); grp.rotation.x = Math.atan2(u[1], -u[2]);
-      const red = new THREE.Mesh(ocRotorGeo.red, matMagnetRed); red.castShadow = true; const blue = new THREE.Mesh(ocRotorGeo.blue, matMagnetBlue); blue.castShadow = true; const pin = new THREE.Mesh(ocRotorGeo.pin, matPin); grp.add(red, blue, pin); ocVisual.rotorMagnets.add(grp);
+      const b = TAU * l / OC_CONST.rotorCount, u = dipoleUnit(b, l, OC_CONST.rotorMomentPattern);
+      const grp = new THREE.Group(); grp.name = 'oc-d48-axial-rotor-' + (l + 1); grp.userData.dipole = Array.from(u); grp.userData.index = l;
+      grp.position.set(0, OC_CONST.rotorOrbitWorld * Math.cos(b), OC_CONST.rotorOrbitWorld * Math.sin(b)); grp.rotation.x = Math.atan2(-u[1], u[2]);
+      const red = new THREE.Mesh(ocRotorGeo.red, matMagnetRed); red.castShadow = true; red.name = 'oc-d48-red-N-end'; const blue = new THREE.Mesh(ocRotorGeo.blue, matMagnetBlue); blue.castShadow = true; blue.name = 'oc-d48-blue-S-end'; grp.add(red, blue); ocVisual.rotorMagnets.add(grp);
     }
     for (const ch of [...ocPostGroup.children]) { if (ch.geometry) ch.geometry.dispose(); }
     ocPostGroup.clear();
@@ -422,7 +438,7 @@
     configure(p, skipUmin) {
       this.layout = p.layoutMode === 'oc' ? 'oc' : 'lab';
       if (this.layout === 'oc') {
-        this.Ns = OC_CONST.statorCount; this.Nr = OC_CONST.rotorCount; this.pattern = 'alt-radial';
+        this.Ns = OC_CONST.statorCount; this.Nr = OC_CONST.rotorCount; this.pattern = 'alt-tangential';
         this.layerHalfM = 0; this.Irotor = OC_CONST.Irotor; this.maxOmega = 800;
         this.mo = p.br * OC_CONST.statorVolumeM3 / MU0; this.mr = p.br * OC_CONST.rotorVolumeM3 / MU0;
         this.rotorBase = Array.from({ length: OC_CONST.rotorCount }, (_, l) => TAU * l / OC_CONST.rotorCount);
@@ -1034,12 +1050,12 @@
       const isOc = params.layoutMode === 'oc';
       ui.brandTitle.textContent = isOc ? 'OC MPMM 磁轮' : '夹心磁转子';
       ui.brandSubline.textContent = isOc ? 'OC MPMM REPLICA · 水平转子 / 自由径向环' : 'SANDWICH ROTOR · 交互仿真台';
-      ui.brandDesc.innerHTML = isOc ? '依据公开<b>OC MPMM复刻图纸</b>：转子躺平为<b>水平转盘8枚D48DIA</b>；周缘13个等分槽中放<b>3枚可自由旋转的R834DIA径向环</b>，高度独立可调（默认线性梯度−12/0/+12mm，非正三角槽位#0/#4/#8）。这是<b>点偶极动力学类比</b>，不是原视频永续输出证明。' : '按原视频侧视图校准：<b>一只透明圆环定子</b>内嵌两层外圈磁体，<b>中间夹一枚转子</b>。同一组点偶极场既驱动力学，也画成 3D 场矢量与右侧 2D |B| 云图。';
+      ui.brandDesc.innerHTML = isOc ? '依据公开<b>OC MPMM复刻图纸</b>：转子躺平为<b>水平转盘8枚D48轴向充磁圆柱</b>，圆柱横卧在八卦形八条槽的边条中点；红色端=N极、蓝色端=S极，N端按图纸交替沿切向（交替顺/逆时针）。周缘13等分槽中3枚是<b>可滑动的R834DIA径向/直径充磁圆环</b>，套在螺杆上靠孔间隙活动（无轴承），高度独立可调。这是<b>点偶极动力学类比</b>，不是原视频永续输出证明。' : '按原视频侧视图校准：<b>一只透明圆环定子</b>内嵌两层外圈磁体，<b>中间夹一枚转子</b>。同一组点偶极场既驱动力学，也画成 3D 场矢量与右侧 2D |B| 云图。';
     }
     if (ui.layoutMode) ui.layoutMode.value = params.layoutMode;
     for (const k of ['ocSlotA', 'ocSlotB', 'ocSlotC', 'ocHeightA', 'ocHeightB', 'ocHeightC']) { const el = ui[k], out = $('#' + k + 'Out'); if (el) el.value = String(params[k]); if (out) out.textContent = (k.startsWith('ocSlot') ? '#' + String(params[k]) : (params[k] > 0 ? '+' : '') + params[k] + ' mm'); }
     if (ui.ocStatorDamping) { ui.ocStatorDamping.value = String(params.ocStatorDamping * 1000); const o = $('#ocStatorDampingOut'); if (o) o.textContent = (params.ocStatorDamping * 1000).toFixed(3) + ' mN·m·s/rad'; for (const k of ['ocSlotA', 'ocSlotB', 'ocSlotC', 'ocHeightA', 'ocHeightB', 'ocHeightC', 'ocStatorDamping']) { const el = ui[k]; if (el) el.disabled = params.layoutMode !== 'oc'; } }
-    if (ui.ocSummary) ui.ocSummary.textContent = params.layoutMode === 'oc' ? '当前 OC MPMM：水平转子8枚D48DIA，13槽位中3枚R834DIA径向环，轴可自由转动；高度 A/B/C=' + [params.ocHeightA, params.ocHeightB, params.ocHeightC].join('/') + ' mm。' : '当前：单圆环定子两层·中央夹心转子（v3.14原布局）。';
+    if (ui.ocSummary) ui.ocSummary.textContent = params.layoutMode === 'oc' ? '当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在八条边槽中点（N端交替切向）；13槽位中3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=' + [params.ocHeightA, params.ocHeightB, params.ocHeightC].join('/') + ' mm。' : '当前：单圆环定子两层·中央夹心转子（v3.14原布局）。';
     const phases = params.pairPhasesDeg;
     if (ui.pairIndex.options.length !== params.statorCount) {
       ui.pairIndex.innerHTML = Array.from({ length: params.statorCount }, (_, i) => `<option value="${i}">第 ${i + 1} 对</option>`).join('');
@@ -1980,7 +1996,7 @@
     if (ui.ocReadout) {
       if (params.layoutMode === 'oc' && physics.layout === 'oc') {
         const rr = [0, 1, 2].map(j => (sim.ocOmega[j] / RPM).toFixed(1));
-        ui.ocReadout.textContent = 'OC MPMM点偶极模型：转子 ' + rpm.toFixed(1) + ' rpm · 3枚自由环 ' + rr.join(' / ') + ' rpm · t=' + sim.t.toFixed(2) + 's\n' + '槽位 A/B/C=#' + physics.ocSlots.join('/#') + '（13等分） · 高度 ' + physics.ocHeightM.map(v => (v * 1000).toFixed(0)).join('/') + 'mm · Br=' + params.br.toFixed(2) + 'T\n' + 'Krot=' + (e.Krotor * 1000).toFixed(3) + 'mJ · K环=' + (e.Ksecondary * 1000).toFixed(3) + 'mJ · U=' + (e.U * 1000).toFixed(3) + 'mJ · 账本残差=' + (residual * 1e6).toFixed(1) + 'µJ · 热=' + (sim.heat * 1000).toFixed(3) + 'mJ\n' + '8枚D48DIA转子径向交替N/S；A/B/C是三枚各自绕竖轴自由旋转的R834DIA径向环，点偶极近似；非CAD实测、无额外能量结论。';
+        ui.ocReadout.textContent = 'OC MPMM点偶极模型：转子 ' + rpm.toFixed(1) + ' rpm · 3枚间隙滑动/转动环 ' + rr.join(' / ') + ' rpm · t=' + sim.t.toFixed(2) + 's\n' + '槽位 A/B/C=#' + physics.ocSlots.join('/#') + '（13等分） · 高度 ' + physics.ocHeightM.map(v => (v * 1000).toFixed(0)).join('/') + 'mm · Br=' + params.br.toFixed(2) + 'T\n' + 'Krot=' + (e.Krotor * 1000).toFixed(3) + 'mJ · K环=' + (e.Ksecondary * 1000).toFixed(3) + 'mJ · U=' + (e.U * 1000).toFixed(3) + 'mJ · 账本残差=' + (residual * 1e6).toFixed(1) + 'µJ · 热=' + (sim.heat * 1000).toFixed(3) + 'mJ\n' + '8枚D48圆柱轴向充磁、横卧于八条边槽中点；红端=N极，交替沿切向。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。';
       } else if (ui.ocReadout.textContent.indexOf('OC MPMM') === 0) ui.ocReadout.textContent = 'OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。';
     }
     updateHypReadout();
@@ -4011,7 +4027,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.18.0',
+      version: '3.19.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
