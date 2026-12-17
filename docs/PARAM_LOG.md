@@ -24,3 +24,7 @@ PARAM|ocHeightA|新增→−12mm|v3.15|OC定子A相对水平转子高度；默�
 PARAM|ocHeightB|新增→0mm|v3.15|OC定子B高度；可单独调整
 PARAM|ocHeightC|新增→+12mm|v3.15|OC定子C高度；可单独调整
 PARAM|ocStatorDamping|新增→0.00004 N·m·s/rad|v3.15|三枚自由转定子环各自黏滞；UI以mN单位显示0.040；非原机测量标定
+
+PARAM|koilonSkew|+0.20→0.00|v3.16|蛋形偏度默认0；与R=Z联动为严格球形壳，包住定子层
+PARAM|koilonR|1.10→1.50 world；范围max1.40→1.80|v3.16|半径改为1.50以覆盖定子层外半径1.42+壳厚(.24→外接1.440)；a=0时R/Z联动
+PARAM|koilonZ|1.55→1.50 world|v3.16|与默认R相等→球；a=0时随R/Z联动，a由非零切回0时Z=R

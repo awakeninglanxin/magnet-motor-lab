@@ -568,7 +568,7 @@
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
     showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.30,
     fieldLineColorMode: 'termination', fluxTargetRadius: 0.925, fluxOuterRadius: 1.50,
-    showKoilonFlow: false, koilonR: 1.10, koilonZ: 1.55, koilonSkew: 0.20, koilonKnifeEps: 0.08, koilonKnifeN: 3, koilonM1: 0.08, koilonSwirl: 2.0, koilonPhase: 0.35
+    showKoilonFlow: false, koilonR: 1.50, koilonZ: 1.50, koilonSkew: 0.0, koilonKnifeEps: 0.08, koilonKnifeN: 3, koilonM1: 0.08, koilonSwirl: 2.0, koilonPhase: 0.35
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
   // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
@@ -1748,7 +1748,16 @@
     ui.torusWidth.addEventListener('input', () => { params.torusWidth = +ui.torusWidth.value; syncControlUI(); updateTorusReference(); });
     ui.torusSeparation.addEventListener('input', () => { params.torusSeparation = +ui.torusSeparation.value; syncControlUI(); updateTorusReference(); });
     ui.showKoilonFlow.addEventListener('change', () => { params.showKoilonFlow = ui.showKoilonFlow.checked; updateKoilonFlow(); });
-    for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) { const el = $('#' + k); if (el) el.addEventListener('input', () => { params[k] = +el.value; syncControlUI(); updateKoilonFlow(); }); }
+    for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) {
+      const el = $('#' + k); if (!el) continue;
+      el.addEventListener('input', () => {
+        const v = +el.value;
+        if (k === 'koilonSkew') { params.koilonSkew = v; if (v === 0) params.koilonZ = params.koilonR; }
+        else if ((k === 'koilonR' || k === 'koilonZ') && params.koilonSkew === 0) { params.koilonR = v; params.koilonZ = v; }
+        else params[k] = v;
+        syncControlUI(); updateKoilonFlow();
+      });
+    }
     ui.btnFourier.addEventListener('click', () => { runFourierReadout('manual'); });
     ui.btnScanM0.addEventListener('click', () => {
       ui.m0ScanReadout.textContent = '网格扫描中：19θ × 11Δx × 3相位 = 627 状态…'; ui.m0HeatmapReadout.textContent = '正在重算m=0场、闭合ψ等值线及ι…';
@@ -2897,18 +2906,19 @@
   }
   function updateKoilonFlow() {
     koilonFlowGroup.visible = !!params.showKoilonFlow;
-    if (!params.showKoilonFlow) { koilonFlowStats.visible = false; if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon流场（非B场/假说）已隐藏；勾选后显示ψ等值流线，不参与磁通/转矩/能量账本。'; return; }
+    if (!params.showKoilonFlow) { koilonFlowStats.visible = false; if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon流场（非B场/假说）已隐藏。默认R=Z=1.50world、a=0→球形壳；勾选后显示ψ等值流线，不参与磁通/转矩/能量账本。'; return; }
     const t0 = performance.now();
     for (const ch of koilonFlowGroup.children) { if (ch.geometry) ch.geometry.dispose(); if (ch.material) ch.material.dispose(); }
     koilonFlowGroup.clear();
     const Z = params.koilonZ, R = params.koilonR, levelZ = [-0.62, -0.38, -0.14, 0.14, 0.38, 0.62], phi0 = [0.35, 2.45, 4.55], seeds = [];
     for (const lv of levelZ) { const z = lv * Z, re = koilonRhoE(z); for (const ph of phi0) { const rho = re * (0.38 + 0.34 * ((Math.round(ph * 10) % 5) / 4)); seeds.push([z, rho * Math.cos(ph), rho * Math.sin(ph)]); } }
-    let totalPts = 0, used = 0, maxSteps = 0;
+    let totalPts = 0, used = 0, maxSteps = 0, streamMaxRadiusWorld = 0, streamMaxAbsXWorld = 0;
     const linesMat = new THREE.LineBasicMaterial({ color: KOILON_FLOW_STYLE.color, transparent: true, opacity: 0.88, depthWrite: false, toneMapped: false });
     for (const seed of seeds) {
       const fwd = traceKoilonDirection(seed, 1), bwd = traceKoilonDirection(seed, -1), pts = [];
       for (let i = bwd.length - 1; i >= 1; i--) pts.push(bwd[i]); for (let i = 0; i < fwd.length; i++) pts.push(fwd[i]);
       if (pts.length < 12) continue;
+      for (const p of pts) { streamMaxRadiusWorld = Math.max(streamMaxRadiusWorld, Math.hypot(p[1], p[2])); streamMaxAbsXWorld = Math.max(streamMaxAbsXWorld, Math.abs(p[0])); }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
       const ln = new THREE.Line(geo, linesMat.clone()); ln.name = 'koilon-hypothesis-streamline-' + (++used); ln.renderOrder = 12; ln.frustumCulled = false; koilonFlowGroup.add(ln); totalPts += pts.length; maxSteps = Math.max(maxSteps, Math.max(fwd.length, bwd.length));
     }
@@ -2917,10 +2927,10 @@
     for (let k = 0; k < 12; k++) { const ph = TAU * k / 12, cp = Math.cos(ph), sp = Math.sin(ph); let prev = null; for (let j = 0; j <= 48; j++) { const z = -Z * 0.999 + 2 * Z * 0.999 * j / 48, re = koilonRhoE(z), p = [z, re * cp, re * sp]; if (prev) wire.push(...prev, ...p); prev = p; } }
     for (const lv of lat) { const z = lv * Z, re = koilonRhoE(z), segs = 48; for (let j = 0; j < segs; j++) { const a = TAU * j / segs, b = TAU * (j + 1) / segs; wire.push(z, re * Math.cos(a), re * Math.sin(a), z, re * Math.cos(b), re * Math.sin(b)); } }
     const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wire, 3));
-    const wm = new THREE.LineBasicMaterial({ color: KOILON_FLOW_STYLE.shellColor, transparent: true, opacity: 0.17, depthWrite: false, toneMapped: false });
+    const wm = new THREE.LineBasicMaterial({ color: KOILON_FLOW_STYLE.shellColor, transparent: true, opacity: 0.24, depthWrite: false, toneMapped: false });
     const shell = new THREE.LineSegments(wg, wm); shell.name = 'koilon-eta1-envelope-wire'; shell.renderOrder = 11; shell.frustumCulled = false; koilonFlowGroup.add(shell);
-    koilonFlowStats = Object.assign(koilonFlowStats, { visible: true, lines: used, points: totalPts, maxSteps: Math.max(maxSteps, 1), ms: +(performance.now() - t0).toFixed(1), envelopeWireWorld: wire.length / 3, color: '#f45cff', shellColor: '#8a6cff', params: { R, Z, skew: params.koilonSkew, knifeEps: params.koilonKnifeEps, knifeN: Math.round(params.koilonKnifeN), M1: params.koilonM1, swirl: params.koilonSwirl, phase: params.koilonPhase }, seedCount: seeds.length });
-    if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=' + R.toFixed(2) + ', Z=' + Z.toFixed(2) + ', a=' + params.koilonSkew.toFixed(2) + ', 刀瓣n=' + Math.round(params.koilonKnifeN) + ', ε=' + params.koilonKnifeEps.toFixed(2) + ', M₁=' + params.koilonM1.toFixed(2) + ', 旋流Ω=' + params.koilonSwirl.toFixed(1) + ', 相位=' + params.koilonPhase.toFixed(2) + '；' + used + '条流线/' + totalPts + '点，' + koilonFlowStats.ms + 'ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。';
+    koilonFlowStats = Object.assign(koilonFlowStats, { visible: true, lines: used, points: totalPts, maxSteps: Math.max(maxSteps, 1), ms: +(performance.now() - t0).toFixed(1), envelopeWireWorld: wire.length / 3, shellMaxRadiusWorld: Math.max(R, Z), sphere: Math.abs(R - Z) < 1e-9 && Math.abs(params.koilonSkew) < 1e-9, streamMaxRadiusWorld, streamMaxAbsXWorld, color: '#f45cff', shellColor: '#8a6cff', params: { R, Z, skew: params.koilonSkew, knifeEps: params.koilonKnifeEps, knifeN: Math.round(params.koilonKnifeN), M1: params.koilonM1, swirl: params.koilonSwirl, phase: params.koilonPhase }, seedCount: seeds.length });
+    if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=' + R.toFixed(2) + ', Z=' + Z.toFixed(2) + ', a=' + params.koilonSkew.toFixed(2) + (koilonFlowStats.sphere ? ' → 球形半径' + R.toFixed(2) + 'world（' + (R >= 1.42 ? '包住' : '未包住') + '定子层外半径1.42）' : '') + ', 刀瓣n=' + Math.round(params.koilonKnifeN) + ', ε=' + params.koilonKnifeEps.toFixed(2) + ', M₁=' + params.koilonM1.toFixed(2) + ', 旋流Ω=' + params.koilonSwirl.toFixed(1) + ', 相位=' + params.koilonPhase.toFixed(2) + '；' + used + '条流线/' + totalPts + '点，包络最大径向' + streamMaxRadiusWorld.toFixed(3) + 'world，' + koilonFlowStats.ms + 'ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。';
   }
 
   /* ───────────── azimuthal Fourier decomposition of the actual dipole field ───────────── */
@@ -3992,7 +4002,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.15.0',
+      version: '3.16.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },

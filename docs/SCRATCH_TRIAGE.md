@@ -10,7 +10,7 @@
 | 迁移前项目内忽略材料 | 原仓库 `_scratch/20261217/v314_probe_out/`等 | 随项目搬运留在归档项目 `_scratch/20261217/` | 否 |
 | 更早日期同级工作区目录 | 工作区 `_scratch/20261112`、`20261113`、`20261210`、`20261216`等 | 属于其他任务、本轮magnet-motor-lab归档不引用，未动 | 否 |
 | 选中的归档记录/探针 | 工作区`archive-verify-v315.json`、`v315_long.mjs` | 脱敏/改写后提升到 `_check/repro/` | **是** |
-| 复算得到的新记录 | 本轮新路径跑探针/QA/pixel/browser/report_sync | `_check/repro/oc-long-run-v315.json`、`v315-evidence-summary.json`、`_check/local-verification.json`及既有正式报告 | **是** |
+| 复算得到的新记录 | 本轮新路径跑探针/QA/pixel/browser/report_sync | `_check/repro/oc-long-run-v315.json`、`v315-evidence-summary.json`（v3.15历史）、`evidence-summary.json`（当前版本最新）、`_check/local-verification.json`及既有正式报告 | **是** |
 
 原始工作区`archive-verify-v315.json`含旧绝对路径，只作ignored本地raw；入库版`_check/repro/archive-transfer-v315.json`保留所有核对数字/哈希，只用相对标签，无本机绝对路径。复制raw用了robocopy `/E /COPY:DAT /DCOPY:DAT`，源/接收均确认508文件99,735,803B后移除旧工作区`20261217`。
 
@@ -19,7 +19,7 @@
 - `archive-transfer-v315.json`：1261 files / 280 dirs / 652,133,402B；逐文件SHA-256、字节、mtime源/目相同；搬后源已移除；post-move git HEAD`38aa348`、index hash，脱敏。
 - `probe_oc_long_run.mjs`：原`v315_long.mjs`的可移植整理版，不再硬编码旧ROOT；补导航和Chrome/profile清理；仅读页面API、结果输出JSON。置于`_check/repro`，`TOOLS/../..`解析到项目根。验证`node _check\repro\probe_oc_long_run.mjs`退出0。
 - `oc-long-run-v315.json`：上述脚本最终重跑输出12行0.5s采样；t6：rpm−0.01、三环≈0、res3.3924µJ。原记录仅说明默认点偶极OC模型衰减，不是永续或额外能量证据。
-- `v315-evidence-summary.json`：`tools/report_sync.py`从本轮正式QA/pixel/package/GIF/CSV报告实时派生，不用手写数值。
+- `v315-evidence-summary.json`：v3.15.0归档验证历史记录；v3.16.0起`tools/report_sync.py`从本轮正式QA/pixel/package/GIF/CSV报告实时派生当前`evidence-summary.json`，不用手写数值。
 
 ## 3. 明确不提交（临时/派生原料）
 

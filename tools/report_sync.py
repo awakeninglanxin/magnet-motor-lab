@@ -145,8 +145,8 @@ def main():
         "gifBytes": {k: gifs["modes"][k]["sizeBytes"] for k in gifs["modes"]},
         "csv": csvs,
     }
-    write_json(OUT / "repro" / "v315-evidence-summary.json", summary)
-    print(json.dumps({"summary": "_check/repro/v315-evidence-summary.json", "appVersion": summary["appVersion"], "zipBytes": summary["zipBytes"], "gifBytes": summary["gifBytes"], "qaErrors": summary["qa"]}, ensure_ascii=False))
+    write_json(OUT / "repro" / "evidence-summary.json", summary)
+    print(json.dumps({"summary": "_check/repro/evidence-summary.json", "appVersion": summary["appVersion"], "zipBytes": summary["zipBytes"], "gifBytes": summary["gifBytes"], "qaErrors": summary["qa"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
