@@ -1,6 +1,6 @@
 {
   "page": "index.html",
-  "bytes": 2469957,
+  "bytes": 2494479,
   "passed": 6,
   "total": 6,
   "checks": [
@@ -18,7 +18,9 @@
       "name": "CDN依赖",
       "ok": true,
       "detail": {
-        "外部资源": [],
+        "外部资源": [
+          "https://studfile.net/preview/8196430/"
+        ],
         "阻塞渲染的": [],
         "说明": "有外部脚本时，离线打开会白屏；建议 vendor 到本地"
       }

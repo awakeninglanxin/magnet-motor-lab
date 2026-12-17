@@ -648,3 +648,8 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 .m0-grid-tools select { border: 1px solid rgba(139, 184, 236, .36); border-radius: 6px; background: #0f213a; color: #dceeff; padding: 3px 5px; font-size: 9px; }
 .m0-grid-tools .egg-apply-btn { margin: 0; }
 .m0-heatmap-canvas { display: block; width: 100%; height: auto; aspect-ratio: 860 / 430; margin: 5px 0 3px; border-radius: 9px; border: 1px solid rgba(118, 163, 220, .34); background: #061123; }
+
+/* v3.15: OC layout controls are disabled while the sandwich-lab layout is active. */
+body:not([data-layout="oc"]) #ocControls { opacity: .42; }
+body[data-layout="oc"] #tunerBox { opacity: .5; }
+

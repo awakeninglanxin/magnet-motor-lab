@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 14815,
+  "size": 15002,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.14.0",
+  "appVersion": "3.15.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",
@@ -26,7 +26,7 @@
     "fourier-auto-history.csv"
   ],
   "csvRows": {
-    "current-parameters.csv": 63,
+    "current-parameters.csv": 71,
     "gap-sweep-4points.csv": 4,
     "golden-egg-phases.csv": 8,
     "fourier-components.csv": 22,
@@ -35,15 +35,14 @@
     "egg-spiral-layers.csv": 14,
     "fourier-auto-history.csv": 3
   },
-  "koilonParams": [
-    "showKoilonFlow,false,non-B kinematic hypothesis layer",
-    "koilonR,1.1,rho_e equatorial radius",
-    "koilonZ,1.55,half-height",
-    "koilonSkew,0.2,egg skew",
-    "koilonKnifeN,3,knife harmonic order",
-    "koilonKnifeEps,0.08,knife amplitude",
-    "koilonM1,0.08,m=1 amplitude",
-    "koilonSwirl,2,azimuthal swirl",
-    "koilonPhase,0.35,rad snapshot"
+  "ocParams": [
+    "layoutMode,lab,lab|oc",
+    "ocSlotA,0,0..12 /13",
+    "ocSlotB,4,0..12 /13",
+    "ocSlotC,8,0..12 /13",
+    "ocHeightA,-12,mm vs rotor plane",
+    "ocHeightB,0,mm",
+    "ocHeightC,12,mm",
+    "ocStatorDamping,0.00004,N m s/rad"
   ]
 }

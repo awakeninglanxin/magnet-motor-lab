@@ -1,0 +1,127 @@
+# OC MPMM 复刻布局：几何来源、点偶极模型、可调高度与验证边界（v3.15）
+
+> 状态：**点偶极运动学/动力学类比，尚未复现“加速到某转速后持续自转”。** 不注入假说功率，不把原视频或历史论坛叙述当测量证据。
+
+## 1. 来源
+
+- 用户提供的本地图纸：[39935703-Esquema-Motor-Magnetico.pdf](D:/AAA我的文件/磁动机/39935703-Esquema-Motor-Magnetico.pdf)，元数据Title=`Drawings.idw`，Author=`Jason Owens`，Creator=`PScript5.dll Version 5.2`，5页；可读标题`OC MPMM Replication Blueprints` / `MPMM Magnet Motor`。v3.15用Chrome PDF viewer逐页截图核对第1–5页图面与文字。
+- 可检索的2008年公开档案：[DirectoryOC MPMM Magnet Motor](https://studfile.net/preview/8196430/)（PESWiki材料镜像）。其中把装置称为“OC MPMM” all-magnetic motor，记2008-01-04视频、转子在球窝上由手拨/角磨机起动；引用报告转子1700rpm、secondary 4200rpm，又说手动停住两枚secondary后加速；同页作者同时承认是“anomaly/artifact”，独立复刻记录里有“showed rotation, but not self-rotation or acceleration”，且最早讨论过10/13枚自由定子、最终复刻为3枚。**这些是未同行评审、历史网页、互相矛盾的说法；只能说明布局来历，不能证明永续/额外能量。**
+- K&J公开规格（用于体积/尺寸）：D48DIA=1/4in直径×1/2in厚、直径充磁的圆柱磁体；R834DIA=1/2in OD×3/16in ID×1/4in厚、直径充磁的环形磁体（直径方向N/S在相对的两侧）。本模型把有限尺寸磁体缩并成中心点的磁偶极；仅保留体积→Br V/μ0的磁矩估算。
+
+## 2. 图纸尺寸→v3.15参数（1 world=100mm；1in=0.254world）
+
+| 图纸读数/来源 | 物理量 | 代码(OC_CONST) | 用途 |
+|---|---:|---:|---|
+| Base material 5/8in acrylic，8.50in×7.75in | 2.159×1.9685world | `baseWWorld/baseDWorld` | 世界水平OC桌板 |
+| 13个4-40 UNC孔位于R3.375in(6.75in分布圆) | R=.085725m=.85725world | `statorOrbitM/World` | 3枚定子环的槽位圆 |
+| 转子盘HDPE R2.875in | .073025m=.73025world | `rotorDiscRWorld` | 水平转盘 |
+| K&J D48 8 total，槽深.4375in，标注135° | 8枚转子磁体 | `rotorCount=8` | 图纸八边形磁体布置→点偶极取每45°一颗 |
+| 转子磁体中心轨迹读为2.375in | R=.060325m=.60325world | `rotorOrbitM/World` | 8颗D48DIA位置 |
+| D48DIA .25in dia ×.5in thick | 半径.125in、厚.5in→πr²h≈4.022e-7m³ | `rotorVolumeM3` | m_r=BrV/μ0；Br1.30T时m_r≈.4161A·m² |
+| R834DIA .5in OD×.1875in ID×.25in thick | annulus→≈6.913e-7m³ | `statorVolumeM3` | m_s=BrV/μ0；Br1.30T时≈.7151A·m² |
+| 3枚定子，非正三角；13等分中默认槽#0,#4,#8 | 间隔4/4/5格 | `ocSlotA/B/C=0,4,8` | 方位间隔110.769°/110.769°/138.462°，非120° |
+| 3枚定子高度逐渐增高、默认线性梯度、各自可调 | A/B/C=-12/0/+12mm | `ocHeightA/B/C` | 局部轴x=world y，即竖直高度；范围−40..+40mm |
+
+**重要方向**：OC模式下`rig.rotation.z=+π/2`，把原仿真局部轴x映射到世界+y；因此转子圆盘位于水平xz面，轴竖直，三枚定子的高度就是各自竖直向上/y世界坐标。原夹心实验台对象运行时隐藏，换回lab时全部恢复；OC桌板、四个脚、中心轴与高度支柱为另建世界坐标对象。
+
+## 3. 参数化磁体与自由角度
+
+坐标（物理SI，数值在`physics`内）：转子8颗
+
+\[
+b_l=2πl/8,\quad l=0..7,\qquad
+\mathbf r_l(\theta)=(0,R_r\cos(b_l+\theta),R_r\sin(b_l+\theta)),
+\]
+
+\[
+\mathbf m_{r,l}=m_r(0,\ \cos(b_l+\theta)s_l,\ \sin(b_l+\theta)s_l),\quad s_l=(-1)^l,
+\]
+
+即图纸/论坛的转子径向交替极性（相邻N-S翻转）。局部x=0是转子盘中心面，转盘质量近似均匀薄盘加磁体后取`Irotor=.00115 kg·m²`。
+
+定子3枚（A/B/C对应j=0/1/2）：
+
+\[
+\beta_j=\frac{360°\cdot slot_j}{13},\quad
+\mathbf r_{s,j}=(h_j,\ R_s\cosβ_j,\ R_s\sinβ_j),\quad
+\mathbf m_{s,j}=m_s(0,\ \cosα_j,\ \sinα_j).
+\]
+
+`α_j`是每枚径向环的**独立自由转角**；初值`α_j(0)=β_j`（红色N半指向径向外）。轴竖直、环可绕该轴自由转；世界坐标对照：x_world=-R_s cosβ_j,z_world=R_s sinβ_j。定子环的磁矩点取中心，高度`h_j=height_mm/1000 m`。固有参数只取图纸可直接读出的几何/体积；**未测图纸以外的磁体微观磁化分布、夹具惯量/摩擦**。
+
+## 4. 动力学（只含点偶极势能+黏滞，无隐功率）
+
+\[
+U(\theta,\{\alpha_j\};\{h_j,\beta_j\})
+=\frac{\mu_0}{4π}\sum_{l=0}^{7}\sum_{j=0}^{2}
+\left[
+\frac{\mathbf m_{r,l}\cdot\mathbf m_{s,j}}{r_{lj}^3}
+-3\frac{(\mathbf m_{r,l}\cdot\mathbf r_{lj})(\mathbf m_{s,j}\cdot\mathbf r_{lj})}{r_{lj}^5}
+\right],
+\quad \mathbf r_{lj}=\mathbf r_{s,j}-\mathbf r_{r,l}
+\]
+
+代码用`physics.potential(theta, ocAngles)`同一对偶极势能；局部散度/能标与原来的实验室夹心模型相同公式，只换位置/体积/层配置。广义力矩：
+
+\[
+\tau_\theta=-\partial_\theta U,\qquad
+\tau_{\alpha_j}=-\partial_{\alpha_j}U_j.
+\]
+
+积分采用显式子步（外部步h=.0005s内部切到h≤1e-4s，OC模式5子步；步数保护检查转子与三环角速度）。演化：
+
+\[
+\dot\theta=\omega,\quad I_r\dot\omega=\tau_\theta-c_r\omega+\tau_{\rm drive}+\tau_{\rm hyp},
+\]
+\[
+\dot\alpha_j=\omega_j,\quad I_s\dot\omega_j=\tau_{\alpha_j}-c_s\omega_j.
+\]
+
+OC默认进入时：转子初速=80rpm，`c_r=.0006 N·m·s/rad`，`c_s=.00004 N·m·s/rad`，`hypothesisMode=false`（**无假说供能**），`drive=0`，三环初角速0。`I_r=.00115`、`I_s=2.4e-6 kg·m²`是按几何rough estimate的显示动力学参数，**非原机实测惯量**；可以换参数重跑，不应把本模型数值讲成原机性能。三环轴承阻尼另有滑杆0–.2mN·m·s/rad。进入OC时保存lab的initialRpm/damping/hypothesis/phaseDeg，切回lab原值恢复，statorCount等原参数不变。
+
+能量账本（HUD每帧）：
+
+\[
+E_{\rm mech}=\frac12 I_r\omega^2+\sum_j\frac12 I_s\omega_j^2+U-U_{\rm min},
+\]
+\[
+R_{\rm num}=E_{\rm mech}-(E_0+W_{\rm drive}+W_{\rm hyp}-Q_{\rm heat}).
+\]
+
+`Q_heat`同时累计转子`c_r ω²`与三环`c_sΣ ω_j²`的梯形积。因为只存在磁势能+黏滞，若数值正确，R应≈0；残差是本版积分误差，不是漏算能源。
+
+## 5. 操作与显示
+
+- 参数面板最上“00 整机布局”：下拉`layoutMode`从`lab`切到`oc`。默认`lab`保持v3.14原行为不变。
+- 切到oc：标题改“OC MPMM 磁轮”；原夹心台、支撑、轴、定子圆环及3D场线/等磁密面隐藏；新的水平转子盘、8个红蓝D48DIA点偶极、3个带孔红蓝R834DIA环和竖直支柱显示。右侧2D |B|截面改画OC模型。
+- 控件：三个高度滑杆`ocHeightA/B/C`；三个槽位`ocSlotA/B/C`(0..12)；三环共用阻尼`ocStatorDamping`。默认槽#0/#4/#8，高度A/B/C=−12/0/+12mm；改变高度/槽位会重新configure、复位。可设为任意独立高度，例−5/+3/+17mm；槽位可独立改（实验时请取不同槽，重合槽会物理重叠）。
+- 切回lab：所有原参数/对象/场线与视角恢复；OC表、环隐藏。
+- HUD/参数窗`ocReadout`实时显示转子与三环rpm、角度/高度、Krot/K环/U/热/数值残差；公开API `window.__rotorLab.ocLayout`含`group/bench/visual/constants/apply`，`getTelemetry()`新增layout/ocRpm/ocAngles/ocSlots/ocHeightMm/Ksecondary_mJ。
+
+## 6. v3.15 实测（点偶极模型，不冒充实验）
+
+QA范围：默认lab所有老断言仍通过；切oc后实测`Ns=3,Nr=8`，桌板2.159×1.9685world，转子8磁体、3环各含红/北半+蓝/南半/轴，局部x高度−.12/0/+.12world严格对应世界y高度（rig旋转后）；A/B/C槽0/4/8→间隔110.769/110.769/138.462°。改变高度为−5/+3/+17mm、B槽4→5：physics/pivots/readout同步。切回lab，原10/12、damping.012、hypothesisMode=true、phase22.5°等全部恢复，field lines可见，无page error。
+
+**自由三环确实被磁耦合驱动**：从80rpm转子初速、三环0起（0.96s，OC默认无隐源）：
+
+| t(s) | 转子rpm | 三环rpm(A/B/C) | K环(mJ) | 热(mJ) | 数值残差(µJ) |
+|---:|---:|---|---:|---:|---:|
+| .12 | 66.68 | −323.86/−292.28/−147.57 | 2.791 | 8.463 | 5.660 |
+| .48 | 27.98 | −160.24/−117.67/−139.13 | .775 | 39.730 | 3.452 |
+| .96 | 13.22 | −43.12/−59.91/−43.03 | .096 | 44.816 | 3.400 |
+| 6.00 | −0.01 | +0.04/+0.04/+0.04 | ≈0 | 45.555 | 3.392 |
+
+最大|残差|约3.45µJ（相对初始机械能约44mJ为~8e-5）。**重要负结果**：在这组点偶极近似/惯量/黏滞默认下，转子80rpm起动的能量先转成三环瞬时转速，随后衰减；6s内三环/转子都贴近0rpm，没有模拟出“加速到某稳定转速后一直转”。因此本版完成的是布局、可调几何与自由旋转的动力学类比，不是复现原视频异常或验证额外能量。原因可能含：真实有限尺寸磁体、充磁分布/取向、3D边缘磁场、轴承/锁存/间隙/摩擦/线圈Eddy等本模型未校准。不能仅凭空想κ把残差改正。
+
+## 7. 可证伪预测/后续
+
+1. **常规零增益基线**：无驱动/无隐源，OC闭合状态周期内R应≈0；当前短时数值残差3.4µJ（积分误差，不是能源）。若把黏滞调为零，理想保守总机械能应恒定（数值误差内）；有黏滞时机械能单调转热，不能持续向外输出。
+2. **真实可用输出**必须测电/机械输出、热、磁体温升/退磁、轴承功率；若观察到持续旋转，先排除隐藏驱动/角磨机残留/磁体退磁放能。本版不把视频/历史网页当合格计量。
+3. **敏感性**：三环初相位、磁化方向（径向/轴向或边沿非均匀）、惯量、阻尼、槽位选择、各高度差会改变瞬态转矩/转速比；这些应作为待拟合/待测参数给出CI，而非先固定后再把残差解释成额外能量。
+
+### 本次检索到的公开口径（供继续核验，非本模型背书）
+
+- [studfile OC MPMM archive](https://studfile.net/preview/8196430/)：历史作者称“anomaly/artifact”；同页列独立复刻“showed rotation, but not self-rotation or acceleration”。
+- [K&J D48DIA](https://www.kjmagnetics.com/d48dia-neodymium-diametric-cylinder-magnet?cat=190)：1/4in直径×1/2in厚 diametric。
+- [K&J R834DIA](https://www.kjmagnetics.com/r834dia-neodymium-diametric-ring-magnet)：1/2×3/16×1/4in ring, diametric。
+- 第一手图纸的PDF元数据/尺寸见§1；视频帧仅作观察参考，未作为能量测量。

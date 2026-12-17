@@ -15,3 +15,12 @@ PARAM|koilonKz|固定1.8（非UI参数）|v3.14|本版无散ansatz刀瓣轴向�
 PARAM|torqueLedger.thetaSamples|固定默认512|v3.14|闭合积分审计的θ采样密度；API可改但UI固定
 PARAM|torqueLedger.bootstrap|固定默认400|v3.14|确定种子moving-block bootstrap次数；不参与主仿真
 PARAM|torqueLedger.biasTorque|固定默认0.25 N·m|v3.14|阳性对照κ_probe；只注入审计样本，不是物理参数、不改主物理
+
+PARAM|layoutMode|新增→lab|v3.15|整机布局开关lab|oc；默认保留夹心磁路
+PARAM|ocSlotA|新增→0（13等分槽#0）|v3.15|OC三枚径向环槽位；A默认#0
+PARAM|ocSlotB|新增→4（槽#4）|v3.15|B默认#4；与#0/#8形成4/4/5格非正三角槽间隔
+PARAM|ocSlotC|新增→8（槽#8）|v3.15|C默认#8
+PARAM|ocHeightA|新增→−12mm|v3.15|OC定子A相对水平转子高度；默认线性梯度−12/0/+12mm，独立可调
+PARAM|ocHeightB|新增→0mm|v3.15|OC定子B高度；可单独调整
+PARAM|ocHeightC|新增→+12mm|v3.15|OC定子C高度；可单独调整
+PARAM|ocStatorDamping|新增→0.00004 N·m·s/rad|v3.15|三枚自由转定子环各自黏滞；UI以mN单位显示0.040；非原机测量标定

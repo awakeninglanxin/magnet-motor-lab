@@ -30,7 +30,7 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 39,
+        "frames": 37,
         "samples": [
           {
             "i": 0,
@@ -89,7 +89,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 1118889,
+        "bytes": 1120827,
         "file": "page_mobile.png"
       }
     },
@@ -111,7 +111,7 @@
     "docW": 390,
     "clientW": 390,
     "overflowX": false,
-    "frames": 39,
+    "frames": 37,
     "canvases": [
       {
         "i": 0,
