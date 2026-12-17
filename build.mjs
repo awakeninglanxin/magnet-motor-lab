@@ -6,7 +6,8 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+// Normalize checkout CRLF to LF so a Windows working copy builds byte-identical to the committed/Pages artifact.
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const template = read('src/template.html');
 const css = read('src/styles.css');
 const app = read('src/app.js');
