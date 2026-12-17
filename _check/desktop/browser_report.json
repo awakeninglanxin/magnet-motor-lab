@@ -29,11 +29,11 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 36,
+        "frames": 38,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 794,
+            "uniqColors": 792,
             "nonblankRatio": 0.1496,
             "via": "raf"
           },
@@ -88,7 +88,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 584343,
+        "bytes": 576819,
         "file": "page.png"
       }
     }
@@ -101,7 +101,7 @@
     "docW": 1258,
     "clientW": 1258,
     "overflowX": false,
-    "frames": 36,
+    "frames": 38,
     "canvases": [
       {
         "i": 0,
@@ -149,7 +149,7 @@
     "samples": [
       {
         "i": 0,
-        "uniqColors": 794,
+        "uniqColors": 792,
         "nonblankRatio": 0.1496,
         "via": "raf"
       },

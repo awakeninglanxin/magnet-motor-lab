@@ -66,7 +66,7 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
 
   // Procedural studio environment — no network textures.
   (function makeEnvironment() {
@@ -446,7 +446,8 @@
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
-    showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.30
+    showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.30,
+    fieldLineColorMode: 'termination', fluxTargetRadius: 0.925, fluxOuterRadius: 1.50
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
   // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
@@ -770,6 +771,7 @@
 
   function resetOrbit() {
     orbit.yaw = DEFAULT_ORBIT.yaw; orbit.pitch = DEFAULT_ORBIT.pitch; orbit.zoom = DEFAULT_ORBIT.zoom;
+    orbit.target.set(0, -0.02, 0);
     updateCamera();
   }
 
@@ -798,7 +800,7 @@
   canvas.addEventListener('lostpointercapture', () => { drag.active = false; drag.id = null; canvas.classList.remove('is-dragging'); });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    orbit.zoom = clamp(orbit.zoom * Math.exp(e.deltaY * 0.0011), 0.56, 1.85);
+    orbit.zoom = clamp(orbit.zoom * Math.exp(e.deltaY * 0.0011), 0.04, 8);
     updateCamera();
   }, { passive: false });
   canvas.addEventListener('dblclick', () => resetOrbit());
@@ -808,8 +810,8 @@
     else if (e.key === 'ArrowRight') orbit.yaw += 0.08;
     else if (e.key === 'ArrowUp') orbit.pitch = clamp(orbit.pitch + 0.06, -0.08, 1.22);
     else if (e.key === 'ArrowDown') orbit.pitch = clamp(orbit.pitch - 0.06, -0.08, 1.22);
-    else if (e.key === '+' || e.key === '=') orbit.zoom = clamp(orbit.zoom * 0.94, 0.56, 1.85);
-    else if (e.key === '-' || e.key === '_') orbit.zoom = clamp(orbit.zoom / 0.94, 0.56, 1.85);
+    else if (e.key === '+' || e.key === '=') orbit.zoom = clamp(orbit.zoom * 0.94, 0.04, 8);
+    else if (e.key === '-' || e.key === '_') orbit.zoom = clamp(orbit.zoom / 0.94, 0.04, 8);
     else if (e.key === 'Home' || e.key === '0') resetOrbit();
     else used = false;
     if (used) { e.preventDefault(); updateCamera(); }
@@ -831,7 +833,7 @@
     fieldCanvas: $('#fieldCanvas'), fieldBadge: $('#fieldBadge'), fieldMin: $('#fieldMin'), fieldMax: $('#fieldMax'),
     fieldSlice: $('#fieldSlice'), showField3D: $('#showField3D'), showFieldShells: $('#showFieldShells'),
     showFieldContours: $('#showFieldContours'), showFieldRotorProjection: $('#showFieldRotorProjection'), showFieldStatorProjection: $('#showFieldStatorProjection'),
-    showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'), fieldLineFar: $('#fieldLineFar'),
+    showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'), fieldLineFar: $('#fieldLineFar'), fieldLineColorMode: $('#fieldLineColorMode'), fieldLineLegend: $('#fieldLineLegend'), fieldLegendClosed: $('#fieldLegendClosed'), fieldLegendFar: $('#fieldLegendFar'), fieldLegendMax: $('#fieldLegendMax'), fieldLegendOther: $('#fieldLegendOther'), btnAutoFrameFieldLines: $('#btnAutoFrameFieldLines'), btnExportFieldLinesCsv: $('#btnExportFieldLinesCsv'), btnFluxAudit: $('#btnFluxAudit'), fluxTargetRadius: $('#fluxTargetRadius'), fluxTargetRadiusOut: $('#fluxTargetRadiusOut'), fluxOuterRadius: $('#fluxOuterRadius'), fluxOuterRadiusOut: $('#fluxOuterRadiusOut'), fluxAuditReadout: $('#fluxAuditReadout'),
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldDensityHint: $('#fieldDensityHint'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
     fieldLineMeshTelemetry: $('#fieldLineMeshTelemetry'), eggSpiralMode: $('#eggSpiralMode'), eggSpiralN: $('#eggSpiralN'), eggSpiralNOut: $('#eggSpiralNOut'), eggSpiralTotal: $('#eggSpiralTotal'), eggSpiralTotalOut: $('#eggSpiralTotalOut'), eggAngleLaw: $('#eggAngleLaw'), eggAngleLawOut: $('#eggAngleLawOut'), eggK: $('#eggK'), eggKOut: $('#eggKOut'), eggB: $('#eggB'), eggBOut: $('#eggBOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
@@ -899,7 +901,7 @@
       ui.damping.value = params.damping * 1000; ui.initialRpm.value = params.initialRpm; ui.drive.value = params.drive * 1000; ui.simSpeed.value = params.simSpeed;
       ui.hypPower.value = params.hypPower * 1000; ui.hypothesisMode.checked = params.hypothesisMode;
     }
-    for (const el of [ui.statorCount, ui.rotorCount, ui.phase, ui.br, ui.gap, ui.damping, ui.initialRpm, ui.drive, ui.simSpeed, ui.globalPhase, ui.pairPhase, ui.hypPower, ui.fieldLineDensity, ui.fieldProbeSpeed]) paintRange(el);
+    for (const el of [ui.statorCount, ui.rotorCount, ui.phase, ui.br, ui.gap, ui.damping, ui.initialRpm, ui.drive, ui.simSpeed, ui.globalPhase, ui.pairPhase, ui.hypPower, ui.fieldLineDensity, ui.fieldProbeSpeed, ui.fluxTargetRadius, ui.fluxOuterRadius]) paintRange(el);
     ui.showArrows.checked = params.showArrows;
     ui.fieldSlice.value = params.fieldSlice;
     ui.showField3D.checked = params.showField3D;
@@ -910,6 +912,9 @@
     ui.showLocalLines.checked = params.showLocalLines;
     ui.showGlobalLines.checked = params.showGlobalLines; ui.fieldLineFar.checked = params.fieldLineFar;
     ui.showFieldProbes.checked = params.showFieldProbes;
+    ui.fieldLineColorMode.value = params.fieldLineColorMode;
+    ui.fluxTargetRadius.value = String(params.fluxTargetRadius); ui.fluxTargetRadiusOut.textContent = Number(params.fluxTargetRadius).toFixed(3);
+    ui.fluxOuterRadius.value = String(params.fluxOuterRadius); ui.fluxOuterRadiusOut.textContent = Number(params.fluxOuterRadius).toFixed(2);
     ui.fieldLineDensity.value = params.fieldLineDensity;
     ui.fieldLineDensityOut.textContent = Number(params.fieldLineDensity).toFixed(2) + '×';
     const highDensity = params.fieldLineDensity > 1.5;
@@ -1244,7 +1249,7 @@
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
     add('hypP0Effective_mW', (sim.hypP0EffW * 1000).toFixed(4), 'mW'); add('hypSpeedFactor', sim.hypSpeedFactor.toFixed(8), ''); add('hypSpeedRefRpm', HYP_SPEED_REF_RPM, 'rpm'); add('hypPowerAtRefSpeed_mW', (params.hypPower * sim.hypG * 1000).toFixed(4), 'mW'); add('hypSpeedLaw', 'S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref', '');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
-    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'world center distance x=±d');
+    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'world center distance x=±d'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world');
     add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggAngleLaw', params.eggAngleLaw, 'uniform|golden'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
     const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_at_rest_mW', 'idle_rpm', 'power_ref_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule', 'P_at_ref_speed_mW', 'speed_factor_at_rest', 'speed_ref_rpm']];
@@ -1589,7 +1594,23 @@
     for (const el of [ui.gifMode, ui.gifFrames, ui.gifOverlay]) el.addEventListener('change', () => { lastGifModeSummary = ''; lastHudDraw = -1e9; });
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes], ['fieldLineFar', ui.fieldLineFar]]) {
-      el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
+      el.addEventListener('change', () => {
+        params[key] = el.checked; updateFieldLines(true);
+        if (key === 'fieldLineFar' && el.checked) autoFrameFieldLines();
+      });
+    }
+    ui.fieldLineColorMode.addEventListener('change', () => { params.fieldLineColorMode = ui.fieldLineColorMode.value === 'magnitude' ? 'magnitude' : 'termination'; updateFieldLines(true); });
+    ui.btnAutoFrameFieldLines.addEventListener('click', () => { autoFrameFieldLines(); });
+    ui.btnExportFieldLinesCsv.addEventListener('click', () => {
+      try { const x = downloadFieldLineTermCsv(); ui.fieldLineMeshTelemetry.textContent += ' ；已导出终止CSV ' + x.rows + '行/' + x.size + 'B'; }
+      catch (e) { ui.fieldLineMeshTelemetry.textContent = '场线终止CSV导出失败：' + e.message; }
+    });
+    ui.btnFluxAudit.addEventListener('click', () => {
+      try { ui.fluxAuditReadout.textContent = formatFluxAudit(computeFluxAudit()); }
+      catch (e) { ui.fluxAuditReadout.textContent = '磁通积分失败：' + e.message; }
+    });
+    for (const [key, el] of [['fluxTargetRadius', ui.fluxTargetRadius], ['fluxOuterRadius', ui.fluxOuterRadius]]) {
+      el.addEventListener('input', () => { params[key] = +el.value; syncControlUI(); ui.fluxAuditReadout.textContent = '磁通积分参数已改；点“积分磁通”重新计算当前θ/Δx/相位下的面通量。'; });
     }
     ui.fieldLineDensity.addEventListener('input', () => {
       params.fieldLineDensity = +ui.fieldLineDensity.value; syncControlUI(); updateFieldLines(true);
@@ -2027,8 +2048,8 @@
   /* ───────────── full-3D magnetic field lines: streamlines integrated along B ───────────── */
   // Unlike the right-hand 2D slice, these curves live in the full 3D rig. Seeds sit on a
   // small cone around each magnet's north pole; forward RK4 integration follows B until
-  // the line reaches a south-pole region or leaves the display box. Tubes are coloured
-  // by local |B| (same rainbow lookup as the 2D map).
+  // the line reaches a south-pole region or leaves the display box. Tubes can be coloured
+  // by local |B| (original rainbow) or, by default in v3.13, by per-line termination type.
   const FIELD_LINE_STEP = 0.026, FIELD_LINE_MAX_STEPS = 150, FIELD_LINE_SOFT = 0.013;
   const FIELD_LINE_EXTENT = { x: 1.72, y: 1.88, z: 1.88 };
   // v3.9: far-field closure mode. v3.12: default ON so outer return lines close on a pole where possible.
@@ -2044,6 +2065,21 @@
       FIELD_LINE_LIN[i * 3] = c.r; FIELD_LINE_LIN[i * 3 + 1] = c.g; FIELD_LINE_LIN[i * 3 + 2] = c.b;
     }
   })();
+  const FIELD_LINE_TERMINATIONS = {
+    poleClosed: { css: '#2ee6b0', label: '极区闭合', color: new THREE.Color('#2ee6b0') },
+    farBoundary: { css: '#ffa23f', label: '远场出界', color: new THREE.Color('#ffa23f') },
+    maxSteps: { css: '#ff4fa3', label: '步数上限', color: new THREE.Color('#ff4fa3') },
+    other: { css: '#a9b8d0', label: '其它未闭合', color: new THREE.Color('#a9b8d0') }
+  };
+  function fieldLineTermType(stop) { return stop === 'poleRegion' ? 'poleClosed' : stop === 'boxBoundary' ? 'farBoundary' : stop === 'maxSteps' ? 'maxSteps' : 'other'; }
+  function combineFieldLineTermTypes(a, b) { if (a === 'poleClosed' && b === 'poleClosed') return 'poleClosed'; if (a === 'maxSteps' || b === 'maxSteps') return 'maxSteps'; if (a === 'farBoundary' || b === 'farBoundary') return 'farBoundary'; return a === 'other' || b === 'other' ? 'other' : (a || b || 'other'); }
+  let lastFieldLineDetails = [];
+  function fieldLinePathLength(pts) { let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); return len; }
+  function updateFieldLineLegendUI(counts) {
+    if (!ui.fieldLegendClosed) return;
+    const c = counts || { poleClosed: 0, farBoundary: 0, maxSteps: 0, other: 0 };
+    ui.fieldLegendClosed.textContent = c.poleClosed || 0; ui.fieldLegendFar.textContent = c.farBoundary || 0; ui.fieldLegendMax.textContent = c.maxSteps || 0; ui.fieldLegendOther.textContent = c.other || 0;
+  }
   const fieldLineGroup = new THREE.Group(); fieldLineGroup.name = '3d-magnetic-field-lines'; rig.add(fieldLineGroup);
   const fieldLineMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });
   const fieldLineStats = { lines: 0, seeds: 0, points: 0, maxMag_mT: 0, ms: 0, mergedVertices: 0, mergedTriangles: 0, drawMeshes: 0, highDensityMode: false, probeBudget: 0, soft_m: FIELD_LINE_SOFT, step_world: FIELD_LINE_STEP, maxSteps: FIELD_LINE_MAX_STEPS };
@@ -2098,7 +2134,7 @@
 
   function updateFieldLines(force) {
     const anyLineLayer = params.showLocalLines || params.showGlobalLines;
-    if (!anyLineLayer) { fieldLineGroup.visible = false; fieldParticleMesh.visible = false; return; }
+    if (!anyLineLayer) { fieldLineGroup.visible = false; fieldParticleMesh.visible = false; fieldLineStats.terminationTypes = { built: fieldLineStats.terminationTypes ? fieldLineStats.terminationTypes.built : null, shown: { poleClosed: 0, farBoundary: 0, maxSteps: 0, other: 0 } }; fieldLineStats.boundsWorld = null; updateFieldLineLegendUI(null); return; }
     fieldLineGroup.visible = true;
     const now = performance.now();
     if (!force && (now - fieldLineLastUpdate < 430)) return;
@@ -2138,13 +2174,15 @@
     const traces = []; let maxMag = 0, totalPts = 0, globalLines = 0;
     const termLocal = { poleRegion: 0, boxBoundary: 0, maxSteps: 0, zeroField: 0, nonFinite: 0 }, termGlobalEnds = { poleRegion: 0, boxBoundary: 0, maxSteps: 0, zeroField: 0, nonFinite: 0 }, termGlobal = { poleClosedBoth: 0, unresolvedOpen: 0 };
     let localDiscarded = 0;
-    for (const sd of seeds) {
-      const tr = traceFieldLine(sd, sources, 1, maxSteps, extent); if (!tr) { localDiscarded++; continue; }
+    for (let seedIndex = 0; seedIndex < seeds.length; seedIndex++) {
+      const sd = seeds[seedIndex], tr = traceFieldLine(sd, sources, 1, maxSteps, extent); if (!tr) { localDiscarded++; continue; }
       termLocal[tr.stop] = (termLocal[tr.stop] || 0) + 1;
+      tr.scope = 'local'; tr.seedIndex = seedIndex; tr.seed = sd; tr.stops = { forward: tr.stop, backward: null }; tr.terminationType = fieldLineTermType(tr.stop);
       traces.push(tr); totalPts += tr.pts.length;
       for (const m of tr.mags) if (m > maxMag) maxMag = m;
     }
-    for (const gs of globalSeeds) {
+    for (let seedIndex = 0; seedIndex < globalSeeds.length; seedIndex++) {
+      const gs = globalSeeds[seedIndex];
       const fw = traceFieldLine(gs, sources, 1, maxSteps, extent), bw = traceFieldLine(gs, sources, -1, maxSteps, extent);
       if (!fw && !bw) continue;
       if (fw) termGlobalEnds[fw.stop] = (termGlobalEnds[fw.stop] || 0) + 1;
@@ -2153,11 +2191,39 @@
       if (bw) { for (let i = bw.pts.length - 1; i >= 1; i--) { pts.push(bw.pts[i]); mags.push(bw.mags[i]); } }
       if (fw) { for (let i = 0; i < fw.pts.length; i++) { pts.push(fw.pts[i]); mags.push(fw.mags[i]); } }
       if (pts.length < 10) continue;
-      traces.push({ pts, mags, global: true }); totalPts += pts.length; globalLines++;
+      traces.push({ pts, mags, global: true, scope: 'global', seedIndex, seed: gs, stops: { forward: fw ? fw.stop : null, backward: bw ? bw.stop : null }, terminationType: combineFieldLineTermTypes(fw ? fieldLineTermType(fw.stop) : 'other', bw ? fieldLineTermType(bw.stop) : 'other') }); totalPts += pts.length; globalLines++;
       if (fw && bw && fw.stop === 'poleRegion' && bw.stop === 'poleRegion') termGlobal.poleClosedBoth++; else termGlobal.unresolvedOpen++;
       for (const m of mags) if (m > maxMag) maxMag = m;
     }
     if (!(maxMag > 1e-15)) maxMag = 1e-15;
+    // v3.13: per-line termination records (CSV source) + visible bounding sphere for auto-framing.
+    let localRecord = 0, globalRecord = 0;
+    lastFieldLineDetails = traces.map((tr) => {
+      const scopeCount = tr.global ? ++globalRecord : ++localRecord;
+      let maxRadius = 0, maxAbsX = 0;
+      for (const p of tr.pts) { maxRadius = Math.max(maxRadius, Math.hypot(p[1], p[2])); maxAbsX = Math.max(maxAbsX, Math.abs(p[0])); }
+      return {
+        lineId: (tr.global ? 'G' : 'L') + scopeCount, scope: tr.global ? 'global' : 'local', lineIndex: scopeCount, seedIndex: tr.seedIndex,
+        seedX: tr.seed[0], seedY: tr.seed[1], seedZ: tr.seed[2], endStopForward: tr.stops.forward || '', endStopBackward: tr.stops.backward || '',
+        terminationType: tr.terminationType, terminationLabel: (FIELD_LINE_TERMINATIONS[tr.terminationType] || FIELD_LINE_TERMINATIONS.other).label,
+        isClosedThroughPole: tr.terminationType === 'poleClosed', pathLengthWorld: fieldLinePathLength(tr.pts), maxRadiusWorld: maxRadius, maxAbsXWorld: maxAbsX, pointCount: tr.pts.length,
+        statorCount: physics.Ns, rotorCount: physics.Nr, pattern: physics.pattern, brT: params.br, gapMm: params.gapMm, thetaDeg: sim.theta * DEG, fieldLineDensity: params.fieldLineDensity, farMode, traceLimitSteps: maxSteps
+      };
+    });
+    const termBuilt = { poleClosed: 0, farBoundary: 0, maxSteps: 0, other: 0 }, termShown = { poleClosed: 0, farBoundary: 0, maxSteps: 0, other: 0 };
+    let bx0 = Infinity, by0 = Infinity, bz0 = Infinity, bx1 = -Infinity, by1 = -Infinity, bz1 = -Infinity, visibleTraceCount = 0, visiblePointCount = 0;
+    for (const tr of traces) {
+      const type = tr.terminationType in termBuilt ? tr.terminationType : 'other'; termBuilt[type]++;
+      const shown = tr.global ? params.showGlobalLines : params.showLocalLines; if (!shown) continue;
+      termShown[type]++; visibleTraceCount++; visiblePointCount += tr.pts.length;
+      for (const p of tr.pts) { bx0 = Math.min(bx0, p[0]); by0 = Math.min(by0, p[1]); bz0 = Math.min(bz0, p[2]); bx1 = Math.max(bx1, p[0]); by1 = Math.max(by1, p[1]); bz1 = Math.max(bz1, p[2]); }
+    }
+    fieldLineStats.terminationTypes = { built: termBuilt, shown: termShown };
+    if (visibleTraceCount > 0) {
+      const center = [(bx0 + bx1) / 2, (by0 + by1) / 2, (bz0 + bz1) / 2]; let radius = 0;
+      for (const tr of traces) { if (!(tr.global ? params.showGlobalLines : params.showLocalLines)) continue; for (const p of tr.pts) radius = Math.max(radius, Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2])); }
+      fieldLineStats.boundsWorld = { min: [bx0, by0, bz0], max: [bx1, by1, bz1], center, radiusWorld: radius, visibleTraceCount, visiblePointCount, scope: params.showLocalLines && params.showGlobalLines ? 'local+global' : params.showGlobalLines ? 'global' : 'local' };
+    } else fieldLineStats.boundsWorld = null;
     const lineBuckets = {
       local: { pos: [], col: [], idx: [], verts: 0 },
       global: { pos: [], col: [], idx: [], verts: 0 }
@@ -2168,14 +2234,22 @@
       const geo = new THREE.TubeGeometry(curve, segs, tr.global ? 0.0095 : 0.0085, 3, false);
       const vertCount = geo.attributes.position.count, colors = new Float32Array(vertCount * 3);
       const radialRows = 4; // TubeGeometry radialSegments=3 → 4 vertices per ring
+      const termColor = FIELD_LINE_TERMINATIONS[tr.terminationType] || FIELD_LINE_TERMINATIONS.other;
       for (let i = 0; i <= segs; i++) {
-        const src = Math.min(tr.mags.length - 1, Math.round(i / segs * (tr.mags.length - 1)));
-        const ratio = tr.mags[src] / maxMag;
-        let t = ratio > 1e-8 ? clamp((Math.log10(ratio) + FIELD_LINE_DA) / FIELD_LINE_DA, 0, 1) : 0;
-        const ki = Math.min(255, Math.max(0, Math.round(t * 255))) * 3;
-        for (let j = 0; j < radialRows; j++) {
-          const vi = (i * radialRows + j) * 3;
-          colors[vi] = FIELD_LINE_LIN[ki]; colors[vi + 1] = FIELD_LINE_LIN[ki + 1]; colors[vi + 2] = FIELD_LINE_LIN[ki + 2];
+        if (params.fieldLineColorMode === 'termination') {
+          for (let j = 0; j < radialRows; j++) {
+            const vi = (i * radialRows + j) * 3;
+            colors[vi] = termColor.color.r; colors[vi + 1] = termColor.color.g; colors[vi + 2] = termColor.color.b;
+          }
+        } else {
+          const src = Math.min(tr.mags.length - 1, Math.round(i / segs * (tr.mags.length - 1)));
+          const ratio = tr.mags[src] / maxMag;
+          let t = ratio > 1e-8 ? clamp((Math.log10(ratio) + FIELD_LINE_DA) / FIELD_LINE_DA, 0, 1) : 0;
+          const ki = Math.min(255, Math.max(0, Math.round(t * 255))) * 3;
+          for (let j = 0; j < radialRows; j++) {
+            const vi = (i * radialRows + j) * 3;
+            colors[vi] = FIELD_LINE_LIN[ki]; colors[vi + 1] = FIELD_LINE_LIN[ki + 1]; colors[vi + 2] = FIELD_LINE_LIN[ki + 2];
+          }
         }
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -2203,6 +2277,7 @@
     fieldLineStats.seeds = seeds.length + globalSeeds.length; fieldLineStats.points = totalPts; fieldLineStats.density = params.fieldLineDensity;
     fieldLineStats.farMode = farMode; fieldLineStats.maxSteps = maxSteps; fieldLineStats.extentWorld = { x: extent.x, y: extent.y, z: extent.z };
     fieldLineStats.termination = { local: termLocal, globalEnds: termGlobalEnds, globalLines: termGlobal, localDiscarded, localClosedThroughPole: termLocal.poleRegion, localUnresolved: termLocal.boxBoundary + termLocal.maxSteps + termLocal.zeroField + termLocal.nonFinite };
+    updateFieldLineLegendUI(termShown);
     fieldLineStats.maxMag_mT = maxMag * 1000; fieldLineStats.ms = performance.now() - t0;
     fieldLineStats.mergedVertices = lineBuckets.local.verts + lineBuckets.global.verts;
     fieldLineStats.mergedTriangles = (lineBuckets.local.idx.length + lineBuckets.global.idx.length) / 3;
@@ -2241,6 +2316,89 @@
       ui.fieldLineMeshTelemetry.textContent = '合并场线网格：当前 ' + fieldLineStats.lines + '条 · ' + fieldLineStats.drawMeshes + ' mesh · ' + fmt(fieldLineStats.mergedVertices) + '顶点 · 建立 ' + fieldLineStats.ms.toFixed(1) + 'ms ｜ ' + baseText + closureText;
     }
     fieldLineSig = sig;
+  }
+
+  function fieldLineTermCsv() {
+    const headers = ['line_id', 'scope', 'seed_index', 'seed_x_world', 'seed_y_world', 'seed_z_world', 'end_stop_forward', 'end_stop_backward', 'termination_type', 'termination_label', 'is_closed_through_pole', 'path_length_world', 'max_radius_world', 'max_abs_x_world', 'point_count', 'stator_count', 'rotor_count', 'pattern', 'br_T', 'gap_mm', 'theta_deg', 'field_line_density', 'far_mode', 'trace_limit_steps'];
+    const rows = [headers];
+    for (const r of lastFieldLineDetails) rows.push([r.lineId, r.scope, r.seedIndex, r.seedX, r.seedY, r.seedZ, r.endStopForward, r.endStopBackward, r.terminationType, r.terminationLabel, r.isClosedThroughPole, r.pathLengthWorld.toFixed(6), r.maxRadiusWorld.toFixed(6), r.maxAbsXWorld.toFixed(6), r.pointCount, r.statorCount, r.rotorCount, r.pattern, r.brT, r.gapMm, r.thetaDeg.toFixed(4), r.fieldLineDensity, r.farMode, r.traceLimitSteps]);
+    return csvTable(rows);
+  }
+  function downloadFieldLineTermCsv() {
+    updateFieldLines(true);
+    if (!lastFieldLineDetails.length) throw new Error('当前没有已绘制的场线可导出');
+    const blob = new Blob([fieldLineTermCsv()], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'magnet-motor-lab-field-line-terminations.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastFieldLineDetails.length };
+  }
+
+  // Fit the visible field-line set (including long far-field returns) into the current usable camera rectangle.
+  function autoFrameFieldLines() {
+    updateFieldLines(true);
+    const b = fieldLineStats.boundsWorld; if (!b) return { framed: false, reason: 'no visible field lines' };
+    orbit.target.set(b.center[0], b.center[1], b.center[2]);
+    const tanV = Math.tan(camera.fov * RAD * 0.5), tanVert = tanV * view.H / view.fullH, tanHoriz = tanV * view.W / view.fullH, tanEff = Math.min(tanVert, tanHoriz);
+    const dReq = b.radiusWorld * Math.sqrt(1 + tanEff * tanEff) / tanEff * 1.06;
+    const v = new THREE.Vector3(); let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, iterations = 0;
+    // Never zoom in tighter than the normal default framing. Then iteratively fit the actual tube geometry,
+    // which can extend beyond the sampled centerline polyline due to spline/tube radii.
+    let zoom = clamp(Math.max(1, dReq / view.fit), 0.04, 8);
+    for (; iterations < 8; iterations++) {
+      orbit.zoom = zoom; updateCamera(); camera.updateMatrixWorld(true);
+      minX = Infinity; maxX = -Infinity; minY = Infinity; maxY = -Infinity;
+      for (const tr of fieldLineGroup.children) {
+        const pos = tr.geometry && tr.geometry.attributes && tr.geometry.attributes.position; if (!pos || !tr.visible) continue;
+        const a = pos.array; for (let i = 0; i < a.length; i += 3) { v.set(a[i], a[i + 1], a[i + 2]).project(camera); minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x); minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y); }
+      }
+      const worst = Math.max(Math.abs(minX), Math.abs(maxX), Math.abs(minY), Math.abs(maxY));
+      if (worst <= 0.97 || zoom >= 8) break;
+      zoom = Math.min(8, zoom * worst / 0.94 * 1.01);
+    }
+    const stats = { framed: true, zoom: orbit.zoom, targetWorld: b.center.slice(), radiusWorld: b.radiusWorld, boundsWorld: { min: b.min.slice(), max: b.max.slice() }, requiredDistanceWorld: dReq, cameraDistanceWorld: view.fit * orbit.zoom, ndc: { minX, maxX, minY, maxY }, marginPx: 1.06, iterations, usableViewport: [view.W - view.P, view.H - view.B], zoomBounds: [0.04, 8] };
+    fieldLineStats.autoFrame = stats; return stats;
+  }
+
+  // v3.13: quantitative flux audit on chosen coaxial cylindrical surfaces. SI B [T], area [m²] -> flux [Wb].
+  let lastFluxAudit = null;
+  function computeFluxAudit(opts = {}) {
+    const targetR = clamp(Number(opts.targetR ?? params.fluxTargetRadius) || 0.925, 0.78, 1.25), outerR = clamp(Number(opts.outerR ?? params.fluxOuterRadius) || 1.50, 1.30, 2.20);
+    // Put the end caps beyond the stator-layer centers so they enclose all sources without landing on their peaks.
+    const axialPad = opts.axialPad === undefined ? 0.20 : Number(opts.axialPad), H = params.gapMm / 200 + axialPad, theta = sim.theta, nX = opts.nX || 32, nPhi = opts.nPhi || 256, nRad = opts.nRad || 24, soft = opts.soft === undefined ? 0 : Number(opts.soft);
+    physics.prepareField(theta);
+    const sideFlux = (Rworld) => {
+      const rm = Rworld * 0.1, dxM = (2 * H / nX) * 0.1, dphi = TAU / nPhi, dA = rm * dphi * dxM;
+      let net = 0, positive = 0, inward = 0, abs = 0;
+      for (let ix = 0; ix < nX; ix++) { const xM = (-H + (ix + 0.5) * 2 * H / nX) * 0.1; for (let ip = 0; ip < nPhi; ip++) { const ph = (ip + 0.5) * dphi, cp = Math.cos(ph), sp = Math.sin(ph), B = physics.fieldAt(xM, rm * cp, rm * sp, theta, soft), br = B[1] * cp + B[2] * sp, q = br * dA; net += q; abs += Math.abs(q); if (q > 0) positive += q; else inward -= q; } }
+      return { netWb: net, positiveWb: positive, inwardWb: inward, absWb: abs, sideAreaM2: TAU * rm * (2 * H * 0.1), nodes: nX * nPhi };
+    };
+    const diskBx = (xWorld, Rworld) => {
+      const xM = xWorld * 0.1, dphi = TAU / nPhi, rmStep = Rworld * 0.1 / nRad; let sum = 0;
+      for (let ir = 0; ir < nRad; ir++) { const rm = (ir + 0.5) * rmStep, dA = rm * dphi * rmStep; for (let ip = 0; ip < nPhi; ip++) { const ph = (ip + 0.5) * dphi, B = physics.fieldAt(xM, rm * Math.cos(ph), rm * Math.sin(ph), theta, soft); sum += B[0] * dA; } }
+      return sum;
+    };
+    const targetSide = sideFlux(targetR), outerSide = sideFlux(outerR);
+    const targetRightCap = diskBx(H, targetR), targetLeftCap = diskBx(-H, targetR), outerRightCap = diskBx(H, outerR), outerLeftCap = diskBx(-H, outerR);
+    const targetGauss = targetSide.netWb + targetRightCap - targetLeftCap, outerGauss = outerSide.netWb + outerRightCap - outerLeftCap;
+    const targetScale = Math.max(targetSide.absWb, Math.abs(targetSide.netWb), 1e-30), outerScale = Math.max(outerSide.absWb, Math.abs(outerSide.netWb), 1e-30);
+    const mWb = (v) => v * 1000, coverage = targetSide.positiveWb > 0 ? outerSide.inwardWb / targetSide.positiveWb : null, innerLeak = coverage == null ? null : Math.max(0, Math.min(1, 1 - coverage));
+    const result = {
+      thetaDeg: theta * DEG, gapMm: params.gapMm, halfHeightWorld: H, axialPadWorld: axialPad, targetR, outerR, soft_m: soft, quadrature: { nX, nPhi, nRad },
+      target: Object.assign({}, targetSide, { rightCapBxWb: targetRightCap, leftCapBxWb: targetLeftCap, gaussResidualWb: targetGauss, gaussResidualRel: Math.abs(targetGauss) / targetScale }),
+      outer: Object.assign({}, outerSide, { rightCapBxWb: outerRightCap, leftCapBxWb: outerLeftCap, gaussResidualWb: outerGauss, gaussResidualRel: Math.abs(outerGauss) / outerScale }),
+      targetPositive_mWb: mWb(targetSide.positiveWb), targetInwardReturn_mWb: mWb(targetSide.inwardWb), targetNet_mWb: mWb(targetSide.netWb), targetAbs_mWb: mWb(targetSide.absWb),
+      outerReturnInward_mWb: mWb(outerSide.inwardWb), outerEscapeOutward_mWb: mWb(outerSide.positiveWb), outerNet_mWb: mWb(outerSide.netWb), outerAbs_mWb: mWb(outerSide.absWb),
+      outerReturnCoverage: coverage, innerReturnLeakageProxy: innerLeak, outerFringeRatio: targetSide.positiveWb > 0 ? outerSide.positiveWb / targetSide.positiveWb : null
+    };
+    lastFluxAudit = result; return result;
+  }
+  function formatFluxAudit(r) {
+    const pct = (v) => v == null || !Number.isFinite(v) ? '—' : (v * 100).toFixed(2) + '%', e = (v) => v.toExponential(2);
+    return '磁通积分审计（未软化点偶极B场，B单位T、面积m²→Wb；1mWb=1e-3Wb）\nθ=' + r.thetaDeg.toFixed(3) + '° · Δx=' + r.gapMm + 'mm → 圆柱轴向半高H=' + r.halfHeightWorld.toFixed(3) + 'world；R_t=' + r.targetR.toFixed(3) + 'world，R_o=' + r.outerR.toFixed(2) + 'world；每侧面' + r.quadrature.nX + '×' + r.quadrature.nPhi + '节点，端盖' + r.quadrature.nRad + '×' + r.quadrature.nPhi + '；soft=' + r.soft_m + 'm（精确∇·B=0场）\n' +
+      '目标气隙面：正向出流 +' + r.targetPositive_mWb.toFixed(5) + 'mWb ｜ 反向返入 ' + r.targetInwardReturn_mWb.toFixed(5) + 'mWb ｜ 净符号通量 ' + r.targetNet_mWb.toExponential(3) + 'mWb ｜ 绝对总通量 ' + r.targetAbs_mWb.toFixed(5) + 'mWb\n' +
+      '外部返回面：向心返流 ' + r.outerReturnInward_mWb.toFixed(5) + 'mWb ｜ 向外逸出 ' + r.outerEscapeOutward_mWb.toFixed(5) + 'mWb ｜ 总绝对 ' + r.outerAbs_mWb.toFixed(5) + 'mWb ｜ 净 ' + r.outerNet_mWb.toExponential(3) + 'mWb\n' +
+      '比较：外返覆盖=外返面向心返流/目标面正向出流=' + pct(r.outerReturnCoverage) + ' ｜ 目标面内闭合代理漏磁=1−覆盖=' + pct(r.innerReturnLeakageProxy) + ' ｜ 外逸/目标正向=' + pct(r.outerFringeRatio) + '\n' +
+      '高斯闭合校验：目标面侧净+右端盖Bx−左端盖Bx残差=' + e(r.target.gaussResidualWb) + 'Wb（相对 ' + e(r.target.gaussResidualRel) + '）；外返面残差=' + e(r.outer.gaussResidualWb) + 'Wb（相对 ' + e(r.outer.gaussResidualRel) + '）。\n' +
+      '解释：这是指定圆柱面的实际B通量积分和几何归属代理，不是材料磁导/能量效率，也不是实验漏磁系数；“漏磁代理”=目标正向出流中未在外返面向心返回、在内外柱面之间闭合的部分。';
   }
 
   function updateFieldParticles(now) {
@@ -3497,9 +3655,9 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.12.0',
+      version: '3.13.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
-      fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
+      fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },

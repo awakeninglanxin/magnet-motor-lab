@@ -30,12 +30,12 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 30,
+        "frames": 37,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 660,
-            "nonblankRatio": 0.1209,
+            "uniqColors": 651,
+            "nonblankRatio": 0.1206,
             "via": "raf"
           },
           {
@@ -89,7 +89,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 1128282,
+        "bytes": 1123323,
         "file": "page_mobile.png"
       }
     },
@@ -111,7 +111,7 @@
     "docW": 390,
     "clientW": 390,
     "overflowX": false,
-    "frames": 30,
+    "frames": 37,
     "canvases": [
       {
         "i": 0,
@@ -159,8 +159,8 @@
     "samples": [
       {
         "i": 0,
-        "uniqColors": 660,
-        "nonblankRatio": 0.1209,
+        "uniqColors": 651,
+        "nonblankRatio": 0.1206,
         "via": "raf"
       },
       {
