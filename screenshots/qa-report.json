@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T14:04:30.559Z",
+  "startedAt": "2026-12-17T14:13:27.163Z",
   "desktop": {
     "inner": [
       1440,
@@ -70,39 +70,39 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +12.3rpm 转角 θ +70.4° 动能 K 26.7mJ 机械能 E 26.7mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,440顶点 · 建立 39.2ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 24.5ms；极区闭合 局部 176/176，全局 40/40 能量账本误差 +2.5 µJ 假说隐源 W隐 36.34 mJ 仿真时钟 1.0 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 167,118",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +12.6rpm 转角 θ +74.1° 动能 K 28.0mJ 机械能 E 28.0mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,440顶点 · 建立 40.6ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 24.4ms；极区闭合 局部 176/176，全局 40/40 能量账本误差 +2.6 µJ 假说隐源 W隐 38.66 mJ 仿真时钟 1.0 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 167,886",
     "telemetry": {
-      "theta": 1.22846474481929,
-      "w": 1.2908097648029904,
-      "t": 0.9994999999999453,
+      "theta": 1.3606508115670248,
+      "w": 1.3518626251515398,
+      "t": 1.0994999999999344,
       "playing": true,
       "guard": false,
-      "rpm": 12.326325279580965,
-      "K_mJ": 26.659037582572022,
-      "U_mJ": 3.4733734780456606e-14,
-      "E_mJ": 26.659037582572058,
-      "heat_mJ": 9.684965890033748,
+      "rpm": 12.909337150443214,
+      "K_mJ": 29.2405209165058,
+      "U_mJ": 5.19570743410136e-14,
+      "E_mJ": 29.240520916505854,
+      "heat_mJ": 11.781633139620713,
       "work_mJ": 0,
-      "hypWork_mJ": 36.34150241294563,
+      "hypWork_mJ": 41.01941095442345,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 49.97954934571594,
-      "hypP0Effective_mW": 49.97954934571594,
+      "hypPower_mW": 51.13694778177496,
+      "hypP0Effective_mW": 51.13694778177496,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.7349933727311168,
+      "hypSpeedFactor": 0.7520139379672788,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 2.501059660087873,
+      "residual_uJ": 2.74310170302397,
       "layout": "lab",
       "ocAngles": [],
       "ocOmega": [],
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
-      "Krotor_mJ": 26.659037582572022,
+      "Krotor_mJ": 29.2405209165058,
       "Ksecondary_mJ": 0,
       "statorMagnets": 16,
       "rotorMagnets": 8,
@@ -110,7 +110,7 @@
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167118,
+      "triangles": 167886,
       "fps": 20
     },
     "params": {
@@ -187,8 +187,8 @@
     },
     "field": {
       "grid": 160,
-      "maxSlice_mT": 244.1144166622793,
-      "minColor_mT": 0.15402578408656314,
+      "maxSlice_mT": 245.722998108951,
+      "minColor_mT": 0.15504073036453522,
       "sliceXWorld": 0.14,
       "contours": 5,
       "arrows": 0,
@@ -203,7 +203,7 @@
       "seeds": 232,
       "points": 4276,
       "maxMag_mT": 103.6136011820333,
-      "ms": 39.20000000298023,
+      "ms": 40.599999994039536,
       "mergedVertices": 17440,
       "mergedTriangles": 24864,
       "drawMeshes": 2,
@@ -288,18 +288,18 @@
     "lineMeshes": 2,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35464,
+      "tris": 35848,
       "levels_mT": [
-        7.524924372268801,
-        24.627025218334257
+        7.390495563578686,
+        24.187076389893882
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.81680676852366,
-      "ms": 40.400000005960464
+      "max_mT": 134.37264661052157,
+      "ms": 34.899999998509884
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -318,7 +318,7 @@
       "step": "1",
       "output": "28 mm"
     },
-    "engineCardText": "G结构 1.000 · S速度 0.73 · P隐 50.0 mW · 怠速 22.2 rpm",
+    "engineCardText": "G结构 1.000 · S速度 0.74 · P隐 50.6 mW · 怠速 22.2 rpm",
     "layerControls": [
       {
         "id": "showFieldContours",
@@ -450,37 +450,37 @@
       "panelOpen": false,
       "toggleDisplay": "flex",
       "telemetry": {
-        "theta": 0.6303129042329375,
-        "w": 0.8467603316697861,
-        "t": 0.44950000000000034,
+        "theta": 0.6739520563473804,
+        "w": 0.8977862806665582,
+        "t": 0.4995000000000004,
         "playing": true,
         "guard": false,
-        "rpm": 8.085965543962756,
-        "K_mJ": 11.47204894863242,
-        "U_mJ": 7.520858274776555e-14,
-        "E_mJ": 11.472048948632494,
-        "heat_mJ": 1.7745467452763517,
+        "rpm": 8.573227464490227,
+        "K_mJ": 12.896323292049471,
+        "U_mJ": 7.327095704720288e-14,
+        "E_mJ": 12.896323292049544,
+        "heat_mJ": 2.2314598993538906,
         "work_mJ": 0,
-        "hypWork_mJ": 13.245518689063562,
+        "hypWork_mJ": 15.126572621768085,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 41.9392211763966,
-        "hypP0Effective_mW": 41.9392211763966,
+        "hypPower_mW": 42.79737007137282,
+        "hypP0Effective_mW": 42.79737007137282,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.6167532525940675,
+        "hypSpeedFactor": 0.6293730892848943,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 1.0770048451905905,
+        "residual_uJ": 1.210569635258854,
         "layout": "lab",
         "ocAngles": [],
         "ocOmega": [],
         "ocRpm": [],
         "ocSlots": [],
         "ocHeightMm": [],
-        "Krotor_mJ": 11.47204894863242,
+        "Krotor_mJ": 12.896323292049471,
         "Ksecondary_mJ": 0,
         "statorMagnets": 16,
         "rotorMagnets": 8,
@@ -488,7 +488,7 @@
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 167286,
+        "triangles": 167198,
         "fps": 0
       },
       "params": {
@@ -575,7 +575,7 @@
       "open": true,
       "expanded": "true",
       "bodyClass": "ready webgl-ok panel-open",
-      "scrollHeight": 2595,
+      "scrollHeight": 2610,
       "clientHeight": 440
     }
   },
@@ -655,37 +655,37 @@
         "koilonPhase": 0.35
       },
       "telemetry": {
-        "theta": 4.562378907071667,
-        "w": 1.9901643905808635,
-        "t": 2.9500000000001525,
+        "theta": 4.2660350119825114,
+        "w": 1.9605646577632545,
+        "t": 2.8000000000001024,
         "playing": false,
         "guard": false,
-        "rpm": 19.004670019584836,
-        "K_mJ": 63.3720688245776,
-        "U_mJ": 6.444399552241742e-14,
-        "E_mJ": 63.372068824577674,
-        "heat_mJ": 78.9831482326584,
+        "rpm": 18.722013392057523,
+        "K_mJ": 61.50102043632556,
+        "U_mJ": 2.755734329689119e-14,
+        "E_mJ": 61.50102043632559,
+        "heat_mJ": 71.9577913574105,
         "work_mJ": 0,
-        "hypWork_mJ": 142.34927394033437,
+        "hypWork_mJ": 133.45304409198673,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 62.698261821272,
-        "hypP0Effective_mW": 62.698261821272,
+        "hypPower_mW": 62.20236528340465,
+        "hypP0Effective_mW": 62.20236528340465,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.9220332620775293,
+        "hypSpeedFactor": 0.9147406659324213,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 5.943116901621637,
+        "residual_uJ": 5.767701749287424,
         "layout": "lab",
         "ocAngles": [],
         "ocOmega": [],
         "ocRpm": [],
         "ocSlots": [],
         "ocHeightMm": [],
-        "Krotor_mJ": 63.3720688245776,
+        "Krotor_mJ": 61.50102043632556,
         "Ksecondary_mJ": 0,
         "statorMagnets": 16,
         "rotorMagnets": 8,
@@ -693,10 +693,10 @@
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 166718,
+        "triangles": 167926,
         "fps": 20
       },
-      "hypWorkText": "142.35",
+      "hypWorkText": "133.45",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisSpeedLaw": {
@@ -833,8 +833,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 246.3402133442384,
-        "minColor_mT": 0.15543016685036487,
+        "maxSlice_mT": 242.7951557412227,
+        "minColor_mT": 0.15319338671913676,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -991,7 +991,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 58.29999999701977,
+        "ms": 64.20000000298023,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1076,7 +1076,7 @@
       "hint": "高密度模式：2.50×（>1.5×），探针自动封顶64；低性能设备可直接关闭“磁探针”。",
       "hintHigh": true,
       "sliderMax": "8",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 30,100顶点 · 建立 58.3ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 24.5ms；极区闭合 局部 176/176，全局 32/40（远场出界 8 条）",
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 30,100顶点 · 建立 64.2ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 24.4ms；极区闭合 局部 176/176，全局 32/40（远场出界 8 条）",
       "baseline": {
         "density": 1,
         "lines": 80,
@@ -1084,7 +1084,7 @@
         "globalLines": 16,
         "vertices": 6256,
         "triangles": 8904,
-        "ms": 24.5
+        "ms": 24.399999998509884
       }
     },
     "localLinesOff": {
@@ -1104,7 +1104,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 49.29999999701977,
+        "ms": 51.5,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1204,7 +1204,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 55.5,
+        "ms": 48.100000001490116,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1305,7 +1305,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 56.20000000298023,
+        "ms": 62.29999999701977,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1410,7 +1410,7 @@
         "seeds": 144,
         "points": 5705,
         "maxMag_mT": 95.2495441369052,
-        "ms": 39.20000000298023,
+        "ms": 35.70000000298023,
         "mergedVertices": 22916,
         "mergedTriangles": 33654,
         "drawMeshes": 2,
@@ -1515,7 +1515,7 @@
         "seeds": 352,
         "points": 6280,
         "maxMag_mT": 98.15503530652252,
-        "ms": 49.69999999552965,
+        "ms": 58.100000001490116,
         "mergedVertices": 25312,
         "mergedTriangles": 36144,
         "drawMeshes": 2,
@@ -1620,7 +1620,7 @@
         "seeds": 704,
         "points": 12632,
         "maxMag_mT": 103.23574757310492,
-        "ms": 125.09999999403954,
+        "ms": 138.60000000149012,
         "mergedVertices": 51200,
         "mergedTriangles": 73056,
         "drawMeshes": 2,
@@ -1723,7 +1723,7 @@
         "seeds": 56,
         "points": 4164,
         "maxMag_mT": 75.54747641297172,
-        "ms": 30.299999997019768,
+        "ms": 28,
         "mergedVertices": 16688,
         "mergedTriangles": 24792,
         "drawMeshes": 2,
@@ -1814,7 +1814,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 76.80000000447035,
+        "ms": 62.69999999552965,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1922,7 +1922,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 76.80000000447035,
+        "ms": 62.69999999552965,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -2021,7 +2021,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 41.600000001490116
+        "ms": 44.69999999552965
       }
     },
     "fieldShellsOff": {
@@ -2044,7 +2044,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 31.799999997019768
+        "ms": 34.29999999701977
       }
     },
     "torusDefault": {
@@ -2494,7 +2494,7 @@
       "particleCount": 24
     },
     "fourierDefault": {
-      "elapsed_ms": 53.4,
+      "elapsed_ms": 58.4,
       "result": {
         "thetaDeg": 22.5,
         "meanAngleDeg": 22.5,
@@ -2564,7 +2564,7 @@
       ],
       "manifest": {
         "package": "magnet-motor-lab data package",
-        "generatedAt": "2026-12-17T14:05:06.930Z",
+        "generatedAt": "2026-12-17T14:14:04.480Z",
         "appVersion": "3.19.0",
         "description": "Current parameter/Fourier snapshot plus reference Δx sweep, current egg-phase solution (documented 8-pair certificate or adaptive fit at current stator/rotor counts, Br, gap, theta0 and pattern), current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.",
         "eggPhaseSolution": null,
@@ -2604,7 +2604,7 @@
       "currentLines": [
         "key,value,unit",
         "app_version,3.19.0,",
-        "generated_at,2026-12-17T14:05:06.930Z,ISO-8601",
+        "generated_at,2026-12-17T14:14:04.480Z,ISO-8601",
         "snapshot_note,current state; not a saved simulation file,",
         "theta_deg,22.500000,deg",
         "rpm,0.000000,rpm",
@@ -2760,13 +2760,13 @@
       ],
       "historyLines": [
         "seq,time_iso,perf_ms,sim_time_s,theta_deg,trigger,Etor_Epol,toroidalFraction,pol_m0,tor_m0,pol_m8_pair,tor_m8_pair,dominantPolMode,dominantTorMode,m0_significant,m0_closedLoops,nearRationalGlobalStreamlines,gap_mm,phase_signature,m0_fluxExtrema,m0_fluxIds,m0_iota_first,m0_iotaMedian,m0_iotaMin,m0_iotaMax,m0_bestRational,m0_bestRationalDistance,m0_rangeContains1_12,m0_rangeContains1_8,m0_near1_12,m0_near1_8",
-        "1,2026-12-17T14:05:06.906Z,53,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
-        "2,2026-12-17T14:05:06.922Z,15.3,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
+        "1,2026-12-17T14:14:04.449Z,58,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
+        "2,2026-12-17T14:14:04.467Z,17.8,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
       ],
       "zip": {
         "name": "magnet-motor-lab-data-package.zip",
         "type": "application/zip",
-        "size": 15047
+        "size": 15049
       }
     },
     "initialRpm22": {
@@ -3002,27 +3002,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 703,
+    "uniqueQuantized": 709,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35084,
+      "tris": 35672,
       "levels_mT": [
-        7.566175056976586,
-        24.7620274591961
+        7.398780841634824,
+        24.214191845350335
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 137.56681921775612,
-      "ms": 44.30000000447035
+      "max_mT": 134.52328802972409,
+      "ms": 29.200000002980232
     },
-    "triangles": 166574,
+    "triangles": 167270,
     "fps": 20
   },
   "gapCompare": {
@@ -3280,29 +3280,29 @@
     "before": {
       "p0": [
         0.14000000059604645,
-        -0.6402451992034912,
-        -0.79403156042099
+        -0.4630703032016754,
+        -0.9088266491889954
       ],
       "p1": [
         -0.14000000059604645,
-        -0.6402451992034912,
-        -0.79403156042099
+        -0.4630703032016754,
+        -0.9088266491889954
       ]
     },
     "after": {
       "p0": [
         0.14000000059604645,
-        -0.3334257900714874,
-        -0.9639643430709839
+        -0.12783989310264587,
+        -1.011957049369812
       ],
       "p1": [
         -0.14000000059604645,
-        -0.3334257900714874,
-        -0.9639643430709839
+        -0.12783989310264587,
+        -1.011957049369812
       ]
     },
-    "moved0": 0.35073537095548546,
-    "moved1": 0.35073537095548546
+    "moved0": 0.3507353807311417,
+    "moved1": 0.3507353807311417
   },
   "torusMirrorManualD": {
     "attempt": "0.40",
@@ -3772,7 +3772,7 @@
       "h": 675.3
     },
     "panelScrollTop": 1697,
-    "panelTextLen": 3263,
+    "panelTextLen": 3274,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -3783,7 +3783,7 @@
     "aria": "false"
   },
   "dataPackageZip": {
-    "size": 15047,
+    "size": 15049,
     "type": "application/zip",
     "first4": [
       80,
@@ -3795,8 +3795,8 @@
   },
   "densityDefaultPerf": {
     "frames": 18,
-    "ms": 1458.9,
-    "fps": 12.34,
+    "ms": 1463.7,
+    "fps": 12.3,
     "telemetryFps": 20,
     "triangles": 187428,
     "lines": 216,
@@ -3809,8 +3809,8 @@
   },
   "density1Perf": {
     "frames": 19,
-    "ms": 1470.9,
-    "fps": 12.92,
+    "ms": 1434.2,
+    "fps": 13.25,
     "telemetryFps": 20,
     "triangles": 151998,
     "lines": 80,
@@ -3822,9 +3822,9 @@
     "drawMeshes": 2
   },
   "density4Perf": {
-    "frames": 18,
-    "ms": 1404.7,
-    "fps": 12.81,
+    "frames": 19,
+    "ms": 1480.3,
+    "fps": 12.84,
     "telemetryFps": 20,
     "triangles": 179718,
     "lines": 304,
@@ -3837,8 +3837,8 @@
   },
   "density8Perf": {
     "frames": 18,
-    "ms": 1470.3,
-    "fps": 12.24,
+    "ms": 1449.5,
+    "fps": 12.42,
     "telemetryFps": 20,
     "triangles": 216630,
     "lines": 624,
@@ -4079,7 +4079,7 @@
     ],
     "bottomUnique": 9,
     "paletteBytes": 256,
-    "encodeMs": 4612.6,
+    "encodeMs": 4547.9,
     "name": "magnet-motor-lab-sticker.gif",
     "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 18帧 · |B|",
     "buttonDisabled": false,
@@ -4099,7 +4099,7 @@
     "buttonDisabled": false
   },
   "gifExportActual": {
-    "size": 775328,
+    "size": 782022,
     "width": 360,
     "height": 360,
     "frames": 18,
@@ -4327,7 +4327,7 @@
       2446388030
     ],
     "bottomUnique": 9,
-    "encodeMs": 4368.6,
+    "encodeMs": 4669.3,
     "name": "magnet-motor-lab-sticker-actual-rpm.gif",
     "buttonText": "GIF 导出微信动图 真机当前 · 15.00 rpm 反转 · 18帧 · |B|",
     "buttonDisabled": false,
@@ -4343,7 +4343,7 @@
   },
   "gifExportVariants": {
     "signed": {
-      "size": 921922,
+      "size": 924248,
       "width": 360,
       "height": 360,
       "frames": 24,
@@ -4466,7 +4466,7 @@
         2567031561
       ],
       "bottomUnique": 24,
-      "encodeMs": 4755.1,
+      "encodeMs": 4588.5,
       "name": "magnet-motor-lab-sticker-signed-24f.gif",
       "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 24帧 · Bx±",
       "buttonDisabled": false,
@@ -4481,7 +4481,7 @@
       ]
     },
     "vector": {
-      "size": 520828,
+      "size": 523919,
       "width": 360,
       "height": 360,
       "frames": 12,
@@ -4556,7 +4556,7 @@
         1491966101
       ],
       "bottomUnique": 12,
-      "encodeMs": 3406.4,
+      "encodeMs": 3785.5,
       "name": "magnet-motor-lab-sticker-vector-12f.gif",
       "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 12帧 · B矢量",
       "buttonDisabled": false,
@@ -5079,7 +5079,7 @@
       "global": 40,
       "points": 8125,
       "mergedVertices": 32780,
-      "ms": 83.5,
+      "ms": 93.70000000298023,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5125,7 +5125,7 @@
         0
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 83.5ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 32.0ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 93.7ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 28.6ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
     },
     "compactOff": {
       "checkbox": false,
@@ -5142,7 +5142,7 @@
       "global": 40,
       "points": 4314,
       "mergedVertices": 17536,
-      "ms": 53.600000001490116,
+      "ms": 63.100000001490116,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5188,7 +5188,7 @@
         0
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 17,536顶点 · 建立 53.6ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 32.0ms；极区闭合 局部 176/176，全局 30/40（远场出界 10 条，可勾“远场延拓”）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 17,536顶点 · 建立 63.1ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 28.6ms；极区闭合 局部 176/176，全局 30/40（远场出界 10 条，可勾“远场延拓”）"
     },
     "restoredOn": {
       "checkbox": true,
@@ -5205,7 +5205,7 @@
       "global": 40,
       "points": 8125,
       "mergedVertices": 32780,
-      "ms": 54.19999999552965,
+      "ms": 71.69999999552965,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5290,7 +5290,7 @@
         -1.8396372426940366
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 54.2ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 32.0ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 71.7ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 28.6ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
     }
   },
   "fieldAutoFrameOnToggle": {
@@ -5826,7 +5826,7 @@
       "lines": 18,
       "points": 8624,
       "maxSteps": 261,
-      "ms": 32.6,
+      "ms": 31.1,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -5849,7 +5849,7 @@
       "seedCount": 18
     },
     "digest": 3669624663,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.50, Z=1.50, a=0.00 → 球形半径1.50world（包住定子层外半径1.42）, 刀瓣n=3, ε=0.08, M₁=0.08, 旋流Ω=2.0, 相位=0.35；18条流线/8624点，包络最大径向1.455world，32.6ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.50, Z=1.50, a=0.00 → 球形半径1.50world（包住定子层外半径1.42）, 刀瓣n=3, ε=0.08, M₁=0.08, 旋流Ω=2.0, 相位=0.35；18条流线/8624点，包络最大径向1.455world，31.1ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -5896,7 +5896,7 @@
       "lines": 18,
       "points": 6054,
       "maxSteps": 261,
-      "ms": 11.1,
+      "ms": 12.1,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -5919,7 +5919,7 @@
       "seedCount": 18
     },
     "digest": 3336828943,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.25, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6054点，包络最大径向1.252world，11.1ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.25, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6054点，包络最大径向1.252world，12.1ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -5955,7 +5955,7 @@
       "lines": 18,
       "points": 6128,
       "maxSteps": 261,
-      "ms": 17.7,
+      "ms": 16.9,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -5978,7 +5978,7 @@
       "seedCount": 18
     },
     "digest": 1139719865,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6128点，包络最大径向1.299world，17.7ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6128点，包络最大径向1.299world，16.9ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6010,7 +6010,7 @@
       "lines": 18,
       "points": 6299,
       "maxSteps": 261,
-      "ms": 15.2,
+      "ms": 15.4,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6033,7 +6033,7 @@
       "seedCount": 18
     },
     "digest": 142760685,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.30, a=0.00 → 球形半径1.30world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6299点，包络最大径向1.270world，15.2ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.30, a=0.00 → 球形半径1.30world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6299点，包络最大径向1.270world，15.4ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6065,7 +6065,7 @@
       "lines": 18,
       "points": 6577,
       "maxSteps": 261,
-      "ms": 14,
+      "ms": 13.5,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6088,7 +6088,7 @@
       "seedCount": 18
     },
     "digest": 1773677439,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.40, Z=1.40, a=0.00 → 球形半径1.40world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6577点，包络最大径向1.361world，14ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.40, Z=1.40, a=0.00 → 球形半径1.40world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6577点，包络最大径向1.361world，13.5ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6828,8 +6828,8 @@
     "bootstrap": 400,
     "bootstrapBlock": 32,
     "biasTorque_Nm": 0.25,
-    "elapsedMs": 158.7,
-    "text": "闭合转矩积分审计（H0: R_T=∮τmag dθ+ΔU=0；静态点偶极零假设，非实测）\n20组几何：定子/转子数、Br、Δx、相位、pattern；N=512 θ/圈，moving-block bootstrap B=400（块长32）\n全部闭合残差在数值噪声内=true；注入+κ恒定探针 τbias=0.25Nm 的对照全部检出=true；最大|R_T|=7.922e-9mJ，最大|R_T|/∫|τ|dθ=1.576e-11；耗时158.7ms。\nR_T定义：W_torque=∮τmag dθ，ΔU=Uend−Ustart，R_T=W_torque+ΔU。bootstrap 95%区间是对θ区块重采样的离散不确定性，不是实验置信度。\n注意：这里∮τdθ来自同一势能数值差分，若系统无额外非保守项它应闭合到数值误差；真正发现额外能量还需装置实测输入/输出/热/内部能，本表不能把“0”当作已经证明不存在任何新物理。",
+    "elapsedMs": 171.2,
+    "text": "闭合转矩积分审计（H0: R_T=∮τmag dθ+ΔU=0；静态点偶极零假设，非实测）\n20组几何：定子/转子数、Br、Δx、相位、pattern；N=512 θ/圈，moving-block bootstrap B=400（块长32）\n全部闭合残差在数值噪声内=true；注入+κ恒定探针 τbias=0.25Nm 的对照全部检出=true；最大|R_T|=7.922e-9mJ，最大|R_T|/∫|τ|dθ=1.576e-11；耗时171.2ms。\nR_T定义：W_torque=∮τmag dθ，ΔU=Uend−Ustart，R_T=W_torque+ΔU。bootstrap 95%区间是对θ区块重采样的离散不确定性，不是实验置信度。\n注意：这里∮τdθ来自同一势能数值差分，若系统无额外非保守项它应闭合到数值误差；真正发现额外能量还需装置实测输入/输出/热/内部能，本表不能把“0”当作已经证明不存在任何新物理。",
     "hypothesis": "H0: R_T = ∮τmag dθ + ΔU = 0 on a closed static cycle; κ=0"
   },
   "energyAfterTorque": {
@@ -7770,7 +7770,7 @@
     }
   },
   "eggFourier": {
-    "elapsed_ms": 51.9,
+    "elapsed_ms": 48.6,
     "result": {
       "thetaDeg": 22.5,
       "meanAngleDeg": 22.5,
@@ -8064,10 +8064,10 @@
     "initialReadout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
     "open": true,
     "after": {
-      "thetaDeg": 33.4904059965921,
-      "readout": "θ=20.1° · 16×24×64 · soft30mm\nE环/E极 = 0.68622 → 环向占 |B|² 能 40.6958%\nm=0：极向 0.0765%，环向 ≈0\nm=±8：极向 1.2954%，环向 4.5162%\n主极向 m=±4：60.8963%；主环向 m=±4：32.6374%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
-      "firstLine": "θ=20.1° · 16×24×64 · soft30mm",
-      "lastResultTheta": 20.08141442133781,
+      "thetaDeg": 33.05233430045065,
+      "readout": "θ=-11.3° · 16×24×64 · soft30mm\nE环/E极 = 0.69677 → 环向占 |B|² 能 41.0646%\nm=0：极向 0.0800%，环向 ≈0\nm=±8：极向 1.3544%，环向 4.6503%\n主极向 m=±4：59.1131%；主环向 m=±4：30.6176%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
+      "firstLine": "θ=-11.3° · 16×24×64 · soft30mm",
+      "lastResultTheta": -11.260991367666186,
       "closedLoops": 8
     },
     "changed": true,
@@ -8080,17 +8080,17 @@
       },
       "last": {
         "seq": 5,
-        "timeIso": "2026-12-17T14:06:14.942Z",
-        "perfMs": 21.8,
-        "simTime_s": 1.1,
-        "thetaDeg": 20.08141442133781,
+        "timeIso": "2026-12-17T14:15:12.706Z",
+        "perfMs": 92,
+        "simTime_s": 0.9,
+        "thetaDeg": -11.260991367666186,
         "trigger": "auto",
-        "Etor_Epol": 0.6862225840806595,
-        "toroidalFraction": 0.406958482562842,
-        "pol_m0": 0.000764918414273461,
-        "tor_m0": 2.8631160358594037e-12,
-        "pol_m8_pair": 0.012954176082597454,
-        "tor_m8_pair": 0.04516164030385701,
+        "Etor_Epol": 0.6967716768172864,
+        "toroidalFraction": 0.4106455136758609,
+        "pol_m0": 0.0007997403504364077,
+        "tor_m0": 2.9481349561923596e-12,
+        "pol_m8_pair": 0.013543898442753026,
+        "tor_m8_pair": 0.04650269454213702,
         "dominantPolMode": 4,
         "dominantTorMode": 4,
         "m0_significant": true,
@@ -8100,12 +8100,12 @@
         "phaseSignature": "106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628",
         "m0_fluxExtrema": 2,
         "m0_fluxIds": "1;2;3;4;5;6;7;8",
-        "m0_iota_first": 1.0225665158134353e-7,
-        "m0_iotaMedian": 0.000001186012613855347,
-        "m0_iotaMin": 1.0225665158134353e-7,
-        "m0_iotaMax": 0.000002635749214305494,
+        "m0_iota_first": 1.0225665162489533e-7,
+        "m0_iotaMedian": 0.0000011860126144902336,
+        "m0_iotaMin": 1.0225665162489533e-7,
+        "m0_iotaMax": 0.0000026357492152289872,
         "m0_bestRational": "1/12",
-        "m0_bestRationalDistance": 0.08333069758411903,
+        "m0_bestRationalDistance": 0.0833306975841181,
         "m0_rangeContains1_12": false,
         "m0_rangeContains1_8": false,
         "m0_near1_12": false,
@@ -8159,7 +8159,7 @@
         "auto": 1,
         "export": 1
       },
-      "last": "6,2026-12-17T14:06:15.761Z,42.9,1.8,-3.3437,export,0.70281600,0.41273749,8.17607250e-4,2.98807803e-12,1.38464810e-2,4.71327406e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574922e-6,1/12,8.33306976e-2,false,false,false,false"
+      "last": "6,2026-12-17T14:15:13.331Z,34.1,1.3,33.0523,export,0.66862724,0.40070498,7.17596744e-4,2.75667288e-12,1.21527661e-2,4.34826488e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574921e-6,1/12,8.33306976e-2,false,false,false,false"
     }
   },
   "m0Scan": {
@@ -8866,12 +8866,12 @@
         "fluxTrackMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111"
       }
     ],
-    "elapsedMs": 9409.9,
-    "thetaAtEnd": -0.3513252801515555,
+    "elapsedMs": 9074,
+    "thetaAtEnd": 0.5905355227131329,
     "heatmapPhase": "egg",
-    "heatmapDigest": 930314288,
-    "heatmapBrightSamples": 9914,
-    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 9409.9ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
+    "heatmapDigest": 3942526747,
+    "heatmapBrightSamples": 9912,
+    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 9074ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
     "heatmapReadout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
     "thetaRestored": true
   },
@@ -8879,30 +8879,30 @@
     "csv": "_check/m0-iota-grid.csv",
     "csvBytes": 133568,
     "heatmap": "_check/m0-iota-heatmap-egg.png",
-    "pngBytes": 60570
+    "pngBytes": 60572
   },
   "m0HeatmapPhases": {
     "egg": {
       "phase": "egg",
-      "digest": 930314288,
+      "digest": 3942526747,
       "readout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "egg"
     },
     "half": {
       "phase": "half-egg",
-      "digest": 5290583,
+      "digest": 196358608,
       "readout": "热图：半插值蛋相位；627状态；闭合胞 209/209；ι中位范围 2.063e-6–3.060e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "half-egg"
     },
     "all180": {
       "phase": "all180",
-      "digest": 4136672727,
+      "digest": 439937020,
       "readout": "热图：全180°；627状态；闭合胞 0/209；ι中位范围 无闭合→无定义。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "all180"
     },
     "restored": {
       "phase": "egg",
-      "digest": 930314288,
+      "digest": 3942526747,
       "readout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "egg"
     }
@@ -9195,8 +9195,8 @@
         "iotaMedianMax": 0.0000012846667223071354
       }
     },
-    "elapsedMs": 16348.7,
-    "formatted": "扩展维度扫描：1125状态 = Br 0.8/1/1.3/1.6/2T × 相位t 0/0.25/0.5/0.75/1 × θ 9档 × Δx 5档；用时 16348.7ms。\nt=0.00（all180）：闭合 0/225，ι中位 —\nt=0.25（mix-0.25）：闭合 225/225，ι中位 3.406e-6–6.406e-6\nt=0.50（half-egg）：闭合 225/225，ι中位 1.627e-6–3.060e-6\nt=0.75（mix-0.75）：闭合 225/225，ι中位 1.007e-6–1.894e-6\nt=1.00（egg）：闭合 225/225，ι中位 6.830e-7–1.285e-6\n→ 1/12、1/8等8个目标均范围命中0/近邻0；ι全闭合面范围 4.902e-8–1.314e-5。Br不变性：180组完整序列最大相对差 1.61e-7。",
+    "elapsedMs": 16391.9,
+    "formatted": "扩展维度扫描：1125状态 = Br 0.8/1/1.3/1.6/2T × 相位t 0/0.25/0.5/0.75/1 × θ 9档 × Δx 5档；用时 16391.9ms。\nt=0.00（all180）：闭合 0/225，ι中位 —\nt=0.25（mix-0.25）：闭合 225/225，ι中位 3.406e-6–6.406e-6\nt=0.50（half-egg）：闭合 225/225，ι中位 1.627e-6–3.060e-6\nt=0.75（mix-0.75）：闭合 225/225，ι中位 1.007e-6–1.894e-6\nt=1.00（egg）：闭合 225/225，ι中位 6.830e-7–1.285e-6\n→ 1/12、1/8等8个目标均范围命中0/近邻0；ι全闭合面范围 4.902e-8–1.314e-5。Br不变性：180组完整序列最大相对差 1.61e-7。",
     "heatmapDigest": 2643902497,
     "heatmapBrightSamples": 9148,
     "heatmapReadout": "Br×相位t热图：固定Δx28mm,θ22.5°；25格。全局目标审计 1/12 范围命中0/近邻0；1/8 范围命中0/近邻0；Br不变最大相对差 1.61e-7。",
@@ -13961,8 +13961,8 @@
     "eventTypes": {
       "count-change": 154
     },
-    "elapsedMs": 41931.3,
-    "formatted": "分岔边界局部加密：粗网格闭合数跳变边 266条，保持闭合数但T身份替换边 0条；粗网格θ不变=true；细扫 1442状态 + 二分 1386次，用时 41931.3ms。\n得到 154条边界事件（含0条同闭合数身份替换；7个θ代表，二分宽度≤0.002mm），闭面数范围 4–9。\nB1 egg/θ0°：8→7 @Δx≈10.782mm，消失[T8] 新生[]\nB2 egg/θ0°：7→8 @Δx≈18.751mm，消失[] 新生[T9]\nB3 egg/θ0°：8→7 @Δx≈31.706mm，消失[T7] 新生[]\nB4 egg/θ0°：7→6 @Δx≈33.448mm，消失[T9] 新生[]\n…全部见CSV",
+    "elapsedMs": 41866.7,
+    "formatted": "分岔边界局部加密：粗网格闭合数跳变边 266条，保持闭合数但T身份替换边 0条；粗网格θ不变=true；细扫 1442状态 + 二分 1386次，用时 41866.7ms。\n得到 154条边界事件（含0条同闭合数身份替换；7个θ代表，二分宽度≤0.002mm），闭面数范围 4–9。\nB1 egg/θ0°：8→7 @Δx≈10.782mm，消失[T8] 新生[]\nB2 egg/θ0°：7→8 @Δx≈18.751mm，消失[] 新生[T9]\nB3 egg/θ0°：8→7 @Δx≈31.706mm，消失[T7] 新生[]\nB4 egg/θ0°：7→6 @Δx≈33.448mm，消失[T9] 新生[]\n…全部见CSV",
     "allBracketWidthsAtMost002": true,
     "allMapsMatchCounts": true,
     "unresolvedCount": 0,
@@ -14134,7 +14134,7 @@
       "pairs": 240,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 193778,
+      "triangles": 176250,
       "fps": 20
     }
   },
@@ -14211,7 +14211,7 @@
       "stride": 2,
       "seed": "0xDECAF123",
       "evals": 9423,
-      "elapsedMs": 15833.5
+      "elapsedMs": 16449.1
     },
     "rmsPercent": 1.658,
     "maxPercent": 3.9247,
@@ -14222,7 +14222,7 @@
     "outline": true,
     "outlineStats": true,
     "readout": "[10/12反演] θ0 22.5° · B₀1.0mT · RMS 1.66% · Fibonacci逐层 14层/540°",
-    "status": "已按你当前设置求解：定子每层 10 枚、转子 12 枚、alt-radial、Br 1.3T、Δx 28mm、θ0 22.5°（全部保留）。相位 202.5° / 73.1° / 12.3° / 316.5° / 151.6° / 30.2° / 7.1° / 56.0° / 51.8° / 357.3°；120射线RMS径向残差 1.658%，max 3.92%，拟合旋转 γ=133.5°，尺度 s=0.630；9423次评估/15834ms。已切中面、开金色蛋螺旋并暂停。",
+    "status": "已按你当前设置求解：定子每层 10 枚、转子 12 枚、alt-radial、Br 1.3T、Δx 28mm、θ0 22.5°（全部保留）。相位 202.5° / 73.1° / 12.3° / 316.5° / 151.6° / 30.2° / 7.1° / 56.0° / 51.8° / 357.3°；120射线RMS径向残差 1.658%，max 3.92%，拟合旋转 γ=133.5°，尺度 s=0.630；9423次评估/16449ms。已切中面、开金色蛋螺旋并暂停。",
     "buttonText": "套用蛋形调相",
     "buttonDisabled": false,
     "objects": {
@@ -14896,7 +14896,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11868,
-      "fps": 21
+      "fps": 20
     },
     "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.013mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于八条边槽中点；红端=N极，交替沿切向。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
@@ -15491,7 +15491,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11964,
-      "fps": 23
+      "fps": 21
     },
     "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#5/#8（13等分） · 高度 -5/3/17mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=1.746mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于八条边槽中点；红端=N极，交替沿切向。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
@@ -15737,7 +15737,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11868,
-      "fps": 23
+      "fps": 22
     }
   },
   "ocDynamicsVisual": {
@@ -16083,7 +16083,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 205224,
-      "fps": 21
+      "fps": 20
     }
   },
   "ocGroundPose": {
@@ -16407,37 +16407,37 @@
       "scroll": 2332
     },
     "telemetry": {
-      "theta": 0.7367696769394966,
-      "w": 0.9622053459210276,
-      "t": 0.566999999999993,
+      "theta": 0.8575585962395168,
+      "w": 1.0654253826910147,
+      "t": 0.6859999999999798,
       "playing": true,
       "guard": false,
-      "rpm": 9.188384224366718,
-      "K_mJ": 14.81342604350407,
-      "U_mJ": 6.587927381913051e-14,
-      "E_mJ": 14.813426043504135,
-      "heat_mJ": 2.9329009102922314,
+      "rpm": 10.174062969050956,
+      "K_mJ": 18.162099937316725,
+      "U_mJ": 4.5354794176133416e-14,
+      "E_mJ": 18.16209993731677,
+      "heat_mJ": 4.404796114648383,
       "work_mJ": 0,
-      "hypWork_mJ": 17.74493660964945,
+      "hypWork_mJ": 22.565191702413355,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 43.91446838450135,
-      "hypP0Effective_mW": 43.91446838450135,
+      "hypPower_mW": 45.767840499313166,
+      "hypP0Effective_mW": 45.767840499313166,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.6458010056544315,
+      "hypSpeedFactor": 0.6730564779310759,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 1.3903441468277737,
+      "residual_uJ": 1.7043495517087004,
       "layout": "lab",
       "ocAngles": [],
       "ocOmega": [],
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
-      "Krotor_mJ": 14.81342604350407,
+      "Krotor_mJ": 18.162099937316725,
       "Ksecondary_mJ": 0,
       "statorMagnets": 16,
       "rotorMagnets": 8,
@@ -16445,7 +16445,7 @@
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167870,
+      "triangles": 167382,
       "fps": 21
     },
     "params": {
@@ -16602,5 +16602,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T14:08:04.244Z"
+  "finishedAt": "2026-12-17T14:17:01.930Z"
 }
