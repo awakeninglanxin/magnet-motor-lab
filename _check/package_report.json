@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 15002,
+  "size": 15000,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -35,7 +35,7 @@
     "egg-spiral-layers.csv": 14,
     "fourier-auto-history.csv": 3
   },
-  "ocParams": [
+  "newParameterRows": [
     "layoutMode,lab,lab|oc",
     "ocSlotA,0,0..12 /13",
     "ocSlotB,4,0..12 /13",

@@ -1,0 +1,35 @@
+{
+  "kind": "local rebuild + QA evidence (not GitHub Pages deployment)",
+  "generatedAt": "2026-12-17T21:11:18.2880280+08:00",
+  "checkout": "current working tree (portable; no absolute path recorded)",
+  "appVersion": "v3.15.0",
+  "indexBytes": 2494478,
+  "indexSha256": "953dbebe76ce46a0c9a5354c16544e80bf29a6cb9d40c0e96ec03af102e156a3",
+  "indexMatchesShaFile": true,
+  "qa": {
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "logErrors": 0,
+    "fps": 20,
+    "triangles": 167422
+  },
+  "pixel": {
+    "ok": true,
+    "screenshots": 31
+  },
+  "static": {
+    "passed": 6,
+    "total": 6,
+    "bytes": 2494478
+  },
+  "browserProbe": {
+    "desktop": "6/6",
+    "mobile": "7/7"
+  },
+  "artifacts": {
+    "screenshots": "screenshots/qa-report.json",
+    "package": "_check/package_report.json",
+    "gif": "_check/gif_report.json",
+    "ocProbe": "_check/repro/oc-long-run-v315.json"
+  }
+}

@@ -1,5 +1,4 @@
 {
-  "page": "index.html",
   "bytes": 2494478,
   "passed": 6,
   "total": 6,
@@ -40,5 +39,6 @@
       "ok": true,
       "detail": "������ devicePixelRatio"
     }
-  ]
+  ],
+  "page": "index.html"
 }

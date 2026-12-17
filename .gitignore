@@ -5,9 +5,15 @@ Kryon磁动机原理原版传导版本汇总.md
 # Local QA scratch output / editor and OS files
 tools/qa-run.json
 tools/pixel-run.json
+tools/static-run.json
+tools/browser-desktop-run.txt
+tools/browser-mobile-run.txt
 tools/.chrome-profile-qa/
+_check/repro/.chrome-profile-qa/
 .DS_Store
 Thumbs.db
 
 # Local diagnostic outputs
 _scratch/
+__pycache__/
+*.pyc

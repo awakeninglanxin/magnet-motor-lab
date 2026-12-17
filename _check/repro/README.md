@@ -1,0 +1,24 @@
+# `_check/repro/` · 归档搬运证据与可移植探针（v3.15.0）
+
+这里是**已筛选并脱敏**、可随仓库提交的复现材料。原始工作区`_scratch`（旧E盘工作区）已整体保存在归档项目的忽略目录 `_scratch/workspace-import-20261217/`，不纳入Git；该原件包含大量中间PNG、Chrome profile、旧绝对路径和一次性调试脚本。取舍清单见 [`../../docs/SCRATCH_TRIAGE.md`](../../docs/SCRATCH_TRIAGE.md)。
+
+| 文件 | 性质 | 重跑方式/说明 |
+|---|---|---|
+| `archive-transfer-v315.json` | 归档搬运核对记录（脱敏） | 原始逐文件清单未提交；源与归档各1,261文件/652,133,402B，SHA-256+字节+mtime全部一致；搬后移除源，Git HEAD `38aa348` |
+| `probe_oc_long_run.mjs` | 可移植探针：OC布局无隐源长时衰减 | 从项目根 `node _check/repro/probe_oc_long_run.mjs`。脚本按自身位置定位项目根，不写旧路径；只读index.html、无第三方依赖；Chrome headless+CDP；退出时清理profile。它只读取页面API，不修改index/源码 |
+| `oc-long-run-v315.json` | 上述探针原始输出 | 新归档路径重跑已生成。12个0.5s采样至6s：初始80rpm到末行`rpm=-0.01, rings=[0,0,0], res_uJ=3.3924, guard=false`。仅记录点偶极默认参数结果，**不代表原视频性能或能量收益** |
+| `v315-evidence-summary.json` | 本轮本地验证的派生摘要 | `tools/report_sync.py`在QA/pixel后从正式报告重算：appVersion、ZIP/GIF字节、Koilon、转矩台账、OC转态/长时、CSV行数。只读报告，不是独立实验 |
+
+## 与项目主入口的关系
+
+- 权威端到端回归是项目根 `tools/qa.mjs`（`tools/verify_local.ps1`会调用），它覆盖lab/v3.13通量/终止色/自动取景/CSV、v3.14 Koilon/转矩台账、v3.15 OC布局/自由环/高度调整/6s衰减/切回恢复。这里保留的是**按归档要求从临时scratch提升的专项探针和搬运证据**，不取代主QA。
+- `probe_oc_long_run.mjs`是工作区原 `v315_long.mjs`的可移植整理版：把旧硬编码ROOT改为`path.resolve(TOOLS,'../..')`，把临时输出改到项目忽略的`_scratch/promoted-probe-out/`，补齐页面导航和finally清理Chrome/profile，输出JSON到stdout。运行示例：
+
+```powershell
+node _check\repro\probe_oc_long_run.mjs > _check\repro\oc-long-run-v315.json
+```
+
+## 不入库的临时材料
+
+- 文件内容/模式：旧路径绝对位置、下载的`live-v*.html`快照、探针PNG、`__pycache__`、Chrome profiles、`egg_*.json`中间搜索、原始`archive-verify-v315.json`（含绝对路径）、被取代的旧调试脚本`v314_err.mjs`/`v315_probe.mjs`以及更早版本的一次性原型。
+- 位置：只保存在归档项目的`_scratch/workspace-import-20261217/`（被`.gitignore`、本地服务器拒绝访问）；未复制进`docs/`或`_check/`，未`git add`。从仓库克隆看不到这些文件。它们不是重现主QA所必需；正式入口+归档发布文件应足够从零复算。

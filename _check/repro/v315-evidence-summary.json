@@ -1,0 +1,138 @@
+{
+  "readFrom": {
+    "qa": "screenshots/qa-report.json",
+    "package": "_check/qa-package-test.zip"
+  },
+  "appVersion": "3.15.0",
+  "zipBytes": 15000,
+  "qa": {
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "logErrors": 0,
+    "finishedAt": "2026-12-17T13:10:41.708Z"
+  },
+  "koilon": {
+    "visible": true,
+    "kind": "kinematic non-B hypothesis field",
+    "lines": 18,
+    "points": 8807,
+    "maxSteps": 261,
+    "ms": 32.9,
+    "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
+    "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
+    "params": {
+      "R": 1.1,
+      "Z": 1.55,
+      "skew": 0.2,
+      "knifeEps": 0.08,
+      "knifeN": 3,
+      "M1": 0.08,
+      "swirl": 2,
+      "phase": 0.35
+    },
+    "envelopeWireWorld": 1824,
+    "color": "#f45cff",
+    "shellColor": "#8a6cff",
+    "seedCount": 18
+  },
+  "torqueLedger": {
+    "configs": 20,
+    "allPassZero": true,
+    "controlAllDetected": true,
+    "maxAbsR_T_mJ": 7.921545093058507e-09,
+    "maxAbsR_T_over_Wabs": 1.5759893980041453e-11,
+    "biasTorque_Nm": 0.25,
+    "samples": 512,
+    "bootstrap": 400,
+    "elapsedMs": 179.5
+  },
+  "oc": {
+    "slots": [
+      0,
+      4,
+      8
+    ],
+    "heightM": [
+      -0.012,
+      0,
+      0.012
+    ],
+    "angleGapDeg": [
+      110.76923076923077,
+      110.76923076923077,
+      138.46153846153845
+    ],
+    "transient096": {
+      "t": 0.96,
+      "thetaDeg": 199.4836,
+      "rpm": 13.2154,
+      "ocRpm": [
+        -43.123,
+        -59.907,
+        -43.028
+      ],
+      "angles": [
+        -790.1355,
+        -599.5036,
+        -399.5656
+      ],
+      "Ksecondary_mJ": 0.096062,
+      "E_mJ": -0.774559,
+      "heat_mJ": 44.816195,
+      "res_uJ": 3.400162,
+      "guard": false
+    },
+    "longTerm": {
+      "t": 6,
+      "rpm": -0.0097,
+      "ocRpm": [
+        0.044,
+        0.037,
+        0.044
+      ],
+      "res_uJ": 3.392364,
+      "heat_mJ": 45.554971,
+      "E_mJ": -1.513343,
+      "sustainedNonzero": false,
+      "maxAbsRes_uJ": 3.445055,
+      "guard": false
+    }
+  },
+  "gifBytes": {
+    "cruiseAssumedIdle": 767869,
+    "actualCurrentRpm": 782022,
+    "signedBx24frames": 924983,
+    "vector12frames": 522106
+  },
+  "csv": {
+    "fieldLineCsv": {
+      "file": "_check/magnet-motor-lab-field-line-terminations.csv",
+      "rows": 216,
+      "columns": 24,
+      "bytes": 40628,
+      "bom": true,
+      "crlf": 217,
+      "terminationCounts": {
+        "poleClosed": 214,
+        "farBoundary": 2,
+        "maxSteps": 0,
+        "other": 0
+      },
+      "scopes": {
+        "local": 176,
+        "global": 40
+      }
+    },
+    "torqueLedgerCsv": {
+      "file": "_check/magnet-motor-lab-torque-ledger-audit.csv",
+      "rows": 20,
+      "columns": 33,
+      "bytes": 9304,
+      "bom": true,
+      "crlf": 21,
+      "passZero": 20,
+      "controlDetected": 20,
+      "maxAbsR_T_mJ": 7.9215450931e-09
+    }
+  }
+}

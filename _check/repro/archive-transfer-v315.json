@@ -1,0 +1,23 @@
+{
+  "record": "v3.15.0 project archive transfer (2026-12-17)",
+  "method": "robocopy /E /COPY:DAT /DCOPY:DAT; then compared every file SHA-256, byte size and mtime before removing the old workspace copy",
+  "sourceLabel": "old local default checkout / magnet-motor-lab (removed after verification)",
+  "destinationLabel": "D archive / magnet-motor-lab",
+  "fileCount": 1261,
+  "directoryCount": 280,
+  "totalBytes": 652133402,
+  "onlyInSource": 0,
+  "onlyInDestination": 0,
+  "hashSizeMtimeDifferences": 0,
+  "allHashSizeMtimeEqual": true,
+  "manifestSha256OfSortedPathHashBytes": "0c4a5aedf9caf92447f126d05ab3a79c7f1bb74e0fdcb1f7375416a0e0812faf",
+  "postMove": {
+    "gitHead": "38aa348b69a79eb325a084ceb695138676044cec",
+    "gitStatusClean": true,
+    "gitRemote": "origin main matches local HEAD",
+    "indexSha256": "953dbebe76ce46a0c9a5354c16544e80bf29a6cb9d40c0e96ec03af102e156a3",
+    "indexBytes": 2494478,
+    "indexMatchesShaFile": true
+  },
+  "rawRecordNote": "The original scratch JSON contained local absolute paths and is kept only in the ignored project _scratch import, not in Git. This public copy is path-sanitised and preserves all measured values."
+}
