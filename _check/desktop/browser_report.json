@@ -20,7 +20,7 @@
       "name": "WebGL上下文",
       "ok": true,
       "detail": {
-        "canvas": 3,
+        "canvas": 4,
         "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
       }
@@ -29,24 +29,30 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 41,
+        "frames": 40,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 789,
-            "nonblankRatio": 0.1728,
+            "uniqColors": 786,
+            "nonblankRatio": 0.1723,
             "via": "raf"
           },
           {
             "i": 1,
-            "uniqColors": 3898,
+            "uniqColors": 3849,
             "nonblankRatio": 1,
             "via": "raf"
           },
           {
             "i": 2,
-            "uniqColors": 216,
-            "nonblankRatio": 0.2885,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
+            "via": "raf"
+          },
+          {
+            "i": 3,
+            "uniqColors": 219,
+            "nonblankRatio": 0.2881,
             "via": "raf"
           }
         ]
@@ -70,20 +76,20 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 554528,
+        "bytes": 555242,
         "file": "page.png"
       }
     }
   ],
   "diag": {
-    "canvasCount": 3,
+    "canvasCount": 4,
     "innerW": 1258,
     "innerH": 646,
     "dpr": 1,
     "docW": 1258,
     "clientW": 1258,
     "overflowX": false,
-    "frames": 41,
+    "frames": 40,
     "canvases": [
       {
         "i": 0,
@@ -101,29 +107,42 @@
       },
       {
         "i": 2,
-        "cssW": 684,
+        "cssW": 414,
+        "cssH": 173,
+        "bufW": 860,
+        "bufH": 360
+      },
+      {
+        "i": 3,
+        "cssW": 683,
         "cssH": 54,
-        "bufW": 684,
+        "bufW": 683,
         "bufH": 54
       }
     ],
     "samples": [
       {
         "i": 0,
-        "uniqColors": 789,
-        "nonblankRatio": 0.1728,
+        "uniqColors": 786,
+        "nonblankRatio": 0.1723,
         "via": "raf"
       },
       {
         "i": 1,
-        "uniqColors": 3898,
+        "uniqColors": 3849,
         "nonblankRatio": 1,
         "via": "raf"
       },
       {
         "i": 2,
-        "uniqColors": 216,
-        "nonblankRatio": 0.2885,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
+        "via": "raf"
+      },
+      {
+        "i": 3,
+        "uniqColors": 219,
+        "nonblankRatio": 0.2881,
         "via": "raf"
       }
     ],

@@ -1,13 +1,13 @@
 {
   "page": "index.html",
-  "bytes": 2364863,
+  "bytes": 2390697,
   "passed": 6,
   "total": 6,
   "checks": [
     {
       "name": "html结构",
       "ok": true,
-      "detail": "</html>=1 canvas=3"
+      "detail": "</html>=1 canvas=4"
     },
     {
       "name": "JS语法",

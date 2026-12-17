@@ -160,6 +160,10 @@ try {
   await evalJS(`(()=>{const set=(id,val)=>{const e=document.getElementById(id);e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}));};set('showTorusRef',true);set('showFieldShells',false);set('showLocalLines',false);set('showGlobalLines',false);set('showFieldProbes',false);})()`);
   await sleep(650);
   report.torusVisual = await evalJS(`(()=>{const L=window.__rotorLab,s=L.torusRef.stats;return{visible:L.torusRef.group.visible,stats:JSON.parse(JSON.stringify(s)),children:L.torusRef.group.children.map(m=>m.name),verifyText:document.getElementById('torusVerifyReadout').textContent,fieldLinesVisible:L.fieldViz.fieldLineGroup.visible,shellsVisible:L.fieldViz.fieldShellGroup.visible};})()`);
+  const torusP0 = await evalJS(`(()=>{const m=window.__rotorLab.torusRef.particles,a=m.instanceMatrix.array;return{count:m.count,p:[a[12],a[13],a[14]]};})()`);
+  await sleep(360);
+  const torusP1 = await evalJS(`(()=>{const m=window.__rotorLab.torusRef.particles,a=m.instanceMatrix.array;return{count:m.count,p:[a[12],a[13],a[14]]};})()`);
+  report.torusParticlesMotion = { before: torusP0, after: torusP1, moved: Math.hypot(torusP1.p[0]-torusP0.p[0], torusP1.p[1]-torusP0.p[1], torusP1.p[2]-torusP0.p[2]) };
   report.screenshots.torus = await shot('desktop-1440-torus-mobius.png');
   await evalJS(`(()=>{const set=(id,val)=>{const e=document.getElementById(id);e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}));};set('showTorusRef',false);set('showFieldShells',true);set('showLocalLines',true);set('showGlobalLines',true);set('showFieldProbes',true);})()`);
   await sleep(500);
@@ -272,33 +276,37 @@ try {
     out.fieldShellsOff={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible};
     swsh.checked=true; swsh.dispatchEvent(new Event('change',{bubbles:true}));
     out.fieldShellsOn={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,children:L.fieldViz.fieldShellGroup.children.length,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats))};
-    // v3.0 independent torus-knot / Möbius reference layer + boundary-loop verification
-    const torusSnap=()=>({params:{show:L.params.showTorusRef,nk:L.params.torusKnotNK,mobius:L.params.showMobiusRibbon},visible:L.torusRef.group.visible,children:L.torusRef.group.children.length,stats:JSON.parse(JSON.stringify(L.torusRef.stats)),readout:document.getElementById('torusVerifyReadout').textContent});
+    // v3.1 independent torus-knot reference layer: selections, multi half-twist parity, boundary loops, particles
+    const torusSnap=()=>({params:{show:L.params.showTorusRef,nk:L.params.torusKnotNK,twist:L.params.torusTwist,mobius:L.torusRef.stats.mobius},visible:L.torusRef.group.visible,children:L.torusRef.group.children.length,stats:JSON.parse(JSON.stringify(L.torusRef.stats)),readout:document.getElementById('torusVerifyReadout').textContent,particleCount:L.torusRef.particles.count});
     out.torusDefault=torusSnap();
     let tor=document.getElementById('showTorusRef'); tor.checked=true; tor.dispatchEvent(new Event('change',{bubbles:true}));
     out.torusOn23=torusSnap();
+    const twistEl=document.getElementById('torusTwist'); out.torusTwists={};
+    for(const h of [0,1,2,3,4,5]){twistEl.value=String(h);twistEl.dispatchEvent(new Event('input',{bubbles:true}));out.torusTwists[h]=torusSnap();}
+    twistEl.value='1'; twistEl.dispatchEvent(new Event('input',{bubbles:true}));
     const nk=document.getElementById('torusKnotNK'); nk.value='2,5'; nk.dispatchEvent(new Event('change',{bubbles:true}));
     out.torusOn25=torusSnap();
     nk.value='3,4'; nk.dispatchEvent(new Event('change',{bubbles:true}));
     out.torusOn34=torusSnap();
-    let mbr=document.getElementById('showMobiusRibbon'); mbr.checked=false; mbr.dispatchEvent(new Event('change',{bubbles:true}));
-    out.torusAnnulus=torusSnap();
-    mbr.checked=true; mbr.dispatchEvent(new Event('change',{bubbles:true}));
     nk.value='2,3'; nk.dispatchEvent(new Event('change',{bubbles:true}));
-    out.torusMobiusRestored=torusSnap();
+    out.torusRestored=torusSnap();
     tor.checked=false; tor.dispatchEvent(new Event('change',{bubbles:true}));
     out.torusOff=torusSnap();
-    // v3.0 azimuthal Fourier decomposition of the actual field at the current state
+    // v3.1 manual Fourier refresh + m=0 Poincaré statistics (lines omitted from JSON)
     const fms0=performance.now(); document.getElementById('btnFourier').click(); const fms=performance.now()-fms0;
-    out.fourierDefault={elapsed_ms:+fms.toFixed(1),result:JSON.parse(JSON.stringify(L.fieldAnalysis.last())),readout:document.getElementById('fourierReadout').textContent};
-    // v3.0 CSV export: inspect text and intercept the Blob download without touching the filesystem
-    const csvText=L.gapCsv.text();
-    let csvBlob=null,csvName=null; const oldCreate=URL.createObjectURL,oldClick=HTMLAnchorElement.prototype.click,oldRevoke=URL.revokeObjectURL;
-    URL.createObjectURL=(b)=>{csvBlob=b;return 'blob:qa';}; URL.revokeObjectURL=()=>{};
-    HTMLAnchorElement.prototype.click=function(){if(this.download)csvName=this.download;};
+    let pc=L.fieldAnalysis.lastPoincare();
+    out.fourierDefault={elapsed_ms:+fms.toFixed(1),result:JSON.parse(JSON.stringify(L.fieldAnalysis.last())),readout:document.getElementById('fourierReadout').textContent,poincare:{significant:pc.significant,maxPol_T:pc.maxPol_T,maxTor_T:pc.maxTor_T,toroidalRatio:pc.toroidalRatio,seeds:pc.seeds,traced:pc.traced,closedLoops:pc.closedLoops,boundaryStops:pc.boundaryStops,maxStops:pc.maxStops,readout:document.getElementById('poincareReadout').textContent}};
+    // v3.1 batch ZIP data package: inspect every CSV, manifest and intercepted download
+    const files=L.dataPackage.files(); const fmap=Object.fromEntries(files.map(f=>[f.name,f.data]));
+    const toLines=(s)=>s.replace(String.fromCharCode(0xfeff),'').split(String.fromCharCode(10)).map(x=>x.replace(String.fromCharCode(13),'')).filter(Boolean);
+    out.dataPackage={names:files.map(f=>f.name),manifest:JSON.parse(fmap['manifest.json']),currentLines:toLines(fmap['current-parameters.csv']),gapLines:toLines(fmap['gap-sweep-4points.csv']),eggLines:toLines(fmap['golden-egg-phases.csv']),fourierLines:toLines(fmap['fourier-components.csv']),modeCount:toLines(fmap['fourier-mode-energies.csv']).length-1,modeHead:toLines(fmap['fourier-mode-energies.csv']).slice(0,4).concat(toLines(fmap['fourier-mode-energies.csv']).filter(x=>x.indexOf('8,')===0||x.indexOf('4,')===0).slice(0,2)),poincareLines:toLines(fmap['m0-poincare-summary.csv'])};
+    let zipBlob=null,zipName=null; const oldCreate=URL.createObjectURL,oldClick=HTMLAnchorElement.prototype.click,oldRevoke=URL.revokeObjectURL;
+    URL.createObjectURL=(b)=>{zipBlob=b;return 'blob:qa-zip';}; URL.revokeObjectURL=()=>{};
+    HTMLAnchorElement.prototype.click=function(){if(this.download)zipName=this.download;};
     document.getElementById('btnExportGapCsv').click();
     HTMLAnchorElement.prototype.click=oldClick; URL.createObjectURL=oldCreate; URL.revokeObjectURL=oldRevoke;
-    out.gapCsv={text:csvText,lines:csvText.replace(String.fromCharCode(0xfeff),'').split(String.fromCharCode(10)).map(s=>s.replace(String.fromCharCode(13),'')).filter(Boolean),downloadName:csvName,blobType:csvBlob?.type,blobSize:csvBlob?.size};
+    out.dataPackage.zip={name:zipName,type:zipBlob?.type,size:zipBlob?.size};
+    window.__qaZipBlob=zipBlob;
     // adjustable one-time initial speed: kinetic energy must be part of E(0), not external work
     const ir=document.getElementById('initialRpm'); ir.value='22'; ir.dispatchEvent(new Event('input',{bubbles:true}));
     const it=L.getTelemetry();
@@ -406,6 +414,12 @@ try {
     out.gapRestored = {param:L.params.gapMm, layerX:L.statorLayers.map(l=>+l.position.x.toFixed(3))};
     return out;
   })()`);
+  // v3.1: write the intercepted ZIP produced by the real export button so Python zipfile can cross-check it
+  const zipDump = await evalJS(`(async()=>{const b=window.__qaZipBlob;if(!b)return null;const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));window.__qaZipBlob=null;return{size:b.size,type:b.type,b64:btoa(s),first4:Array.from(u.slice(0,4))};})()`);
+  if (zipDump) {
+    fs.writeFileSync(path.join(ROOT, '_check', 'qa-package-test.zip'), Buffer.from(zipDump.b64, 'base64'));
+    report.dataPackageZip = { size: zipDump.size, type: zipDump.type, first4: zipDump.first4, file: '_check/qa-package-test.zip' };
+  } else report.dataPackageZip = { error: 'no intercepted Blob' };
   await evalJS("document.getElementById('closePanel').click()");
   await sleep(420);
   await sleep(500);
@@ -459,9 +473,18 @@ try {
   // v2.8 golden-limit egg phase preset + reference outline
   await evalJS("document.getElementById('btnEggPhase').click()");
   await sleep(700);
-  report.eggPreset = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let digest=0;for(let i=0;i<d.length;i+=173)digest=(Math.imul(digest,33)+d[i])>>>0;return{phasesDeg:L.params.pairPhasesDeg.slice(),goldenPhases:L.eggGolden.phasesDeg.slice(),expectedRms:L.eggGolden.rmsRel,B0_mT:L.eggGolden.B0_T*1000,theta0_deg:L.params.phaseDeg,theta_deg:t.theta*180/Math.PI,slice:L.params.fieldSlice,sliceXWorld:L.fieldViz.fieldStats.sliceXWorld,playing:L.sim.playing,outline:L.params.showEggOutline,outlineStats:L.fieldViz.fieldStats.eggOutline,readout:document.getElementById('eggFitReadout').textContent,tuneText:document.getElementById('tuneStatus').textContent,mapDigest:digest,phasesInfo:document.getElementById('phaseSummary').textContent};})()`);
+  report.eggPreset = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let digest=0;for(let i=0;i<d.length;i+=173)digest=(Math.imul(digest,33)+d[i])>>>0;return{phasesDeg:L.params.pairPhasesDeg.slice(),goldenPhases:L.eggGolden.phasesDeg.slice(),expectedRms:L.eggGolden.rmsRel,B0_mT:L.eggGolden.B0_T*1000,spiralN:L.eggGolden.spiralN,spiralTotalDeg:L.eggGolden.spiralTotalDeg,theta0_deg:L.params.phaseDeg,theta_deg:t.theta*180/Math.PI,slice:L.params.fieldSlice,sliceXWorld:L.fieldViz.fieldStats.sliceXWorld,playing:L.sim.playing,outline:L.params.showEggOutline,outlineStats:L.fieldViz.fieldStats.eggOutline,readout:document.getElementById('eggFitReadout').textContent,tuneText:document.getElementById('tuneStatus').textContent,mapDigest:digest,phasesInfo:document.getElementById('phaseSummary').textContent};})()`);
   report.screenshots.desktopEgg = await shot('desktop-1440-golden-egg.png');
   report.eggFourier = await evalJS(`(()=>{const L=window.__rotorLab,t0=performance.now();document.getElementById('btnFourier').click();return{elapsed_ms:+(performance.now()-t0).toFixed(1),result:JSON.parse(JSON.stringify(L.fieldAnalysis.last())),readout:document.getElementById('fourierReadout').textContent};})()`);
+  report.eggFourier.poincare = await evalJS(`(()=>{const p=window.__rotorLab.fieldAnalysis.lastPoincare();return{significant:p.significant,maxPol_T:p.maxPol_T,maxTor_T:p.maxTor_T,toroidalRatio:p.toroidalRatio,seeds:p.seeds,traced:p.traced,closedLoops:p.closedLoops,boundaryStops:p.boundaryStops,maxStops:p.maxStops,readout:document.getElementById('poincareReadout').textContent};})()`);
+  // v3.1 automatic Fourier/m0 Poincaré updates while details is open and the rotor moves
+  report.fourierAuto = await evalJS(`(()=>{const L=window.__rotorLab,d=document.getElementById('analysisNotes');d.open=true;d.dispatchEvent(new Event('toggle'));const sp=document.getElementById('simSpeed');sp.value='3';sp.dispatchEvent(new Event('input',{bubbles:true}));L.sim.playing=true;const t=document.getElementById('fourierReadout').textContent;return{initialThetaDeg:L.sim.theta*180/Math.PI,initialReadout:t,open:d.open};})()`);
+  await sleep(1600);
+  report.fourierAuto.after = await evalJS(`(()=>{const L=window.__rotorLab,t=document.getElementById('fourierReadout').textContent;return{thetaDeg:L.sim.theta*180/Math.PI,readout:t,firstLine:t.split(String.fromCharCode(10))[0],lastResultTheta:L.fieldAnalysis.last()?.thetaDeg,closedLoops:L.fieldAnalysis.lastPoincare()?.closedLoops};})()`);
+  report.fourierAuto.changed = report.fourierAuto.after.readout !== report.fourierAuto.initialReadout;
+  await evalJS("document.getElementById('fieldDock').scrollTop=document.getElementById('fieldDock').scrollHeight");
+  await sleep(120);
+  report.screenshots.eggAnalysis = await shot('desktop-1440-golden-egg-analysis.png');
   report.eggOutlineToggle = await evalJS(`(()=>{const L=window.__rotorLab,c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=c.width*c.height,get=()=>{const a=g.getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<a.length;i+=173)s=(Math.imul(s,33)+a[i])>>>0;return s;};const el=document.getElementById('showEggOutline');const before=get();el.checked=false;el.dispatchEvent(new Event('change',{bubbles:true}));const off=get();el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));return{before,off,on:get(),param:L.params.showEggOutline,stats:L.fieldViz.fieldStats.eggOutline};})()`);
   await send('Page.navigate', { url });
   await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);

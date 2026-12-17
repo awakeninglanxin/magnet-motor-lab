@@ -1,0 +1,145 @@
+{
+  "file": "qa-package-test.zip",
+  "size": 7878,
+  "testzip": null,
+  "names": [
+    "manifest.json",
+    "current-parameters.csv",
+    "gap-sweep-4points.csv",
+    "golden-egg-phases.csv",
+    "fourier-components.csv",
+    "fourier-mode-energies.csv",
+    "m0-poincare-summary.csv",
+    "README.txt"
+  ],
+  "files": {
+    "manifest.json": {
+      "bytes": 1164,
+      "bom": false,
+      "appVersion": "3.2.0",
+      "files": [
+        "current-parameters.csv",
+        "gap-sweep-4points.csv",
+        "golden-egg-phases.csv",
+        "fourier-components.csv",
+        "fourier-mode-energies.csv",
+        "m0-poincare-summary.csv"
+      ]
+    },
+    "current-parameters.csv": {
+      "bytes": 877,
+      "bom": true,
+      "rows": 35,
+      "columns": [
+        "key",
+        "value",
+        "unit"
+      ],
+      "sample": [
+        "app_version",
+        "3.2.0",
+        ""
+      ]
+    },
+    "gap-sweep-4points.csv": {
+      "bytes": 543,
+      "bom": true,
+      "rows": 4,
+      "columns": [
+        "delta_x_mm",
+        "raw_rms_T",
+        "G_structure",
+        "P_hyp_mW",
+        "idle_rpm",
+        "power_base_mW",
+        "damping_Nm_s_per_rad",
+        "theta0_deg",
+        "statorCount",
+        "rotorCount",
+        "Br_T",
+        "pattern",
+        "phase_rule"
+      ],
+      "sample": [
+        "10",
+        "1.5184015e-3",
+        "0.294082",
+        "19.9976"
+      ]
+    },
+    "golden-egg-phases.csv": {
+      "bytes": 1064,
+      "bom": true,
+      "rows": 8,
+      "columns": [
+        "pair_index",
+        "phase_deg",
+        "delta_from_180_deg",
+        "target_name",
+        "kE_star",
+        "alpha_deg",
+        "z0",
+        "theta0_deg",
+        "B0_mT",
+        "rms_rel",
+        "target_aspect",
+        "measured_aspect"
+      ],
+      "sample": [
+        "1",
+        "106.226045",
+        "-73.773955",
+        "golden-limit egg"
+      ]
+    },
+    "fourier-components.csv": {
+      "bytes": 878,
+      "bom": true,
+      "rows": 22,
+      "columns": [
+        "key",
+        "value",
+        "unit"
+      ],
+      "sample": [
+        "theta_deg",
+        "22.5000",
+        "deg"
+      ]
+    },
+    "fourier-mode-energies.csv": {
+      "bytes": 1162,
+      "bom": true,
+      "rows": 33,
+      "columns": [
+        "m",
+        "pol_pair_fraction_of_Epol",
+        "tor_pair_fraction_of_Etor"
+      ],
+      "sample": [
+        "0",
+        "3.55834012e-32",
+        "2.93370990e-32"
+      ]
+    },
+    "m0-poincare-summary.csv": {
+      "bytes": 342,
+      "bom": true,
+      "rows": 11,
+      "columns": [
+        "key",
+        "value",
+        "unit"
+      ],
+      "sample": [
+        "theta_deg",
+        "22.5000",
+        "deg"
+      ]
+    },
+    "README.txt": {
+      "bytes": 904,
+      "bom": false
+    }
+  }
+}

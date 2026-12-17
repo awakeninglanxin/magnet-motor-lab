@@ -444,13 +444,14 @@
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
     showLocalLines: true, showGlobalLines: true, showFieldProbes: true,
     fieldLineDensity: 1, fieldProbeSpeed: 1, showEggOutline: false,
-    showTorusRef: false, torusKnotNK: '2,3', showMobiusRibbon: true
+    showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
   // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
   const EGG_GOLDEN = {
     name: '黄金极限蛋', phasesDeg: [106.226045, 203.088442, 243.376953, 125.209134, 168.995044, 259.420031, 139.793323, 198.627790],
     gammaRad: 4.328416544945937, scaleM: 0.021292921583261765, B0_T: 0.001, theta0Deg: 22.5, rmsRel: 0.005353526581454131,
+    spiralN: 14, spiralTotalDeg: 540,
     targetAspect: 1.4347236295163661, measuredAspect: 1.4122228864466566,
     outlineZY: [
       [0.0, 0.176], [0.00606, 0.17345], [0.01194, 0.17072], [0.01764, 0.16783], [0.02316, 0.1648], [0.02851, 0.16166],
@@ -745,8 +746,8 @@
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
-    showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), showMobiusRibbon: $('#showMobiusRibbon'), torusVerifyReadout: $('#torusVerifyReadout'),
-    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'),
+    showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusVerifyReadout: $('#torusVerifyReadout'),
+    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'),
     btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
@@ -826,7 +827,7 @@
     ui.showEggOutline.checked = params.showEggOutline;
     ui.showTorusRef.checked = params.showTorusRef;
     ui.torusKnotNK.value = params.torusKnotNK;
-    ui.showMobiusRibbon.checked = params.showMobiusRibbon;
+    ui.torusTwist.value = params.torusTwist; ui.torusTwistOut.textContent = String(params.torusTwist);
     updateDriveNote();
     updateHypReadout();
   }
@@ -886,21 +887,116 @@
     sim.playing = false; syncPlayButton();
     updateFieldVisuals(true); lastHudDraw = -1e9;
     setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') +
-      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色轮廓对应 |B|=1.0mT，RMS径向残差0.535%。', 'is-good');
+      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色蛋螺旋14层/540°（最外层即 |B|=1.0mT 拟合边界，RMS径向残差0.535%）。', 'is-good');
   }
 
+  function csvCell(v) { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function csvTable(rows) { return '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
   function buildGapCsvText() {
     const rows = [
       ['delta_x_mm', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'hypothesis_mode', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta_deg_at_export'],
       [params.gapMm, sim.hypG.toFixed(6), (sim.hypPowerW * 1000).toFixed(4), sim.hypIdleRpm.toFixed(4), params.hypothesisMode ? 'true' : 'false', (params.hypPower * 1000).toFixed(1), params.damping.toFixed(6), (sim.theta / RAD).toFixed(3)]
     ];
-    return '\ufeff' + rows.map((r) => r.join(',')).join('\r\n') + '\r\n';
+    return csvTable(rows);
   }
-  function downloadGapCsv() {
-    const blob = new Blob([buildGapCsvText()], { type: 'text/csv;charset=utf-8' });
+  function computeGapSweepReference() {
+    const savedUmin = physics.Umin, out = [];
+    const base = Object.assign({}, params, {
+      statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180,
+      pairPhasesDeg: new Array(8).fill(180), phaseDeg: 22.5, br: 1.3
+    });
+    try {
+      for (const gmm of [10, 28, 60, 160]) {
+        const test = Object.assign({}, base, { gapMm: gmm });
+        physics.configure(test, true);
+        const raw = measureMagneticCoupling(22.5 * RAD);
+        const G = sim.hypRefRms > 0 ? Math.pow(raw / sim.hypRefRms, 2) : 1;
+        const Pw = params.hypPower * G;
+        out.push({ gapMm: gmm, rawRmsT: raw, G, P_mW: Pw * 1000, idleRpm: hypotheticalIdleRpm(Pw, params.damping) });
+      }
+    } finally {
+      physics.configure(params); physics.Umin = savedUmin; physics.prepareField(sim.theta);
+    }
+    return out;
+  }
+  const DP_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
+  function dpCrc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = DP_CRC[(c ^ bytes[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function makeStoreZip(files) {
+    const enc = new TextEncoder(), local = [], central = []; let offset = 0, centralSize = 0;
+    const le16 = (dv, o, v) => dv.setUint16(o, v, true), le32 = (dv, o, v) => dv.setUint32(o, v, true);
+    for (const f of files) {
+      const name = enc.encode(f.name), data = enc.encode(String(f.data)), crc = dpCrc32(data);
+      const h = new Uint8Array(30 + name.length), hv = new DataView(h.buffer);
+      le32(hv, 0, 0x04034b50); le16(hv, 4, 20); le16(hv, 6, 0x0800); le16(hv, 8, 0); le16(hv, 10, 0); le16(hv, 12, 33);
+      le32(hv, 14, crc); le32(hv, 18, data.length); le32(hv, 22, data.length); le16(hv, 26, name.length); le16(hv, 28, 0); h.set(name, 30);
+      local.push(h, data);
+      const c = new Uint8Array(46 + name.length), cv = new DataView(c.buffer);
+      le32(cv, 0, 0x02014b50); le16(cv, 4, 20); le16(cv, 6, 20); le16(cv, 8, 0x0800); le16(cv, 10, 0); le16(cv, 12, 0); le16(cv, 14, 33);
+      le32(cv, 16, crc); le32(cv, 20, data.length); le32(cv, 24, data.length); le16(cv, 28, name.length); le16(cv, 30, 0); le16(cv, 32, 0); le16(cv, 34, 0); le16(cv, 36, 0); le32(cv, 38, 0); le32(cv, 42, offset);
+      c.set(name, 46); central.push(c); centralSize += c.length; offset += h.length + data.length;
+    }
+    const e = new Uint8Array(22), ev = new DataView(e.buffer);
+    le32(ev, 0, 0x06054b50); le16(ev, 4, 0); le16(ev, 6, 0); le16(ev, 8, files.length); le16(ev, 10, files.length); le32(ev, 12, centralSize); le32(ev, 16, offset); le16(ev, 20, 0);
+    return new Blob([...local, ...central, e], { type: 'application/zip' });
+  }
+  function buildDataPackageFiles() {
+    // Current snapshot: refresh Fourier + m=0 Poincaré first, then the reference Δx sweep.
+    const f = runFourierReadout(), pc = lastPoincare, tel = window.__rotorLab.getTelemetry();
+    if (!pc) throw new Error('Poincaré analysis missing');
+    const gapSweep = computeGapSweepReference();
+    const stamp = new Date().toISOString();
+    const rows = [['key', 'value', 'unit']];
+    const add = (k, v, u) => rows.push([k, v, u || '']);
+    add('app_version', window.__rotorLab.version, ''); add('generated_at', stamp, 'ISO-8601'); add('snapshot_note', 'current state; not a saved simulation file', '');
+    add('theta_deg', (sim.theta / RAD).toFixed(6), 'deg'); add('rpm', tel.rpm.toFixed(6), 'rpm'); add('sim_time_s', sim.t.toFixed(4), 's'); add('sim_playing', sim.playing, '');
+    add('statorCount', params.statorCount, 'magnets/layer'); add('rotorCount', params.rotorCount, 'magnets'); add('pattern', params.pattern, ''); add('globalPhaseDeg', params.globalPhaseDeg, 'deg');
+    add('pairPhasesDeg', params.pairPhasesDeg.join(';'), 'deg; pair order'); add('phaseDeg', params.phaseDeg, 'deg'); add('Br_T', params.br, 'T'); add('gapMm', params.gapMm, 'mm');
+    add('damping_Nm_s_per_rad', params.damping, 'N·m·s/rad'); add('drive_Nm', params.drive, 'N·m'); add('initialRpm', params.initialRpm, 'rpm'); add('simSpeed', params.simSpeed, '×');
+    add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
+    add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
+    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns');
+    const currentCsv = csvTable(rows);
+    const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule']];
+    for (const g of gapSweep) gapRows.push([g.gapMm, g.rawRmsT.toExponential(7), g.G.toFixed(6), g.P_mW.toFixed(4), g.idleRpm.toFixed(4), (params.hypPower * 1000).toFixed(2), params.damping.toFixed(6), '22.5', '8', '8', '1.30', 'alt-radial', '8 pairs x180deg']);
+    const gapCsv = csvTable(gapRows);
+    const eggRows = [['pair_index', 'phase_deg', 'delta_from_180_deg', 'target_name', 'kE_star', 'alpha_deg', 'z0', 'theta0_deg', 'B0_mT', 'rms_rel', 'target_aspect', 'measured_aspect']];
+    EGG_GOLDEN.phasesDeg.forEach((p, i) => eggRows.push([i + 1, p.toFixed(6), (p - 180).toFixed(6), 'golden-limit egg', '1.937087243', '31.717474411', '1.618033989', '22.5', '1.0', EGG_GOLDEN.rmsRel.toFixed(8), EGG_GOLDEN.targetAspect.toFixed(6), EGG_GOLDEN.measuredAspect.toFixed(6)]));
+    const eggCsv = csvTable(eggRows);
+    const fr = [['key', 'value', 'unit']]; const fa = (k, v, u) => fr.push([k, v, u || '']);
+    fa('theta_deg', f.thetaDeg.toFixed(4), 'deg'); fa('sample', f.sample.nx + 'x' + f.sample.nr + 'x' + f.sample.nphi, 'nx x nr x nphi'); fa('soft_T', String(f.sample.soft), 'm'); fa('xlim_world', f.sample.xlim, 'world'); fa('Rmin_world', f.sample.rmin, 'world'); fa('Rmax_world', f.sample.rmax, 'world');
+    fa('E_pol', f.E_pol.toExponential(8), 'a.u.'); fa('E_tor', f.E_tor.toExponential(8), 'a.u.'); fa('Etor_Epol', f.Etor_Epol.toFixed(8), 'ratio'); fa('toroidalFraction', f.toroidalFraction.toFixed(8), 'fraction'); fa('pol_m0', f.pol_m0.toExponential(8), 'fraction of E_pol'); fa('tor_m0', f.tor_m0.toExponential(8), 'fraction of E_tor'); fa('pol_m8_pair', f.pol_m8_pair.toExponential(8), 'fraction of E_pol'); fa('tor_m8_pair', f.tor_m8_pair.toExponential(8), 'fraction of E_tor');
+    fa('m0_totalFraction', f.m0_totalFraction.toExponential(8), 'fraction of total'); fa('m8_totalFraction', f.m8_totalFraction.toExponential(8), 'fraction of total'); fa('dominantPolMode', f.dominantPolMode, '|m|'); fa('dominantTorMode', f.dominantTorMode, '|m|'); fa('dominantPolPairFraction', f.dominantPolPairFraction.toExponential(8), 'fraction of E_pol'); fa('dominantTorPairFraction', f.dominantTorPairFraction.toExponential(8), 'fraction of E_tor'); fa('nearRationalGlobalStreamlines', f.nearRationalGlobalStreamlines, ''); fa('verdict', f.verdict, 'text');
+    const fourierCsv = csvTable(fr);
+    const modeRows = [['m', 'pol_pair_fraction_of_Epol', 'tor_pair_fraction_of_Etor']];
+    for (let m = 0; m < f.modeEnergy.pol.length; m++) modeRows.push([m, f.modeEnergy.pol[m].toExponential(8), f.modeEnergy.tor[m].toExponential(8)]);
+    const modeCsv = csvTable(modeRows);
+    const pr = [['key', 'value', 'unit']]; const pa = (k, v, u) => pr.push([k, v, u || '']);
+    pa('theta_deg', f.thetaDeg.toFixed(4), 'deg'); pa('significant_m0_poloidal', pc.significant, ''); pa('maxPol0_T', pc.maxPol_T.toExponential(8), 'T'); pa('maxTor0_T', pc.maxTor_T.toExponential(8), 'T'); pa('maxTor0_over_maxPol0', pc.toroidalRatio.toExponential(8), 'ratio'); pa('seeds', pc.seeds, ''); pa('traced_2dir', pc.traced, ''); pa('closedFluxSurfaces_sampled', pc.closedLoops, ''); pa('boundaryStops', pc.boundaryStops, ''); pa('unclosedMaxStep', pc.maxStops, ''); pa('interpretation', pc.significant ? 'axisymmetric poloidal streamlines; Bphi0 nearly zero' : 'm=0 field numerically zero; no axisymmetric flux surface', '');
+    const poincareCsv = csvTable(pr);
+    const files = [
+      { name: 'current-parameters.csv', data: currentCsv },
+      { name: 'gap-sweep-4points.csv', data: gapCsv },
+      { name: 'golden-egg-phases.csv', data: eggCsv },
+      { name: 'fourier-components.csv', data: fourierCsv },
+      { name: 'fourier-mode-energies.csv', data: modeCsv },
+      { name: 'm0-poincare-summary.csv', data: poincareCsv }
+    ];
+    const manifest = {
+      package: 'magnet-motor-lab data package', generatedAt: stamp, appVersion: window.__rotorLab.version,
+      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF.',
+      gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBase_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm' },
+      honesty: 'The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.',
+      files: files.map((x) => x.name)
+    };
+    files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) + '\n' });
+    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
+    return files;
+  }
+  function downloadDataPackage() {
+    const files = buildDataPackageFiles(), blob = makeStoreZip(files);
     const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = 'dx-' + params.gapMm + 'mm_G-' + sim.hypG.toFixed(3) + '.csv';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+    a.href = url; a.download = 'magnet-motor-lab-data-package.zip';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
   }
   function openGapCompareDialog() {
     if (!ui.gapCompareDialog) return;
@@ -996,12 +1092,13 @@
     ui.btnEggPhase.addEventListener('click', applyEggPhasePreset);
     ui.showTorusRef.addEventListener('change', () => { params.showTorusRef = ui.showTorusRef.checked; updateTorusReference(); });
     ui.torusKnotNK.addEventListener('change', () => { params.torusKnotNK = ui.torusKnotNK.value; updateTorusReference(); });
-    ui.showMobiusRibbon.addEventListener('change', () => { params.showMobiusRibbon = ui.showMobiusRibbon.checked; updateTorusReference(); });
+    ui.torusTwist.addEventListener('input', () => { params.torusTwist = +ui.torusTwist.value; syncControlUI(); updateTorusReference(); });
     ui.btnFourier.addEventListener('click', () => { runFourierReadout(); });
+    ui.analysisNotes.addEventListener('toggle', () => { if (ui.analysisNotes.open) { lastFourierAutoSig = ''; lastFourierAutoAt = -1e9; runFourierReadout(); } });
     ui.btnGapCompare.addEventListener('click', openGapCompareDialog);
     ui.closeGapDialog.addEventListener('click', closeGapCompareDialog);
     ui.gapCompareDialog.addEventListener('click', (e) => { if (e.target === ui.gapCompareDialog) closeGapCompareDialog(); });
-    ui.btnExportGapCsv.addEventListener('click', downloadGapCsv);
+    ui.btnExportGapCsv.addEventListener('click', downloadDataPackage);
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
@@ -1334,16 +1431,25 @@
     }
     g.restore();
 
-    // Golden-limit egg reference outline (design overlay only; not an extra field term).
+    // Golden-limit egg spiral reference (design overlay only; not an extra field term).
+    // Fig.2-style family: the fitted outer golden boundary is the mother curve; 14 layers
+    // are scaled sqrt(i/N) and rotated about the egg centre up to -540°.  The outer layer
+    // (i=N) is the unchanged fitted boundary, so the 1mT contour fit is not altered.
     if (params.showEggOutline) {
-      g.save(); g.beginPath();
-      for (let i = 0; i < EGG_GOLDEN.outlineZY.length; i++) {
-        const pt = EGG_GOLDEN.outlineZY[i], p = pxOf(pt[0], pt[1]);
-        if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+      const SN = EGG_GOLDEN.spiralN, total = EGG_GOLDEN.spiralTotalDeg * RAD;
+      g.save(); g.lineJoin = 'round';
+      for (let layer = 1; layer <= SN; layer++) {
+        const sc = Math.sqrt(layer / SN), ang = -total * (SN - layer) / (SN - 1), ca = Math.cos(ang), sa = Math.sin(ang);
+        g.beginPath();
+        for (let i = 0; i < EGG_GOLDEN.outlineZY.length; i++) {
+          const pt = EGG_GOLDEN.outlineZY[i], zz = (pt[0] * ca - pt[1] * sa) * sc, yy = (pt[0] * sa + pt[1] * ca) * sc, p = pxOf(zz, yy);
+          if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+        }
+        g.closePath();
+        if (layer === SN) { g.strokeStyle = 'rgba(7, 12, 24, 0.76)'; g.lineWidth = 3.1; g.stroke(); }
+        g.strokeStyle = layer === SN ? '#ffd166' : 'rgba(255, 205, 104, ' + (0.27 + 0.58 * layer / SN).toFixed(3) + ')';
+        g.lineWidth = layer === SN ? 1.45 : (0.64 + 0.45 * layer / SN); g.stroke();
       }
-      g.closePath(); g.lineJoin = 'round';
-      g.strokeStyle = 'rgba(7, 12, 24, 0.76)'; g.lineWidth = 3.1; g.stroke();
-      g.strokeStyle = '#ffd166'; g.lineWidth = 1.45; g.stroke();
       g.restore();
     }
 
@@ -1618,8 +1724,13 @@
   /* ───────────── optional torus-knot / Möbius geometry reference (NOT an integrated B field) ───────────── */
   const TORUS_REF = { R: 1.20, r: 0.52, width: 0.14, ribbonSegments: 192, widthSegments: 6 };
   const torusRefGroup = new THREE.Group(); torusRefGroup.name = 'torus-knot-mobius-geometry-reference'; torusRefGroup.visible = false; rig.add(torusRefGroup);
-  const torusRefStats = { visible: false, n: 2, k: 3, mobius: true, surface: 'torus R1.20/r0.52', ribbonBoundaryLoops: 0, ribbonBoundaryEdges: 0, ribbonTriangles: 0, ribbonVertices: 0, knotVertices: 0 };
+  const torusRefStats = { visible: false, n: 2, k: 3, twistHalfTurns: 1, mobius: true, surface: 'torus R1.20/r0.52', ribbonBoundaryLoops: 0, ribbonBoundaryEdges: 0, ribbonTriangles: 0, ribbonVertices: 0, knotVertices: 0, particles: 0 };
   let torusKnotMesh = null, torusRibbonMesh = null, torusRootGeometry = null;
+  const TORUS_PARTICLE_COUNT = 24;
+  const torusParticleMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.028, 1), new THREE.MeshBasicMaterial({ color: 0x9ef7ff, transparent: true, opacity: 0.98, depthWrite: false, toneMapped: false }), TORUS_PARTICLE_COUNT);
+  torusParticleMesh.name = 'torus-knot-traveling-particles'; torusParticleMesh.count = TORUS_PARTICLE_COUNT; torusParticleMesh.frustumCulled = false; torusParticleMesh.renderOrder = 16; torusRefGroup.add(torusParticleMesh);
+  let torusParticlePhase = 0.07, torusParticleLastT = -1e9, torusParticleN = 2, torusParticleK = 3;
+  const _torusParticleMatrix = new THREE.Matrix4();
   (function initTorusReference(){
     const geo = new THREE.TorusGeometry(TORUS_REF.R, TORUS_REF.r, 24, 120); geo.rotateY(Math.PI / 2); torusRootGeometry = geo;
     const surface = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x4bc9ff, transparent: true, opacity: 0.048, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
@@ -1642,11 +1753,12 @@
     return { C, N, B, T };
   }
 
-  function buildTorusRibbonGeometry(n, k, mobius) {
+  function buildTorusRibbonGeometry(n, k, twistHalfTurns) {
     const S = TORUS_REF.ribbonSegments, M = TORUS_REF.widthSegments, W = TORUS_REF.width;
+    const mobius = twistHalfTurns % 2 === 1;
     const cols = M + 1, verts = S * cols, positions = new Float32Array(verts * 3), indices = [];
     for (let i = 0; i < S; i++) {
-      const a = TAU * i / S, fr = torusKnotFrame(a, n, k), th = mobius ? a * 0.5 : 0, cth = Math.cos(th), sth = Math.sin(th);
+      const a = TAU * i / S, fr = torusKnotFrame(a, n, k), th = twistHalfTurns * a * 0.5, cth = Math.cos(th), sth = Math.sin(th);
       for (let j = 0; j < cols; j++) {
         const s = -1 + 2 * j / M, v3 = i * cols * 3 + j * 3;
         for (let q = 0; q < 3; q++) positions[v3 + q] = fr.C[q] + W * s * (cth * fr.N[q] + sth * fr.B[q]);
@@ -1692,9 +1804,10 @@
   }
 
   function updateTorusReference() {
-    const nk = String(params.torusKnotNK).split(',').map(Number), n = nk[0] || 2, k = nk[1] || 3, mobius = !!params.showMobiusRibbon;
+    const nk = String(params.torusKnotNK).split(',').map(Number), n = nk[0] || 2, k = nk[1] || 3;
+    const twist = Math.max(0, Math.min(5, Math.round(params.torusTwist))), mobius = twist % 2 === 1;
     torusRefGroup.visible = !!params.showTorusRef;
-    if (!torusKnotMesh || torusRefStats.n !== n || torusRefStats.k !== k || torusRefStats.mobius !== mobius) {
+    if (!torusKnotMesh || torusRefStats.n !== n || torusRefStats.k !== k || torusRefStats.twistHalfTurns !== twist) {
       if (torusKnotMesh) { torusRefGroup.remove(torusKnotMesh); torusKnotMesh.geometry.dispose(); if (torusKnotMesh.material) torusKnotMesh.material.dispose(); }
       if (torusRibbonMesh) { torusRefGroup.remove(torusRibbonMesh); torusRibbonMesh.geometry.dispose(); }
       const pts = []; for (let i = 0; i < 360; i++) { const fr = torusKnotFrame(TAU * i / 360, n, k); pts.push(new THREE.Vector3(fr.C[0], fr.C[1], fr.C[2])); }
@@ -1702,19 +1815,32 @@
       const kg = new THREE.TubeGeometry(curve, 480, 0.018, 6, true);
       torusKnotMesh = new THREE.Mesh(kg, new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.98, depthWrite: false, toneMapped: false }));
       torusKnotMesh.name = 'torus-knot-centerline'; torusKnotMesh.renderOrder = 15; torusKnotMesh.frustumCulled = false; torusRefGroup.add(torusKnotMesh);
-      const rg = buildTorusRibbonGeometry(n, k, mobius);
+      const rg = buildTorusRibbonGeometry(n, k, twist);
       torusRibbonMesh = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xb38cff, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
-      torusRibbonMesh.name = mobius ? 'mobius-half-twist-ribbon' : 'orientable-ribbon'; torusRibbonMesh.renderOrder = 14; torusRibbonMesh.frustumCulled = false; torusRefGroup.add(torusRibbonMesh);
+      torusRibbonMesh.name = mobius ? 'mobius-half-twist-ribbon' : (twist === 0 ? 'orientable-ribbon' : 'orientable-even-twist-ribbon');
+      torusRibbonMesh.renderOrder = 14; torusRibbonMesh.frustumCulled = false; torusRefGroup.add(torusRibbonMesh);
       const info = countTorusBoundary(rg);
-      Object.assign(torusRefStats, { n, k, mobius, ribbonBoundaryLoops: info.boundaryLoops, ribbonBoundaryEdges: info.boundaryEdges, ribbonTriangles: info.triangles, ribbonVertices: info.vertices, badBoundaryVertices: info.badBoundaryVertices, knotVertices: kg.attributes.position.count });
+      Object.assign(torusRefStats, { n, k, twistHalfTurns: twist, mobius, ribbonBoundaryLoops: info.boundaryLoops, ribbonBoundaryEdges: info.boundaryEdges, ribbonTriangles: info.triangles, ribbonVertices: info.vertices, badBoundaryVertices: info.badBoundaryVertices, knotVertices: kg.attributes.position.count });
+      torusParticleN = n; torusParticleK = k;
     }
-    torusRefStats.visible = torusRefGroup.visible;
+    torusRefStats.visible = torusRefGroup.visible; torusRefStats.particles = TORUS_PARTICLE_COUNT;
     if (ui.torusVerifyReadout) {
       const s = torusRefStats;
-      ui.torusVerifyReadout.textContent = mobius
-        ? '单边界验证：边界环数 = ' + s.ribbonBoundaryLoops + (s.ribbonBoundaryLoops === 1 ? ' ✓（Möbius；边' : ' ✗（期望1；边') + s.ribbonBoundaryEdges + '，坏边界顶点' + s.badBoundaryVertices + '）'
-        : '对照：边界环数 = ' + s.ribbonBoundaryLoops + '（普通可定向环带，两条边界；不是 Möbius）';
+      ui.torusVerifyReadout.textContent = '半扭转 h=' + twist + (twist === 0 ? '（普通环带）' : (mobius ? '（奇数）' : '（偶数全扭）')) +
+        '：边界环数 = ' + s.ribbonBoundaryLoops + (mobius && s.ribbonBoundaryLoops === 1 ? ' ✓ Möbius单边界' : (mobius ? ' ✗ 预期1' : '，可定向双边界；不是Möbius')) +
+        '；边' + s.ribbonBoundaryEdges + '，坏边界顶点' + s.badBoundaryVertices + '；沿(' + s.n + ',' + s.k + ')路径粒子24';
     }
+  }
+
+  function updateTorusParticles(now) {
+    if (!params.showTorusRef) return;
+    let dt = (now - torusParticleLastT) / 1000; if (!(dt > 0)) dt = 0; torusParticleLastT = now; dt = Math.min(0.05, dt);
+    torusParticlePhase = (torusParticlePhase + dt * 0.22) % 1;
+    for (let i = 0; i < TORUS_PARTICLE_COUNT; i++) {
+      const a = TAU * (i / TORUS_PARTICLE_COUNT + torusParticlePhase), fr = torusKnotFrame(a, torusParticleN, torusParticleK);
+      _torusParticleMatrix.makeTranslation(fr.C[0], fr.C[1], fr.C[2]); torusParticleMesh.setMatrixAt(i, _torusParticleMatrix);
+    }
+    torusParticleMesh.instanceMatrix.needsUpdate = true;
   }
 
   /* ───────────── azimuthal Fourier decomposition of the actual dipole field ───────────── */
@@ -1732,6 +1858,7 @@
     }
     const epx = new Float64Array(n), epr = new Float64Array(n), ept = new Float64Array(n);
     const bx = new Float64Array(n), br = new Float64Array(n), bp = new Float64Array(n);
+    const m0x = new Float32Array(F.nx * F.nr), m0r = new Float32Array(F.nx * F.nr), m0p = new Float32Array(F.nx * F.nr);
     const dx = 2 * F.xlim / (F.nx - 1), dr = (F.rmax - F.rmin) / (F.nr - 1);
     for (let ix = 0; ix < F.nx; ix++) {
       const xM = xs[ix] * 0.1;
@@ -1741,6 +1868,8 @@
           const b = physics.fieldAt(xM, yM * cp[k], yM * sp[k], sim.theta, F.soft);
           bx[k] = b[0]; br[k] = b[1] * cp[k] + b[2] * sp[k]; bp[k] = -b[1] * sp[k] + b[2] * cp[k];
         }
+        let sx0 = 0, sr0 = 0, st0 = 0; for (let k = 0; k < n; k++) { sx0 += bx[k]; sr0 += br[k]; st0 += bp[k]; }
+        m0x[ix * F.nr + ir] = sx0 / n; m0r[ix * F.nr + ir] = sr0 / n; m0p[ix * F.nr + ir] = st0 / n;
         const w = rr * dx * dr;
         for (let m = 0; m < n; m++) {
           let rx = 0, ixv = 0, rr0 = 0, irv = 0, rt = 0, itv = 0;
@@ -1781,6 +1910,10 @@
         ? '否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选'
         : 'm=0分量非零；是否近有理需进一步积分轴对称通量面求转数'
     };
+    Object.defineProperty(result, 'm0Field', { enumerable: false, value: { Bx: m0x, BR: m0r, Bphi: m0p, nx: F.nx, nr: F.nr, xmin: -F.xlim, xmax: F.xlim, rmin: F.rmin, rmax: F.rmax } });
+    const pm = new Float64Array(n / 2 + 1), tm = new Float64Array(n / 2 + 1);
+    for (let m = 0; m <= n / 2; m++) { pm[m] = ep > 0 ? (pair(epx, m) + pair(epr, m)) / ep : 0; tm[m] = et > 0 ? pair(ept, m) / et : 0; }
+    Object.defineProperty(result, 'modeEnergy', { enumerable: false, value: { pol: pm, tor: tm } });
     lastFourier = result;
     return result;
   }
@@ -1793,10 +1926,100 @@
       '主极向 m=±' + f.dominantPolMode + '：' + pct(f.dominantPolPairFraction) + '；主环向 m=±' + f.dominantTorMode + '：' + pct(f.dominantTorPairFraction) + '\n' +
       '判定：' + f.verdict;
   }
+  let lastPoincare = null, lastFourierAutoSig = '', lastFourierAutoAt = -1e9;
+  function fourierAutoSignature() {
+    return [params.statorCount, params.rotorCount, params.pattern, params.pairPhasesDeg.join(','), params.br, params.gapMm, sim.theta.toFixed(4)].join('|');
+  }
+  function sampleM0Poloidal(field, x, r) {
+    const fx = (x - field.xmin) / (field.xmax - field.xmin) * (field.nx - 1), fr = (r - field.rmin) / (field.rmax - field.rmin) * (field.nr - 1);
+    if (fx < 0 || fx > field.nx - 1 || fr < 0 || fr > field.nr - 1) return null;
+    const i = Math.max(0, Math.min(field.nx - 2, Math.floor(fx))), j = Math.max(0, Math.min(field.nr - 2, Math.floor(fr)));
+    const a = fx - i, b = fr - j, k = (ii, jj, arr) => arr[ii * field.nr + jj];
+    const bil = (arr) => (1 - a) * (1 - b) * k(i, j, arr) + a * (1 - b) * k(i + 1, j, arr) + (1 - a) * b * k(i, j + 1, arr) + a * b * k(i + 1, j + 1, arr);
+    return [bil(field.Bx), bil(field.BR), bil(field.Bphi)];
+  }
+  function m0Direction(field, x, r, dir) {
+    const b = sampleM0Poloidal(field, x, r); if (!b) return null;
+    const m = Math.hypot(b[0], b[1]); if (!(m > 1e-24)) return null;
+    return [dir * b[0] / m, dir * b[1] / m];
+  }
+  function traceM0Poloidal(field, sx, sr, dir) {
+    const h = 0.024, maxSteps = 260, pts = [[sx, sr]]; let x = sx, r = sr, closed = false, why = 'maxsteps';
+    for (let step = 0; step < maxSteps; step++) {
+      const k1 = m0Direction(field, x, r, dir); if (!k1) { why = 'zero'; break; }
+      const k2 = m0Direction(field, x + .5 * h * k1[0], r + .5 * h * k1[1], dir); if (!k2) break;
+      const k3 = m0Direction(field, x + .5 * h * k2[0], r + .5 * h * k2[1], dir); if (!k3) break;
+      const k4 = m0Direction(field, x + h * k3[0], r + h * k3[1], dir); if (!k4) break;
+      x += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); r += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+      pts.push([x, r]);
+      if (x < field.xmin || x > field.xmax || r < field.rmin || r > field.rmax) { why = 'boundary'; break; }
+      if (step > 12 && Math.hypot(x - sx, r - sr) < h * 1.35) { closed = true; why = 'closed'; break; }
+    }
+    return { pts, closed, why };
+  }
+  function computeM0Poincare(field) {
+    const F = FOURIER_SAMPLE, seeds = [];
+    let maxPol = 0, maxTor = 0;
+    for (let k = 0; k < field.Bx.length; k++) {
+      const p = Math.hypot(field.Bx[k], field.BR[k]); if (p > maxPol) maxPol = p; const t = Math.abs(field.Bphi[k]); if (t > maxTor) maxTor = t;
+    }
+    for (const xx of [-.65, -.32, 0, .32, .65]) for (const rr of [.30, .50, .70, .90, 1.10, 1.30, 1.55]) seeds.push([xx, rr]);
+    const significant = maxPol > 1e-9, lines = []; let closedLoops = 0, boundaryStops = 0, maxStops = 0;
+    if (significant) {
+      for (const [sx, sr] of seeds) for (const dir of [1, -1]) {
+        const tr = traceM0Poloidal(field, sx, sr, dir); lines.push({ pts: tr.pts, closed: tr.closed, dir, seed: [sx, sr] });
+        if (tr.closed) closedLoops++; else if (tr.why === 'boundary') boundaryStops++; else maxStops++;
+      }
+    }
+    return { significant, maxPol_T: maxPol, maxTor_T: maxTor, toroidalRatio: maxPol > 0 ? maxTor / maxPol : 0, seeds: seeds.length, seedPoints: seeds, traced: lines.length, closedLoops, boundaryStops, maxStops, lines };
+  }
+  function drawPoincare(f, p) {
+    const cv = ui.poincareCanvas; if (!cv) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, F = FOURIER_SAMPLE;
+    const x0 = 54, y0 = 18, ww = W - x0 - 18, hh = H - y0 - 38;
+    const px = (r) => x0 + (r - F.rmin) / (F.rmax - F.rmin) * ww;
+    const py = (x) => y0 + (F.xmax - x) / (F.xmax - F.xmin) * hh;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#061123'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(92,137,198,.22)'; ctx.lineWidth = 1;
+    for (const r of [.25, .5, .75, 1, 1.25, 1.5]) { ctx.beginPath(); ctx.moveTo(px(r), y0); ctx.lineTo(px(r), y0 + hh); ctx.stroke(); }
+    for (const x of [-.5, 0, .5]) { ctx.beginPath(); ctx.moveTo(x0, py(x)); ctx.lineTo(x0 + ww, py(x)); ctx.stroke(); }
+    ctx.fillStyle = '#7ea1cc'; ctx.font = '14px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'right'; ctx.fillText('m=0 轴平均 · 极向流线', W - 17, H - 11);
+    ctx.textAlign = 'left'; ctx.fillText('R →', x0, H - 11);
+    ctx.save(); ctx.translate(15, y0 + 22); ctx.rotate(-Math.PI / 2); ctx.fillText('x 轴', 0, 0); ctx.restore();
+    if (!p.significant) {
+      ctx.textAlign = 'center'; ctx.fillStyle = '#a8c9ef'; ctx.font = '22px "Microsoft YaHei", sans-serif';
+      ctx.fillText('m=0 极向场 ≈ 0', W / 2, H / 2 - 8);
+      ctx.fillStyle = '#7e9dbf'; ctx.font = '16px "Microsoft YaHei", sans-serif';
+      ctx.fillText('轴平均场没有可追踪的磁通面 → 无 Poincaré 回归', W / 2, H / 2 + 23);
+      if (ui.poincareReadout) ui.poincareReadout.textContent = 'm=0 Poincaré：极向场数值≈0（maxPol=' + p.maxPol_T.toExponential(1) + ' T）→ 无轴对称通量面、无闭合流线。';
+      return;
+    }
+    for (const line of p.lines) {
+      if (line.pts.length < 2) continue;
+      ctx.beginPath(); ctx.moveTo(px(line.pts[0][1]), py(line.pts[0][0]));
+      for (let i = 1; i < line.pts.length; i++) ctx.lineTo(px(line.pts[i][1]), py(line.pts[i][0]));
+      ctx.strokeStyle = line.closed ? 'rgba(255,215,100,.88)' : (line.dir > 0 ? 'rgba(83,213,255,.55)' : 'rgba(255,160,110,.42)');
+      ctx.lineWidth = line.closed ? 1.9 : 1.15; ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(250,247,210,.82)';
+    for (const [sx, sr] of p.seedPoints) { ctx.beginPath(); ctx.arc(px(sr), py(sx), 1.25, 0, TAU); ctx.fill(); }
+    ctx.textAlign = 'left'; ctx.fillStyle = '#8bb7e8'; ctx.font = '14px "Microsoft YaHei", sans-serif';
+    ctx.fillText('种子 0.65×0.72world 疏网格 · 青色顺B / 橙色逆B · 金色=闭合', 64, H - 12);
+    if (ui.poincareReadout) ui.poincareReadout.textContent = 'm=0 Poincaré：' + p.traced + '条采样极向流线，闭合磁通面 ' + p.closedLoops + '（边界止 ' + p.boundaryStops + '，未闭合 '+ p.maxStops +'）；max|Bφ0|/max|Bpol0|=' + p.toroidalRatio.toExponential(2) + (p.closedLoops ? ' → 有闭合截面。' : ' → 未检测到闭合通量面，Poincaré 映射退化（Bφ0≈0，无环向推进）。');
+  }
   function runFourierReadout() {
     const f = computeFourierDecomposition();
     if (ui.fourierReadout) ui.fourierReadout.textContent = formatFourierReadout(f);
+    lastPoincare = computeM0Poincare(f.m0Field);
+    drawPoincare(f, lastPoincare);
+    lastFourierAutoSig = fourierAutoSignature(); lastFourierAutoAt = performance.now();
     return f;
+  }
+  function autoUpdateFourier(now) {
+    if (!ui.analysisNotes || !ui.analysisNotes.open) return;
+    if (now - lastFourierAutoAt < 900) return;
+    const sig = fourierAutoSignature(); if (sig === lastFourierAutoSig) return;
+    runFourierReadout();
   }
 
   /* ───────────── 3D isosurfaces of |B|: translucent “field envelope” shells ───────────── */
@@ -2127,6 +2350,8 @@
     rotorVisual.pivot.rotation.x = sim.theta;
     if (now - lastFieldFrame >= 190) updateFieldVisuals(false);
     updateFieldParticles(now);
+    autoUpdateFourier(now);
+    updateTorusParticles(now);
     renderer.render(scene, camera);
     updateHud(now);
   }
@@ -2166,14 +2391,15 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.0.0',
+      version: '3.2.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset,
-      torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary },
-      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, readout: formatFourierReadout, run: runFourierReadout },
-      gapCsv: { text: buildGapCsvText, download: downloadGapCsv },
+      torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
+      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier },
+      gapCsv: { text: buildGapCsvText },
+      dataPackage: { files: buildDataPackageFiles, zip: () => makeStoreZip(buildDataPackageFiles()), zipFiles: makeStoreZip, download: downloadDataPackage, gapSweep: computeGapSweepReference },
       threeRevision: THREE.REVISION,
       resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
       getTelemetry() {

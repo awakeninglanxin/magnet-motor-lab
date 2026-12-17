@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T02:39:02.562Z",
+  "startedAt": "2026-12-17T03:58:17.699Z",
   "desktop": {
     "inner": [
       1440,
@@ -53,13 +53,13 @@
         "x": 958,
         "y": 16,
         "w": 466,
-        "h": 866.4,
-        "bottom": 882.4,
+        "h": 852.3,
+        "bottom": 868.3,
         "right": 1424
       }
     },
     "panel": {
-      "clientHeight": 743,
+      "clientHeight": 726,
       "scrollHeight": 1696,
       "canScroll": true
     },
@@ -70,7 +70,7 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.5rpm 转角 θ +101.9° 动能 K 47.6mJ 机械能 E 47.6mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.5 µJ 假说隐源 W隐 69.97 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 150,806",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.7rpm 转角 θ +106.9° 动能 K 48.9mJ 机械能 E 48.9mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.6 µJ 假说隐源 W隐 73.18 mJ 仿真时钟 1.2 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 152,214",
     "telemetry": {
       "theta": 1.865225070977189,
       "w": 1.7490800329509437,
@@ -98,7 +98,7 @@
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 150806,
+      "triangles": 152214,
       "fps": 20
     },
     "params": {
@@ -141,7 +141,7 @@
       "showEggOutline": false,
       "showTorusRef": false,
       "torusKnotNK": "2,3",
-      "showMobiusRibbon": true
+      "torusTwist": 1
     },
     "field": {
       "grid": 160,
@@ -159,9 +159,9 @@
     "fieldLines": {
       "lines": 80,
       "seeds": 88,
-      "points": 1548,
-      "maxMag_mT": 94.55625928933388,
-      "ms": 15.599999999627471,
+      "points": 1544,
+      "maxMag_mT": 98.67454195713547,
+      "ms": 15.099999999627471,
       "soft_m": 0.013,
       "step_world": 0.026,
       "maxSteps": 150,
@@ -176,18 +176,18 @@
     "lineMeshes": 80,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35528,
+      "tris": 36244,
       "levels_mT": [
-        7.534853816093537,
-        24.659521579942485
+        7.424713260409117,
+        24.299061579520746
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.99734211079158,
-      "ms": 32.90000000037253
+      "max_mT": 134.99478655289303,
+      "ms": 35
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -364,7 +364,7 @@
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 150846,
+        "triangles": 149918,
         "fps": 20
       },
       "params": {
@@ -407,7 +407,7 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       }
     },
     "open": {
@@ -468,21 +468,21 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       },
       "telemetry": {
-        "theta": 8.304253882639753,
-        "w": 2.2736872488743365,
-        "t": 4.250000000000364,
+        "theta": 9.56022013252703,
+        "w": 2.292182606915278,
+        "t": 4.800000000000059,
         "playing": false,
         "guard": false,
-        "rpm": 21.712113882201788,
-        "K_mJ": 82.71445929109998,
-        "U_mJ": 8.970489354456768e-14,
-        "E_mJ": 82.71445929110007,
-        "heat_mJ": 188.0739196915358,
+        "rpm": 21.888731541590005,
+        "K_mJ": 84.0656176551187,
+        "U_mJ": 8.195439074231703e-14,
+        "E_mJ": 84.06561765511879,
+        "heat_mJ": 222.49097142087356,
         "work_mJ": 0,
-        "hypWork_mJ": 270.78062072194814,
+        "hypWork_mJ": 306.54870414374716,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
@@ -490,17 +490,17 @@
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.24018603086895,
-        "residual_uJ": 7.75826068759311,
+        "residual_uJ": 7.884932245058596,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 151062,
+        "triangles": 151238,
         "fps": 20
       },
-      "hypWorkText": "270.78",
+      "hypWorkText": "306.55",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisRun30s": {
@@ -591,8 +591,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 242.74537751717472,
-        "minColor_mT": 0.15316197878307852,
+        "maxSlice_mT": 246.46793987720096,
+        "minColor_mT": 0.1555107568444226,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -744,7 +744,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 12.900000000372529,
+        "ms": 11.799999998882413,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -770,7 +770,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 13.200000000186265,
+        "ms": 12.5,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -796,7 +796,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11,
+        "ms": 11.400000000372529,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -822,7 +822,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.200000000186265,
+        "ms": 12.300000000745058,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -850,7 +850,7 @@
         "seeds": 144,
         "points": 2329,
         "maxMag_mT": 95.2495441369052,
-        "ms": 19.100000000558794,
+        "ms": 17.90000000037253,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -878,7 +878,7 @@
         "seeds": 56,
         "points": 788,
         "maxMag_mT": 75.54747641297172,
-        "ms": 6.699999999254942,
+        "ms": 7.099999999627471,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -899,7 +899,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 13.900000000372529,
+        "ms": 11.5,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -932,7 +932,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 13.900000000372529,
+        "ms": 11.5,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -961,7 +961,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 34.90000000037253
+        "ms": 35.20000000111759
       }
     },
     "fieldShellsOff": {
@@ -984,21 +984,23 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 33
+        "ms": 32.90000000037253
       }
     },
     "torusDefault": {
       "params": {
         "show": false,
         "nk": "2,3",
+        "twist": 1,
         "mobius": true
       },
       "visible": false,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": false,
         "n": 2,
         "k": 3,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1006,22 +1008,26 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+      "particleCount": 24
     },
     "torusOn23": {
       "params": {
         "show": true,
         "nk": "2,3",
+        "twist": 1,
         "mobius": true
       },
       "visible": true,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": true,
         "n": 2,
         "k": 3,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1029,22 +1035,190 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+      "particleCount": 24
+    },
+    "torusTwists": {
+      "0": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 0,
+          "mobius": false
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 0,
+          "mobius": false,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 2,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=0（普通环带）：边界环数 = 2，可定向双边界；不是Möbius；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      },
+      "1": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 1,
+          "mobius": true
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 1,
+          "mobius": true,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 1,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      },
+      "2": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 2,
+          "mobius": false
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 2,
+          "mobius": false,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 2,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=2（偶数全扭）：边界环数 = 2，可定向双边界；不是Möbius；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      },
+      "3": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 3,
+          "mobius": true
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 3,
+          "mobius": true,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 1,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=3（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      },
+      "4": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 4,
+          "mobius": false
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 4,
+          "mobius": false,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 2,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=4（偶数全扭）：边界环数 = 2，可定向双边界；不是Möbius；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      },
+      "5": {
+        "params": {
+          "show": true,
+          "nk": "2,3",
+          "twist": 5,
+          "mobius": true
+        },
+        "visible": true,
+        "children": 5,
+        "stats": {
+          "visible": true,
+          "n": 2,
+          "k": 3,
+          "twistHalfTurns": 5,
+          "mobius": true,
+          "surface": "torus R1.20/r0.52",
+          "ribbonBoundaryLoops": 1,
+          "ribbonBoundaryEdges": 384,
+          "ribbonTriangles": 2304,
+          "ribbonVertices": 1344,
+          "knotVertices": 3367,
+          "particles": 24,
+          "badBoundaryVertices": 0
+        },
+        "readout": "半扭转 h=5（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+        "particleCount": 24
+      }
     },
     "torusOn25": {
       "params": {
         "show": true,
         "nk": "2,5",
+        "twist": 1,
         "mobius": true
       },
       "visible": true,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": true,
         "n": 2,
         "k": 5,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1052,22 +1226,26 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,5)路径粒子24",
+      "particleCount": 24
     },
     "torusOn34": {
       "params": {
         "show": true,
         "nk": "3,4",
+        "twist": 1,
         "mobius": true
       },
       "visible": true,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": true,
         "n": 3,
         "k": 4,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1075,45 +1253,26 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(3,4)路径粒子24",
+      "particleCount": 24
     },
-    "torusAnnulus": {
-      "params": {
-        "show": true,
-        "nk": "3,4",
-        "mobius": false
-      },
-      "visible": true,
-      "children": 4,
-      "stats": {
-        "visible": true,
-        "n": 3,
-        "k": 4,
-        "mobius": false,
-        "surface": "torus R1.20/r0.52",
-        "ribbonBoundaryLoops": 2,
-        "ribbonBoundaryEdges": 384,
-        "ribbonTriangles": 2304,
-        "ribbonVertices": 1344,
-        "knotVertices": 3367,
-        "badBoundaryVertices": 0
-      },
-      "readout": "对照：边界环数 = 2（普通可定向环带，两条边界；不是 Möbius）"
-    },
-    "torusMobiusRestored": {
+    "torusRestored": {
       "params": {
         "show": true,
         "nk": "2,3",
+        "twist": 1,
         "mobius": true
       },
       "visible": true,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": true,
         "n": 2,
         "k": 3,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1121,22 +1280,26 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+      "particleCount": 24
     },
     "torusOff": {
       "params": {
         "show": false,
         "nk": "2,3",
+        "twist": 1,
         "mobius": true
       },
       "visible": false,
-      "children": 4,
+      "children": 5,
       "stats": {
         "visible": false,
         "n": 2,
         "k": 3,
+        "twistHalfTurns": 1,
         "mobius": true,
         "surface": "torus R1.20/r0.52",
         "ribbonBoundaryLoops": 1,
@@ -1144,12 +1307,14 @@
         "ribbonTriangles": 2304,
         "ribbonVertices": 1344,
         "knotVertices": 3367,
+        "particles": 24,
         "badBoundaryVertices": 0
       },
-      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+      "readout": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
+      "particleCount": 24
     },
     "fourierDefault": {
-      "elapsed_ms": 28.3,
+      "elapsed_ms": 42.1,
       "result": {
         "thetaDeg": 22.5,
         "meanAngleDeg": 22.5,
@@ -1181,17 +1346,172 @@
         "nearRationalGlobalStreamlines": false,
         "verdict": "否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
       },
-      "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.34383 → 环向占 |B|² 能 25.5858%\nm=0：极向 ≈0，环向 ≈0\nm=±8：极向 ≈0，环向 ≈0\n主极向 m=±4：96.3351%；主环向 m=±4：88.5687%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+      "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.34383 → 环向占 |B|² 能 25.5858%\nm=0：极向 ≈0，环向 ≈0\nm=±8：极向 ≈0，环向 ≈0\n主极向 m=±4：96.3351%；主环向 m=±4：88.5687%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选",
+      "poincare": {
+        "significant": false,
+        "maxPol_T": 2.496388745624624e-18,
+        "maxTor_T": 1.5449880957918438e-18,
+        "toroidalRatio": 0.6188892248852335,
+        "seeds": 35,
+        "traced": 0,
+        "closedLoops": 0,
+        "boundaryStops": 0,
+        "maxStops": 0,
+        "readout": "m=0 Poincaré：极向场数值≈0（maxPol=2.5e-18 T）→ 无轴对称通量面、无闭合流线。"
+      }
     },
-    "gapCsv": {
-      "text": "﻿delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export\r\n28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500\r\n",
-      "lines": [
-        "delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export",
-        "28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500"
+    "dataPackage": {
+      "names": [
+        "manifest.json",
+        "current-parameters.csv",
+        "gap-sweep-4points.csv",
+        "golden-egg-phases.csv",
+        "fourier-components.csv",
+        "fourier-mode-energies.csv",
+        "m0-poincare-summary.csv",
+        "README.txt"
       ],
-      "downloadName": "dx-28mm_G-1.000.csv",
-      "blobType": "text/csv;charset=utf-8",
-      "blobSize": 172
+      "manifest": {
+        "package": "magnet-motor-lab data package",
+        "generatedAt": "2026-12-17T03:58:45.346Z",
+        "appVersion": "3.2.0",
+        "description": "Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF.",
+        "gapSweepReference": {
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "phases": "8 x 180 deg (all facing pairs anti-phase)",
+          "Br_T": 1.3,
+          "theta0_deg": 22.5,
+          "gaps_mm": [
+            10,
+            28,
+            60,
+            160
+          ],
+          "powerBase_mW": 68,
+          "damping_SI": 0.012,
+          "G_definition": "(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm"
+        },
+        "honesty": "The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.",
+        "files": [
+          "current-parameters.csv",
+          "gap-sweep-4points.csv",
+          "golden-egg-phases.csv",
+          "fourier-components.csv",
+          "fourier-mode-energies.csv",
+          "m0-poincare-summary.csv"
+        ]
+      },
+      "currentLines": [
+        "key,value,unit",
+        "app_version,3.2.0,",
+        "generated_at,2026-12-17T03:58:45.346Z,ISO-8601",
+        "snapshot_note,current state; not a saved simulation file,",
+        "theta_deg,22.500000,deg",
+        "rpm,0.000000,rpm",
+        "sim_time_s,0.0000,s",
+        "sim_playing,false,",
+        "statorCount,8,magnets/layer",
+        "rotorCount,8,magnets",
+        "pattern,alt-radial,",
+        "globalPhaseDeg,180,deg",
+        "pairPhasesDeg,180;180;180;180;180;180;180;180,deg; pair order",
+        "phaseDeg,22.5,deg",
+        "Br_T,1.3,T",
+        "gapMm,28,mm",
+        "damping_Nm_s_per_rad,0.012,N·m·s/rad",
+        "drive_Nm,0,N·m",
+        "initialRpm,0,rpm",
+        "simSpeed,1,×",
+        "hypothesisMode,false,",
+        "hypPowerBase_mW,68.00,mW",
+        "hypG,1.00000000,",
+        "hypPower_mW,68.000,mW",
+        "hypIdleRpm,22.2402,rpm",
+        "hypRms_T,2.799965e-3,T",
+        "hypRefRms_T,2.799965e-3,T",
+        "hypWork_mJ,0.0000,mJ",
+        "heat_mJ,0.0000,mJ",
+        "work_mJ,0.0000,mJ",
+        "E_mJ,0.0000,mJ",
+        "residual_uJ,0.0000,µJ",
+        "showEggOutline,false,",
+        "showTorusRef,false,",
+        "torusKnotNK,\"2,3\",",
+        "torusTwist,1,half-turns"
+      ],
+      "gapLines": [
+        "delta_x_mm,raw_rms_T,G_structure,P_hyp_mW,idle_rpm,power_base_mW,damping_Nm_s_per_rad,theta0_deg,statorCount,rotorCount,Br_T,pattern,phase_rule",
+        "10,1.5184015e-3,0.294082,19.9976,11.8249,68.00,0.012000,22.5,8,8,1.30,alt-radial,8 pairs x180deg",
+        "28,2.7999646e-3,1.000000,68.0000,22.2402,68.00,0.012000,22.5,8,8,1.30,alt-radial,8 pairs x180deg",
+        "60,4.0259896e-3,2.067475,140.5883,32.1980,68.00,0.012000,22.5,8,8,1.30,alt-radial,8 pairs x180deg",
+        "160,4.4439904e-3,2.519075,171.2971,35.5925,68.00,0.012000,22.5,8,8,1.30,alt-radial,8 pairs x180deg"
+      ],
+      "eggLines": [
+        "pair_index,phase_deg,delta_from_180_deg,target_name,kE_star,alpha_deg,z0,theta0_deg,B0_mT,rms_rel,target_aspect,measured_aspect",
+        "1,106.226045,-73.773955,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "2,203.088442,23.088442,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "3,243.376953,63.376953,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "4,125.209134,-54.790866,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "5,168.995044,-11.004956,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "6,259.420031,79.420031,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "7,139.793323,-40.206677,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223",
+        "8,198.627790,18.627790,golden-limit egg,1.937087243,31.717474411,1.618033989,22.5,1.0,0.00535353,1.434724,1.412223"
+      ],
+      "fourierLines": [
+        "key,value,unit",
+        "theta_deg,22.5000,deg",
+        "sample,16x24x64,nx x nr x nphi",
+        "soft_T,0.03,m",
+        "xlim_world,0.85,world",
+        "Rmin_world,0.22,world",
+        "Rmax_world,1.68,world",
+        "E_pol,1.09525875e-1,a.u.",
+        "E_tor,3.76581494e-2,a.u.",
+        "Etor_Epol,0.34382879,ratio",
+        "toroidalFraction,0.25585759,fraction",
+        "pol_m0,3.55834012e-32,fraction of E_pol",
+        "tor_m0,2.93370990e-32,fraction of E_tor",
+        "pol_m8_pair,4.12676349e-30,fraction of E_pol",
+        "tor_m8_pair,3.98121168e-30,fraction of E_tor",
+        "m0_totalFraction,3.39852374e-32,fraction of total",
+        "m8_totalFraction,4.08952296e-30,fraction of total",
+        "dominantPolMode,4,|m|",
+        "dominantTorMode,4,|m|",
+        "dominantPolPairFraction,9.63351307e-1,fraction of E_pol",
+        "dominantTorPairFraction,8.85686863e-1,fraction of E_tor",
+        "nearRationalGlobalStreamlines,false,",
+        "verdict,否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选,text"
+      ],
+      "modeCount": 33,
+      "modeHead": [
+        "m,pol_pair_fraction_of_Epol,tor_pair_fraction_of_Etor",
+        "0,3.55834012e-32,2.93370990e-32",
+        "1,1.42106000e-30,4.98120765e-31",
+        "2,2.24706773e-30,2.41814500e-30",
+        "4,9.63351307e-1,8.85686863e-1",
+        "8,4.12676349e-30,3.98121168e-30"
+      ],
+      "poincareLines": [
+        "key,value,unit",
+        "theta_deg,22.5000,deg",
+        "significant_m0_poloidal,false,",
+        "maxPol0_T,2.49638875e-18,T",
+        "maxTor0_T,1.54498810e-18,T",
+        "maxTor0_over_maxPol0,6.18889225e-1,ratio",
+        "seeds,35,",
+        "traced_2dir,0,",
+        "closedFluxSurfaces_sampled,0,",
+        "boundaryStops,0,",
+        "unclosedMaxStep,0,",
+        "interpretation,m=0 field numerically zero; no axisymmetric flux surface,"
+      ],
+      "zip": {
+        "name": "magnet-motor-lab-data-package.zip",
+        "type": "application/zip",
+        "size": 7878
+      }
     },
     "initialRpm22": {
       "param": 22,
@@ -1409,6 +1729,7 @@
     "desktopTuned": "desktop-1440-tuned.png",
     "desktopDriven": "desktop-1440-driven.png",
     "desktopEgg": "desktop-1440-golden-egg.png",
+    "eggAnalysis": "desktop-1440-golden-egg-analysis.png",
     "short": "desktop-1280x720.png",
     "mobileClosed": "mobile-390.png",
     "mobileOpen": "mobile-390-panel-open.png",
@@ -1417,27 +1738,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 704,
+    "uniqueQuantized": 702,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35676,
+      "tris": 35520,
       "levels_mT": [
-        7.395813629256005,
-        24.204480968474197
+        7.531418141798524,
+        24.648277554976985
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 134.46933871374554,
-      "ms": 34.10000000055879
+      "max_mT": 136.9348753054277,
+      "ms": 32.80000000074506
     },
-    "triangles": 151078,
+    "triangles": 150718,
     "fps": 20
   },
   "gapCompare": {
@@ -1452,10 +1773,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 866.375,
+        "height": 852.3125,
         "top": 16,
         "right": 1424,
-        "bottom": 882.375,
+        "bottom": 868.3125,
         "left": 958
       },
       "readoutBox": {
@@ -1476,10 +1797,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 866.375,
+        "height": 852.3125,
         "top": 16,
         "right": 1424,
-        "bottom": 882.375,
+        "bottom": 868.3125,
         "left": 958
       },
       "readoutBox": {
@@ -1500,10 +1821,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 866.375,
+        "height": 852.3125,
         "top": 16,
         "right": 1424,
-        "bottom": 882.375,
+        "bottom": 868.3125,
         "left": 958
       },
       "readoutBox": {
@@ -1524,10 +1845,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 866.375,
+        "height": 852.3125,
         "top": 16,
         "right": 1424,
-        "bottom": 882.375,
+        "bottom": 868.3125,
         "left": 958
       },
       "readoutBox": {
@@ -1543,21 +1864,21 @@
     "thumbData": "data:image/png;base64,",
     "thumbNatural": [
       1990,
-      1219
+      1205
     ],
     "dialogNatural": [
       1990,
-      1219
+      1205
     ],
     "dialogSrcSame": true,
     "dialogRect": {
       "x": 28.796875,
-      "y": 37.71875,
+      "y": 42.5625,
       "width": 1382.390625,
-      "height": 924.5625,
-      "top": 37.71875,
+      "height": 914.859375,
+      "top": 42.5625,
       "right": 1411.1875,
-      "bottom": 962.28125,
+      "bottom": 957.421875,
       "left": 28.796875
     },
     "closeVisible": true
@@ -1569,6 +1890,7 @@
       "visible": true,
       "n": 2,
       "k": 3,
+      "twistHalfTurns": 1,
       "mobius": true,
       "surface": "torus R1.20/r0.52",
       "ribbonBoundaryLoops": 1,
@@ -1576,17 +1898,38 @@
       "ribbonTriangles": 2304,
       "ribbonVertices": 1344,
       "knotVertices": 3367,
+      "particles": 24,
       "badBoundaryVertices": 0
     },
     "children": [
+      "torus-knot-traveling-particles",
       "torus-reference-surface",
       "torus-reference-wire",
       "torus-knot-centerline",
       "mobius-half-twist-ribbon"
     ],
-    "verifyText": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）",
+    "verifyText": "半扭转 h=1（奇数）：边界环数 = 1 ✓ Möbius单边界；边384，坏边界顶点0；沿(2,3)路径粒子24",
     "fieldLinesVisible": false,
     "shellsVisible": false
+  },
+  "torusParticlesMotion": {
+    "before": {
+      "count": 24,
+      "p": [
+        0.18838319182395935,
+        -0.1952487975358963,
+        0.6881605386734009
+      ]
+    },
+    "after": {
+      "count": 24,
+      "p": [
+        -0.2302342802286148,
+        -0.541147768497467,
+        0.4955231845378876
+      ]
+    },
+    "moved": 0.5761907984585423
   },
   "panelOpen": {
     "open": true,
@@ -1617,12 +1960,12 @@
     },
     "panelBody": {
       "x": 959,
-      "y": 156.3,
+      "y": 173.1,
       "w": 464,
-      "h": 742.5
+      "h": 725.7
     },
-    "panelScrollTop": 953,
-    "panelTextLen": 2061,
+    "panelScrollTop": 970,
+    "panelTextLen": 2090,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -1631,6 +1974,17 @@
     "inert": true,
     "toggleText": "参数面板",
     "aria": "false"
+  },
+  "dataPackageZip": {
+    "size": 7878,
+    "type": "application/zip",
+    "first4": [
+      80,
+      75,
+      3,
+      4
+    ],
+    "file": "_check/qa-package-test.zip"
   },
   "plans": {
     "ideal": {
@@ -1676,7 +2030,7 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       },
       "tuneText": "方案①已应用：8/8枚 · 8对对望180° · c=0、τ=0、ω₀=22 rpm。对称反相 U≡常数 ⇒ 净磁力矩≈0；理想无耗散下恒速22 rpm一直转（不是永动机）。",
       "tuneTitle": "锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx28mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。",
@@ -1759,7 +2113,7 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       },
       "tuneText": "方案④已应用：8/8枚 · 对望180° · c=5 mN·m·s/rad、τext=+10 mN·m、ω₀=0。稳态 ω=τ/c=2 rad/s≈19.10 rpm；必须持续输入外功 W外>0，不是单次拨动。",
       "tuneTitle": "锁定结构不变；c=5mN·m·s/rad，τext=+10mN·m，initialRpm=0。由于Q≈0：ω(t)=ω∞(1−exp(−ct/I))，ω∞=τ/c=2rad/s=19.10rpm，机械时间常数I/c=6.4s；HUD累计外功持续增长。",
@@ -1842,7 +2196,7 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       },
       "tuneText": "方案②已应用：8/8枚 · 对望180° · c=0、τ=0、ω₀=0.5 rpm（最小非零档）。净磁力矩≈0，所以极小初速也能理想匀速一直转。",
       "tuneTitle": "锁定结构不变；仅设置 c=0、τext=0、initialRpm=0.5 rpm（滑块step=0.5的最小非零档）。由于 U≡常数，无需越过任何磁势垒，恒速0.5rpm。",
@@ -1925,7 +2279,7 @@
         "showEggOutline": false,
         "showTorusRef": false,
         "torusKnotNK": "2,3",
-        "showMobiusRibbon": true
+        "torusTwist": 1
       },
       "tuneText": "方案③已应用：8/8枚 · 对望180° · c=0.5 mN·m·s/rad、τ=0、ω₀=80 rpm。转速按 ω=80·exp(−t/64s) 衰减（约44.4s减半）；有限滑行，不是永久解。",
       "tuneTitle": "锁定结构不变；c取最小正档0.5mN·m·s/rad，initialRpm取最大80rpm。无磁力矩：ω(t)=80exp(−ct/I)=80exp(−t/64s)，半衰期I·ln2/c≈44.36s，t=120s约12.27rpm，最终趋于停止。",
@@ -1989,6 +2343,8 @@
     ],
     "expectedRms": 0.005353526581454131,
     "B0_mT": 1,
+    "spiralN": 14,
+    "spiralTotalDeg": 540,
     "theta0_deg": 22.5,
     "theta_deg": 22.5,
     "slice": "mid",
@@ -1996,13 +2352,13 @@
     "playing": false,
     "outline": true,
     "outlineStats": true,
-    "readout": "θ0 22.5° · B₀1.0mT · RMS 0.54%",
-    "tuneText": "黄金极限蛋调相已应用：8对相位 106.2° / 203.1° / 243.4° / 125.2° / 169.0° / 259.4° / 139.8° / 198.6°；θ0=22.5°、Δx28mm、中面切面，已暂停。金色轮廓对应 |B|=1.0mT，RMS径向残差0.535%。",
-    "mapDigest": 3384870329,
+    "readout": "θ0 22.5° · B₀1.0mT · RMS 0.54% · 蛋螺旋14层/540°",
+    "tuneText": "黄金极限蛋调相已应用：8对相位 106.2° / 203.1° / 243.4° / 125.2° / 169.0° / 259.4° / 139.8° / 198.6°；θ0=22.5°、Δx28mm、中面切面，已暂停。金色蛋螺旋14层/540°（最外层即 |B|=1.0mT 拟合边界，RMS径向残差0.535%）。",
+    "mapDigest": 3336370292,
     "phasesInfo": "当前混合：1 对 106.226045° · 1 对 203.088442° · 1 对 243.376953° · 1 对 125.209134° · 1 对 168.995044° · 1 对 259.420031° · 1 对 139.793323° · 1 对 198.62779°。"
   },
   "eggFourier": {
-    "elapsed_ms": 28.6,
+    "elapsed_ms": 44.8,
     "result": {
       "thetaDeg": 22.5,
       "meanAngleDeg": 22.5,
@@ -2034,12 +2390,37 @@
       "nearRationalGlobalStreamlines": false,
       "verdict": "否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
     },
-    "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+    "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选",
+    "poincare": {
+      "significant": true,
+      "maxPol_T": 0.00035654674003704874,
+      "maxTor_T": 4.779661821885384e-8,
+      "toroidalRatio": 0.0001340542847590958,
+      "seeds": 35,
+      "traced": 70,
+      "closedLoops": 0,
+      "boundaryStops": 0,
+      "maxStops": 70,
+      "readout": "m=0 Poincaré：70条采样极向流线，闭合磁通面 0（边界止 0，未闭合 70）；max|Bφ0|/max|Bpol0|=1.34e-4 → 未检测到闭合通量面，Poincaré 映射退化（Bφ0≈0，无环向推进）。"
+    }
+  },
+  "fourierAuto": {
+    "initialThetaDeg": 22.5,
+    "initialReadout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选",
+    "open": true,
+    "after": {
+      "thetaDeg": 42.94038962874168,
+      "readout": "θ=35.0° · 16×24×64 · soft30mm\nE环/E极 = 0.66693 → 环向占 |B|² 能 40.0095%\nm=0：极向 0.0713%，环向 ≈0\nm=±8：极向 1.2069%，环向 4.3293%\n主极向 m=±4：63.5801%；主环向 m=±4：35.4971%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选",
+      "firstLine": "θ=35.0° · 16×24×64 · soft30mm",
+      "lastResultTheta": 34.993707418558614,
+      "closedLoops": 0
+    },
+    "changed": true
   },
   "eggOutlineToggle": {
-    "before": 3384870329,
-    "off": 790451907,
-    "on": 3384870329,
+    "before": 502269106,
+    "off": 3223181441,
+    "on": 502269106,
     "param": true,
     "stats": true
   },
@@ -2063,7 +2444,7 @@
       "bottom": 700
     },
     "panelBody": {
-      "client": 475,
+      "client": 458,
       "scroll": 1660
     },
     "telemetry": {
@@ -2136,7 +2517,7 @@
       "showEggOutline": false,
       "showTorusRef": false,
       "torusKnotNK": "2,3",
-      "showMobiusRibbon": true
+      "torusTwist": 1
     }
   },
   "wide": {
@@ -2220,5 +2601,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T02:40:03.944Z"
+  "finishedAt": "2026-12-17T03:59:22.013Z"
 }

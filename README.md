@@ -1,6 +1,6 @@
-# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.0）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.2）
 
-**打开 [`index.html`](./index.html)**（单文件 **2,364,863 B**；three.js r160 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **2,390,697 B**；three.js r160 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
 ![v2.8 宽屏默认界面（1920×1000）：左列 3D 夹心磁转子，中列独立 2D |B| 云图，右列并列的参数面板](screenshots/desktop-1920-three-column.png)
 
@@ -18,9 +18,9 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 
 ## v2.9 黄金极限蛋相位反演（设计层，不改标准磁力矩）
 
-![v2.9 黄金极限蛋调相：中面 8 对相位反演，中心低场阴影 B0=1.0mT 轮廓与金色黄金极限蛋参照叠合；已暂停在 θ0=22.5°](screenshots/desktop-1440-golden-egg.png)
+![v3.2 黄金极限蛋调相：中面 8 对相位反演，最外层金色边界是 B0=1.0mT 的拟合边界，内部叠 14 层 / 540° 蛋螺旋参照；已暂停在 θ0=22.5°](screenshots/desktop-1440-golden-egg.png)
 
-右列云图增加「黄金极限蛋」一行：`轮廓参照` checkbox 与 `套用蛋形调相` 按钮。点击按钮会一次性把8对相位设为反演解，并把结构设回该解的定义域（8/8、交替径向、Br1.30T、Δx28mm、θ0=22.5°），切到中面 `x=+0.0mm`、开启金色轮廓、**暂停在θ0=22.5°**；改完相位后可再手动解除暂停。
+右列云图增加「黄金极限蛋」一行：`蛋螺旋参照` checkbox 与 `套用蛋形调相` 按钮。点击按钮会一次性把8对相位设为反演解，并把结构设回该解的定义域（8/8、交替径向、Br1.30T、Δx28mm、θ0=22.5°），切到中面 `x=+0.0mm`、开启金色蛋螺旋、**暂停在θ0=22.5°**；改完相位后可再手动解除暂停。
 
 **反演问题定义**：以中面 `x=0` 上 `|B|=1.0mT` 的闭合等值线作为“中心阴影轮廓”，在固定 θ0=22.5°、8/8全180°附近的结构中，让每对右层相对左层的相位 `φ_j` 独立变化（8个自由度）。
 
@@ -37,7 +37,7 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 | 相位 φ_j（°） | **106.226** | **203.088** | **243.377** | **125.209** | **168.995** | **259.420** | **139.793** | **198.628** |
 | 相对180°的偏移 δ_j（°） | −73.774 | +23.088 | +63.377 | −54.791 | −11.005 | +79.420 | −40.207 | +18.628 |
 
-实测结果：**RMS径向误差 0.535%**（最大绝对半径偏差约1.40%），拟合旋转角γ=248.0°；等值线长宽比1.412（目标1.435）。在θ=0/7.5/15/22.5/30/45/60°上残差分别约1.37/1.05/0.79/0.57/0.70/1.49/2.20%，阴影会随转子转动而转向，但始终保留蛋形轮廓；金色参照层固定对应θ0=22.5°的拟合方向（所以按钮会暂停）。空间场仍是同一个 `physics.fieldAt`，没加新场项；改变的是8对永久磁矩相对取向对中面低场区的塑形。QA 实测相位数组、`showEggOutline` 开关的canvas摘要变化（开→关→开可逆）、切面x=0、θ=22.5°、暂停、`rmsRel=0.0053535`。
+实测结果：**RMS径向误差 0.535%**（最大绝对半径偏差约1.40%），拟合旋转角γ=248.0°；等值线长宽比1.412（目标1.435）。在θ=0/7.5/15/22.5/30/45/60°上残差分别约1.37/1.05/0.79/0.57/0.70/1.49/2.20%，阴影会随转子转动而转向，但始终保留蛋形轮廓；金色蛋螺旋的最外层固定对应θ0=22.5°的拟合方向（所以按钮会暂停）。空间场仍是同一个 `physics.fieldAt`，没加新场项；改变的是8对永久磁矩相对取向对中面低场区的塑形。QA 实测相位数组、`showEggOutline` 开关的canvas摘要变化（开→关→开可逆）、切面x=0、θ=22.5°、暂停、`rmsRel=0.0053535`。
 
 边界 `B0=1.0mT` 是显示定义（约落在默认中面最低一条0.34对数等值线附近），不是自然常数；换阈值或θ0后蛋形度会变。这套解是**相位反演的几何结果**，不说明该结构会输出净能量，也不改变 Q(θ)/能量账本/假说模式的诚实边界。
 
@@ -74,10 +74,60 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 
 判据结论：近有理转数的全局环面纽结流线需要非零的轴对称环向通量（m=0环向分量）与闭合磁通面；实测两种状态的 m=0环向能量都≈0（蛋相位虽有m=0极向0.075%，环向仍为数值零），所以**轴对称环向绕数未定义，全局环面纽结/近有理闭合流线不存在候选**。离散 m=±8 分量可由破对称相位产生，但它是非轴对称离散场，不等于全局环面绕行。此判据是“m=0环向是否非零”的快速筛查；若将来 m0 两项都非零，仍需在通量面上积分才能报出转数。`screenshots/desktop-1440.png`、QA `report.interactions.fourierDefault` / `report.eggFourier` 有完整读数。
 
-### 3. 四联对照缩略图与当前 CSV
+### 3. 四联对照缩略图与当前 CSV（v3.1 起扩为 ZIP 包）
 
-- 云图下方常驻可点缩略图（`btnGapCompare`）读取**内嵌**的 `gap-compare-4panel.png`（build.mjs 把PNG转 data URL 写入，无外部网络请求）。点它打开原生 `<dialog>`：实测图像 natural 1990×1219，弹窗宽约1382（1440视口），关闭按钮可见；再点×/背景/`Esc`关闭。`screenshots/desktop-1440-gap-dialog.png`。
-- 旁边「导出当前 CSV」按钮：`buildGapCsvText()` 生成带UTF-8 BOM、CRLF的当前一行，列 `delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export`。QA拦截 Blob 下载测得 `text/csv;charset=utf-8`、172字节、文件名 `dx-28mm_G-1.000.csv`，文本行：`28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500`（当时假说模式已被测试关闭；页面默认开启时该列为true）。该CSV是当前状态快照，不是四档批量表；批量四档数值仍在 `report.gapCompare` 和对照图中。
+- 云图下方常驻可点缩略图（`btnGapCompare`）读取**内嵌**的 `gap-compare-4panel.png`（build.mjs 把PNG转 data URL 写入，无外部网络请求）。点它打开原生 `<dialog>`：实测图像 natural 1990×1205，弹窗宽约1382（1440视口），关闭按钮可见；再点×/背景/`Esc`关闭。`screenshots/desktop-1440-gap-dialog.png`。
+- v3.0 曾在这里放单行CSV按钮；**v3.1起同一按钮改为「导出数据包 ZIP」**（详见下节），单行旧函数 `buildGapCsvText()` 仅留作调试辅助。四档缩放/耦合数值仍在 `report.gapCompare`、对照图和 ZIP 的 `gap-sweep-4points.csv` 中。
+
+## v3.1–v3.2 自动环向分解/Poincaré、蛋螺旋多层、扭转带粒子与 ZIP 数据包
+
+### 1. 自动更新的环向傅里叶读数与 m=0 Poincaré 截面
+
+展开「几何对照 & 环向分解」后，立即算一次；此后只要分析区展开且输入/θ变了，就约每0.9s重算一次（约28ms/次），不用再点按钮。「立即刷新」只负责强制刷新。QA：展开并让 θ 从22.5°继续转到42.94°的1.6s内，读数在未点按钮的情况下自动从 θ22.5° 更新到 θ34.99°，`changed=true`，FPS仍20。
+
+`m0Field` 取每个(x,R)点对环向64个 φ 的 `Bx, BR, Bφ` 平均，得到轴对称平均场。当前 Poincaré/极向流线采样：35个种子（5×7网格），每粒沿 ±B 各积分一次，RK4步长0.024world、最多260步；网格x∈[-.85,.85]、R∈[.22,1.68] world、30mm软化。
+
+| 当前场 | max|Bx0,BR0| | max|Bφ0| | 采样流线 | 闭合磁通面 | 结论 |
+|---|---:|---:|---:|---:|---|
+| 默认全180° | 2.50×10⁻¹⁸ T | 1.54×10⁻¹⁸ T | 0（场≈0，不积分） | 0 | m0数值为零，无轴对称通量面 |
+| 黄金极限蛋8相位 | 3.565×10⁻⁴ T | 4.780×10⁻⁸ T | 70（双向） | **0** | 70条全部到最大步数仍未闭合；max|Bφ0|/max|Bpol0|=1.34×10⁻⁴ → 无有向环向推进，Poincaré 映射退化 |
+
+画布是 (R,x) 极向截面：青=顺B、橙=逆B、金=闭合（本状态无）。这**不是**全3D实际场的Poincaré回归图：它是 m=0 轴对称平均场的低维截面，用来判断是否存在可定义转数的磁通面；当前没有闭合面，所以不存在全局近有理流线的通量面载体。m=±4等非轴对称分量和原始3D场线仍在主图/FFT中。截图 `screenshots/desktop-1440-golden-egg-analysis.png`（展开并滚到分析区），QA `report.fourierAuto` 与 `report.eggFourier.poincare`。
+
+### 2. 环面参考层：多扭转、单/双边界验证与沿 (n,k) 的粒子
+
+`半扭转 h` 滑杆0–5（step1，默认1）取代原来的二值开关。带面 `C+s·w(cos(h·a/2)N+sin(h·a/2)B)`；缝边映射只在 h 为奇数时反转。实测索引网格：
+
+| h | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 边界环数 | 2 | **1** | 2 | **1** | 2 | **1** |
+| 边/坏边界顶点 | 384 / 0 | 384 / 0 | 384 / 0 | 384 / 0 | 384 / 0 | 384 / 0 |
+| 类型 | 普通可定向带 | Möbius | 全扭可定向带 | Möbius | 全扭可定向带 | Möbius |
+
+`(2,3)/(2,5)/(3,4)` 仍可选；每次换 n/k/h 都重算面片与边界邻接图并更新读数。沿路径的24个发光粒子由同一个 `torusKnotFrame(a,n,k)` 的 C(a) 取样，粒子相位实时推进；QA 0.36s内第1粒实例坐标移动0.576world。粒子与彩色参考层仍**默认关闭**，只是几何对照，不是B场/受力。截图 `screenshots/desktop-1440-torus-mobius.png`。
+
+### 3. ZIP 批量数据包（替代原来的单行 CSV）
+
+「导出数据包 ZIP」由 `makeStoreZip()` 在浏览器里写标准未压缩 ZIP。QA 用实际按钮点击拦截 Blob 并把字节写入 `_check/qa-package-test.zip`（7878 B，文件头 `50 4B 03 04`）；Python `zipfile.testzip()=null`，8个文件 UTF-8 可读，6个CSV全部带BOM、CRLF：
+
+| 包内文件 | 内容 / 实测行数 |
+|---|---:|
+| `manifest.json` | appVersion=3.2.0、参考扫描条件、诚实声明、文件清单 |
+| `current-parameters.csv` | 当前35行 key/value：8参数/相位/G/P隐/怠速/能量残差/显示开关 |
+| `gap-sweep-4points.csv` | 4行：Δx 10/28/60/160　raw_rms_T、G、P_hyp_mW、idle_rpm（当前P0/阻尼；固定8/8全180°参考结构）——默认即0.29408/19.9976mW/11.8249rpm、1/68/22.2402、2.067475/140.5883/32.1980、2.519075/171.2971/35.5925 |
+| `golden-egg-phases.csv` | 8行：每对相位/相对180°偏移 + kE*/α/z0/θ0/B0/RMS/aspect元数据 |
+| `fourier-components.csv` | 22行：当前θ、E_pol、E_tor、Etor_Epol、环向占比、m0/m±8、主模、判据 |
+| `fourier-mode-energies.csv` | 33行：m=0…32 的配对极向/环向能量占比（FFT N=64） |
+| `m0-poincare-summary.csv` | 11行：m0极向/环向最大场、比、种子/追踪数、闭合面数、解释 |
+| `README.txt` | 字段说明、生成时间、假说模型不是净能量证据的边界 |
+
+`current-parameters.csv` 是点击时的实时状态；Δx四档扫描明确用参考 8/8+全180°、Br1.30T、θ0=22.5°，而P0、阻尼取当时值，包内 manifest 和每行列都写明。现在不会再下载单独的CSV；旧 `gapCsv.text()` 只作为单行辅助留在调试接口。
+
+### 4. v3.2 金色轮廓改为「蛋螺旋」参照（对应参考页图2）
+
+老师提醒得对：**单条黄金极限蛋轮廓是一个闭合卵形；参考页图2看到的是“蛋螺旋”——多条不同尺度的蛋绕蛋中心逐层旋转叠出来的。** 参考页②的公式为 `k_n=F_{n+1}/F_{n+2}`、`b_n=F_{n+3}/F_{n+2}`、`amp=√n`、`θ_n=(n−1)/(N−1)·总转角`（默认N14、总转6×90°=540°，总层叠72档时2520°）。
+
+本页把金色参照层按这个意思改成以**拟合后的黄金极限蛋轮廓为母型**的叠层：采用参考页的 `√n` 尺度律与旋转律，取 `scale_n=√(n/N)`、`θ_n=−540°·(N−n)/(N−1)`（绕轮廓面积质心旋转，n=14为最外层）；母型固定为拟合后的黄金边界，**没有逐层另算 Fibonacci k/b**。最外层scale=1、θ=0，**原封不动等于B0=1.0mT的拟合边界**，所以0.535%的径向拟合与相位表不变；内层是同一母型的旋转缩放参照，不是额外磁场项，也不是实际磁通面。默认14层/540°，可在套用蛋形调相后看金色螺旋（`screenshots/desktop-1440-golden-egg.png`）。`showEggOutline`的开关摘要QA仍为开→关→开可逆。
 
 ## 一、v2.7–v2.8 的 3D 场：完整场线，不再只是 2D 切片
 
@@ -155,19 +205,19 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 | 检查 | 结果 |
 |---|---|
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **150,806**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **152,214**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
 | 图层独立断言 | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值；`fieldStats.contours` 5↔0、`statorProjection/rotorProjection` 跟随。3D：默认场线 **80** 条（局部64+全局16）、采样点1,540、探针 **40**；局部关闭→显示16条，全局关闭→64条，探针关闭→0；密度0.5×→**40条/20探针**，1.5×→**120条/60探针**；流速输出从1.0×→2.0×→1.0× |
-| 等磁密面 | 默认 **2** 层、三角面约 **35,528**、iso≈7.53/24.66mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
+| 等磁密面 | 默认 **2** 层、三角面约 **36,244**、iso≈7.42/24.30mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说30s账本 | finalRpm **22.240186**（hypIdleRpm同值）、W隐**1946.7583mJ**、Q热**1859.9796mJ**、残差**+8.14µJ**；键后44.24→22.24rpm；耦合因子表见上 |
 | 四联对照 | `report.gapCompare` 四格 G/P隐/怠速与图卡实时读数一致：10mm **0.29408/19.998mW/11.825rpm**；28mm **1/68mW/22.24rpm**；60mm **2.06747/140.588mW/32.198rpm**；160mm **2.51908/171.297mW/35.592rpm**。`tools/gap_compare.py` 合成1990×1080对照图，并给实时读数框加金色描边 |
-| 黄金蛋反演 | `eggPreset`: 8相位**精确等于**上述数组；θ0=θ=22.5°、slice=mid、sliceX=0、`playing=false`、`outline=true`、`rmsRel=0.0053535266`；`eggOutlineToggle`: canvas摘要 `3384870329 → 790451907 → 3384870329`（开→关→开可逆），`fieldStats.eggOutline=true`；状态条显示“黄金极限蛋调相已应用…已暂停” |
-| v3.0 几何对照 | 默认关闭`showTorusRef=false`、组visible=false；打开后(2,3)/(2,5)/(3,4) 的 `ribbonBoundaryLoops` 全为**1**、`ribbonBoundaryEdges=384`、`badBoundaryVertices=0`；关闭Möbius→**2**环；恢复→1；readout分别显示“1 ✓（Möbius…）”“2（普通可定向环带…）”；切回默认后层隐藏 |
-| v3.0 环向分解 | 点击按钮约**28ms**返回默认 `Etor_Epol=0.34383`, `toroidalFraction=0.25586`, m0/m8≈0, dominant m=±4；黄金蛋：`Etor_Epol=0.68246`, tor40.56%, m0 pol0.0755%/tor≈0, m8 pol1.2785%/tor4.4818%, dominant m=±4；两者`nearRationalGlobalStreamlines=false` |
-| v3.0 缩略图/CSV | 内嵌缩略图`data:image/png;base64,`，natural 1990×1219；点击后dialog open=true、同源大图、关闭按钮可见、关后open=false；CSV Blob `text/csv;charset=utf-8`、172B、文件名`dx-28mm_G-1.000.csv`、两行文本与按钮字段一致 |
-| `static_check.py` | **6/6 PASS**；2,364,863 B 单文件，无外部资源 |
+| 黄金蛋反演 | `eggPreset`: 8相位**精确等于**上述数组；θ0=θ=22.5°、slice=mid、sliceX=0、`playing=false`、`outline=true`、`rmsRel=0.0053535266`、`spiralN=14`、`spiralTotalDeg=540`；`eggOutlineToggle`: canvas摘要开→关→开可逆，`fieldStats.eggOutline=true`；状态条显示14层/540°蛋螺旋已应用并暂停 |
+| v3.1 多扭转/粒子 | `showTorusRef`默认false；打开后(2,3)/(2,5)/(3,4)可选；h=0…5的`ribbonBoundaryLoops`依次 **2,1,2,1,2,1**，`ribbonBoundaryEdges=384`、`badBoundaryVertices=0`；粒子24个，0.36s内实例位移0.576world |
+| v3.1 环向分解/自动/Poincaré | 默认`Etor_Epol=0.34383`, tor占25.5858%, m0/m±8≈0, 主m±4；黄金蛋`Etor_Epol=0.68246`, tor占40.5634%, m0极向0.07549%/环向≈0, m±8极向1.27853%/环向4.48185%, 主m±4；自动：展开后θ由22.5→42.94°（场景）时读数未点按钮自动更新到θ34.99°，FPS20；默认m0 maxPol2.50×10⁻¹⁸T（无通量面）；蛋相位70条采样极向流线、闭合面**0**，max|Bφ0|/max|Bpol0|=1.34×10⁻⁴ |
+| v3.2 缩略图/ZIP数据包 | 内嵌缩略图natural **1990×1205**、dialog同源；点击open=true→close→open=false；按钮下载拦截为`application/zip` **7878B**、头`50 4B 03 04`；Python zipfile `testzip=null`，8文件：manifest、当前参数35行、Δx扫描4行、蛋相位8行、Fourier22行、模态33行、Poincaré11行、README；manifest appVersion3.2.0 |
+| `static_check.py` | **6/6 PASS**；2,390,697 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **22张全 PASS**；lumStd 48.51–100.29，非背景38.59–99.18%，独特色7,400–34,217 |
+| `tools/pixel_check.py` | **23张全 PASS**；lumStd 48.75–100.08，非背景38.59–99.17%，独特色7,391–35,174 |
 
 复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
@@ -175,19 +225,19 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（2,364,863 B；SHA-256 40b4f156…33d7e3d；含内嵌四联图data URL）
+├─ index.html                交付单文件（2,390,697 B；SHA-256 8b2c0a18…3a7697a；含内嵌四联图data URL）
 ├─ index.sha256
 ├─ build.mjs                 src/ + vendor/three.min.js → index.html
-├─ src/template.html         v3.0：几何对照&环向分解折叠区、可点Δx缩略图、对照dialog、CSV按钮
-├─ src/styles.css            v3.0：分析层、缩略图/dialog、可滚动field-dock；三列/独立图层/滑杆样式
-├─ src/app.js                相位反演；torus/Möbius网格与边界环验证；环向FFT；CSV/缩略图dialog
-├─ build.mjs                 内联 three/CSS/JS，并把gap-compare-4panel.png转为data URL嵌入
+├─ src/template.html         v3.2：蛋螺旋参照、几何对照/自动环向分析折叠区、Poincaré画布、多扭转滑杆、ZIP按钮
+├─ src/styles.css            v3.2：分析层、Poincaré画布、扭转滑杆、缩略图/dialog、可滚动field-dock
+├─ src/app.js                相位反演/蛋螺旋叠层；torus多扭转+粒子；环向FFT/m0 Poincaré；ZIP数据包
+├─ build.mjs                 内联 three/CSS/JS，并把 gap-compare-4panel.png 转为 data URL 嵌入
 ├─ vendor/three.min.js       r160
-├─ tools/qa.mjs              1440+1920宽屏、独立图层/密度、Δx四联实拍、torus边界环、FFT、dialog、CSV、真实点击/手机
+├─ tools/qa.mjs              宽屏/独立图层/Δx实拍；torus边界环+粒子；自动FFT/Poincaré；ZIP导出；真实点击/手机
 ├─ tools/gap_compare.py      读QA报告+4张实拍 → screenshots/gap-compare-4panel.png
 ├─ tools/pixel_check.py
-├─ screenshots/              22张v3.0截图（含1920三列、Δx四联及弹窗、torus/Möbius、黄金蛋调相、假说控制、四方案）+qa/pixel报告
-└─ _check/                  static_report + desktop/mobile browser_probe（已去除本地绝对路径）
+├─ screenshots/              23张v3.2截图（含1920三列、Δx四联及弹窗、蛋螺旋、蛋形分析/Poincaré、torus多扭转、四方案）+qa/pixel报告
+└─ _check/                  static_report + desktop/mobile browser_probe + qa-package-test.zip/package_report.json
 ```
 
 ```powershell
@@ -200,7 +250,7 @@ node <web3d-validate>/browser_probe.js --page index.html --out _check/desktop --
 node <web3d-validate>/browser_probe.js --page index.html --out _check/mobile --mobile 390x844 --mobile-dsf 3 --settle 5000
 ```
 
-研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与 Chrome 配置目录都只留在本地且被 `.gitignore` 排除。单文件无外部网络依赖。
+`_check/qa-package-test.zip` 是QA从真实导出按钮拦截的样例数据包，`_check/package_report.json` 是 Python zipfile 的复验报告。研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与 Chrome 配置目录都只留在本地且被 `.gitignore` 排除。单文件无外部网络依赖。
 
 ## 下一步能给老师的增量（预判）
 
