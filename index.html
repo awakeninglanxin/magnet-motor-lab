@@ -733,8 +733,8 @@ body.ready #loader { opacity: 0; visibility: hidden; }
     <div class="field-layer-row egg-row">
       <span class="field-row-label">黄金极限蛋</span>
       <label class="layer-toggle" title="参考图2式蛋螺旋：以黄金极限蛋为母型的14层、逐层缩放√(n/N)、总旋转540°的螺旋参照；最外层即B0=1.0mT拟合边界"><input id="showEggOutline" type="checkbox"><span>蛋螺旋参照</span></label>
-      <button class="egg-apply-btn" id="btnEggPhase" type="button" title="把8对相位套用为黄金极限蛋反演解；结构回到8/8、180°邻域分布、Δx28mm、θ0=22.5°，中面切面并暂停以便观察">套用蛋形调相</button>
-      <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · RMS 0.54% · 蛋螺旋14层/540°</span>
+                <button class="egg-apply-btn" id="btnEggPhase" type="button" title="按你当前设置的每层定子数、转子数、排布、Br、Δx与θ0求解各对相位；不会跳回8/8。原8/8标准点保留已文档化的快速解，其它结构在浏览器内差分进化+坐标精修并显示真实RMS残差。">套用蛋形调相</button>
+                <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · 当前相位尚未反演 · 蛋螺旋14层/540°</span>
     </div>
     <div class="egg-spiral-controls" id="eggSpiralControls">
       <label title="Fibonacci逐层：每层用参考页真实 k_n=F(n+1)/F(n+2)、b_n=F(n+3)/F(n+2)、amp=√n；固定母型：同形黄金轮廓√(n/N)缩放旋转；手动k/b：所有层共用手动滑杆k、b。"><span>蛋螺旋模型</span><select id="eggSpiralMode"><option value="fibonacci">Fibonacci逐层</option><option value="fixed">固定母型</option><option value="manual">手动 k / b</option></select></label>
@@ -820,7 +820,7 @@ body.ready #loader { opacity: 0; visibility: hidden; }
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.9：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（远场延拓至±12 world并按终止原因计数：极区闭合/远场出界） · 黄金蛋相位与蛋螺旋 · 环面纽结粒子 · 自动FFT/m=0 ψ转数、F编号与历史 · 627格θ×Δx + 1125格Br×相位t扩展ι扫描 · 分岔边界局部加密＋持久T编号 · ZIP · GIF双旋转律/12·18·24·30帧/|B|·带符号Bx·B矢量 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.10：当前结构自适应蛋形相位反演（保留当前定子/转子数、排布、Br、Δx、θ0；显示真实RMS与拟合尺度/转角） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/自动历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -2023,7 +2023,8 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       const lastStep = esNow.meta[Math.max(0, esNow.N - 2)].spiralDeg;
       ui.eggAngleLawOut.textContent = '转角律：Fibonacci黄金角数列 d_n=360°·F_n/F_{n+2} → d1=' + esNow.meta[0].spiralDeg.toFixed(1) + '° … d' + Math.max(1, esNow.N - 1) + '=' + lastStep.toFixed(3) + '° → 极限 ' + EGG_GOLDEN_ANGLE_DEG.toFixed(3) + '°；累计 ' + esNow.totalUsedDeg.toFixed(1) + '°';
     } else ui.eggAngleLawOut.textContent = '转角律：均匀总转角，每层步长 ' + (esNow.N > 1 ? params.eggSpiralTotalDeg / (esNow.N - 1) : 0).toFixed(3) + '°（总' + params.eggSpiralTotalDeg + '°）';
-    ui.eggFitReadout.textContent = 'θ0 22.5° · B₀1.0mT · RMS 0.54% · ' + eggSpiralModeLabel(params.eggSpiralMode) + (esNow.manual ? ' k=' + esNow.manual.k.toFixed(3) + ' b=' + esNow.manual.b.toFixed(3) : '') + ' ' + params.eggSpiralN + '层/' + (esNow.angleLaw === 'golden' ? 'Σ' + esNow.totalUsedDeg.toFixed(1) + '°' : params.eggSpiralTotalDeg + '°') + (esNow.angleLaw === 'golden' ? ' 黄金角数列' : '') + (esNow.manual && esNow.manual.clamped ? ' · k已夹到' + esNow.manual.k.toFixed(3) : '');
+    const fitNow = currentEggFitInfo();
+    ui.eggFitReadout.textContent = (fitNow ? (fitNow.statorCount === 8 && fitNow.rotorCount === 8 ? '' : '[' + fitNow.statorCount + '/' + fitNow.rotorCount + '反演] ') + 'θ0 ' + params.phaseDeg + '° · B₀1.0mT · RMS ' + (fitNow.rmsRel * 100).toFixed(2) + '% · ' : 'θ0 ' + params.phaseDeg + '° · B₀1.0mT · 当前相位尚未按此结构反演 · ') + eggSpiralModeLabel(params.eggSpiralMode) + (esNow.manual ? ' k=' + esNow.manual.k.toFixed(3) + ' b=' + esNow.manual.b.toFixed(3) : '') + ' ' + params.eggSpiralN + '层/' + (esNow.angleLaw === 'golden' ? 'Σ' + esNow.totalUsedDeg.toFixed(1) + '°' : params.eggSpiralTotalDeg + '°') + (esNow.angleLaw === 'golden' ? ' 黄金角数列' : '') + (esNow.manual && esNow.manual.clamped ? ' · k已夹到' + esNow.manual.k.toFixed(3) : '');
     ui.showTorusRef.checked = params.showTorusRef;
     ui.torusKnotNK.value = params.torusKnotNK;
     ui.torusTwist.value = params.torusTwist; ui.torusTwistOut.textContent = String(params.torusTwist);
@@ -2074,19 +2075,196 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     syncPlayButton();
   }
 
-  function applyEggPhasePreset() {
-    // The eight-phase inverse-design solution is defined for this exact structure/rotor angle.
-    params.statorCount = 8; params.rotorCount = 8; params.pattern = 'alt-radial';
-    params.globalPhaseDeg = 180; params.pairPhasesDeg = EGG_GOLDEN.phasesDeg.slice(); params.pairIndex = 0;
-    params.phaseDeg = EGG_GOLDEN.theta0Deg; params.br = 1.3; params.gapMm = 28;
-    params.fieldSlice = 'mid'; params.showEggOutline = true;
-    syncControlUI(true);
-    rebuildMagnets(); applyGapPositions();
-    physics.configure(params); resetSim();
-    sim.playing = false; syncPlayButton();
-    updateFieldVisuals(true); lastHudDraw = -1e9;
-    setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') +
-      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色蛋螺旋' + params.eggSpiralN + '层/' + (params.eggAngleLaw === 'golden' ? 'Fibonacci黄金角数列Σ' + getEggSpiral().totalUsedDeg.toFixed(1) + '°' : '总转角' + params.eggSpiralTotalDeg + '°') + '（' + eggSpiralModeLabel(params.eggSpiralMode) + '；RMS径向残差0.535%）。', 'is-good');
+  // v3.10: inverse-design target. Boundary is the |B|=1.0mT contour at the midplane.
+  // The original 8/8/alt-radial, Br1.3T, gap28mm, theta0=22.5deg solution stays the documented fast path.
+  // Other current geometries are solved in-place for their independent pair phases; counts/Br/gap/theta0 are never overwritten.
+  const EGG_FIT = (() => {
+    const pts = EGG_GOLDEN.outlineZY;
+    let A2 = 0, cx = 0, cy = 0;
+    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], cr = a[0] * b[1] - b[0] * a[1]; A2 += cr; cx += (a[0] + b[0]) * cr; cy += (a[1] + b[1]) * cr; }
+    cx /= 3 * A2; cy /= 3 * A2;
+    const goldR = (beta) => {
+      const dx = Math.cos(beta), dy = Math.sin(beta); let best = Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const ax = pts[i][0] - cx, ay = pts[i][1] - cy, bx = pts[(i + 1) % pts.length][0] - cx, by = pts[(i + 1) % pts.length][1] - cy, ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex;
+        if (Math.abs(den) < 1e-14) continue; const tt = (ax * ey - ay * ex) / den, ss = (ax * dy - ay * dx) / den;
+        if (tt > 0 && ss >= -1e-10 && ss <= 1 + 1e-10 && tt < best) best = tt;
+      }
+      return best;
+    };
+    const MT = 1440, RT = new Float64Array(MT);
+    for (let i = 0; i < MT; i++) RT[i] = goldR(i * TAU / MT);
+    const rg = (beta) => { let a = ((beta % TAU) + TAU) % TAU; const x = a * MT / TAU, i0 = Math.floor(x) % MT, f = x - Math.floor(x); return RT[i0] * (1 - f) + RT[(i0 + 1) % MT] * f; };
+    const N = 120, BET = new Float64Array(N), CB = new Float64Array(N), SB = new Float64Array(N);
+    for (let k = 0; k < N; k++) { BET[k] = k * TAU / N; CB[k] = Math.cos(BET[k]); SB[k] = Math.sin(BET[k]); }
+    return { N, BET, CB, SB, rg, centroid: [cx, cy] };
+  })();
+
+  // Fast standalone evaluator for phase candidates. It copies the current geometry once and never mutates UI/shared physics while optimizing.
+  function makeEggFitEvaluator(base) {
+    const ns = base.statorCount, zero = Object.assign({}, base, { pairPhasesDeg: new Array(ns).fill(0) });
+    let PX, PY, PZ, LMY, LMZ, RMY, RMZ, RY, RZ, RMMY, RMMZ, nr;
+    try {
+      physics.configure(zero, true); const theta = base.phaseDeg * RAD; physics.prepareField(theta);
+      const st = physics.stator, rot = physics._fieldRotor;
+      PX = new Float64Array(2 * ns); PY = new Float64Array(2 * ns); PZ = new Float64Array(2 * ns); LMY = new Float64Array(ns); LMZ = new Float64Array(ns); RMY = new Float64Array(ns); RMZ = new Float64Array(ns);
+      for (let j = 0; j < ns; j++) { const a = st[j], b = st[ns + j]; PX[j] = a.x; PY[j] = a.y; PZ[j] = a.z; LMY[j] = a.my; LMZ[j] = a.mz; PX[ns + j] = b.x; PY[ns + j] = b.y; PZ[ns + j] = b.z; RMY[j] = b.my; RMZ[j] = b.mz; }
+      nr = base.rotorCount; RY = new Float64Array(nr); RZ = new Float64Array(nr); RMMY = new Float64Array(nr); RMMZ = new Float64Array(nr);
+      for (let i = 0; i < nr; i++) { RY[i] = rot[i].y; RZ[i] = rot[i].z; RMMY[i] = rot[i].my; RMMZ[i] = rot[i].mz; }
+    } finally { physics.configure(params, true); physics.prepareField(sim.theta); }
+    const soft2 = 0.014 * 0.014, K = 1e-7, X0 = 0;
+    function makeMag(phases) {
+      const RYc = new Float64Array(ns), RZc = new Float64Array(ns);
+      for (let j = 0; j < ns; j++) { const a = phases[j] * RAD, cp = Math.cos(a), sp = Math.sin(a); RYc[j] = RMY[j] * cp - RMZ[j] * sp; RZc[j] = RMY[j] * sp + RMZ[j] * cp; }
+      return function (y, z) {
+        let bx = 0, by = 0, bz = 0;
+        for (let i = 0; i < 2 * ns; i++) {
+          const rx = X0 - PX[i], ry = y - PY[i], rz = z - PZ[i], r2 = rx * rx + ry * ry + rz * rz + soft2, invr = 1 / Math.sqrt(r2), invr3 = invr / r2, j = i >= ns ? i - ns : i, my = i >= ns ? RYc[j] : LMY[j], mz = i >= ns ? RZc[j] : LMZ[j], mr = my * ry + mz * rz, f = K * invr3;
+          bx += f * (3 * mr * rx / r2); by += f * (3 * mr * ry / r2 - my); bz += f * (3 * mr * rz / r2 - mz);
+        }
+        for (let i = 0; i < nr; i++) {
+          const rx = X0, ry = y - RY[i], rz = z - RZ[i], r2 = rx * rx + ry * ry + rz * rz + soft2, invr = 1 / Math.sqrt(r2), invr3 = invr / r2, my = RMMY[i], mz = RMMZ[i], mr = my * ry + mz * rz, f = K * invr3;
+          bx += f * (3 * mr * rx / r2); by += f * (3 * mr * ry / r2 - my); bz += f * (3 * mr * rz / r2 - mz);
+        }
+        return bx * bx + by * by + bz * bz;
+      };
+    }
+    function fitR(r, stride = 1) {
+      const N = EGG_FIT.N, n = Math.floor(N / stride), BET = EGG_FIT.BET, rg = EGG_FIT.rg;
+      let sr = 0, srr = 0; for (let k = 0; k < n; k++) { sr += r[k]; srr += r[k] * r[k]; }
+      const ssg = (g) => { let dot = 0, nn = 0; for (let k = 0; k < n; k++) { const q = rg(BET[k * stride] - g); dot += r[k] * q; nn += q * q; } return srr - dot * dot / nn; };
+      let best = Infinity, bg = 0; const step = TAU / 720;
+      for (let gi = 0; gi < 720; gi++) { const g = gi * step, w = ssg(g); if (w < best) { best = w; bg = g; } }
+      let lo = bg - step, hi = bg + step; const gr = (Math.sqrt(5) - 1) / 2;
+      for (let it = 0; it < 28; it++) { const m1 = hi - gr * (hi - lo), m2 = lo + gr * (hi - lo); if (ssg(m1) < ssg(m2)) hi = m2; else lo = m1; }
+      const gamma = (lo + hi) / 2; let dot = 0, nn = 0; for (let k = 0; k < n; k++) { const q = rg(BET[k * stride] - gamma); dot += r[k] * q; nn += q * q; }
+      const scale = dot / nn, mean = sr / n; let maxAbs = 0, ss = 0; for (let k = 0; k < n; k++) { const e = r[k] - scale * rg(BET[k * stride] - gamma); ss += e * e; maxAbs = Math.max(maxAbs, Math.abs(e)); }
+      return { rmsRel: Math.sqrt(ss / n) / mean, maxAbsRel: maxAbs / mean, gammaRad: gamma, gammaDeg: gamma / RAD, scaleWorld: scale, meanR: mean };
+    }
+    const RMAX = 0.8, NRAD = 32, B02 = 0.001 * 0.001, BIS = 16;
+    function evaluate(phases, stride = 1) {
+      const N = EGG_FIT.N, n = Math.floor(N / stride), BET = EGG_FIT.BET, CB = EGG_FIT.CB, SB = EGG_FIT.SB, mag2 = makeMag(phases), out = new Float64Array(n);
+      let invalid = 0, centerMag = Math.sqrt(mag2(0, 0)) * 1000;
+      for (let k = 0; k < n; k++) {
+        const cb = CB[k * stride], sb = SB[k * stride]; let prev = mag2(0, 0) - B02, rr = 0, found = false;
+        if (!(prev < 0)) { invalid++; continue; }
+        for (let i = 1; i <= NRAD; i++) {
+          rr = RMAX * i / NRAD; const cur = mag2(rr * cb * 0.1, rr * sb * 0.1) - B02;
+          if (cur >= 0) { let lo = RMAX * (i - 1) / NRAD, hi = rr; for (let j = 0; j < BIS; j++) { const mid = 0.5 * (lo + hi); if (mag2(mid * cb * 0.1, mid * sb * 0.1) - B02 < 0) lo = mid; else hi = mid; } out[k] = 0.5 * (lo + hi); found = true; break; }
+          prev = cur;
+        }
+        if (!found) invalid++;
+      }
+      if (invalid) return { invalid, badRMS: 1 + invalid / n, centerMag };
+      return Object.assign({ invalid: 0, r: out, centerMag }, fitR(out, stride));
+    }
+    return { evaluate };
+  }
+
+  function eggFitGuard(p) { return [p.statorCount, p.rotorCount, p.pattern, (+p.br).toFixed(6), (+p.gapMm).toFixed(6), (+p.phaseDeg).toFixed(6)].join('|'); }
+  function sameEggPhases(a, b) { return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-6); }
+  let lastEggFit = null, eggFitSolving = false, eggFitToken = 0;
+  function currentEggFitInfo() { return lastEggFit && lastEggFit.key === eggFitGuard(params) && sameEggPhases(params.pairPhasesDeg, lastEggFit.phasesDeg) ? lastEggFit : null; }
+  function eggBaselineMatches(p) { return p.statorCount === 8 && p.rotorCount === 8 && p.pattern === 'alt-radial' && Math.abs(p.br - 1.3) < 1e-9 && Math.abs(p.gapMm - 28) < 1e-9 && Math.abs(p.phaseDeg - 22.5) < 1e-9; }
+  function eggMulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function eggInitDE(base, ev, opt = {}) {
+    const D = base.statorCount, seed = opt.seed ?? 0xDECAF123, rng = eggMulberry32(seed), NP = opt.pop ?? 64, LO = opt.lo ?? 0, HI = opt.hi ?? 360, stride = opt.stride ?? 2;
+    const x = [], score = [], res = [];
+    const evalOne = (v) => { const r = ev.evaluate(v, stride); return [r.invalid ? 1 + r.invalid / (EGG_FIT.N / stride) : r.rmsRel, r]; };
+    for (let i = 0; i < NP; i++) {
+      let v;
+      if (i === 0) v = Array(D).fill(180);
+      else if (i === 1) v = Array.from({ length: D }, (_, j) => 180 + 25 * Math.sin((j + 1) * 2.399963));
+      else v = Array.from({ length: D }, () => LO + (HI - LO) * rng());
+      x.push(v); const [z, r] = evalOne(v); score.push(z); res.push(r);
+    }
+    return { base, D, rng, NP, LO, HI, F: opt.F ?? 0.68, CR: opt.CR ?? 0.9, stride, x, score, res, gen: 0, evals: NP, started: performance.now() };
+  }
+  function eggDESummary(st) { let bi = 0; for (let i = 1; i < st.NP; i++) if (st.score[i] < st.score[bi]) bi = i; const r = st.res[bi]; return { gen: st.gen, evals: st.evals, ms: Math.round(performance.now() - st.started), best: st.score[bi], x: st.x[bi].slice(), invalid: r.invalid, gammaDeg: r.gammaDeg, scale: r.scaleWorld, meanR: r.meanR }; }
+  function eggStepDE(st, gens = 1) {
+    for (let gg = 0; gg < gens; gg++) {
+      for (let i = 0; i < st.NP; i++) {
+        let r1, r2, r3; do { r1 = Math.floor(st.rng() * st.NP); } while (r1 === i); do { r2 = Math.floor(st.rng() * st.NP); } while (r2 === i || r2 === r1); do { r3 = Math.floor(st.rng() * st.NP); } while (r3 === i || r3 === r1 || r3 === r2);
+        const jr = Math.floor(st.rng() * st.D), v = new Array(st.D);
+        for (let j = 0; j < st.D; j++) { if (st.rng() < st.CR || j === jr) { let z = st.x[r1][j] + st.F * (st.x[r2][j] - st.x[r3][j]); if (z < st.LO) z = st.LO + (st.LO - z); if (z > st.HI) z = st.HI - (z - st.HI); v[j] = Math.max(st.LO, Math.min(st.HI, z)); } else v[j] = st.x[i][j]; }
+        const r = st.baseEvaluator.evaluate(v, st.stride); st.evals++; const sc = r.invalid ? 1 + r.invalid / (EGG_FIT.N / st.stride) : r.rmsRel;
+        if (sc <= st.score[i]) { st.x[i] = v; st.score[i] = sc; st.res[i] = r; }
+      }
+      st.gen++;
+    }
+    return eggDESummary(st);
+  }
+  async function solveEggPhasesForCurrent(base, ev, progress, cancelled) {
+    const st = eggInitDE(base, ev, { pop: 64, seed: 0xDECAF123, stride: 2, lo: 0, hi: 360 }); st.baseEvaluator = ev;
+    const yieldUI = () => new Promise((resolve) => setTimeout(resolve, 0));
+    let summary = eggDESummary(st), bestSeen = summary.best, lastImproveGen = 0;
+    for (let gen = 0; gen < 400; gen++) {
+      summary = eggStepDE(st, 1);
+      if (summary.best < bestSeen - 1e-9) { bestSeen = summary.best; lastImproveGen = gen + 1; }
+      if ((gen + 1) % 10 === 0) progress('差分进化 ' + (gen + 1) + '/400 · 当前最优RMS ' + (summary.best * 100).toFixed(2) + '%');
+      if ((gen + 1) % 2 === 0) { await yieldUI(); if (cancelled()) return null; }
+      // On the 10/12 basin the useful champion appears well before generation 400; stop once it is decisively found or stagnation is clear.
+      if (summary.best < 0.085 || ((gen + 1) >= 100 && (gen + 1) - lastImproveGen >= 120)) break;
+    }
+    const deBest = eggDESummary(st);
+    let best = { x: deBest.x.slice(), score: ev.evaluate(deBest.x, 1).rmsRel };
+    // Deterministic coordinate pattern search from the DE champion. stride=3 during search, full 120-ray audit at the end.
+    for (const step of [8, 4, 2, 1, 0.5, 0.25, 0.1, 0.04]) {
+      for (let sweep = 0; sweep < 200; sweep++) {
+        let changed = false;
+        for (let j = 0; j < st.D; j++) for (const dir of [-1, 1]) {
+          const v = best.x.slice(); v[j] = (v[j] + dir * step + 720) % 360;
+          const r = ev.evaluate(v, 3); st.evals++;
+          if (r.invalid === 0 && r.rmsRel < best.score - 1e-8) { best.x = v; best.score = r.rmsRel; changed = true; break; }
+        }
+        if (!changed) break;
+        if (sweep % 10 === 9) { await yieldUI(); if (cancelled()) return null; }
+      }
+      progress('坐标精修 step ' + step + '° · 当前RMS ' + (best.score * 100).toFixed(2) + '%');
+      await yieldUI(); if (cancelled()) return null;
+    }
+    const full = ev.evaluate(best.x, 1); st.evals++;
+    if (!full || full.invalid || !Number.isFinite(full.rmsRel)) return null;
+    return { phasesDeg: best.x.slice(), rmsRel: full.rmsRel, maxAbsRel: full.maxAbsRel, gammaDeg: full.gammaDeg, scaleWorld: full.scaleWorld, meanR: full.meanR, centerMag_mT: full.centerMag, deBestRms: deBest.best, deBest: deBest.x, generations: st.gen, pop: st.NP, stride: st.stride, seed: '0xDECAF123', evals: st.evals, elapsedMs: +(performance.now() - st.started).toFixed(1) };
+  }
+
+  async function applyEggPhasePreset() {
+    if (eggFitSolving) { setTuneStatus('当前蛋形反演仍在计算；完成后会保留你设置的磁体数、Δx、Br与θ0。', 'is-warn'); return; }
+    // Exact documented 8/8 certificate remains an instant fast path.
+    if (eggBaselineMatches(params)) {
+      params.globalPhaseDeg = 180; params.pairPhasesDeg = EGG_GOLDEN.phasesDeg.slice(); params.pairIndex = 0;
+      params.fieldSlice = 'mid'; params.showEggOutline = true;
+      lastEggFit = { key: eggFitGuard(params), statorCount: 8, rotorCount: 8, phasesDeg: EGG_GOLDEN.phasesDeg.slice(), rmsRel: EGG_GOLDEN.rmsRel, maxAbsRel: 0.014, gammaDeg: EGG_GOLDEN.gammaRad / RAD, scaleWorld: EGG_GOLDEN.scaleM * 10, source: 'documented 8/8 golden egg inverse solution (v2.9)' };
+      syncControlUI(true); rebuildMagnets(); applyGapPositions();
+      physics.configure(params); resetSim(); sim.playing = false; syncPlayButton();
+      updateFieldVisuals(true); lastHudDraw = -1e9;
+      setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') + '；保持8/8、alt-radial、Br1.30T、Δx28mm、θ0=22.5°、中面切面，已暂停。金色蛋螺旋' + params.eggSpiralN + '层/' + (params.eggAngleLaw === 'golden' ? 'Fibonacci黄金角数列Σ' + getEggSpiral().totalUsedDeg.toFixed(1) + '°' : '总转角' + params.eggSpiralTotalDeg + '°') + '（' + eggSpiralModeLabel(params.eggSpiralMode) + '；RMS径向残差0.535%）。', 'is-good');
+      return;
+    }
+    const guard = eggFitGuard(params), token = ++eggFitToken, btn = ui.btnEggPhase;
+    const base = Object.assign({}, params, { pairPhasesDeg: params.pairPhasesDeg.slice() });
+    eggFitSolving = true; btn.disabled = true; btn.textContent = '反演中…';
+    setTuneStatus('按当前设置反演：定子每层 ' + params.statorCount + ' 枚 × 转子 ' + params.rotorCount + ' 枚，' + params.pattern + '，Br ' + params.br + 'T，Δx ' + params.gapMm + 'mm，θ0 ' + params.phaseDeg + '°。不预设8/8解，不改变这些设置。', '');
+    const cancelled = () => token !== eggFitToken || eggFitGuard(params) !== guard;
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      if (cancelled()) return;
+      const ev = makeEggFitEvaluator(base);
+      const progress = (text) => { if (!cancelled()) setTuneStatus('按当前 ' + base.statorCount + '/' + base.rotorCount + ' 反演：' + text + '（保持当前计数/Δx/Br/θ0）', ''); };
+      const fit = await solveEggPhasesForCurrent(base, ev, progress, cancelled);
+      if (!fit || cancelled()) { if (!cancelled()) setTuneStatus('这次反演未得到有效的闭合1mT边界；相位未改动。可尝试增大Δx或检查相位/结构。', 'is-warn'); return; }
+      lastEggFit = Object.assign({ key: guard, statorCount: base.statorCount, rotorCount: base.rotorCount, pattern: base.pattern, br_T: base.br, gapMm: base.gapMm, theta0Deg: base.phaseDeg, source: 'v3.10 in-browser differential evolution + deterministic coordinate pattern search' }, fit);
+      params.pairPhasesDeg = fit.phasesDeg.slice(); params.pairIndex = 0; params.fieldSlice = 'mid'; params.showEggOutline = true;
+      syncControlUI(true); rebuildMagnets(); applyGapPositions();
+      physics.configure(params); resetSim(); sim.playing = false; syncPlayButton();
+      updateFieldVisuals(true); lastHudDraw = -1e9;
+      setTuneStatus('已按你当前设置求解：定子每层 ' + base.statorCount + ' 枚、转子 ' + base.rotorCount + ' 枚、' + base.pattern + '、Br ' + base.br + 'T、Δx ' + base.gapMm + 'mm、θ0 ' + base.phaseDeg + '°（全部保留）。相位 ' + fit.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') + '；120射线RMS径向残差 ' + (fit.rmsRel * 100).toFixed(3) + '%，max ' + (fit.maxAbsRel * 100).toFixed(2) + '%，拟合旋转 γ=' + fit.gammaDeg.toFixed(1) + '°，尺度 s=' + fit.scaleWorld.toFixed(3) + '；' + fit.evals + '次评估/' + fit.elapsedMs.toFixed(0) + 'ms。已切中面、开金色蛋螺旋并暂停。', 'is-good');
+    } catch (err) {
+      console.error('Egg inverse solve failed', err);
+      if (!cancelled()) setTuneStatus('蛋形反演计算失败：' + (err && err.message ? err.message : String(err)) + '；当前相位/结构未改动。', 'is-warn');
+    } finally {
+      if (token === eggFitToken) { eggFitSolving = false; btn.disabled = false; btn.textContent = '套用蛋形调相'; }
+    }
   }
 
   function csvCell(v) { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
@@ -2161,7 +2339,10 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     for (const g of gapSweep) gapRows.push([g.gapMm, g.rawRmsT.toExponential(7), g.G.toFixed(6), g.P_mW.toFixed(4), g.idleRpm.toFixed(4), (params.hypPower * 1000).toFixed(2), params.damping.toFixed(6), '22.5', '8', '8', '1.30', 'alt-radial', '8 pairs x180deg', g.P_ref_mW.toFixed(4), g.speedFactorAtRest.toFixed(6), HYP_SPEED_REF_RPM.toFixed(6)]);
     const gapCsv = csvTable(gapRows);
     const eggRows = [['pair_index', 'phase_deg', 'delta_from_180_deg', 'target_name', 'kE_star', 'alpha_deg', 'z0', 'theta0_deg', 'B0_mT', 'rms_rel', 'target_aspect', 'measured_aspect']];
-    EGG_GOLDEN.phasesDeg.forEach((p, i) => eggRows.push([i + 1, p.toFixed(6), (p - 180).toFixed(6), 'golden-limit egg', '1.937087243', '31.717474411', '1.618033989', '22.5', '1.0', EGG_GOLDEN.rmsRel.toFixed(8), EGG_GOLDEN.targetAspect.toFixed(6), EGG_GOLDEN.measuredAspect.toFixed(6)]));
+    const fitExport = currentEggFitInfo();
+    if (fitExport && !(fitExport.statorCount === 8 && fitExport.rotorCount === 8 && sameEggPhases(fitExport.phasesDeg, EGG_GOLDEN.phasesDeg))) {
+      fitExport.phasesDeg.forEach((p, i) => eggRows.push([i + 1, p.toFixed(6), (p - 180).toFixed(6), 'adaptive egg fit ' + fitExport.statorCount + '/' + fitExport.rotorCount + ' ' + params.pattern + ' Br' + params.br + 'T gap' + params.gapMm + 'mm theta0=' + params.phaseDeg + 'deg', '', '', '', params.phaseDeg, '1.0', fitExport.rmsRel.toFixed(8), '', '']));
+    } else EGG_GOLDEN.phasesDeg.forEach((p, i) => eggRows.push([i + 1, p.toFixed(6), (p - 180).toFixed(6), 'golden-limit egg', '1.937087243', '31.717474411', '1.618033989', '22.5', '1.0', EGG_GOLDEN.rmsRel.toFixed(8), EGG_GOLDEN.targetAspect.toFixed(6), EGG_GOLDEN.measuredAspect.toFixed(6)]));
     const eggCsv = csvTable(eggRows);
     const fr = [['key', 'value', 'unit']]; const fa = (k, v, u) => fr.push([k, v, u || '']);
     fa('theta_deg', f.thetaDeg.toFixed(4), 'deg'); fa('sample', f.sample.nx + 'x' + f.sample.nr + 'x' + f.sample.nphi, 'nx x nr x nphi'); fa('soft_T', String(f.sample.soft), 'm'); fa('xlim_world', f.sample.xlim, 'world'); fa('Rmin_world', f.sample.rmin, 'world'); fa('Rmax_world', f.sample.rmax, 'world');
@@ -2196,14 +2377,15 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     ];
     const manifest = {
       package: 'magnet-motor-lab data package', generatedAt: stamp, appVersion: window.__rotorLab.version,
-      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.',
+      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, current egg-phase solution (documented 8-pair certificate or adaptive fit at current stator/rotor counts, Br, gap, theta0 and pattern), current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.',
+      eggPhaseSolution: fitExport ? { source: fitExport.source || 'documented 8/8 golden egg inverse solution', statorCount: fitExport.statorCount, rotorCount: fitExport.rotorCount, theta0_deg: params.phaseDeg, B0_mT: 1.0, rms_rel: fitExport.rmsRel, max_abs_rel: fitExport.maxAbsRel ?? null, gamma_deg: fitExport.gammaDeg ?? null, scale_world: fitExport.scaleWorld ?? null, center_mT: fitExport.centerMag_mT ?? null, phases_deg: fitExport.phasesDeg } : null,
       gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBaseRef_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm', P0eff_definition: 'P0* × G_structure × S(omega); S=(1+3u²)/(2(1+u²)), u=omega/omega_ref', speedRef_rpm: 22.240186030869, gapSweepPconvention: 'P_hyp_at_rest_mW=P0*·G·S(0), S(0)=0.5; P_at_ref_speed_mW=P0*·G; idle_rpm solves S(omega) self-consistently' },
       honesty: 'The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.',
       m0HistoryFields: 'gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8. Iota is null when no closed ψ contour exists.',
       files: files.map((x) => x.name)
     };
     files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) + '\n' });
-    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600). v3.7 adds gap_mm, phase_signature, flux IDs/extrema, m0 iota first/median/min/max (closed ψ contours only; blank when no closed contour), best rational and 1/12, 1/8 range/near audits.\r\n- m=0 parameter-grid CSV and heatmap PNG are separate UI downloads (not in this ZIP): 19θ×11Δx×3phases=627 states; v3.8 CSV adds persistent T-ID flux_track_ids/flux_track_map columns alongside local F labels.\r\n- v3.8 extended iota grid CSV + Br×phase-t heatmap: 9θ×5Δx×5Br×5 phase-interpolation t = 1125 states; checks 1/12,1/8 and six more low-order rational targets.\r\n- v3.8 bifurcation-boundary CSV: local 1 mm θ-representative refinement and bisection to <=0.002 mm around 266 coarse count-change edges; 154 fine boundary events (7θ×11 per phase ×2 phases), with F→T maps and terminated/born T IDs aligned to the base-grid tracks.\r\n- GIF overlays (signed Bx / B vector) and adjustable frame counts 12/18/24/30 are UI export options, not data-package CSVs.\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
+    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: current solved pair phases + target design parameters/fit metrics (v3.10: dynamic adaptive phase rows for non-8/8 current geometry; manifest eggPhaseSolution carries source/RMS/gamma/scale)\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600). v3.7 adds gap_mm, phase_signature, flux IDs/extrema, m0 iota first/median/min/max (closed ψ contours only; blank when no closed contour), best rational and 1/12, 1/8 range/near audits.\r\n- m=0 parameter-grid CSV and heatmap PNG are separate UI downloads (not in this ZIP): 19θ×11Δx×3phases=627 states; v3.8 CSV adds persistent T-ID flux_track_ids/flux_track_map columns alongside local F labels.\r\n- v3.8 extended iota grid CSV + Br×phase-t heatmap: 9θ×5Δx×5Br×5 phase-interpolation t = 1125 states; checks 1/12,1/8 and six more low-order rational targets.\r\n- v3.8 bifurcation-boundary CSV: local 1 mm θ-representative refinement and bisection to <=0.002 mm around 266 coarse count-change edges; 154 fine boundary events (7θ×11 per phase ×2 phases), with F→T maps and terminated/born T IDs aligned to the base-grid tracks.\r\n- GIF overlays (signed Bx / B vector) and adjustable frame counts 12/18/24/30 are UI export options, not data-package CSVs.\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
     return files;
   }
   function downloadDataPackage() {
@@ -4342,11 +4524,11 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.9.0',
+      version: '3.10.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
-      eggGolden: EGG_GOLDEN, applyEggPhasePreset,
+      eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },
       torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
       fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology, gridLast: () => lastM0Grid, gridCsv: () => lastM0Grid ? m0GridCsv(lastM0Grid) : '', drawGrid: drawM0Heatmap, rationalTargets: M0_RATIONAL_TARGETS, scanM0Extended: scanM0ExtendedGrid, formatScanExtended: formatM0ExtendedScan, extendedLast: () => lastM0ExtGrid, extendedCsv: () => lastM0ExtGrid ? m0ExtendedCsv(lastM0ExtGrid) : '', drawExtended: drawM0ExtendedHeatmap, scanBoundary: scanM0BifurcationBoundary, boundaryLast: () => lastM0Boundary, boundaryCsv: () => lastM0Boundary ? m0BoundaryCsv(lastM0Boundary) : '', formatBoundary: formatM0Boundary, matchFluxContours, historyColumns: () => ['seq','time_iso','perf_ms','sim_time_s','theta_deg','trigger','Etor_Epol','toroidalFraction','pol_m0','tor_m0','pol_m8_pair','tor_m8_pair','dominantPolMode','dominantTorMode','m0_significant','m0_closedLoops','nearRationalGlobalStreamlines','gap_mm','phase_signature','m0_fluxExtrema','m0_fluxIds','m0_iota_first','m0_iotaMedian','m0_iotaMin','m0_iotaMax','m0_bestRational','m0_bestRationalDistance','m0_rangeContains1_12','m0_rangeContains1_8','m0_near1_12','m0_near1_8'] },

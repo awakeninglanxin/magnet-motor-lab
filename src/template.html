@@ -89,8 +89,8 @@
     <div class="field-layer-row egg-row">
       <span class="field-row-label">黄金极限蛋</span>
       <label class="layer-toggle" title="参考图2式蛋螺旋：以黄金极限蛋为母型的14层、逐层缩放√(n/N)、总旋转540°的螺旋参照；最外层即B0=1.0mT拟合边界"><input id="showEggOutline" type="checkbox"><span>蛋螺旋参照</span></label>
-      <button class="egg-apply-btn" id="btnEggPhase" type="button" title="把8对相位套用为黄金极限蛋反演解；结构回到8/8、180°邻域分布、Δx28mm、θ0=22.5°，中面切面并暂停以便观察">套用蛋形调相</button>
-      <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · RMS 0.54% · 蛋螺旋14层/540°</span>
+                <button class="egg-apply-btn" id="btnEggPhase" type="button" title="按你当前设置的每层定子数、转子数、排布、Br、Δx与θ0求解各对相位；不会跳回8/8。原8/8标准点保留已文档化的快速解，其它结构在浏览器内差分进化+坐标精修并显示真实RMS残差。">套用蛋形调相</button>
+                <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · 当前相位尚未反演 · 蛋螺旋14层/540°</span>
     </div>
     <div class="egg-spiral-controls" id="eggSpiralControls">
       <label title="Fibonacci逐层：每层用参考页真实 k_n=F(n+1)/F(n+2)、b_n=F(n+3)/F(n+2)、amp=√n；固定母型：同形黄金轮廓√(n/N)缩放旋转；手动k/b：所有层共用手动滑杆k、b。"><span>蛋螺旋模型</span><select id="eggSpiralMode"><option value="fibonacci">Fibonacci逐层</option><option value="fixed">固定母型</option><option value="manual">手动 k / b</option></select></label>
@@ -176,7 +176,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.9：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（远场延拓至±12 world并按终止原因计数：极区闭合/远场出界） · 黄金蛋相位与蛋螺旋 · 环面纽结粒子 · 自动FFT/m=0 ψ转数、F编号与历史 · 627格θ×Δx + 1125格Br×相位t扩展ι扫描 · 分岔边界局部加密＋持久T编号 · ZIP · GIF双旋转律/12·18·24·30帧/|B|·带符号Bx·B矢量 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.10：当前结构自适应蛋形相位反演（保留当前定子/转子数、排布、Br、Δx、θ0；显示真实RMS与拟合尺度/转角） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/自动历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

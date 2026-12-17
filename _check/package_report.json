@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 14000,
+  "size": 14260,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.9.0",
+  "appVersion": "3.10.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",
@@ -34,5 +34,19 @@
     "m0-poincare-summary.csv": 11,
     "egg-spiral-layers.csv": 14,
     "fourier-auto-history.csv": 3
-  }
+  },
+  "eggHeader": [
+    "pair_index",
+    "phase_deg",
+    "delta_from_180_deg",
+    "target_name",
+    "kE_star",
+    "alpha_deg",
+    "z0",
+    "theta0_deg",
+    "B0_mT",
+    "rms_rel",
+    "target_aspect",
+    "measured_aspect"
+  ]
 }
