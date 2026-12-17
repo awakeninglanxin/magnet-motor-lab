@@ -34,8 +34,8 @@
         "samples": [
           {
             "i": 0,
-            "uniqColors": 623,
-            "nonblankRatio": 0.1201,
+            "uniqColors": 629,
+            "nonblankRatio": 0.12,
             "via": "raf"
           },
           {
@@ -71,7 +71,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 1069571,
+        "bytes": 1068648,
         "file": "page_mobile.png"
       }
     },
@@ -120,8 +120,8 @@
     "samples": [
       {
         "i": 0,
-        "uniqColors": 623,
-        "nonblankRatio": 0.1201,
+        "uniqColors": 629,
+        "nonblankRatio": 0.12,
         "via": "raf"
       },
       {

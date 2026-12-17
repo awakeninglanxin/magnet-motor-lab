@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T02:26:49.499Z",
+  "startedAt": "2026-12-17T02:30:43.911Z",
   "desktop": {
     "inner": [
       1440,
@@ -53,8 +53,8 @@
         "x": 958,
         "y": 16,
         "w": 466,
-        "h": 761.4,
-        "bottom": 777.4,
+        "h": 775.4,
+        "bottom": 791.4,
         "right": 1424
       }
     },
@@ -70,20 +70,20 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.7rpm 转角 θ +106.9° 动能 K 48.9mJ 机械能 E 48.9mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.6 µJ 假说隐源 W隐 73.18 mJ 仿真时钟 1.2 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 150,206",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.2rpm 转角 θ +97.0° 动能 K 46.1mJ 机械能 E 46.1mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.3 µJ 假说隐源 W隐 66.77 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 150,694",
     "telemetry": {
-      "theta": 1.865225070977189,
-      "w": 1.7490800329509437,
-      "t": 1.1994999999999234,
+      "theta": 1.6928383626940775,
+      "w": 1.697529955803381,
+      "t": 1.0994999999999344,
       "playing": true,
       "guard": false,
-      "rpm": 16.702483986448673,
-      "K_mJ": 48.948495386682794,
-      "U_mJ": 1.0434473217104113e-13,
-      "E_mJ": 48.94849538668289,
-      "heat_mJ": 24.233096946991463,
+      "rpm": 16.210217010760484,
+      "K_mJ": 46.105727213597255,
+      "U_mJ": 8.181086291264573e-14,
+      "E_mJ": 46.10572721359734,
+      "heat_mJ": 20.667303178966417,
       "work_mJ": 0,
-      "hypWork_mJ": 73.17699973248934,
+      "hypWork_mJ": 66.76870432084979,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
@@ -91,14 +91,14 @@
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.24018603086895,
-      "residual_uJ": 4.592601184925938,
+      "residual_uJ": 4.3260717138698945,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 150206,
+      "triangles": 150694,
       "fps": 20
     },
     "params": {
@@ -142,8 +142,8 @@
     },
     "field": {
       "grid": 160,
-      "maxSlice_mT": 245.75155163115312,
-      "minColor_mT": 0.15505874641907944,
+      "maxSlice_mT": 246.99914649608482,
+      "minColor_mT": 0.15584592556204385,
       "sliceXWorld": 0.14,
       "contours": 5,
       "arrows": 0,
@@ -158,7 +158,7 @@
       "seeds": 88,
       "points": 1540,
       "maxMag_mT": 92.63504817545295,
-      "ms": 14.100000000558794,
+      "ms": 16.200000000186265,
       "soft_m": 0.013,
       "step_world": 0.026,
       "maxSteps": 150,
@@ -173,18 +173,18 @@
     "lineMeshes": 80,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35252,
+      "tris": 35496,
       "levels_mT": [
-        7.5632249022063425,
-        24.752372407220754
+        7.5328242790246716,
+        24.652879458626195
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 137.51318004011532,
-      "ms": 32.89999999944121
+      "max_mT": 136.9604414368122,
+      "ms": 38.90000000037253
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -308,10 +308,10 @@
         },
         "hud": {
           "x": 10,
-          "y": 618.2,
+          "y": 618,
           "w": 370,
           "h": 216.1,
-          "bottom": 834.3,
+          "bottom": 834.1,
           "right": 380
         },
         "toggle": {
@@ -335,18 +335,18 @@
       "panelOpen": false,
       "toggleDisplay": "flex",
       "telemetry": {
-        "theta": 0.7927048638473913,
-        "w": 1.22498924191692,
-        "t": 0.4955000000000004,
+        "theta": 0.7945440498206628,
+        "w": 1.2266909085931679,
+        "t": 0.4970000000000004,
         "playing": true,
         "guard": false,
-        "rpm": 11.697785585128285,
-        "K_mJ": 24.009578284995044,
-        "U_mJ": 6.544869033011658e-14,
-        "E_mJ": 24.00957828499511,
-        "heat_mJ": 4.441726876934038,
+        "rpm": 11.714035304909462,
+        "K_mJ": 24.076329363602106,
+        "U_mJ": 7.463447142908032e-14,
+        "E_mJ": 24.076329363602184,
+        "heat_mJ": 4.468775205318903,
         "work_mJ": 0,
-        "hypWork_mJ": 28.449050894113697,
+        "hypWork_mJ": 28.542844041743116,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
@@ -354,14 +354,14 @@
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.24018603086895,
-        "residual_uJ": 2.2542678153637805,
+        "residual_uJ": 2.2605271778781963,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 149998,
+        "triangles": 150006,
         "fps": 0
       },
       "params": {
@@ -405,11 +405,11 @@
       }
     },
     "open": {
-      "x": 12,
+      "x": 13.683117866516113,
       "y": 12,
       "w": 366,
       "h": 820,
-      "right": 378,
+      "right": 379.6831178665161,
       "bottom": 832,
       "inert": false,
       "open": true,
@@ -462,18 +462,18 @@
         "showEggOutline": false
       },
       "telemetry": {
-        "theta": 4.2167627803843875,
-        "w": 2.1066604951431778,
-        "t": 2.399999999999969,
+        "theta": 4.111644309971907,
+        "w": 2.097932083835619,
+        "t": 2.349999999999952,
         "playing": false,
         "guard": false,
-        "rpm": 20.11712587310739,
-        "K_mJ": 71.0082950687504,
-        "U_mJ": 3.7173707884868845e-14,
-        "E_mJ": 71.00829506875043,
-        "heat_mJ": 79.65285502884407,
+        "rpm": 20.03377568481116,
+        "K_mJ": 70.42110445418982,
+        "U_mJ": 5.4827630934439766e-14,
+        "E_mJ": 70.42110445418986,
+        "heat_mJ": 77.00098704262993,
         "work_mJ": 0,
-        "hypWork_mJ": 150.65448930302807,
+        "hypWork_mJ": 147.41548575249874,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
@@ -481,17 +481,17 @@
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.24018603086895,
-        "residual_uJ": 6.660794566348827,
+        "residual_uJ": 6.605744320972717,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 152142,
+        "triangles": 151070,
         "fps": 20
       },
-      "hypWorkText": "150.65",
+      "hypWorkText": "144.18",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisRun30s": {
@@ -582,8 +582,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 242.1704504516282,
-        "minColor_mT": 0.1527992243285315,
+        "maxSlice_mT": 239.65441896850635,
+        "minColor_mT": 0.15121171578531237,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -735,7 +735,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 12.5,
+        "ms": 12.900000000372529,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -761,7 +761,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 14.399999999441206,
+        "ms": 14,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -787,7 +787,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 12.200000000186265,
+        "ms": 11.899999999441206,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -813,7 +813,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 12.600000000558794,
+        "ms": 12,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -841,7 +841,7 @@
         "seeds": 144,
         "points": 2329,
         "maxMag_mT": 95.2495441369052,
-        "ms": 18.300000000745058,
+        "ms": 18.899999999441206,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -869,7 +869,7 @@
         "seeds": 56,
         "points": 788,
         "maxMag_mT": 75.54747641297172,
-        "ms": 6.599999999627471,
+        "ms": 5.7000000001862645,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -890,7 +890,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.5,
+        "ms": 11.300000000745058,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -923,7 +923,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.5,
+        "ms": 11.300000000745058,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -952,7 +952,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 35.299999999813735
+        "ms": 35.09999999962747
       }
     },
     "fieldShellsOff": {
@@ -975,7 +975,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 32.59999999962747
+        "ms": 38.90000000037253
       }
     },
     "initialRpm22": {
@@ -1200,27 +1200,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 708,
+    "uniqueQuantized": 683,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35400,
+      "tris": 35372,
       "levels_mT": [
-        7.503244012784334,
-        24.55607131456691
+        7.500282728444637,
+        24.546379838546088
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.42261841426063,
-      "ms": 32.200000000186265
+      "max_mT": 136.3687768808116,
+      "ms": 32.89999999944121
     },
-    "triangles": 150502,
+    "triangles": 150422,
     "fps": 20
   },
   "gapCompare": {
@@ -1235,10 +1235,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 761.375,
+        "height": 775.4375,
         "top": 16,
         "right": 1424,
-        "bottom": 777.375,
+        "bottom": 791.4375,
         "left": 958
       },
       "readoutBox": {
@@ -1259,10 +1259,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 761.375,
+        "height": 775.4375,
         "top": 16,
         "right": 1424,
-        "bottom": 777.375,
+        "bottom": 791.4375,
         "left": 958
       },
       "readoutBox": {
@@ -1283,10 +1283,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 761.375,
+        "height": 775.4375,
         "top": 16,
         "right": 1424,
-        "bottom": 777.375,
+        "bottom": 791.4375,
         "left": 958
       },
       "readoutBox": {
@@ -1307,10 +1307,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 761.375,
+        "height": 775.4375,
         "top": 16,
         "right": 1424,
-        "bottom": 777.375,
+        "bottom": 791.4375,
         "left": 958
       },
       "readoutBox": {
@@ -1355,7 +1355,7 @@
       "h": 742.5
     },
     "panelScrollTop": 953,
-    "panelTextLen": 2036,
+    "panelTextLen": 2032,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -1753,18 +1753,18 @@
       "scroll": 1660
     },
     "telemetry": {
-      "theta": 1.3767896184527195,
-      "w": 1.5818242639677107,
-      "t": 0.9069999999999555,
+      "theta": 1.1548037657890085,
+      "w": 1.4767261409027426,
+      "t": 0.7619999999999715,
       "playing": true,
       "guard": false,
-      "rpm": 15.105309042789614,
-      "K_mJ": 40.03468803323183,
-      "U_mJ": 2.5260898022150258e-14,
-      "E_mJ": 40.03468803323186,
-      "heat_mJ": 14.43915891667491,
+      "rpm": 14.101695895061413,
+      "K_mJ": 34.89152152360811,
+      "U_mJ": 4.621596115416127e-14,
+      "E_mJ": 34.891521523608155,
+      "heat_mJ": 10.36036810530273,
       "work_mJ": 0,
-      "hypWork_mJ": 54.47009009048162,
+      "hypWork_mJ": 45.24861499859816,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
@@ -1772,15 +1772,15 @@
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.24018603086895,
-      "residual_uJ": 3.756859425059489,
+      "residual_uJ": 3.2746303126399146,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 150814,
-      "fps": 22
+      "triangles": 150854,
+      "fps": 21
     },
     "params": {
       "statorCount": 8,
@@ -1857,9 +1857,9 @@
         "x": 966.4,
         "y": 16,
         "w": 460.8,
-        "h": 761.4,
+        "h": 775.4,
         "right": 1427.2,
-        "bottom": 777.4
+        "bottom": 791.4
       },
       "panel": {
         "x": 1443.2,
@@ -1903,5 +1903,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T02:27:46.881Z"
+  "finishedAt": "2026-12-17T02:31:40.625Z"
 }

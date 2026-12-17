@@ -1,6 +1,6 @@
 # 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v2.9）
 
-**打开 [`index.html`](./index.html)**（单文件 **853,198 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **853,276 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
 
 ![v2.8 宽屏默认界面（1920×1000）：左列 3D 夹心磁转子，中列独立 2D |B| 云图，右列并列的参数面板](screenshots/desktop-1920-three-column.png)
 
@@ -117,16 +117,16 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 | 检查 | 结果 |
 |---|---|
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **150,206**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **150,694**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
 | 图层独立断言 | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值；`fieldStats.contours` 5↔0、`statorProjection/rotorProjection` 跟随。3D：默认场线 **80** 条（局部64+全局16）、采样点1,540、探针 **40**；局部关闭→显示16条，全局关闭→64条，探针关闭→0；密度0.5×→**40条/20探针**，1.5×→**120条/60探针**；流速输出从1.0×→2.0×→1.0× |
-| 等磁密面 | 默认 **2** 层、三角面约 **35,252**、iso≈7.56/24.75mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
+| 等磁密面 | 默认 **2** 层、三角面约 **35,496**、iso≈7.53/24.65mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说30s账本 | finalRpm **22.240186**（hypIdleRpm同值）、W隐**1946.7583mJ**、Q热**1859.9796mJ**、残差**+8.14µJ**；键后44.24→22.24rpm；耦合因子表见上 |
 | 四联对照 | `report.gapCompare` 四格 G/P隐/怠速与图卡实时读数一致：10mm **0.29408/19.998mW/11.825rpm**；28mm **1/68mW/22.24rpm**；60mm **2.06747/140.588mW/32.198rpm**；160mm **2.51908/171.297mW/35.592rpm**。`tools/gap_compare.py` 合成1990×1080对照图，并给实时读数框加金色描边 |
 | 黄金蛋反演 | `eggPreset`: 8相位**精确等于**上述数组；θ0=θ=22.5°、slice=mid、sliceX=0、`playing=false`、`outline=true`、`rmsRel=0.0053535266`；`eggOutlineToggle`: canvas摘要 `3384870329 → 790451907 → 3384870329`（开→关→开可逆），`fieldStats.eggOutline=true`；状态条显示“黄金极限蛋调相已应用…已暂停” |
-| `static_check.py` | **6/6 PASS**；853,198 B 单文件，无外部资源 |
+| `static_check.py` | **6/6 PASS**；853,276 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **20张全 PASS**；lumStd 48.51–99.51，非背景38.58–99.07%，独特色7,465–33,474 |
+| `tools/pixel_check.py` | **20张全 PASS**；lumStd 48.49–99.56，非背景38.59–99.07%，独特色7,462–33,549 |
 
 复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
@@ -134,7 +134,7 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（853,198 B；SHA-256 c927be45…b93810）
+├─ index.html                交付单文件（853,276 B；SHA-256 82879701…f40f0a）
 ├─ index.sha256
 ├─ build.mjs                 src/ + vendor/three.min.js → index.html
 ├─ src/template.html         v2.9：黄金蛋轮廓参照/套用蛋形调相；2D图层/3D场线独立checkbox、密度/流速slider
