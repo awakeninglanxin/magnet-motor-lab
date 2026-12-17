@@ -566,7 +566,7 @@
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
-    showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.30,
+    showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.28,
     fieldLineColorMode: 'termination', fluxTargetRadius: 0.925, fluxOuterRadius: 1.50,
     showKoilonFlow: false, koilonR: 1.50, koilonZ: 1.50, koilonSkew: 0.0, koilonKnifeEps: 0.08, koilonKnifeN: 3, koilonM1: 0.08, koilonSwirl: 2.0, koilonPhase: 0.35
   };
@@ -1118,10 +1118,12 @@
     ui.showTorusRef.checked = params.showTorusRef;
     ui.torusKnotNK.value = params.torusKnotNK; ui.torusKnotNK.disabled = params.torusTopology === 'mirror'; ui.torusKnotNK.parentElement.style.display = params.torusTopology === 'mirror' ? 'none' : '';
     ui.torusTopology.value = params.torusTopology; ui.torusWidth.value = String(params.torusWidth); ui.torusWidthOut.textContent = Number(params.torusWidth).toFixed(2);
-    ui.torusSeparation.value = String(params.torusSeparation); ui.torusSeparationOut.textContent = Number(params.torusSeparation).toFixed(2);
     ui.torusTwist.value = params.torusTwist; ui.torusTwistOut.textContent = String(params.torusTwist);
     ui.showKoilonFlow.checked = params.showKoilonFlow;
     for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) { const el = $('#' + k), out = $('#' + k + 'Out'); if (el) el.value = String(params[k]); if (out) out.textContent = k === 'koilonKnifeN' ? String(Math.round(params[k])) : Number(params[k]).toFixed(2); }
+    // v3.17: d is not a free parameter. It is the center-to-center distance of the two outer magnet layers, Δx/100 world.
+    params.torusSeparation = params.gapMm / 100;
+    ui.torusSeparation.value = String(params.torusSeparation); ui.torusSeparationOut.textContent = Number(params.torusSeparation).toFixed(3);
     updateDriveNote();
     updateHypReadout();
   }
@@ -1426,7 +1428,7 @@
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
     add('hypP0Effective_mW', (sim.hypP0EffW * 1000).toFixed(4), 'mW'); add('hypSpeedFactor', sim.hypSpeedFactor.toFixed(8), ''); add('hypSpeedRefRpm', HYP_SPEED_REF_RPM, 'rpm'); add('hypPowerAtRefSpeed_mW', (params.hypPower * sim.hypG * 1000).toFixed(4), 'mW'); add('hypSpeedLaw', 'S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref', '');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
-    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'world center distance x=±d'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world'); add('showKoilonFlow', params.showKoilonFlow, 'non-B kinematic hypothesis layer'); add('koilonR', params.koilonR, 'rho_e equatorial radius'); add('koilonZ', params.koilonZ, 'half-height'); add('koilonSkew', params.koilonSkew, 'egg skew'); add('koilonKnifeN', params.koilonKnifeN, 'knife harmonic order'); add('koilonKnifeEps', params.koilonKnifeEps, 'knife amplitude'); add('koilonM1', params.koilonM1, 'm=1 amplitude'); add('koilonSwirl', params.koilonSwirl, 'azimuthal swirl'); add('koilonPhase', params.koilonPhase, 'rad snapshot'); add('layoutMode', params.layoutMode, 'lab|oc'); add('ocSlotA', params.ocSlotA, '0..12 /13'); add('ocSlotB', params.ocSlotB, '0..12 /13'); add('ocSlotC', params.ocSlotC, '0..12 /13'); add('ocHeightA', params.ocHeightA, 'mm vs rotor plane'); add('ocHeightB', params.ocHeightB, 'mm'); add('ocHeightC', params.ocHeightC, 'mm'); add('ocStatorDamping', params.ocStatorDamping, 'N m s/rad');
+    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'AUTO world center-to-center d=Δx/100=gapMm/100; left/right x=±d/2; read-only'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world'); add('showKoilonFlow', params.showKoilonFlow, 'non-B kinematic hypothesis layer'); add('koilonR', params.koilonR, 'rho_e equatorial radius'); add('koilonZ', params.koilonZ, 'half-height'); add('koilonSkew', params.koilonSkew, 'egg skew'); add('koilonKnifeN', params.koilonKnifeN, 'knife harmonic order'); add('koilonKnifeEps', params.koilonKnifeEps, 'knife amplitude'); add('koilonM1', params.koilonM1, 'm=1 amplitude'); add('koilonSwirl', params.koilonSwirl, 'azimuthal swirl'); add('koilonPhase', params.koilonPhase, 'rad snapshot'); add('layoutMode', params.layoutMode, 'lab|oc'); add('ocSlotA', params.ocSlotA, '0..12 /13'); add('ocSlotB', params.ocSlotB, '0..12 /13'); add('ocSlotC', params.ocSlotC, '0..12 /13'); add('ocHeightA', params.ocHeightA, 'mm vs rotor plane'); add('ocHeightB', params.ocHeightB, 'mm'); add('ocHeightC', params.ocHeightC, 'mm'); add('ocStatorDamping', params.ocStatorDamping, 'N m s/rad');
     add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggAngleLaw', params.eggAngleLaw, 'uniform|golden'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
     const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_at_rest_mW', 'idle_rpm', 'power_ref_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule', 'P_at_ref_speed_mW', 'speed_factor_at_rest', 'speed_ref_rpm']];
@@ -1682,7 +1684,7 @@
       params.br = +ui.br.value; syncControlUI(); configurePhysicsAndReset();
     });
     ui.gap.addEventListener('input', () => {
-      params.gapMm = +ui.gap.value; applyGapPositions(); syncControlUI(); configurePhysicsAndReset();
+    params.gapMm = +ui.gap.value; applyGapPositions(); syncControlUI(); configurePhysicsAndReset(); updateTorusReference();
     });
     ui.damping.addEventListener('input', () => {
       params.damping = +ui.damping.value / 1000;
@@ -1741,12 +1743,13 @@
     ui.torusTwist.addEventListener('input', () => { params.torusTwist = +ui.torusTwist.value; syncControlUI(); updateTorusReference(); });
     ui.torusTopology.addEventListener('change', () => {
       params.torusTopology = ui.torusTopology.value === 'mirror' ? 'mirror' : 'single';
-      if (params.torusTopology === 'mirror') { params.torusTwist = 1; params.torusWidth = 0.24; params.torusSeparation = 0.30; }
-      else { params.torusTwist = 1; params.torusWidth = 0.14; params.torusSeparation = 0.30; }
+      if (params.torusTopology === 'mirror') { params.torusTwist = 1; params.torusWidth = 0.24; }
+      else { params.torusTwist = 1; params.torusWidth = 0.14; }
       syncControlUI(); updateTorusReference();
     });
     ui.torusWidth.addEventListener('input', () => { params.torusWidth = +ui.torusWidth.value; syncControlUI(); updateTorusReference(); });
-    ui.torusSeparation.addEventListener('input', () => { params.torusSeparation = +ui.torusSeparation.value; syncControlUI(); updateTorusReference(); });
+    // v3.17: d is computed from Δx; the disabled slider is read-only and snaps back to the derived value.
+    ui.torusSeparation.addEventListener('input', () => { syncControlUI(); updateTorusReference(); });
     ui.showKoilonFlow.addEventListener('change', () => { params.showKoilonFlow = ui.showKoilonFlow.checked; updateKoilonFlow(); });
     for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) {
       const el = $('#' + k); if (!el) continue;
@@ -2809,7 +2812,9 @@
     const twist = Math.max(0, Math.min(5, Math.round(params.torusTwist))), mobius = twist % 2 === 1;
     const mode = params.torusTopology === 'mirror' ? 'mirror' : 'single';
     const width = Math.max(0.08, Math.min(0.34, Number(params.torusWidth) || TORUS_REF.width));
-    const separation = Math.max(0.18, Math.min(0.55, Number(params.torusSeparation) || 0.30));
+    // v3.17: d is the left-right centre distance, auto-equal to the outer layer spacing Δx in world units.
+    const separation = Math.max(0.10, Math.min(1.60, params.gapMm / 100)), halfSeparation = separation / 2;
+    params.torusSeparation = separation;
     torusRefGroup.visible = !!params.showTorusRef;
     if (torusRootSurface) torusRootSurface.visible = torusRefGroup.visible && mode === 'single';
     if (torusRootWire) torusRootWire.visible = torusRefGroup.visible && mode === 'single';
@@ -2825,20 +2830,20 @@
         torusKnotMesh = new THREE.Mesh(kg, new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.98, depthWrite: false, toneMapped: false }));
         torusKnotMesh.name = 'torus-knot-centerline'; torusKnotMesh.renderOrder = 15; torusKnotMesh.frustumCulled = false; torusRefGroup.add(torusKnotMesh); knotVertices = kg.attributes.position.count;
       }
-      const rg = mode === 'mirror' ? buildMirrorMobiusGeometry(twist, width, separation) : buildTorusRibbonGeometry(n, k, twist, width);
+      const rg = mode === 'mirror' ? buildMirrorMobiusGeometry(twist, width, halfSeparation) : buildTorusRibbonGeometry(n, k, twist, width);
       torusRibbonMesh = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: mode === 'mirror' ? 0xffd447 : 0xb38cff, transparent: true, opacity: mode === 'mirror' ? 0.62 : 0.72, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
       torusRibbonMesh.name = mode === 'mirror' ? 'mirror-pair-mobius-yellow-ribbons' : (mobius ? 'mobius-half-twist-ribbon' : (twist === 0 ? 'orientable-ribbon' : 'orientable-even-twist-ribbon'));
       torusRibbonMesh.renderOrder = 14; torusRibbonMesh.frustumCulled = false; torusRefGroup.add(torusRibbonMesh);
       const info = countTorusBoundary(rg), ribbonCount = mode === 'mirror' ? 2 : 1;
-      Object.assign(torusRefStats, { topology: mode, mirrored: mode === 'mirror', ribbonCount, n, k, twistHalfTurns: twist, mobius, surface: mode === 'mirror' ? 'two plain circles R1.02 at x=±separation; not a torus-knot (1,0) embedding' : 'torus-knot (n,k) centerline on R1.20/r0.52', ribbonWidth: width, separation: mode === 'mirror' ? separation : 0, ribbonBoundaryLoops: info.boundaryLoops, ribbonBoundaryLoopsPerRibbon: info.boundaryLoops / ribbonCount, ribbonBoundaryEdges: info.boundaryEdges, ribbonTriangles: info.triangles, ribbonVertices: info.vertices, badBoundaryVertices: info.badBoundaryVertices, knotVertices });
-      torusParticleN = n; torusParticleK = k; torusParticleMode = mode; torusParticleSeparation = separation;
+      Object.assign(torusRefStats, { topology: mode, mirrored: mode === 'mirror', ribbonCount, n, k, twistHalfTurns: twist, mobius, surface: mode === 'mirror' ? 'two plain circles R1.02 at x=±d/2 (d=Δx auto); not a torus-knot (1,0) embedding' : 'torus-knot (n,k) centerline on R1.20/r0.52', ribbonWidth: width, separation: mode === 'mirror' ? separation : 0, halfSeparation: mode === 'mirror' ? halfSeparation : 0, separationAuto: true, separationSource: 'd = Δx/100 world = gapMm/100 (centre-to-centre)', gapMm: params.gapMm, ribbonBoundaryLoops: info.boundaryLoops, ribbonBoundaryLoopsPerRibbon: info.boundaryLoops / ribbonCount, ribbonBoundaryEdges: info.boundaryEdges, ribbonTriangles: info.triangles, ribbonVertices: info.vertices, badBoundaryVertices: info.badBoundaryVertices, knotVertices });
+      torusParticleN = n; torusParticleK = k; torusParticleMode = mode; torusParticleSeparation = halfSeparation;
       torusBuiltKey = key;
     }
     torusRefStats.visible = torusRefGroup.visible; torusRefStats.particles = TORUS_PARTICLE_COUNT;
     if (ui.torusVerifyReadout) {
       const s = torusRefStats;
       if (mode === 'mirror') {
-        ui.torusVerifyReadout.textContent = '双镜像黄带：左右各1条（中心x=±' + separation.toFixed(2) + 'world；半宽W=' + width.toFixed(2) + '，总宽=' + (2 * width).toFixed(2) + 'world）；每带半扭转 h=' + twist + (twist === 0 ? '（普通环带）' : (mobius ? '（奇数）' : '（偶数全扭）')) +
+        ui.torusVerifyReadout.textContent = '双镜像黄带：左右各1条（中心x=±' + halfSeparation.toFixed(3) + 'world；左右中心距 d=' + separation.toFixed(3) + 'world＝Δx/100，自动跟随外层间距Δx=' + params.gapMm + 'mm；半宽W=' + width.toFixed(2) + '，总宽=' + (2 * width).toFixed(2) + 'world）；每带半扭转 h=' + twist + (twist === 0 ? '（普通环带）' : (mobius ? '（奇数）' : '（偶数全扭）')) +
           ' → 每带边界环数=' + s.ribbonBoundaryLoopsPerRibbon + (mobius && s.ribbonBoundaryLoopsPerRibbon === 1 ? ' ✓ Möbius单边界' : (mobius ? ' ✗ 预期1' : '，可定向双边界；不是Möbius')) +
           '；两条合计边界环=' + s.ribbonBoundaryLoops + '；带面顶点' + s.ribbonVertices + '，三角' + s.ribbonTriangles + '，坏边界顶点' + s.badBoundaryVertices + '；左右镜像反射x→−x、手性相反；是几何参考，不是磁通管或NASA装置复原。';
       } else {
@@ -3843,7 +3848,7 @@
     params.globalPhaseDeg = c.globalPhaseDeg; params.pairPhasesDeg = c.pairPhasesDeg.slice(); params.pairIndex = 0;
     params.phaseDeg = c.theta0; params.br = c.br; params.gapMm = c.gapMm;
     params.damping = 0; params.drive = 0; params.initialRpm = c.initialRpm; params.simSpeed = 1;
-    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim();
+    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim(); updateTorusReference();
     sim.playing = true; syncPlayButton(); updateFieldVisuals(true);
     tuneState.applied = true;
   }
@@ -3916,7 +3921,7 @@
     // tuned dynamics for the selected scheme
     params.damping = p.damping; params.drive = p.drive; params.initialRpm = p.initialRpm;
     params.hypothesisMode = false; // all four standard-physics schemes stay unassisted
-    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim();
+    syncControlUI(true); rebuildMagnets(); applyGapPositions(); physics.configure(params); resetSim(); updateTorusReference();
     sim.playing = true; syncPlayButton(); updateFieldVisuals(true); lastHudDraw = -1e9;
     planState.current = id; planState.applied = true;
     planState.last = {
@@ -4002,7 +4007,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.16.0',
+      version: '3.17.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },

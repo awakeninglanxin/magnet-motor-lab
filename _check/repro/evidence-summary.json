@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.16.0",
-  "zipBytes": 14999,
+  "appVersion": "3.17.0",
+  "zipBytes": 15051,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-17T13:23:44.886Z"
+    "finishedAt": "2026-12-17T13:34:59.814Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 49.5,
+    "ms": 42.5,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -48,7 +48,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 239.2
+    "elapsedMs": 250.9
   },
   "oc": {
     "slots": [
@@ -103,10 +103,10 @@
     }
   },
   "gifBytes": {
-    "cruiseAssumedIdle": 773253,
+    "cruiseAssumedIdle": 768319,
     "actualCurrentRpm": 775328,
-    "signedBx24frames": 922138,
-    "vector12frames": 520819
+    "signedBx24frames": 922513,
+    "vector12frames": 519856
   },
   "csv": {
     "fieldLineCsv": {

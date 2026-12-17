@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 14999,
+  "size": 15051,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.16.0",
+  "appVersion": "3.17.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",

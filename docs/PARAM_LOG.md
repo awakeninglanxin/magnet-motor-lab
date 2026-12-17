@@ -28,3 +28,6 @@ PARAM|ocStatorDamping|新增→0.00004 N·m·s/rad|v3.15|三枚自由转定子�
 PARAM|koilonSkew|+0.20→0.00|v3.16|蛋形偏度默认0；与R=Z联动为严格球形壳，包住定子层
 PARAM|koilonR|1.10→1.50 world；范围max1.40→1.80|v3.16|半径改为1.50以覆盖定子层外半径1.42+壳厚(.24→外接1.440)；a=0时R/Z联动
 PARAM|koilonZ|1.55→1.50 world|v3.16|与默认R相等→球；a=0时随R/Z联动，a由非零切回0时Z=R
+
+PARAM|torusSeparation|手动默认0.30→自动导出默认0.28 world|v3.17|左右中心距d=Δx/100=gapMm/100自动跟随外层两层间距；只读不可手调；左右中心改为x=±d/2；28mm→.28，60→.60，160→1.60，10→.10
+PARAM|torusSeparation range|.18–.55→.10–1.60 world|v3.17|覆盖Δx10–160mm全范围；只读disabled配合自动值，不允许自由d输入
