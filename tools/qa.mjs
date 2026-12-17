@@ -414,6 +414,15 @@ try {
   await send('Page.navigate', { url });
   await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);
   await sleep(700);
+  // v2.8 golden-limit egg phase preset + reference outline
+  await evalJS("document.getElementById('btnEggPhase').click()");
+  await sleep(700);
+  report.eggPreset = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let digest=0;for(let i=0;i<d.length;i+=173)digest=(Math.imul(digest,33)+d[i])>>>0;return{phasesDeg:L.params.pairPhasesDeg.slice(),goldenPhases:L.eggGolden.phasesDeg.slice(),expectedRms:L.eggGolden.rmsRel,B0_mT:L.eggGolden.B0_T*1000,theta0_deg:L.params.phaseDeg,theta_deg:t.theta*180/Math.PI,slice:L.params.fieldSlice,sliceXWorld:L.fieldViz.fieldStats.sliceXWorld,playing:L.sim.playing,outline:L.params.showEggOutline,outlineStats:L.fieldViz.fieldStats.eggOutline,readout:document.getElementById('eggFitReadout').textContent,tuneText:document.getElementById('tuneStatus').textContent,mapDigest:digest,phasesInfo:document.getElementById('phaseSummary').textContent};})()`);
+  report.screenshots.desktopEgg = await shot('desktop-1440-golden-egg.png');
+  report.eggOutlineToggle = await evalJS(`(()=>{const L=window.__rotorLab,c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=c.width*c.height,get=()=>{const a=g.getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<a.length;i+=173)s=(Math.imul(s,33)+a[i])>>>0;return s;};const el=document.getElementById('showEggOutline');const before=get();el.checked=false;el.dispatchEvent(new Event('change',{bubbles:true}));const off=get();el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));return{before,off,on:get(),param:L.params.showEggOutline,stats:L.fieldViz.fieldStats.eggOutline};})()`);
+  await send('Page.navigate', { url });
+  await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);
+  await sleep(700);
 
   /* ── short laptop 1280×720 ── */
   await setViewport(1280, 720, false, 1);

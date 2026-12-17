@@ -443,7 +443,46 @@
     fieldSlice: 'right', showField3D: false, showFieldShells: true,
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
     showLocalLines: true, showGlobalLines: true, showFieldProbes: true,
-    fieldLineDensity: 1, fieldProbeSpeed: 1
+    fieldLineDensity: 1, fieldProbeSpeed: 1, showEggOutline: false
+  };
+  // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
+  // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
+  const EGG_GOLDEN = {
+    name: '黄金极限蛋', phasesDeg: [106.226045, 203.088442, 243.376953, 125.209134, 168.995044, 259.420031, 139.793323, 198.627790],
+    gammaRad: 4.328416544945937, scaleM: 0.021292921583261765, B0_T: 0.001, theta0Deg: 22.5, rmsRel: 0.005353526581454131,
+    targetAspect: 1.4347236295163661, measuredAspect: 1.4122228864466566,
+    outlineZY: [
+      [0.0, 0.176], [0.00606, 0.17345], [0.01194, 0.17072], [0.01764, 0.16783], [0.02316, 0.1648], [0.02851, 0.16166],
+      [0.03367, 0.15842], [0.03867, 0.1551], [0.0435, 0.1517], [0.04817, 0.14824], [0.05268, 0.14473], [0.05703, 0.14117],
+      [0.06125, 0.13756], [0.06532, 0.13392], [0.06925, 0.13025], [0.07306, 0.12654], [0.07674, 0.12281], [0.0803, 0.11905],
+      [0.08375, 0.11527], [0.08708, 0.11146], [0.09031, 0.10762], [0.09343, 0.10376], [0.09645, 0.09988], [0.09938, 0.09597],
+      [0.10222, 0.09204], [0.10496, 0.08807], [0.10762, 0.08408], [0.11019, 0.08005], [0.11267, 0.076], [0.11508, 0.07191],
+      [0.1174, 0.06778], [0.11964, 0.06361], [0.1218, 0.05941], [0.12389, 0.05516], [0.1259, 0.05087], [0.12782, 0.04652],
+      [0.12967, 0.04213], [0.13144, 0.03769], [0.13313, 0.03319], [0.13473, 0.02864], [0.13625, 0.02402], [0.13768, 0.01935],
+      [0.13902, 0.01461], [0.14027, 0.00981], [0.14142, 0.00494], [0.14247, 0.0], [0.14341, -0.00501], [0.14424, -0.01009],
+      [0.14495, -0.01524], [0.14554, -0.02045], [0.14601, -0.02574], [0.14633, -0.0311], [0.14651, -0.03653], [0.14654, -0.04202],
+      [0.14641, -0.04757], [0.14611, -0.05318], [0.14563, -0.05884], [0.14497, -0.06454], [0.1441, -0.07028], [0.14303, -0.07605],
+      [0.14175, -0.08184], [0.14023, -0.08763], [0.13848, -0.09341], [0.13649, -0.09916], [0.13424, -0.10488], [0.13174, -0.11054],
+      [0.12896, -0.11612], [0.12592, -0.1216], [0.12261, -0.12697], [0.11902, -0.13219], [0.11516, -0.13725], [0.11103, -0.14212],
+      [0.10664, -0.14677], [0.10198, -0.15119], [0.09708, -0.15536], [0.09194, -0.15925], [0.08658, -0.16284], [0.08102, -0.16611],
+      [0.07527, -0.16905], [0.06935, -0.17165], [0.06329, -0.17389], [0.05711, -0.17577], [0.05083, -0.17728], [0.04449, -0.17842],
+      [0.03809, -0.17919], [0.03167, -0.1796], [0.02525, -0.17965], [0.01885, -0.17936], [0.0125, -0.17873], [0.00621, -0.17777],
+      [0.0, -0.17651], [-0.00611, -0.17495], [-0.01211, -0.17312], [-0.01798, -0.17103], [-0.02371, -0.1687], [-0.0293, -0.16614],
+      [-0.03473, -0.16339], [-0.04, -0.16045], [-0.04511, -0.15733], [-0.05006, -0.15407], [-0.05484, -0.15066], [-0.05945, -0.14713],
+      [-0.06389, -0.14349], [-0.06816, -0.13975], [-0.07227, -0.13593], [-0.07622, -0.13202], [-0.08002, -0.12805], [-0.08366, -0.12402],
+      [-0.08714, -0.11994], [-0.09049, -0.11582], [-0.09369, -0.11165], [-0.09675, -0.10745], [-0.09968, -0.10322], [-0.10248, -0.09896],
+      [-0.10516, -0.09468], [-0.10771, -0.09038], [-0.11015, -0.08606], [-0.11248, -0.08172], [-0.1147, -0.07737], [-0.11681, -0.07299],
+      [-0.11882, -0.0686], [-0.12073, -0.06419], [-0.12255, -0.05977], [-0.12427, -0.05533], [-0.1259, -0.05087], [-0.12744, -0.04638],
+      [-0.12889, -0.04188], [-0.13025, -0.03735], [-0.13153, -0.03279], [-0.13273, -0.02821], [-0.13384, -0.0236], [-0.13487, -0.01895],
+      [-0.13582, -0.01427], [-0.13668, -0.00956], [-0.13746, -0.0048], [-0.13816, -0.0], [-0.13877, 0.00485], [-0.13929, 0.00974],
+      [-0.13972, 0.01469], [-0.14006, 0.01968], [-0.14031, 0.02474], [-0.14046, 0.02986], [-0.14051, 0.03503], [-0.14046, 0.04028],
+      [-0.14029, 0.04558], [-0.14002, 0.05096], [-0.13962, 0.05641], [-0.13909, 0.06193], [-0.13843, 0.06752], [-0.13763, 0.07318],
+      [-0.13667, 0.07891], [-0.13556, 0.08471], [-0.13427, 0.09057], [-0.1328, 0.09649], [-0.13114, 0.10246], [-0.12927, 0.10847],
+      [-0.12718, 0.11451], [-0.12485, 0.12056], [-0.12226, 0.12661], [-0.1194, 0.13261], [-0.11625, 0.13855], [-0.1128, 0.14438],
+      [-0.10902, 0.15005], [-0.10489, 0.15551], [-0.10042, 0.1607], [-0.09558, 0.16556], [-0.09039, 0.17], [-0.08485, 0.17397],
+      [-0.07899, 0.1774], [-0.07283, 0.18025], [-0.06642, 0.18248], [-0.05981, 0.18409], [-0.05307, 0.18508], [-0.04625, 0.18549],
+      [-0.0394, 0.18536], [-0.03257, 0.18473], [-0.02581, 0.18366], [-0.01915, 0.18221], [-0.01262, 0.18042], [-0.00623, 0.17834],
+    ]
   };
   const sim = {
     theta: 22.5 * RAD, w: 0,
@@ -704,6 +743,7 @@
     showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'),
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
+    showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
     driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
@@ -779,6 +819,7 @@
     ui.fieldLineDensityOut.textContent = Number(params.fieldLineDensity).toFixed(2) + '×';
     ui.fieldProbeSpeed.value = params.fieldProbeSpeed;
     ui.fieldProbeSpeedOut.textContent = Number(params.fieldProbeSpeed).toFixed(1) + '×';
+    ui.showEggOutline.checked = params.showEggOutline;
     updateDriveNote();
     updateHypReadout();
   }
@@ -824,6 +865,21 @@
     resetSim();
     if (wasGuard) sim.playing = true;
     syncPlayButton();
+  }
+
+  function applyEggPhasePreset() {
+    // The eight-phase inverse-design solution is defined for this exact structure/rotor angle.
+    params.statorCount = 8; params.rotorCount = 8; params.pattern = 'alt-radial';
+    params.globalPhaseDeg = 180; params.pairPhasesDeg = EGG_GOLDEN.phasesDeg.slice(); params.pairIndex = 0;
+    params.phaseDeg = EGG_GOLDEN.theta0Deg; params.br = 1.3; params.gapMm = 28;
+    params.fieldSlice = 'mid'; params.showEggOutline = true;
+    syncControlUI(true);
+    rebuildMagnets(); applyGapPositions();
+    physics.configure(params); resetSim();
+    sim.playing = false; syncPlayButton();
+    updateFieldVisuals(true); lastHudDraw = -1e9;
+    setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') +
+      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色轮廓对应 |B|=1.0mT，RMS径向残差0.535%。', 'is-good');
   }
 
   function bindControls() {
@@ -908,6 +964,8 @@
     for (const [key, el] of [['showFieldContours', ui.showFieldContours], ['showFieldRotorProjection', ui.showFieldRotorProjection], ['showFieldStatorProjection', ui.showFieldStatorProjection]]) {
       el.addEventListener('change', () => { params[key] = el.checked; drawFieldMap(true); });
     }
+    ui.showEggOutline.addEventListener('change', () => { params.showEggOutline = ui.showEggOutline.checked; drawFieldMap(true); });
+    ui.btnEggPhase.addEventListener('click', applyEggPhasePreset);
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
@@ -1118,7 +1176,8 @@
   function fieldSignature() {
     return [params.fieldSlice, params.statorCount, params.rotorCount, params.pattern,
       params.pairPhasesDeg.join(','), params.br, params.gapMm, sim.theta.toFixed(4),
-      params.showFieldContours ? 1 : 0, params.showFieldRotorProjection ? 1 : 0, params.showFieldStatorProjection ? 1 : 0].join('|');
+      params.showFieldContours ? 1 : 0, params.showFieldRotorProjection ? 1 : 0, params.showFieldStatorProjection ? 1 : 0,
+      params.showEggOutline ? 1 : 0].join('|');
   }
   function fmtFieldValue(v) {
     if (!isFinite(v)) return '—';
@@ -1239,6 +1298,19 @@
     }
     g.restore();
 
+    // Golden-limit egg reference outline (design overlay only; not an extra field term).
+    if (params.showEggOutline) {
+      g.save(); g.beginPath();
+      for (let i = 0; i < EGG_GOLDEN.outlineZY.length; i++) {
+        const pt = EGG_GOLDEN.outlineZY[i], p = pxOf(pt[0], pt[1]);
+        if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+      }
+      g.closePath(); g.lineJoin = 'round';
+      g.strokeStyle = 'rgba(7, 12, 24, 0.76)'; g.lineWidth = 3.1; g.stroke();
+      g.strokeStyle = '#ffd166'; g.lineWidth = 1.45; g.stroke();
+      g.restore();
+    }
+
     ui.fieldBadge.textContent = 'YZ 截面 · x = ' + (xWorld >= 0 ? '+' : '') + (xWorld * 100).toFixed(1) + ' mm';
     ui.fieldMin.textContent = fmtFieldValue(lo) + ' mT';
     ui.fieldMax.textContent = fmtFieldValue(hi) + ' mT';
@@ -1246,6 +1318,7 @@
     fieldStats.contours = params.showFieldContours ? 5 : 0;
     fieldStats.statorProjection = params.showFieldStatorProjection;
     fieldStats.rotorProjection = params.showFieldRotorProjection;
+    fieldStats.eggOutline = params.showEggOutline;
     fieldLastSig = sig;
   }
 
@@ -1872,10 +1945,11 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '2.8.0',
+      version: '2.9.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
+      eggGolden: EGG_GOLDEN, applyEggPhasePreset,
       threeRevision: THREE.REVISION,
       resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
       getTelemetry() {

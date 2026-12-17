@@ -85,7 +85,13 @@
         <input id="fieldProbeSpeed" type="range" min="0" max="3" step="0.1" value="1" aria-label="磁探针沿场线流速倍率">
       </div>
     </div>
-    <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。磁力线是 B 的积分曲线（磁探针轨迹），不是转子受力轨迹；都只作显示，不改变力矩。</p>
+    <div class="field-layer-row egg-row">
+      <span class="field-row-label">黄金极限蛋</span>
+      <label class="layer-toggle"><input id="showEggOutline" type="checkbox"><span>轮廓参照</span></label>
+      <button class="egg-apply-btn" id="btnEggPhase" type="button" title="把8对相位套用为黄金极限蛋反演解；结构回到8/8、180°邻域分布、Δx28mm、θ0=22.5°，中面切面并暂停以便观察">套用蛋形调相</button>
+      <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · RMS 0.54%</span>
+    </div>
+    <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。磁力线是 B 的积分曲线（磁探针轨迹），不是转子受力轨迹；金色轮廓是黄金极限蛋参照层（设计对照，非 B 场附加项）。都只作显示，不改变力矩。</p>
   </section>
 </aside>
 
@@ -94,7 +100,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v2.8：单圆环定子 · 夹心转子 · 3D局部/全局场线与磁探针独立控制 · 2D云图图层与投影独立开关 · 独立右列2D场图 · 可收起参数面板 · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v2.9：单圆环定子 · 夹心转子 · 3D场线/包络面 · 独立2D云图图层与三列宽屏布局 · 黄金极限蛋相位反演参照（设计层，非新物理） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

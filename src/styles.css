@@ -226,6 +226,11 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .field-line-sliders .field-head label { font-size: 9.5px; }
 .field-line-sliders .field-head output { font-size: 9.5px; }
 .field-line-sliders input[type=range] { width: 100%; }
+.egg-row { gap: 5px 9px; padding-top: 6px; border-top: 1px dashed rgba(141, 174, 224, .19); }
+.egg-apply-btn { appearance: none; -webkit-appearance: none; cursor: pointer; padding: 3px 8px; border: 1px solid rgba(255, 202, 111, .52); border-radius: 7px; background: rgba(120, 76, 24, .32); color: #ffe2ae; font: 600 9px/1.45 var(--font-sans); white-space: nowrap; }
+.egg-apply-btn:hover { background: rgba(255, 183, 86, .18); border-color: #ffca78; }
+.egg-apply-btn:active { transform: translateY(1px); }
+.egg-fit-readout { color: #d3b585; font: 500 8.2px/1.5 var(--font-num); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* one-click tuning plans — visible at the top of the scrollable control body */
 .tuner-box {
   margin: 3px 0 8px; padding: 11px 11px 10px; border: 1px solid rgba(255, 190, 112, .23); border-radius: 14px;
