@@ -165,6 +165,30 @@ try {
   const torusP1 = await evalJS(`(()=>{const m=window.__rotorLab.torusRef.particles,a=m.instanceMatrix.array;return{count:m.count,p:[a[12],a[13],a[14]]};})()`);
   report.torusParticlesMotion = { before: torusP0, after: torusP1, moved: Math.hypot(torusP1.p[0]-torusP0.p[0], torusP1.p[1]-torusP0.p[1], torusP1.p[2]-torusP0.p[2]) };
   report.screenshots.torus = await shot('desktop-1440-torus-mobius.png');
+  // v3.11: mirror-pair Möbius geometry reference (two separate yellow ribbons, one on each side of x=0).
+  const mirrorSnap=()=>evalJS(`(()=>{const L=window.__rotorLab,s=L.torusRef.stats;const mesh=L.torusRef.group.children.find(m=>m.name==='mirror-pair-mobius-yellow-ribbons');let symmetryError=null,bounds=null,color=null;if(mesh&&s.topology==='mirror'){const a=mesh.geometry.attributes.position.array,N=a.length/3,half=N/2;symmetryError=0;let minRX=Infinity,maxRX=-Infinity,minLX=Infinity,maxLX=-Infinity,minR=Infinity,maxR=-Infinity;for(let i=0;i<half;i++){symmetryError=Math.max(symmetryError,Math.abs(a[i*3]+a[(half+i)*3]),Math.abs(a[i*3+1]-a[(half+i)*3+1]),Math.abs(a[i*3+2]-a[(half+i)*3+2]));minRX=Math.min(minRX,a[i*3]);maxRX=Math.max(maxRX,a[i*3]);minLX=Math.min(minLX,a[(half+i)*3]);maxLX=Math.max(maxLX,a[(half+i)*3]);const rr=Math.hypot(a[i*3+1],a[i*3+2]);minR=Math.min(minR,rr);maxR=Math.max(maxR,rr);}bounds={rightMinX:+minRX.toFixed(5),rightMaxX:+maxRX.toFixed(5),leftMinX:+minLX.toFixed(5),leftMaxX:+maxLX.toFixed(5),minR:+minR.toFixed(5),maxR:+maxR.toFixed(5)};color=mesh.material.color.getHexString();}return{params:{topology:L.params.torusTopology,twist:L.params.torusTwist,width:L.params.torusWidth,separation:L.params.torusSeparation},stats:JSON.parse(JSON.stringify(s)),children:L.torusRef.group.children.map(m=>({name:m.name,visible:m.visible})),symmetryError,bounds,color,verifyText:document.getElementById('torusVerifyReadout').textContent,knotSelectDisplay:getComputedStyle(document.getElementById('torusKnotNK').parentElement).display,particleCount:L.torusRef.particles.count};})()`);
+  await evalJS("(()=>{const e=document.getElementById('torusTopology');e.value='mirror';e.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  await sleep(550);
+  report.torusMirror = await mirrorSnap();
+  const torusPanelScroll = await evalJS("(()=>{const pb=document.querySelector('.panel-body'),old=pb.scrollTop;document.getElementById('torusVerifyReadout').scrollIntoView({block:'center'});return old;})()");
+  await sleep(250);
+  report.screenshots.torusMirror = await shot('desktop-1440-torus-mirror-mobius.png');
+  await evalJS(`document.querySelector('.panel-body').scrollTop=${torusPanelScroll}`);
+  await sleep(200);
+  const mirrorP0=await evalJS("(()=>{const a=window.__rotorLab.torusRef.particles.instanceMatrix.array;return{p0:[a[12],a[13],a[14]],p1:[a[28],a[29],a[30]]};})()");
+  await sleep(320);
+  const mirrorP1=await evalJS("(()=>{const a=window.__rotorLab.torusRef.particles.instanceMatrix.array;return{p0:[a[12],a[13],a[14]],p1:[a[28],a[29],a[30]]};})()");
+  report.torusMirrorParticleMotion={before:mirrorP0,after:mirrorP1,moved0:Math.hypot(mirrorP1.p0[0]-mirrorP0.p0[0],mirrorP1.p0[1]-mirrorP0.p0[1],mirrorP1.p0[2]-mirrorP0.p0[2]),moved1:Math.hypot(mirrorP1.p1[0]-mirrorP0.p1[0],mirrorP1.p1[1]-mirrorP0.p1[1],mirrorP1.p1[2]-mirrorP0.p1[2])};
+  await evalJS("(()=>{const w=document.getElementById('torusWidth');w.value='0.30';w.dispatchEvent(new Event('input',{bubbles:true}));const d=document.getElementById('torusSeparation');d.value='0.40';d.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await sleep(250);
+  report.torusMirrorWide = await mirrorSnap();
+  await evalJS("(()=>{const e=document.getElementById('torusTwist');e.value='2';e.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await sleep(250);
+  report.torusMirrorEvenTwist = await mirrorSnap();
+  if (report.torusMirror.params.topology !== 'mirror' || report.torusMirror.stats.ribbonCount !== 2 || !report.torusMirror.stats.mirrored || !report.torusMirror.stats.mobius || report.torusMirror.stats.ribbonBoundaryLoops !== 2 || report.torusMirror.stats.ribbonBoundaryLoopsPerRibbon !== 1 || report.torusMirror.stats.badBoundaryVertices !== 0 || report.torusMirror.symmetryError > 1e-8 || report.torusMirror.stats.ribbonWidth !== 0.24 || report.torusMirror.stats.separation !== 0.30 || report.torusMirror.color !== 'ffd447' || !(report.torusMirror.bounds.leftMaxX < 0) || !(report.torusMirror.bounds.rightMinX > 0) || report.torusMirror.knotSelectDisplay !== 'none' || !report.torusMirror.verifyText.includes('每带边界环数=1 ✓ Möbius单边界') || report.torusMirrorParticleMotion.moved0 <= 0 || report.torusMirrorParticleMotion.moved1 <= 0) throw new Error('mirror Möbius assertion failed: ' + JSON.stringify({base:report.torusMirror,motion:report.torusMirrorParticleMotion}));
+  if (report.torusMirrorWide.stats.ribbonWidth !== 0.30 || report.torusMirrorWide.stats.separation !== 0.40 || report.torusMirrorEvenTwist.stats.mobius !== false || report.torusMirrorEvenTwist.stats.ribbonBoundaryLoopsPerRibbon !== 2 || report.torusMirrorEvenTwist.stats.ribbonBoundaryLoops !== 4 || !report.torusMirrorEvenTwist.verifyText.includes('不是Möbius')) throw new Error('mirror Möbius parameter assertion failed: ' + JSON.stringify({wide:report.torusMirrorWide,even:report.torusMirrorEvenTwist}));
+  await evalJS("(()=>{const e=document.getElementById('torusTopology');e.value='single';e.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  await sleep(250);
   await evalJS(`(()=>{const set=(id,val)=>{const e=document.getElementById(id);e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}));};set('showTorusRef',false);set('showFieldShells',true);set('showLocalLines',true);set('showGlobalLines',true);set('showFieldProbes',true);})()`);
   await sleep(500);
   const realClick = async (pt) => {

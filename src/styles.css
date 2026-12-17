@@ -266,6 +266,7 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .twist-control input { width: 54px; height: 12px; margin: 0; accent-color: #8bdcff; }
 .twist-control output { color: #9cecff; font: 600 9px/1.3 var(--font-num); min-width: 8px; }
 .torus-verify { margin-top: 5px; color: #9fd6ff; font: 500 8.2px/1.55 var(--font-num); font-variant-numeric: tabular-nums; }
+.torus-mode-note { color: #8fb6dc; font: 500 8.0px/1.5 var(--font-num); }
 .fourier-out { margin: 6px 0 0; max-height: 176px; overflow: auto; white-space: pre-wrap; padding: 6px 7px; border-radius: 6px; background: rgba(2, 8, 18, .56); color: #bcd7f7; font: 500 8.1px/1.62 var(--font-num); font-variant-numeric: tabular-nums; }
 .poincare-canvas { display: block; width: 100%; height: auto; aspect-ratio: 860 / 360; margin-top: 6px; border: 1px solid rgba(111, 160, 229, .22); border-radius: 6px; background: #061123; }
 .gap-dialog { width: min(96vw, 2000px); max-height: 96vh; margin: auto; padding: 0; border: 1px solid rgba(155, 191, 247, .36); border-radius: 18px; background: #0b162c; color: #eef6ff; box-shadow: 0 40px 120px rgba(0, 0, 0, .55); overflow: hidden; }

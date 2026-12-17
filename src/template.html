@@ -114,9 +114,15 @@
       <summary><span>几何对照 &amp; 环向分解</span><span class="analysis-tag">参考 / 分析层</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="analysis-body">
         <div class="analysis-block">
-          <div class="analysis-title">环面纽结 / Möbius 几何对照 <span>非 B 场</span></div>
+          <div class="analysis-title">环面纽结 / 双镜像Möbius 几何对照 <span>非 B 场</span></div>
           <div class="field-layer-row">
             <label class="layer-toggle"><input id="showTorusRef" type="checkbox"><span>显示参考层</span></label>
+            <div class="select-wrap analysis-select">
+              <select id="torusTopology" aria-label="参考带拓扑：单环纽结或左右镜像双Möbius">
+                <option value="single">单环纽结带（原）</option>
+                <option value="mirror">双镜像Möbius（左右各一）</option>
+              </select>
+            </div>
             <div class="select-wrap analysis-select">
               <select id="torusKnotNK" aria-label="环面纽结绕洞和穿洞次数">
                 <option value="2,3">(2,3) 三叶结</option>
@@ -125,6 +131,11 @@
               </select>
             </div>
             <label class="twist-control"><span>半扭转 h</span><input id="torusTwist" type="range" min="0" max="5" step="1" value="1" aria-label="环带半扭转数，奇数单边界Möbius偶数双边界"><output id="torusTwistOut" for="torusTwist">1</output></label>
+          </div>
+          <div class="field-layer-row">
+            <label class="twist-control"><span>带半宽 W</span><input id="torusWidth" type="range" min="0.08" max="0.34" step="0.01" value="0.14" aria-label="参考带半宽world（总宽=2W）；双镜像默认0.24，双镜像两条带可调宽"><output id="torusWidthOut" for="torusWidth">0.14</output></label>
+            <label class="twist-control"><span>左右中心距 d</span><input id="torusSeparation" type="range" min="0.18" max="0.55" step="0.01" value="0.30" aria-label="双镜像两条圆环带中心在x轴上的距离world；左x=-d右x=+d"><output id="torusSeparationOut" for="torusSeparation">0.30</output></label>
+            <span class="torus-mode-note">双镜像：左右各一条绕轴圆环带；h奇数=每条Möbius，镜像手性相反</span>
           </div>
           <div class="torus-verify" id="torusVerifyReadout">边界环数：—（勾选“显示参考层”后由网格索引实际验证）</div>
         </div>
@@ -176,7 +187,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.10：当前结构自适应蛋形相位反演（保留当前定子/转子数、排布、Br、Δx、θ0；显示真实RMS与拟合尺度/转角） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/自动历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.11：当前结构自适应蛋形相位反演 · 双镜像Möbius黄带（左右各一绕轴圆环带/带宽·左右距可调，非B场） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
