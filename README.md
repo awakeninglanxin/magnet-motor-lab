@@ -1,6 +1,6 @@
-# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v2.9）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.0）
 
-**打开 [`index.html`](./index.html)**（单文件 **853,276 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **2,364,863 B**；three.js r160 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
 ![v2.8 宽屏默认界面（1920×1000）：左列 3D 夹心磁转子，中列独立 2D |B| 云图，右列并列的参数面板](screenshots/desktop-1920-three-column.png)
 
@@ -40,6 +40,44 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 实测结果：**RMS径向误差 0.535%**（最大绝对半径偏差约1.40%），拟合旋转角γ=248.0°；等值线长宽比1.412（目标1.435）。在θ=0/7.5/15/22.5/30/45/60°上残差分别约1.37/1.05/0.79/0.57/0.70/1.49/2.20%，阴影会随转子转动而转向，但始终保留蛋形轮廓；金色参照层固定对应θ0=22.5°的拟合方向（所以按钮会暂停）。空间场仍是同一个 `physics.fieldAt`，没加新场项；改变的是8对永久磁矩相对取向对中面低场区的塑形。QA 实测相位数组、`showEggOutline` 开关的canvas摘要变化（开→关→开可逆）、切面x=0、θ=22.5°、暂停、`rmsRel=0.0053535`。
 
 边界 `B0=1.0mT` 是显示定义（约落在默认中面最低一条0.34对数等值线附近），不是自然常数；换阈值或θ0后蛋形度会变。这套解是**相位反演的几何结果**，不说明该结构会输出净能量，也不改变 Q(θ)/能量账本/假说模式的诚实边界。
+
+## v3.0 几何对照层、实际场环向傅里叶分解、四联缩略图与 CSV
+
+### 1. 可选环面纽结 / Möbius 几何对照（默认关闭，非 B 场）
+
+云图卡底部新增折叠区「几何对照 & 环向分解」。里面 `显示参考层` 默认不勾；勾选后显示参考 torus（R=1.20、r=0.52、绕 x 轴）+ 金色中心线 + 紫色半扭带，给出 `(2,3) 三叶 / (2,5) 五叶 / (3,4)` 选择。**这只是拓扑对照几何，不是 `physics.fieldAt` 的 B 线，也没有进入动力学。**
+
+| 设置 | 从索引网格实测的边界 |
+|---|---|
+| (2,3) + Möbius 半扭带 | **1** 个边界环，384条边界边，0个坏边界顶点，1344顶点/2304三角面 |
+| (2,5) + Möbius | 1个边界环，384条边界边，0坏顶点 |
+| (3,4) + Möbius | 1个边界环，384条边界边，0坏顶点 |
+| (3,4) + 关闭 Möbius（普通带） | **2** 个边界环（可定向环带） |
+
+构造：路径 `u=n·a, v=k·a` 在 `x=r·sin v, y=(R+r·cos v)cos u, z=(R+r·cos v)sin u`；用环面法向N与`B=T×N`定标架，带面 `C+s·w(cosχ·N+sinχ·B)`，Möbius取 `χ=a/2`（绕一周累计π）。面片缝边把宽度坐标反向 `j→M−j`。边界环数由网格边出现次数（只属于一个三角面的边）建图并数连通分量得到，所以1/2是**代码实测**而非文字许诺。`screenshots/desktop-1440-torus-mobius.png`。
+
+### 2. 实际偶极场的环向傅里叶分解
+
+折叠区内点 `计算当前场`，用**当前**参数/转子角的实际 `physics.fieldAt` 输出（单次约28ms）：柱坐标绕 x 轴，`Bφ=−By sinφ+Bz cosφ`，`BR=By cosφ+Bz sinφ`；在 `x∈[−0.85,0.85]world、R∈[0.22,1.68]world、16×24×64` 环面体网格（30mm显示软化）上做环向FFT，以体积权重 `R dx dR` 汇总各m分量。E_pol=`|Bx|²+|BR|²`能量，E_tor=`|Bφ|²`能量；`m=±8`为±8一对合计，`m=0`是轴对称分量。
+
+| 项目（θ=22.5°） | 默认全180° | 黄金极限蛋8相位 |
+|---|---:|---:|
+| E_tor/E_pol | **0.34383** | **0.68246** |
+| 环向占 `|B|²` 总能 | **25.5858%** | **40.5634%** |
+| m=0 极向能量占比 | ≈0（3.56×10⁻³²） | 0.07549% |
+| m=0 环向能量占比 | ≈0（2.93×10⁻³²） | ≈0（2.84×10⁻¹²） |
+| m=±8 极向能量占比 | ≈0 | 1.27853% |
+| m=±8 环向能量占比 | ≈0 | 4.48185% |
+| 主极向 / 主环向 m | ±4 / ±4 | ±4 / ±4 |
+| 主子分量能量占比 | 极向96.3351% / 环向88.5687% | 极向61.4122% / 环向33.1885% |
+| **存在近有理转数的全局流线？** | **否** | **否** |
+
+判据结论：近有理转数的全局环面纽结流线需要非零的轴对称环向通量（m=0环向分量）与闭合磁通面；实测两种状态的 m=0环向能量都≈0（蛋相位虽有m=0极向0.075%，环向仍为数值零），所以**轴对称环向绕数未定义，全局环面纽结/近有理闭合流线不存在候选**。离散 m=±8 分量可由破对称相位产生，但它是非轴对称离散场，不等于全局环面绕行。此判据是“m=0环向是否非零”的快速筛查；若将来 m0 两项都非零，仍需在通量面上积分才能报出转数。`screenshots/desktop-1440.png`、QA `report.interactions.fourierDefault` / `report.eggFourier` 有完整读数。
+
+### 3. 四联对照缩略图与当前 CSV
+
+- 云图下方常驻可点缩略图（`btnGapCompare`）读取**内嵌**的 `gap-compare-4panel.png`（build.mjs 把PNG转 data URL 写入，无外部网络请求）。点它打开原生 `<dialog>`：实测图像 natural 1990×1219，弹窗宽约1382（1440视口），关闭按钮可见；再点×/背景/`Esc`关闭。`screenshots/desktop-1440-gap-dialog.png`。
+- 旁边「导出当前 CSV」按钮：`buildGapCsvText()` 生成带UTF-8 BOM、CRLF的当前一行，列 `delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export`。QA拦截 Blob 下载测得 `text/csv;charset=utf-8`、172字节、文件名 `dx-28mm_G-1.000.csv`，文本行：`28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500`（当时假说模式已被测试关闭；页面默认开启时该列为true）。该CSV是当前状态快照，不是四档批量表；批量四档数值仍在 `report.gapCompare` 和对照图中。
 
 ## 一、v2.7–v2.8 的 3D 场：完整场线，不再只是 2D 切片
 
@@ -117,16 +155,19 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 | 检查 | 结果 |
 |---|---|
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **150,694**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **150,806**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
 | 图层独立断言 | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值；`fieldStats.contours` 5↔0、`statorProjection/rotorProjection` 跟随。3D：默认场线 **80** 条（局部64+全局16）、采样点1,540、探针 **40**；局部关闭→显示16条，全局关闭→64条，探针关闭→0；密度0.5×→**40条/20探针**，1.5×→**120条/60探针**；流速输出从1.0×→2.0×→1.0× |
-| 等磁密面 | 默认 **2** 层、三角面约 **35,496**、iso≈7.53/24.65mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
+| 等磁密面 | 默认 **2** 层、三角面约 **35,528**、iso≈7.53/24.66mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说30s账本 | finalRpm **22.240186**（hypIdleRpm同值）、W隐**1946.7583mJ**、Q热**1859.9796mJ**、残差**+8.14µJ**；键后44.24→22.24rpm；耦合因子表见上 |
 | 四联对照 | `report.gapCompare` 四格 G/P隐/怠速与图卡实时读数一致：10mm **0.29408/19.998mW/11.825rpm**；28mm **1/68mW/22.24rpm**；60mm **2.06747/140.588mW/32.198rpm**；160mm **2.51908/171.297mW/35.592rpm**。`tools/gap_compare.py` 合成1990×1080对照图，并给实时读数框加金色描边 |
 | 黄金蛋反演 | `eggPreset`: 8相位**精确等于**上述数组；θ0=θ=22.5°、slice=mid、sliceX=0、`playing=false`、`outline=true`、`rmsRel=0.0053535266`；`eggOutlineToggle`: canvas摘要 `3384870329 → 790451907 → 3384870329`（开→关→开可逆），`fieldStats.eggOutline=true`；状态条显示“黄金极限蛋调相已应用…已暂停” |
-| `static_check.py` | **6/6 PASS**；853,276 B 单文件，无外部资源 |
+| v3.0 几何对照 | 默认关闭`showTorusRef=false`、组visible=false；打开后(2,3)/(2,5)/(3,4) 的 `ribbonBoundaryLoops` 全为**1**、`ribbonBoundaryEdges=384`、`badBoundaryVertices=0`；关闭Möbius→**2**环；恢复→1；readout分别显示“1 ✓（Möbius…）”“2（普通可定向环带…）”；切回默认后层隐藏 |
+| v3.0 环向分解 | 点击按钮约**28ms**返回默认 `Etor_Epol=0.34383`, `toroidalFraction=0.25586`, m0/m8≈0, dominant m=±4；黄金蛋：`Etor_Epol=0.68246`, tor40.56%, m0 pol0.0755%/tor≈0, m8 pol1.2785%/tor4.4818%, dominant m=±4；两者`nearRationalGlobalStreamlines=false` |
+| v3.0 缩略图/CSV | 内嵌缩略图`data:image/png;base64,`，natural 1990×1219；点击后dialog open=true、同源大图、关闭按钮可见、关后open=false；CSV Blob `text/csv;charset=utf-8`、172B、文件名`dx-28mm_G-1.000.csv`、两行文本与按钮字段一致 |
+| `static_check.py` | **6/6 PASS**；2,364,863 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **20张全 PASS**；lumStd 48.49–99.56，非背景38.59–99.07%，独特色7,462–33,549 |
+| `tools/pixel_check.py` | **22张全 PASS**；lumStd 48.51–100.29，非背景38.59–99.18%，独特色7,400–34,217 |
 
 复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
@@ -134,17 +175,18 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（853,276 B；SHA-256 82879701…f40f0a）
+├─ index.html                交付单文件（2,364,863 B；SHA-256 40b4f156…33d7e3d；含内嵌四联图data URL）
 ├─ index.sha256
 ├─ build.mjs                 src/ + vendor/three.min.js → index.html
-├─ src/template.html         v2.9：黄金蛋轮廓参照/套用蛋形调相；2D图层/3D场线独立checkbox、密度/流速slider
-├─ src/styles.css            ≥1600px三列并排（云图居中、参数右列）；窄屏抽屉；独立图层/滑杆样式
-├─ src/app.js                宽屏三列/HUD预留；独立图层绘制与种子密度；3D场线三层控制；探针流速；黄金蛋相位反演解与轮廓叠加
+├─ src/template.html         v3.0：几何对照&环向分解折叠区、可点Δx缩略图、对照dialog、CSV按钮
+├─ src/styles.css            v3.0：分析层、缩略图/dialog、可滚动field-dock；三列/独立图层/滑杆样式
+├─ src/app.js                相位反演；torus/Möbius网格与边界环验证；环向FFT；CSV/缩略图dialog
+├─ build.mjs                 内联 three/CSS/JS，并把gap-compare-4panel.png转为data URL嵌入
 ├─ vendor/three.min.js       r160
-├─ tools/qa.mjs              1440+1920宽屏、独立图层摘要、密度/流速、Δx四联实拍、真实点击/手机
+├─ tools/qa.mjs              1440+1920宽屏、独立图层/密度、Δx四联实拍、torus边界环、FFT、dialog、CSV、真实点击/手机
 ├─ tools/gap_compare.py      读QA报告+4张实拍 → screenshots/gap-compare-4panel.png
 ├─ tools/pixel_check.py
-├─ screenshots/              20张v2.9截图（含1920三列、Δx四联及单帧、黄金蛋调相、独立图层/参数面板、假说控制、四方案）+qa/pixel报告
+├─ screenshots/              22张v3.0截图（含1920三列、Δx四联及弹窗、torus/Möbius、黄金蛋调相、假说控制、四方案）+qa/pixel报告
 └─ _check/                  static_report + desktop/mobile browser_probe（已去除本地绝对路径）
 ```
 

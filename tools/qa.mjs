@@ -148,6 +148,21 @@ try {
   }
   await evalJS("(()=>{const g=document.getElementById('gap');g.value='28';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
   await sleep(500);
+  // v3.0: clickable embedded Δx comparison thumbnail opens in-page dialog
+  await evalJS("document.getElementById('btnGapCompare').click()");
+  await sleep(450);
+  report.gapDialog = await evalJS(`(()=>{const d=document.getElementById('gapCompareDialog'),im=document.getElementById('gapDialogImage'),th=document.getElementById('gapThumbImage');return{open:d.open,thumbData:th.src.slice(0,22),thumbNatural:[th.naturalWidth,th.naturalHeight],dialogNatural:[im.naturalWidth,im.naturalHeight],dialogSrcSame:im.src===th.src,dialogRect:d.getBoundingClientRect().toJSON(),closeVisible:document.getElementById('closeGapDialog').checkVisibility()};})()`);
+  report.screenshots.gapDialog = await shot('desktop-1440-gap-dialog.png');
+  await evalJS("document.getElementById('closeGapDialog').click()");
+  await sleep(200);
+  report.gapDialogAfterClose = await evalJS("document.getElementById('gapCompareDialog').open");
+  // v3.0: optional torus-knot / Möbius reference layer, shown with integrated field layers off for clarity
+  await evalJS(`(()=>{const set=(id,val)=>{const e=document.getElementById(id);e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}));};set('showTorusRef',true);set('showFieldShells',false);set('showLocalLines',false);set('showGlobalLines',false);set('showFieldProbes',false);})()`);
+  await sleep(650);
+  report.torusVisual = await evalJS(`(()=>{const L=window.__rotorLab,s=L.torusRef.stats;return{visible:L.torusRef.group.visible,stats:JSON.parse(JSON.stringify(s)),children:L.torusRef.group.children.map(m=>m.name),verifyText:document.getElementById('torusVerifyReadout').textContent,fieldLinesVisible:L.fieldViz.fieldLineGroup.visible,shellsVisible:L.fieldViz.fieldShellGroup.visible};})()`);
+  report.screenshots.torus = await shot('desktop-1440-torus-mobius.png');
+  await evalJS(`(()=>{const set=(id,val)=>{const e=document.getElementById(id);e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}));};set('showTorusRef',false);set('showFieldShells',true);set('showLocalLines',true);set('showGlobalLines',true);set('showFieldProbes',true);})()`);
+  await sleep(500);
   const realClick = async (pt) => {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
   };
@@ -257,6 +272,33 @@ try {
     out.fieldShellsOff={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible};
     swsh.checked=true; swsh.dispatchEvent(new Event('change',{bubbles:true}));
     out.fieldShellsOn={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,children:L.fieldViz.fieldShellGroup.children.length,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats))};
+    // v3.0 independent torus-knot / Möbius reference layer + boundary-loop verification
+    const torusSnap=()=>({params:{show:L.params.showTorusRef,nk:L.params.torusKnotNK,mobius:L.params.showMobiusRibbon},visible:L.torusRef.group.visible,children:L.torusRef.group.children.length,stats:JSON.parse(JSON.stringify(L.torusRef.stats)),readout:document.getElementById('torusVerifyReadout').textContent});
+    out.torusDefault=torusSnap();
+    let tor=document.getElementById('showTorusRef'); tor.checked=true; tor.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusOn23=torusSnap();
+    const nk=document.getElementById('torusKnotNK'); nk.value='2,5'; nk.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusOn25=torusSnap();
+    nk.value='3,4'; nk.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusOn34=torusSnap();
+    let mbr=document.getElementById('showMobiusRibbon'); mbr.checked=false; mbr.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusAnnulus=torusSnap();
+    mbr.checked=true; mbr.dispatchEvent(new Event('change',{bubbles:true}));
+    nk.value='2,3'; nk.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusMobiusRestored=torusSnap();
+    tor.checked=false; tor.dispatchEvent(new Event('change',{bubbles:true}));
+    out.torusOff=torusSnap();
+    // v3.0 azimuthal Fourier decomposition of the actual field at the current state
+    const fms0=performance.now(); document.getElementById('btnFourier').click(); const fms=performance.now()-fms0;
+    out.fourierDefault={elapsed_ms:+fms.toFixed(1),result:JSON.parse(JSON.stringify(L.fieldAnalysis.last())),readout:document.getElementById('fourierReadout').textContent};
+    // v3.0 CSV export: inspect text and intercept the Blob download without touching the filesystem
+    const csvText=L.gapCsv.text();
+    let csvBlob=null,csvName=null; const oldCreate=URL.createObjectURL,oldClick=HTMLAnchorElement.prototype.click,oldRevoke=URL.revokeObjectURL;
+    URL.createObjectURL=(b)=>{csvBlob=b;return 'blob:qa';}; URL.revokeObjectURL=()=>{};
+    HTMLAnchorElement.prototype.click=function(){if(this.download)csvName=this.download;};
+    document.getElementById('btnExportGapCsv').click();
+    HTMLAnchorElement.prototype.click=oldClick; URL.createObjectURL=oldCreate; URL.revokeObjectURL=oldRevoke;
+    out.gapCsv={text:csvText,lines:csvText.replace(String.fromCharCode(0xfeff),'').split(String.fromCharCode(10)).map(s=>s.replace(String.fromCharCode(13),'')).filter(Boolean),downloadName:csvName,blobType:csvBlob?.type,blobSize:csvBlob?.size};
     // adjustable one-time initial speed: kinetic energy must be part of E(0), not external work
     const ir=document.getElementById('initialRpm'); ir.value='22'; ir.dispatchEvent(new Event('input',{bubbles:true}));
     const it=L.getTelemetry();
@@ -419,6 +461,7 @@ try {
   await sleep(700);
   report.eggPreset = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let digest=0;for(let i=0;i<d.length;i+=173)digest=(Math.imul(digest,33)+d[i])>>>0;return{phasesDeg:L.params.pairPhasesDeg.slice(),goldenPhases:L.eggGolden.phasesDeg.slice(),expectedRms:L.eggGolden.rmsRel,B0_mT:L.eggGolden.B0_T*1000,theta0_deg:L.params.phaseDeg,theta_deg:t.theta*180/Math.PI,slice:L.params.fieldSlice,sliceXWorld:L.fieldViz.fieldStats.sliceXWorld,playing:L.sim.playing,outline:L.params.showEggOutline,outlineStats:L.fieldViz.fieldStats.eggOutline,readout:document.getElementById('eggFitReadout').textContent,tuneText:document.getElementById('tuneStatus').textContent,mapDigest:digest,phasesInfo:document.getElementById('phaseSummary').textContent};})()`);
   report.screenshots.desktopEgg = await shot('desktop-1440-golden-egg.png');
+  report.eggFourier = await evalJS(`(()=>{const L=window.__rotorLab,t0=performance.now();document.getElementById('btnFourier').click();return{elapsed_ms:+(performance.now()-t0).toFixed(1),result:JSON.parse(JSON.stringify(L.fieldAnalysis.last())),readout:document.getElementById('fourierReadout').textContent};})()`);
   report.eggOutlineToggle = await evalJS(`(()=>{const L=window.__rotorLab,c=document.getElementById('fieldCanvas'),g=c.getContext('2d'),d=c.width*c.height,get=()=>{const a=g.getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<a.length;i+=173)s=(Math.imul(s,33)+a[i])>>>0;return s;};const el=document.getElementById('showEggOutline');const before=get();el.checked=false;el.dispatchEvent(new Event('change',{bubbles:true}));const off=get();el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));return{before,off,on:get(),param:L.params.showEggOutline,stats:L.fieldViz.fieldStats.eggOutline};})()`);
   await send('Page.navigate', { url });
   await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);

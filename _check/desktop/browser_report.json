@@ -29,12 +29,12 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 42,
+        "frames": 41,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 832,
-            "nonblankRatio": 0.1704,
+            "uniqColors": 789,
+            "nonblankRatio": 0.1728,
             "via": "raf"
           },
           {
@@ -45,8 +45,8 @@
           },
           {
             "i": 2,
-            "uniqColors": 226,
-            "nonblankRatio": 0.2844,
+            "uniqColors": 216,
+            "nonblankRatio": 0.2885,
             "via": "raf"
           }
         ]
@@ -70,7 +70,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 572376,
+        "bytes": 554528,
         "file": "page.png"
       }
     }
@@ -83,7 +83,7 @@
     "docW": 1258,
     "clientW": 1258,
     "overflowX": false,
-    "frames": 42,
+    "frames": 41,
     "canvases": [
       {
         "i": 0,
@@ -101,17 +101,17 @@
       },
       {
         "i": 2,
-        "cssW": 688,
+        "cssW": 684,
         "cssH": 54,
-        "bufW": 688,
+        "bufW": 684,
         "bufH": 54
       }
     ],
     "samples": [
       {
         "i": 0,
-        "uniqColors": 832,
-        "nonblankRatio": 0.1704,
+        "uniqColors": 789,
+        "nonblankRatio": 0.1728,
         "via": "raf"
       },
       {
@@ -122,8 +122,8 @@
       },
       {
         "i": 2,
-        "uniqColors": 226,
-        "nonblankRatio": 0.2844,
+        "uniqColors": 216,
+        "nonblankRatio": 0.2885,
         "via": "raf"
       }
     ],

@@ -92,15 +92,56 @@
       <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · RMS 0.54%</span>
     </div>
     <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。磁力线是 B 的积分曲线（磁探针轨迹），不是转子受力轨迹；金色轮廓是黄金极限蛋参照层（设计对照，非 B 场附加项）。都只作显示，不改变力矩。</p>
+    <div class="gap-export-row">
+      <button class="gap-thumb-btn" id="btnGapCompare" type="button" aria-haspopup="dialog" aria-controls="gapCompareDialog" title="点击放大 Δx 四联对照图">
+        <img class="gap-thumb" id="gapThumbImage" src="/*__GAP_IMG__*/" alt="Δx=10/28/60/160mm四联对照缩略图">
+        <span class="gap-thumb-label"><b>Δx 四联对照</b><small>10 / 28 / 60 / 160 mm · 点击放大</small></span>
+      </button>
+      <button class="egg-apply-btn gap-csv-btn" id="btnExportGapCsv" type="button" title="下载当前 Δx、G结构、P隐、预估怠速为 CSV">导出当前 CSV</button>
+    </div>
+    <details class="analysis-notes" id="analysisNotes">
+      <summary><span>几何对照 &amp; 环向分解</span><span class="analysis-tag">参考 / 分析层</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="analysis-body">
+        <div class="analysis-block">
+          <div class="analysis-title">环面纽结 / Möbius 几何对照 <span>非 B 场</span></div>
+          <div class="field-layer-row">
+            <label class="layer-toggle"><input id="showTorusRef" type="checkbox"><span>显示参考层</span></label>
+            <div class="select-wrap analysis-select">
+              <select id="torusKnotNK" aria-label="环面纽结绕洞和穿洞次数">
+                <option value="2,3">(2,3) 三叶结</option>
+                <option value="2,5">(2,5) 五叶结</option>
+                <option value="3,4">(3,4) 环面结</option>
+              </select>
+            </div>
+            <label class="layer-toggle"><input id="showMobiusRibbon" type="checkbox" checked><span>Möbius 半扭带</span></label>
+          </div>
+          <div class="torus-verify" id="torusVerifyReadout">边界环数：—（勾选“显示参考层”后由网格索引实际验证）</div>
+        </div>
+        <div class="analysis-block">
+          <div class="analysis-title">实际偶极场 · 环向傅里叶分解</div>
+          <button class="egg-apply-btn" id="btnFourier" type="button" title="对当前参数/转子角的实际偶极场按环向角φ做FFT能量分解">计算当前场</button>
+          <pre class="fourier-out" id="fourierReadout" aria-live="polite">点击「计算当前场」：输出 m=0 / m=±8 分量、E环/E极 与全局纽结流线判据。固定采样：x±0.85、R0.22–1.68 world、16×24×64网格、30mm显示软化。</pre>
+        </div>
+      </div>
+    </details>
   </section>
 </aside>
+
+<dialog class="gap-dialog" id="gapCompareDialog" aria-label="Δx 四联对照图">
+  <div class="gap-dialog-head">
+    <span>Δx 四联对照 · 10 / 28 / 60 / 160 mm</span>
+    <button class="gap-dialog-close" id="closeGapDialog" type="button" aria-label="关闭Δx四联对照图">×</button>
+  </div>
+  <img class="gap-dialog-image" id="gapDialogImage" alt="Δx=10/28/60/160mm四联对照大图">
+  <p class="gap-dialog-note">图卡右上角为实时 G结构 / P隐 / 预估怠速；数值由 QA 逐档实拍。此图是界面读数对照，不是新物理证据。</p>
+</dialog>
 
 <aside class="panel" id="panel" aria-label="仿真参数控制台">
   <div class="panel-top">
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v2.9：单圆环定子 · 夹心转子 · 3D场线/包络面 · 独立2D云图图层与三列宽屏布局 · 黄金极限蛋相位反演参照（设计层，非新物理） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v3.0：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金极限蛋相位反演 · 可选的环面纽结/Möbius 几何对照（非B场） · 实际偶极场环向傅里叶分解 · Δx四联缩略图与CSV · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T02:30:43.911Z",
+  "startedAt": "2026-12-17T02:39:02.562Z",
   "desktop": {
     "inner": [
       1440,
@@ -53,8 +53,8 @@
         "x": 958,
         "y": 16,
         "w": 466,
-        "h": 775.4,
-        "bottom": 791.4,
+        "h": 866.4,
+        "bottom": 882.4,
         "right": 1424
       }
     },
@@ -70,20 +70,20 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.2rpm 转角 θ +97.0° 动能 K 46.1mJ 机械能 E 46.1mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.3 µJ 假说隐源 W隐 66.77 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 150,694",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +16.5rpm 转角 θ +101.9° 动能 K 47.6mJ 机械能 E 47.6mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 能量账本误差 +4.5 µJ 假说隐源 W隐 69.97 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 150,806",
     "telemetry": {
-      "theta": 1.6928383626940775,
-      "w": 1.697529955803381,
-      "t": 1.0994999999999344,
+      "theta": 1.865225070977189,
+      "w": 1.7490800329509437,
+      "t": 1.1994999999999234,
       "playing": true,
       "guard": false,
-      "rpm": 16.210217010760484,
-      "K_mJ": 46.105727213597255,
-      "U_mJ": 8.181086291264573e-14,
-      "E_mJ": 46.10572721359734,
-      "heat_mJ": 20.667303178966417,
+      "rpm": 16.702483986448673,
+      "K_mJ": 48.948495386682794,
+      "U_mJ": 1.0434473217104113e-13,
+      "E_mJ": 48.94849538668289,
+      "heat_mJ": 24.233096946991463,
       "work_mJ": 0,
-      "hypWork_mJ": 66.76870432084979,
+      "hypWork_mJ": 73.17699973248934,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
@@ -91,14 +91,14 @@
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.24018603086895,
-      "residual_uJ": 4.3260717138698945,
+      "residual_uJ": 4.592601184925938,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 150694,
+      "triangles": 150806,
       "fps": 20
     },
     "params": {
@@ -138,12 +138,15 @@
       "showFieldProbes": true,
       "fieldLineDensity": 1,
       "fieldProbeSpeed": 1,
-      "showEggOutline": false
+      "showEggOutline": false,
+      "showTorusRef": false,
+      "torusKnotNK": "2,3",
+      "showMobiusRibbon": true
     },
     "field": {
       "grid": 160,
-      "maxSlice_mT": 246.99914649608482,
-      "minColor_mT": 0.15584592556204385,
+      "maxSlice_mT": 244.71547577067284,
+      "minColor_mT": 0.15440502674547074,
       "sliceXWorld": 0.14,
       "contours": 5,
       "arrows": 0,
@@ -156,9 +159,9 @@
     "fieldLines": {
       "lines": 80,
       "seeds": 88,
-      "points": 1540,
-      "maxMag_mT": 92.63504817545295,
-      "ms": 16.200000000186265,
+      "points": 1548,
+      "maxMag_mT": 94.55625928933388,
+      "ms": 15.599999999627471,
       "soft_m": 0.013,
       "step_world": 0.026,
       "maxSteps": 150,
@@ -173,18 +176,18 @@
     "lineMeshes": 80,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35496,
+      "tris": 35528,
       "levels_mT": [
-        7.5328242790246716,
-        24.652879458626195
+        7.534853816093537,
+        24.659521579942485
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.9604414368122,
-      "ms": 38.90000000037253
+      "max_mT": 136.99734211079158,
+      "ms": 32.90000000037253
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -308,10 +311,10 @@
         },
         "hud": {
           "x": 10,
-          "y": 618,
+          "y": 617.9,
           "w": 370,
           "h": 216.1,
-          "bottom": 834.1,
+          "bottom": 834,
           "right": 380
         },
         "toggle": {
@@ -335,18 +338,18 @@
       "panelOpen": false,
       "toggleDisplay": "flex",
       "telemetry": {
-        "theta": 0.7945440498206628,
-        "w": 1.2266909085931679,
-        "t": 0.4970000000000004,
+        "theta": 0.8604799870233855,
+        "w": 1.2838528072209547,
+        "t": 0.5494999999999949,
         "playing": true,
         "guard": false,
-        "rpm": 11.714035304909462,
-        "K_mJ": 24.076329363602106,
-        "U_mJ": 7.463447142908032e-14,
-        "E_mJ": 24.076329363602184,
-        "heat_mJ": 4.468775205318903,
+        "rpm": 12.259891228297269,
+        "K_mJ": 26.372448489746017,
+        "U_mJ": 3.1863178187030443e-14,
+        "E_mJ": 26.37244848974605,
+        "heat_mJ": 5.46224124883567,
         "work_mJ": 0,
-        "hypWork_mJ": 28.542844041743116,
+        "hypWork_mJ": 31.832213903532374,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
@@ -354,15 +357,15 @@
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.24018603086895,
-        "residual_uJ": 2.2605271778781963,
+        "residual_uJ": 2.4758350492572188,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 150006,
-        "fps": 0
+        "triangles": 150846,
+        "fps": 20
       },
       "params": {
         "statorCount": 8,
@@ -401,22 +404,25 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       }
     },
     "open": {
-      "x": 13.683117866516113,
+      "x": 12,
       "y": 12,
       "w": 366,
       "h": 820,
-      "right": 379.6831178665161,
+      "right": 378,
       "bottom": 832,
       "inert": false,
       "open": true,
       "expanded": "true",
       "bodyClass": "ready webgl-ok panel-open",
       "scrollHeight": 1787,
-      "clientHeight": 541
+      "clientHeight": 524
     }
   },
   "interactions": {
@@ -459,21 +465,24 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       },
       "telemetry": {
-        "theta": 4.111644309971907,
-        "w": 2.097932083835619,
-        "t": 2.349999999999952,
+        "theta": 8.304253882639753,
+        "w": 2.2736872488743365,
+        "t": 4.250000000000364,
         "playing": false,
         "guard": false,
-        "rpm": 20.03377568481116,
-        "K_mJ": 70.42110445418982,
-        "U_mJ": 5.4827630934439766e-14,
-        "E_mJ": 70.42110445418986,
-        "heat_mJ": 77.00098704262993,
+        "rpm": 21.712113882201788,
+        "K_mJ": 82.71445929109998,
+        "U_mJ": 8.970489354456768e-14,
+        "E_mJ": 82.71445929110007,
+        "heat_mJ": 188.0739196915358,
         "work_mJ": 0,
-        "hypWork_mJ": 147.41548575249874,
+        "hypWork_mJ": 270.78062072194814,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
@@ -481,17 +490,17 @@
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.24018603086895,
-        "residual_uJ": 6.605744320972717,
+        "residual_uJ": 7.75826068759311,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 151070,
+        "triangles": 151062,
         "fps": 20
       },
-      "hypWorkText": "144.18",
+      "hypWorkText": "270.78",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisRun30s": {
@@ -582,8 +591,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 239.65441896850635,
-        "minColor_mT": 0.15121171578531237,
+        "maxSlice_mT": 242.74537751717472,
+        "minColor_mT": 0.15316197878307852,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -761,7 +770,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 14,
+        "ms": 13.200000000186265,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -787,7 +796,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.899999999441206,
+        "ms": 11,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -813,7 +822,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 12,
+        "ms": 11.200000000186265,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -841,7 +850,7 @@
         "seeds": 144,
         "points": 2329,
         "maxMag_mT": 95.2495441369052,
-        "ms": 18.899999999441206,
+        "ms": 19.100000000558794,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -869,7 +878,7 @@
         "seeds": 56,
         "points": 788,
         "maxMag_mT": 75.54747641297172,
-        "ms": 5.7000000001862645,
+        "ms": 6.699999999254942,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -890,7 +899,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.300000000745058,
+        "ms": 13.900000000372529,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -923,7 +932,7 @@
         "seeds": 88,
         "points": 1548,
         "maxMag_mT": 98.15503530652252,
-        "ms": 11.300000000745058,
+        "ms": 13.900000000372529,
         "soft_m": 0.013,
         "step_world": 0.026,
         "maxSteps": 150,
@@ -952,7 +961,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 35.09999999962747
+        "ms": 34.90000000037253
       }
     },
     "fieldShellsOff": {
@@ -975,8 +984,214 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 38.90000000037253
+        "ms": 33
       }
+    },
+    "torusDefault": {
+      "params": {
+        "show": false,
+        "nk": "2,3",
+        "mobius": true
+      },
+      "visible": false,
+      "children": 4,
+      "stats": {
+        "visible": false,
+        "n": 2,
+        "k": 3,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "torusOn23": {
+      "params": {
+        "show": true,
+        "nk": "2,3",
+        "mobius": true
+      },
+      "visible": true,
+      "children": 4,
+      "stats": {
+        "visible": true,
+        "n": 2,
+        "k": 3,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "torusOn25": {
+      "params": {
+        "show": true,
+        "nk": "2,5",
+        "mobius": true
+      },
+      "visible": true,
+      "children": 4,
+      "stats": {
+        "visible": true,
+        "n": 2,
+        "k": 5,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "torusOn34": {
+      "params": {
+        "show": true,
+        "nk": "3,4",
+        "mobius": true
+      },
+      "visible": true,
+      "children": 4,
+      "stats": {
+        "visible": true,
+        "n": 3,
+        "k": 4,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "torusAnnulus": {
+      "params": {
+        "show": true,
+        "nk": "3,4",
+        "mobius": false
+      },
+      "visible": true,
+      "children": 4,
+      "stats": {
+        "visible": true,
+        "n": 3,
+        "k": 4,
+        "mobius": false,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 2,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "对照：边界环数 = 2（普通可定向环带，两条边界；不是 Möbius）"
+    },
+    "torusMobiusRestored": {
+      "params": {
+        "show": true,
+        "nk": "2,3",
+        "mobius": true
+      },
+      "visible": true,
+      "children": 4,
+      "stats": {
+        "visible": true,
+        "n": 2,
+        "k": 3,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "torusOff": {
+      "params": {
+        "show": false,
+        "nk": "2,3",
+        "mobius": true
+      },
+      "visible": false,
+      "children": 4,
+      "stats": {
+        "visible": false,
+        "n": 2,
+        "k": 3,
+        "mobius": true,
+        "surface": "torus R1.20/r0.52",
+        "ribbonBoundaryLoops": 1,
+        "ribbonBoundaryEdges": 384,
+        "ribbonTriangles": 2304,
+        "ribbonVertices": 1344,
+        "knotVertices": 3367,
+        "badBoundaryVertices": 0
+      },
+      "readout": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）"
+    },
+    "fourierDefault": {
+      "elapsed_ms": 28.3,
+      "result": {
+        "thetaDeg": 22.5,
+        "meanAngleDeg": 22.5,
+        "sample": {
+          "nx": 16,
+          "nr": 24,
+          "nphi": 64,
+          "xlim": 0.85,
+          "rmin": 0.22,
+          "rmax": 1.68,
+          "soft": 0.03
+        },
+        "E_pol": 0.1095258747348485,
+        "E_tor": 0.0376581494200704,
+        "Etor_Epol": 0.34382879398349586,
+        "toroidalFraction": 0.2558575880520377,
+        "pol_m0": 3.5583401209797726e-32,
+        "tor_m0": 2.933709900269784e-32,
+        "pol_m8_pair": 4.1267634919855576e-30,
+        "tor_m8_pair": 3.9812116765942e-30,
+        "m0_totalFraction": 3.398523739284503e-32,
+        "m8_totalFraction": 4.08952295556293e-30,
+        "dominantPolMode": 4,
+        "dominantTorMode": 4,
+        "dominantPolPairFraction": 0.9633513067990445,
+        "dominantTorPairFraction": 0.8856868626063549,
+        "axisymToroidalFraction": 2.933709900269784e-32,
+        "axisymPoloidalFraction": 3.5583401209797726e-32,
+        "nearRationalGlobalStreamlines": false,
+        "verdict": "否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+      },
+      "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.34383 → 环向占 |B|² 能 25.5858%\nm=0：极向 ≈0，环向 ≈0\nm=±8：极向 ≈0，环向 ≈0\n主极向 m=±4：96.3351%；主环向 m=±4：88.5687%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+    },
+    "gapCsv": {
+      "text": "﻿delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export\r\n28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500\r\n",
+      "lines": [
+        "delta_x_mm,G_structure,P_hyp_mW,idle_rpm,hypothesis_mode,power_base_mW,damping_Nm_s_per_rad,theta_deg_at_export",
+        "28,1.000000,68.0000,22.2402,false,68.0,0.012000,22.500"
+      ],
+      "downloadName": "dx-28mm_G-1.000.csv",
+      "blobType": "text/csv;charset=utf-8",
+      "blobSize": 172
     },
     "initialRpm22": {
       "param": 22,
@@ -1183,6 +1398,8 @@
     "gapCompare28": "gap-compare-28.png",
     "gapCompare60": "gap-compare-60.png",
     "gapCompare160": "gap-compare-160.png",
+    "gapDialog": "desktop-1440-gap-dialog.png",
+    "torus": "desktop-1440-torus-mobius.png",
     "desktopPanelOpen": "desktop-1440-panel-open.png",
     "desktopHypControl": "desktop-1440-hypothesis-control.png",
     "desktopArrows": "desktop-1440-arrows.png",
@@ -1200,27 +1417,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 683,
+    "uniqueQuantized": 704,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35372,
+      "tris": 35676,
       "levels_mT": [
-        7.500282728444637,
-        24.546379838546088
+        7.395813629256005,
+        24.204480968474197
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.3687768808116,
-      "ms": 32.89999999944121
+      "max_mT": 134.46933871374554,
+      "ms": 34.10000000055879
     },
-    "triangles": 150422,
+    "triangles": 151078,
     "fps": 20
   },
   "gapCompare": {
@@ -1235,10 +1452,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 775.4375,
+        "height": 866.375,
         "top": 16,
         "right": 1424,
-        "bottom": 791.4375,
+        "bottom": 882.375,
         "left": 958
       },
       "readoutBox": {
@@ -1259,10 +1476,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 775.4375,
+        "height": 866.375,
         "top": 16,
         "right": 1424,
-        "bottom": 791.4375,
+        "bottom": 882.375,
         "left": 958
       },
       "readoutBox": {
@@ -1283,10 +1500,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 775.4375,
+        "height": 866.375,
         "top": 16,
         "right": 1424,
-        "bottom": 791.4375,
+        "bottom": 882.375,
         "left": 958
       },
       "readoutBox": {
@@ -1307,10 +1524,10 @@
         "x": 958,
         "y": 16,
         "width": 466,
-        "height": 775.4375,
+        "height": 866.375,
         "top": 16,
         "right": 1424,
-        "bottom": 791.4375,
+        "bottom": 882.375,
         "left": 958
       },
       "readoutBox": {
@@ -1320,6 +1537,56 @@
         "h": 19.2
       }
     }
+  },
+  "gapDialog": {
+    "open": true,
+    "thumbData": "data:image/png;base64,",
+    "thumbNatural": [
+      1990,
+      1219
+    ],
+    "dialogNatural": [
+      1990,
+      1219
+    ],
+    "dialogSrcSame": true,
+    "dialogRect": {
+      "x": 28.796875,
+      "y": 37.71875,
+      "width": 1382.390625,
+      "height": 924.5625,
+      "top": 37.71875,
+      "right": 1411.1875,
+      "bottom": 962.28125,
+      "left": 28.796875
+    },
+    "closeVisible": true
+  },
+  "gapDialogAfterClose": false,
+  "torusVisual": {
+    "visible": true,
+    "stats": {
+      "visible": true,
+      "n": 2,
+      "k": 3,
+      "mobius": true,
+      "surface": "torus R1.20/r0.52",
+      "ribbonBoundaryLoops": 1,
+      "ribbonBoundaryEdges": 384,
+      "ribbonTriangles": 2304,
+      "ribbonVertices": 1344,
+      "knotVertices": 3367,
+      "badBoundaryVertices": 0
+    },
+    "children": [
+      "torus-reference-surface",
+      "torus-reference-wire",
+      "torus-knot-centerline",
+      "mobius-half-twist-ribbon"
+    ],
+    "verifyText": "单边界验证：边界环数 = 1 ✓（Möbius；边384，坏边界顶点0）",
+    "fieldLinesVisible": false,
+    "shellsVisible": false
   },
   "panelOpen": {
     "open": true,
@@ -1355,7 +1622,7 @@
       "h": 742.5
     },
     "panelScrollTop": 953,
-    "panelTextLen": 2032,
+    "panelTextLen": 2061,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -1406,7 +1673,10 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       },
       "tuneText": "方案①已应用：8/8枚 · 8对对望180° · c=0、τ=0、ω₀=22 rpm。对称反相 U≡常数 ⇒ 净磁力矩≈0；理想无耗散下恒速22 rpm一直转（不是永动机）。",
       "tuneTitle": "锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx28mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。",
@@ -1486,7 +1756,10 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       },
       "tuneText": "方案④已应用：8/8枚 · 对望180° · c=5 mN·m·s/rad、τext=+10 mN·m、ω₀=0。稳态 ω=τ/c=2 rad/s≈19.10 rpm；必须持续输入外功 W外>0，不是单次拨动。",
       "tuneTitle": "锁定结构不变；c=5mN·m·s/rad，τext=+10mN·m，initialRpm=0。由于Q≈0：ω(t)=ω∞(1−exp(−ct/I))，ω∞=τ/c=2rad/s=19.10rpm，机械时间常数I/c=6.4s；HUD累计外功持续增长。",
@@ -1566,7 +1839,10 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       },
       "tuneText": "方案②已应用：8/8枚 · 对望180° · c=0、τ=0、ω₀=0.5 rpm（最小非零档）。净磁力矩≈0，所以极小初速也能理想匀速一直转。",
       "tuneTitle": "锁定结构不变；仅设置 c=0、τext=0、initialRpm=0.5 rpm（滑块step=0.5的最小非零档）。由于 U≡常数，无需越过任何磁势垒，恒速0.5rpm。",
@@ -1646,7 +1922,10 @@
         "showFieldProbes": true,
         "fieldLineDensity": 1,
         "fieldProbeSpeed": 1,
-        "showEggOutline": false
+        "showEggOutline": false,
+        "showTorusRef": false,
+        "torusKnotNK": "2,3",
+        "showMobiusRibbon": true
       },
       "tuneText": "方案③已应用：8/8枚 · 对望180° · c=0.5 mN·m·s/rad、τ=0、ω₀=80 rpm。转速按 ω=80·exp(−t/64s) 衰减（约44.4s减半）；有限滑行，不是永久解。",
       "tuneTitle": "锁定结构不变；c取最小正档0.5mN·m·s/rad，initialRpm取最大80rpm。无磁力矩：ω(t)=80exp(−ct/I)=80exp(−t/64s)，半衰期I·ln2/c≈44.36s，t=120s约12.27rpm，最终趋于停止。",
@@ -1722,6 +2001,41 @@
     "mapDigest": 3384870329,
     "phasesInfo": "当前混合：1 对 106.226045° · 1 对 203.088442° · 1 对 243.376953° · 1 对 125.209134° · 1 对 168.995044° · 1 对 259.420031° · 1 对 139.793323° · 1 对 198.62779°。"
   },
+  "eggFourier": {
+    "elapsed_ms": 28.6,
+    "result": {
+      "thetaDeg": 22.5,
+      "meanAngleDeg": 22.5,
+      "sample": {
+        "nx": 16,
+        "nr": 24,
+        "nphi": 64,
+        "xlim": 0.85,
+        "rmin": 0.22,
+        "rmax": 1.68,
+        "soft": 0.03
+      },
+      "E_pol": 0.14174725210896905,
+      "E_tor": 0.09673741737705129,
+      "Etor_Epol": 0.6824641461316218,
+      "toroidalFraction": 0.4056336937109574,
+      "pol_m0": 0.0007549487118380708,
+      "tor_m0": 2.8413612177879708e-12,
+      "pol_m8_pair": 0.012785335486751925,
+      "tor_m8_pair": 0.04481848855706423,
+      "m0_totalFraction": 0.00044871607844541677,
+      "m8_totalFraction": 0.025779061687871207,
+      "dominantPolMode": 4,
+      "dominantTorMode": 4,
+      "dominantPolPairFraction": 0.6141216307349624,
+      "dominantTorPairFraction": 0.3318846854358706,
+      "axisymToroidalFraction": 2.8413612177879708e-12,
+      "axisymPoloidalFraction": 0.0007549487118380708,
+      "nearRationalGlobalStreamlines": false,
+      "verdict": "否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+    },
+    "readout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选"
+  },
   "eggOutlineToggle": {
     "before": 3384870329,
     "off": 790451907,
@@ -1753,18 +2067,18 @@
       "scroll": 1660
     },
     "telemetry": {
-      "theta": 1.1548037657890085,
-      "w": 1.4767261409027426,
-      "t": 0.7619999999999715,
+      "theta": 1.0640765633854419,
+      "w": 1.4254681530045443,
+      "t": 0.6994999999999784,
       "playing": true,
       "guard": false,
-      "rpm": 14.101695895061413,
-      "K_mJ": 34.89152152360811,
-      "U_mJ": 4.621596115416127e-14,
-      "E_mJ": 34.891521523608155,
-      "heat_mJ": 10.36036810530273,
+      "rpm": 13.612218166244846,
+      "K_mJ": 32.51135128368299,
+      "U_mJ": 3.2437289505715673e-14,
+      "E_mJ": 32.51135128368303,
+      "heat_mJ": 8.78021667579376,
       "work_mJ": 0,
-      "hypWork_mJ": 45.24861499859816,
+      "hypWork_mJ": 41.288516501670465,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
@@ -1772,15 +2086,15 @@
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.24018603086895,
-      "residual_uJ": 3.2746303126399146,
+      "residual_uJ": 3.0514578062343367,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 150854,
-      "fps": 21
+      "triangles": 150814,
+      "fps": 20
     },
     "params": {
       "statorCount": 8,
@@ -1819,7 +2133,10 @@
       "showFieldProbes": true,
       "fieldLineDensity": 1,
       "fieldProbeSpeed": 1,
-      "showEggOutline": false
+      "showEggOutline": false,
+      "showTorusRef": false,
+      "torusKnotNK": "2,3",
+      "showMobiusRibbon": true
     }
   },
   "wide": {
@@ -1857,9 +2174,9 @@
         "x": 966.4,
         "y": 16,
         "w": 460.8,
-        "h": 775.4,
+        "h": 866.4,
         "right": 1427.2,
-        "bottom": 791.4
+        "bottom": 882.4
       },
       "panel": {
         "x": 1443.2,
@@ -1903,5 +2220,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T02:31:40.625Z"
+  "finishedAt": "2026-12-17T02:40:03.944Z"
 }

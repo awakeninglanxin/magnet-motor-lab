@@ -443,7 +443,8 @@
     fieldSlice: 'right', showField3D: false, showFieldShells: true,
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
     showLocalLines: true, showGlobalLines: true, showFieldProbes: true,
-    fieldLineDensity: 1, fieldProbeSpeed: 1, showEggOutline: false
+    fieldLineDensity: 1, fieldProbeSpeed: 1, showEggOutline: false,
+    showTorusRef: false, torusKnotNK: '2,3', showMobiusRibbon: true
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
   // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
@@ -744,6 +745,9 @@
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
+    showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), showMobiusRibbon: $('#showMobiusRibbon'), torusVerifyReadout: $('#torusVerifyReadout'),
+    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'),
+    btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
     driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
@@ -820,6 +824,9 @@
     ui.fieldProbeSpeed.value = params.fieldProbeSpeed;
     ui.fieldProbeSpeedOut.textContent = Number(params.fieldProbeSpeed).toFixed(1) + '×';
     ui.showEggOutline.checked = params.showEggOutline;
+    ui.showTorusRef.checked = params.showTorusRef;
+    ui.torusKnotNK.value = params.torusKnotNK;
+    ui.showMobiusRibbon.checked = params.showMobiusRibbon;
     updateDriveNote();
     updateHypReadout();
   }
@@ -881,6 +888,27 @@
     setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') +
       '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色轮廓对应 |B|=1.0mT，RMS径向残差0.535%。', 'is-good');
   }
+
+  function buildGapCsvText() {
+    const rows = [
+      ['delta_x_mm', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'hypothesis_mode', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta_deg_at_export'],
+      [params.gapMm, sim.hypG.toFixed(6), (sim.hypPowerW * 1000).toFixed(4), sim.hypIdleRpm.toFixed(4), params.hypothesisMode ? 'true' : 'false', (params.hypPower * 1000).toFixed(1), params.damping.toFixed(6), (sim.theta / RAD).toFixed(3)]
+    ];
+    return '\ufeff' + rows.map((r) => r.join(',')).join('\r\n') + '\r\n';
+  }
+  function downloadGapCsv() {
+    const blob = new Blob([buildGapCsvText()], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'dx-' + params.gapMm + 'mm_G-' + sim.hypG.toFixed(3) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function openGapCompareDialog() {
+    if (!ui.gapCompareDialog) return;
+    ui.gapDialogImage.src = ui.gapThumbImage.src;
+    if (typeof ui.gapCompareDialog.showModal === 'function') { if (!ui.gapCompareDialog.open) ui.gapCompareDialog.showModal(); }
+    else ui.gapCompareDialog.setAttribute('open', '');
+  }
+  function closeGapCompareDialog() { if (ui.gapCompareDialog && ui.gapCompareDialog.open) ui.gapCompareDialog.close(); }
 
   function bindControls() {
     ui.statorCount.addEventListener('input', () => {
@@ -966,6 +994,14 @@
     }
     ui.showEggOutline.addEventListener('change', () => { params.showEggOutline = ui.showEggOutline.checked; drawFieldMap(true); });
     ui.btnEggPhase.addEventListener('click', applyEggPhasePreset);
+    ui.showTorusRef.addEventListener('change', () => { params.showTorusRef = ui.showTorusRef.checked; updateTorusReference(); });
+    ui.torusKnotNK.addEventListener('change', () => { params.torusKnotNK = ui.torusKnotNK.value; updateTorusReference(); });
+    ui.showMobiusRibbon.addEventListener('change', () => { params.showMobiusRibbon = ui.showMobiusRibbon.checked; updateTorusReference(); });
+    ui.btnFourier.addEventListener('click', () => { runFourierReadout(); });
+    ui.btnGapCompare.addEventListener('click', openGapCompareDialog);
+    ui.closeGapDialog.addEventListener('click', closeGapCompareDialog);
+    ui.gapCompareDialog.addEventListener('click', (e) => { if (e.target === ui.gapCompareDialog) closeGapCompareDialog(); });
+    ui.btnExportGapCsv.addEventListener('click', downloadGapCsv);
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
@@ -1579,6 +1615,190 @@
     fieldParticleMesh.instanceMatrix.needsUpdate = true;
   }
 
+  /* ───────────── optional torus-knot / Möbius geometry reference (NOT an integrated B field) ───────────── */
+  const TORUS_REF = { R: 1.20, r: 0.52, width: 0.14, ribbonSegments: 192, widthSegments: 6 };
+  const torusRefGroup = new THREE.Group(); torusRefGroup.name = 'torus-knot-mobius-geometry-reference'; torusRefGroup.visible = false; rig.add(torusRefGroup);
+  const torusRefStats = { visible: false, n: 2, k: 3, mobius: true, surface: 'torus R1.20/r0.52', ribbonBoundaryLoops: 0, ribbonBoundaryEdges: 0, ribbonTriangles: 0, ribbonVertices: 0, knotVertices: 0 };
+  let torusKnotMesh = null, torusRibbonMesh = null, torusRootGeometry = null;
+  (function initTorusReference(){
+    const geo = new THREE.TorusGeometry(TORUS_REF.R, TORUS_REF.r, 24, 120); geo.rotateY(Math.PI / 2); torusRootGeometry = geo;
+    const surface = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x4bc9ff, transparent: true, opacity: 0.048, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+    surface.name = 'torus-reference-surface'; surface.renderOrder = 2; surface.frustumCulled = false; torusRefGroup.add(surface);
+    const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x65d6ff, wireframe: true, transparent: true, opacity: 0.105, depthWrite: false, toneMapped: false }));
+    wire.name = 'torus-reference-wire'; wire.renderOrder = 3; wire.frustumCulled = false; torusRefGroup.add(wire);
+  })();
+
+  function torusKnotFrame(a, n, k) {
+    const u = n * a, v = k * a, cv = Math.cos(v), sv = Math.sin(v), cu = Math.cos(u), su = Math.sin(u);
+    const R = TORUS_REF.R, r = TORUS_REF.r, rad = R + r * cv;
+    const C = [r * sv, rad * cu, rad * su];
+    const N = [sv, cv * cu, cv * su]; // outward tube normal, periodic in u,v
+    const tx = r * cv * k;
+    const ty = -rad * su * n - r * sv * cu * k;
+    const tz = rad * cu * n - r * sv * su * k;
+    const tl = Math.hypot(tx, ty, tz) || 1, T = [tx / tl, ty / tl, tz / tl];
+    // B = T x N; both T and N are unit and orthogonal on the torus
+    const B = [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]];
+    return { C, N, B, T };
+  }
+
+  function buildTorusRibbonGeometry(n, k, mobius) {
+    const S = TORUS_REF.ribbonSegments, M = TORUS_REF.widthSegments, W = TORUS_REF.width;
+    const cols = M + 1, verts = S * cols, positions = new Float32Array(verts * 3), indices = [];
+    for (let i = 0; i < S; i++) {
+      const a = TAU * i / S, fr = torusKnotFrame(a, n, k), th = mobius ? a * 0.5 : 0, cth = Math.cos(th), sth = Math.sin(th);
+      for (let j = 0; j < cols; j++) {
+        const s = -1 + 2 * j / M, v3 = i * cols * 3 + j * 3;
+        for (let q = 0; q < 3; q++) positions[v3 + q] = fr.C[q] + W * s * (cth * fr.N[q] + sth * fr.B[q]);
+      }
+    }
+    const vid = (i, j) => i * cols + j;
+    for (let i = 0; i < S - 1; i++) for (let j = 0; j < M; j++) {
+      const a = vid(i, j), b = vid(i, j + 1), c = vid(i + 1, j + 1), d = vid(i + 1, j);
+      indices.push(a, b, c, a, c, d);
+    }
+    // Seam: with a half-twist, width coordinate j returns to j' = M-j (s flips sign).
+    for (let j = 0; j < M; j++) {
+      const j1 = mobius ? M - j : j, j0 = mobius ? M - (j + 1) : j + 1;
+      const a = vid(S - 1, j), b = vid(S - 1, j + 1), c = vid(0, j0), d = vid(0, j1);
+      indices.push(a, b, c, a, c, d);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setIndex(indices); geo.computeVertexNormals();
+    return geo;
+  }
+
+  function countTorusBoundary(geo) {
+    const idx = geo.index.array, V = geo.attributes.position.count, edges = new Map();
+    for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+      let a = idx[t + e], b = idx[t + ((e + 1) % 3)]; if (a > b) { const q = a; a = b; b = q; }
+      const key = a * V + b; edges.set(key, (edges.get(key) || 0) + 1);
+    }
+    const adj = new Map(); let boundaryEdges = 0;
+    for (const [key, cnt] of edges) {
+      if (cnt !== 1) continue; boundaryEdges++;
+      const a = Math.floor(key / V), b = key % V;
+      if (!adj.has(a)) adj.set(a, []); if (!adj.has(b)) adj.set(b, []);
+      adj.get(a).push(b); adj.get(b).push(a);
+    }
+    let loops = 0, seen = new Set();
+    for (const v of adj.keys()) if (!seen.has(v)) {
+      loops++; const st = [v]; seen.add(v);
+      while (st.length) { const u = st.pop(); for (const w of adj.get(u)) if (!seen.has(w)) { seen.add(w); st.push(w); } }
+    }
+    let bad = 0; for (const ns of adj.values()) if (ns.length !== 2) bad++;
+    return { boundaryEdges, boundaryLoops: loops, badBoundaryVertices: bad, vertices: V, triangles: idx.length / 3 };
+  }
+
+  function updateTorusReference() {
+    const nk = String(params.torusKnotNK).split(',').map(Number), n = nk[0] || 2, k = nk[1] || 3, mobius = !!params.showMobiusRibbon;
+    torusRefGroup.visible = !!params.showTorusRef;
+    if (!torusKnotMesh || torusRefStats.n !== n || torusRefStats.k !== k || torusRefStats.mobius !== mobius) {
+      if (torusKnotMesh) { torusRefGroup.remove(torusKnotMesh); torusKnotMesh.geometry.dispose(); if (torusKnotMesh.material) torusKnotMesh.material.dispose(); }
+      if (torusRibbonMesh) { torusRefGroup.remove(torusRibbonMesh); torusRibbonMesh.geometry.dispose(); }
+      const pts = []; for (let i = 0; i < 360; i++) { const fr = torusKnotFrame(TAU * i / 360, n, k); pts.push(new THREE.Vector3(fr.C[0], fr.C[1], fr.C[2])); }
+      const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal', 0.5);
+      const kg = new THREE.TubeGeometry(curve, 480, 0.018, 6, true);
+      torusKnotMesh = new THREE.Mesh(kg, new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.98, depthWrite: false, toneMapped: false }));
+      torusKnotMesh.name = 'torus-knot-centerline'; torusKnotMesh.renderOrder = 15; torusKnotMesh.frustumCulled = false; torusRefGroup.add(torusKnotMesh);
+      const rg = buildTorusRibbonGeometry(n, k, mobius);
+      torusRibbonMesh = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xb38cff, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+      torusRibbonMesh.name = mobius ? 'mobius-half-twist-ribbon' : 'orientable-ribbon'; torusRibbonMesh.renderOrder = 14; torusRibbonMesh.frustumCulled = false; torusRefGroup.add(torusRibbonMesh);
+      const info = countTorusBoundary(rg);
+      Object.assign(torusRefStats, { n, k, mobius, ribbonBoundaryLoops: info.boundaryLoops, ribbonBoundaryEdges: info.boundaryEdges, ribbonTriangles: info.triangles, ribbonVertices: info.vertices, badBoundaryVertices: info.badBoundaryVertices, knotVertices: kg.attributes.position.count });
+    }
+    torusRefStats.visible = torusRefGroup.visible;
+    if (ui.torusVerifyReadout) {
+      const s = torusRefStats;
+      ui.torusVerifyReadout.textContent = mobius
+        ? '单边界验证：边界环数 = ' + s.ribbonBoundaryLoops + (s.ribbonBoundaryLoops === 1 ? ' ✓（Möbius；边' : ' ✗（期望1；边') + s.ribbonBoundaryEdges + '，坏边界顶点' + s.badBoundaryVertices + '）'
+        : '对照：边界环数 = ' + s.ribbonBoundaryLoops + '（普通可定向环带，两条边界；不是 Möbius）';
+    }
+  }
+
+  /* ───────────── azimuthal Fourier decomposition of the actual dipole field ───────────── */
+  const FOURIER_SAMPLE = { nx: 16, nr: 24, nphi: 64, xlim: 0.85, rmin: 0.22, rmax: 1.68, soft: 0.030 };
+  let lastFourier = null;
+  function computeFourierDecomposition() {
+    const F = FOURIER_SAMPLE, n = F.nphi;
+    const xs = new Float64Array(F.nx), rs = new Float64Array(F.nr);
+    for (let i = 0; i < F.nx; i++) xs[i] = -F.xlim + 2 * F.xlim * i / (F.nx - 1);
+    for (let j = 0; j < F.nr; j++) rs[j] = F.rmin + (F.rmax - F.rmin) * j / (F.nr - 1);
+    const cp = new Float64Array(n), sp = new Float64Array(n), ct = new Float64Array(n * n), st = new Float64Array(n * n);
+    for (let k = 0; k < n; k++) { const a = TAU * k / n; cp[k] = Math.cos(a); sp[k] = Math.sin(a); }
+    for (let m = 0; m < n; m++) for (let k = 0; k < n; k++) {
+      const a = TAU * m * k / n; ct[m * n + k] = Math.cos(a); st[m * n + k] = Math.sin(a);
+    }
+    const epx = new Float64Array(n), epr = new Float64Array(n), ept = new Float64Array(n);
+    const bx = new Float64Array(n), br = new Float64Array(n), bp = new Float64Array(n);
+    const dx = 2 * F.xlim / (F.nx - 1), dr = (F.rmax - F.rmin) / (F.nr - 1);
+    for (let ix = 0; ix < F.nx; ix++) {
+      const xM = xs[ix] * 0.1;
+      for (let ir = 0; ir < F.nr; ir++) {
+        const rr = rs[ir], yM = rr * 0.1;
+        for (let k = 0; k < n; k++) {
+          const b = physics.fieldAt(xM, yM * cp[k], yM * sp[k], sim.theta, F.soft);
+          bx[k] = b[0]; br[k] = b[1] * cp[k] + b[2] * sp[k]; bp[k] = -b[1] * sp[k] + b[2] * cp[k];
+        }
+        const w = rr * dx * dr;
+        for (let m = 0; m < n; m++) {
+          let rx = 0, ixv = 0, rr0 = 0, irv = 0, rt = 0, itv = 0;
+          const off = m * n;
+          for (let kk = 0; kk < n; kk++) {
+            const c = ct[off + kk], sn = st[off + kk];
+            rx += bx[kk] * c; ixv -= bx[kk] * sn;
+            rr0 += br[kk] * c; irv -= br[kk] * sn;
+            rt += bp[kk] * c; itv -= bp[kk] * sn;
+          }
+          epx[m] += w * (rx * rx + ixv * ixv); epr[m] += w * (rr0 * rr0 + irv * irv); ept[m] += w * (rt * rt + itv * itv);
+        }
+      }
+    }
+    let ep = 0, et = 0; for (let m = 0; m < n; m++) { ep += epx[m] + epr[m]; et += ept[m]; }
+    const total = ep + et, pair = (arr, m) => m === 0 ? arr[0] : (m === n / 2 ? arr[m] : arr[m] + arr[n - m]);
+    const polM0 = ep > 0 ? (epx[0] + epr[0]) / ep : 0, torM0 = et > 0 ? ept[0] / et : 0;
+    const polM8 = ep > 0 ? (pair(epx, 8) + pair(epr, 8)) / ep : 0, torM8 = et > 0 ? pair(ept, 8) / et : 0;
+    let domPol = 0, domTor = 0, bestP = -1, bestT = -1;
+    for (let m = 1; m < n / 2; m++) {
+      if (pair(epx, m) + pair(epr, m) > bestP) { bestP = pair(epx, m) + pair(epr, m); domPol = m; }
+      if (pair(ept, m) > bestT) { bestT = pair(ept, m); domTor = m; }
+    }
+    const axisymTor = torM0, axisymPol = polM0;
+    const hasAxisymTor = axisymTor > 1e-4, hasAxisymPol = axisymPol > 1e-4;
+    const result = {
+      thetaDeg: sim.theta / RAD, meanAngleDeg: sim.theta / RAD, sample: F,
+      E_pol: ep, E_tor: et, Etor_Epol: et / ep, toroidalFraction: et / total,
+      pol_m0: polM0, tor_m0: torM0, pol_m8_pair: polM8, tor_m8_pair: torM8,
+      m0_totalFraction: total > 0 ? (epx[0] + epr[0] + ept[0]) / total : 0,
+      m8_totalFraction: total > 0 ? (pair(epx, 8) + pair(epr, 8) + pair(ept, 8)) / total : 0,
+      dominantPolMode: domPol, dominantTorMode: domTor,
+      dominantPolPairFraction: ep > 0 ? (pair(epx, domPol) + pair(epr, domPol)) / ep : 0,
+      dominantTorPairFraction: et > 0 ? pair(ept, domTor) / et : 0,
+      axisymToroidalFraction: axisymTor, axisymPoloidalFraction: axisymPol,
+      nearRationalGlobalStreamlines: !!(hasAxisymTor && hasAxisymPol) ? null : false,
+      verdict: (!hasAxisymTor || !hasAxisymPol)
+        ? '否：m=0的环向/极向能量≈0，无轴对称环向通量面，近有理绕数的全局流线不存在候选'
+        : 'm=0分量非零；是否近有理需进一步积分轴对称通量面求转数'
+    };
+    lastFourier = result;
+    return result;
+  }
+  function formatFourierReadout(f) {
+    const pct = (v) => v < 1e-8 ? '≈0' : (v * 100).toFixed(4) + '%';
+    return 'θ=' + f.thetaDeg.toFixed(1) + '° · 16×24×64 · soft30mm\n' +
+      'E环/E极 = ' + f.Etor_Epol.toFixed(5) + ' → 环向占 |B|² 能 ' + pct(f.toroidalFraction) + '\n' +
+      'm=0：极向 ' + pct(f.pol_m0) + '，环向 ' + pct(f.tor_m0) + '\n' +
+      'm=±8：极向 ' + pct(f.pol_m8_pair) + '，环向 ' + pct(f.tor_m8_pair) + '\n' +
+      '主极向 m=±' + f.dominantPolMode + '：' + pct(f.dominantPolPairFraction) + '；主环向 m=±' + f.dominantTorMode + '：' + pct(f.dominantTorPairFraction) + '\n' +
+      '判定：' + f.verdict;
+  }
+  function runFourierReadout() {
+    const f = computeFourierDecomposition();
+    if (ui.fourierReadout) ui.fourierReadout.textContent = formatFourierReadout(f);
+    return f;
+  }
+
   /* ───────────── 3D isosurfaces of |B|: translucent “field envelope” shells ───────────── */
   // A coarse full-3D scalar grid is contoured by marching tetrahedra. They are not force
   // surfaces and do not bound a hard mechanical object: they are iso-|B| levels (mT).
@@ -1938,6 +2158,7 @@
     syncMode();
     syncPlayButton();
     resizeAll();
+    updateTorusReference();
     updateHud(performance.now());
     document.body.classList.add('ready', 'webgl-ok');
     document.body.dataset.webgl = 'ok';
@@ -1945,11 +2166,14 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '2.9.0',
+      version: '3.0.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset,
+      torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary },
+      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, readout: formatFourierReadout, run: runFourierReadout },
+      gapCsv: { text: buildGapCsvText, download: downloadGapCsv },
       threeRevision: THREE.REVISION,
       resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
       getTelemetry() {

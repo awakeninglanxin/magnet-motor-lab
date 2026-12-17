@@ -158,6 +158,7 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 /* Right-hand column = 2D field map only. The parameter console is a separate slide-in drawer. */
 .field-dock {
   position: fixed; top: var(--edge); right: var(--edge); z-index: 18; width: var(--panel-w);
+  max-height: calc(100vh - var(--edge) * 2); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(132, 173, 230, .32) transparent;
   animation: panelIn .7s .08s ease both;
 }
 .field-dock .field-card {
@@ -231,6 +232,38 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .egg-apply-btn:hover { background: rgba(255, 183, 86, .18); border-color: #ffca78; }
 .egg-apply-btn:active { transform: translateY(1px); }
 .egg-fit-readout { color: #d3b585; font: 500 8.2px/1.5 var(--font-num); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gap-export-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.gap-thumb-btn { appearance: none; -webkit-appearance: none; min-width: 0; display: flex; align-items: center; gap: 8px; flex: 1 1 auto; padding: 3px 7px 3px 3px; border: 1px solid rgba(125, 174, 241, .24); border-radius: 9px; background: rgba(15, 31, 57, .55); color: #e8f3ff; cursor: pointer; text-align: left; }
+.gap-thumb-btn:hover { border-color: rgba(255, 201, 112, .65); background: rgba(92, 71, 36, .3); }
+.gap-thumb { display: block; width: 76px; height: 44px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid rgba(139, 185, 255, .28); background: #081426; }
+.gap-thumb-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gap-thumb-label b { color: #eef6ff; font: 600 9.5px/1.3 var(--font-sans); white-space: nowrap; }
+.gap-thumb-label small { color: #99b7de; font: 500 8.2px/1.4 var(--font-num); }
+.gap-csv-btn { flex: none; }
+.analysis-notes { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(121, 154, 207, .2); }
+.analysis-notes summary { display: flex; align-items: center; gap: 7px; list-style: none; cursor: pointer; color: #b9d0ee; font: 600 9.3px/1.5 var(--font-sans); }
+.analysis-notes summary::-webkit-details-marker { display: none; }
+.analysis-tag { color: #85f1d2; font: 600 7.6px/1.3 var(--font-num); letter-spacing: .04em; padding: 1px 5px; border: 1px solid rgba(102, 224, 185, .28); border-radius: 4px; background: rgba(26, 86, 75, .28); white-space: nowrap; }
+.analysis-notes summary .chev { margin-left: auto; display: inline-block; width: 12px; height: 12px; border: 1px solid var(--panel-line-strong); border-radius: 50%; position: relative; flex: none; }
+.analysis-notes summary .chev::before, .analysis-notes summary .chev::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; height: 1px; background: var(--cyan); }
+.analysis-notes summary .chev::after { transform: rotate(90deg); transition: transform .18s; }
+.analysis-notes[open] summary .chev::after { transform: rotate(0deg); }
+.analysis-body { padding-top: 8px; }
+.analysis-block { margin: 0 0 9px; padding: 8px; border: 1px solid rgba(112, 151, 211, .18); border-radius: 9px; background: rgba(7, 17, 34, .36); }
+.analysis-block:last-child { margin-bottom: 0; }
+.analysis-title { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; color: #d5e7ff; font: 600 9px/1.4 var(--font-sans); }
+.analysis-title span { color: #84efcc; font: 600 7.6px/1.3 var(--font-num); white-space: nowrap; }
+.analysis-select { display: inline-block; min-width: 0; }
+.analysis-select select { padding: 3px 20px 3px 6px; font: 500 8.8px/1.4 var(--font-num); border-radius: 5px; background: #0b1830; }
+.torus-verify { margin-top: 5px; color: #9fd6ff; font: 500 8.2px/1.55 var(--font-num); font-variant-numeric: tabular-nums; }
+.fourier-out { margin: 6px 0 0; max-height: 176px; overflow: auto; white-space: pre-wrap; padding: 6px 7px; border-radius: 6px; background: rgba(2, 8, 18, .56); color: #bcd7f7; font: 500 8.1px/1.62 var(--font-num); font-variant-numeric: tabular-nums; }
+.gap-dialog { width: min(96vw, 2000px); max-height: 96vh; margin: auto; padding: 0; border: 1px solid rgba(155, 191, 247, .36); border-radius: 18px; background: #0b162c; color: #eef6ff; box-shadow: 0 40px 120px rgba(0, 0, 0, .55); overflow: hidden; }
+.gap-dialog::backdrop { background: rgba(4, 10, 22, .8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.gap-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px 9px 16px; background: #10223e; color: #e4efff; font: 600 13px/1.5 var(--font-sans); }
+.gap-dialog-close { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; border: 1px solid rgba(162, 195, 244, .35); border-radius: 50%; background: #172c4b; color: #eef6ff; font: 500 17px/1 var(--font-sans); cursor: pointer; }
+.gap-dialog-close:hover { background: #23446d; }
+.gap-dialog-image { display: block; width: 100%; height: auto; max-height: calc(96vh - 106px); object-fit: contain; background: #eaf1fb; }
+.gap-dialog-note { margin: 0; padding: 8px 14px 10px; color: #a5bfdf; font: 500 10px/1.5 var(--font-sans); background: #0b162c; }
 /* one-click tuning plans — visible at the top of the scrollable control body */
 .tuner-box {
   margin: 3px 0 8px; padding: 11px 11px 10px; border: 1px solid rgba(255, 190, 112, .23); border-radius: 14px;
