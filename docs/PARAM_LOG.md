@@ -31,3 +31,8 @@ PARAM|koilonZ|1.55→1.50 world|v3.16|与默认R相等→球；a=0时随R/Z联�
 
 PARAM|torusSeparation|手动默认0.30→自动导出默认0.28 world|v3.17|左右中心距d=Δx/100=gapMm/100自动跟随外层两层间距；只读不可手调；左右中心改为x=±d/2；28mm→.28，60→.60，160→1.60，10→.10
 PARAM|torusSeparation range|.18–.55→.10–1.60 world|v3.17|覆盖Δx10–160mm全范围；只读disabled配合自动值，不允许自由d输入
+
+PARAM|OC_CONST.rotorPlaneYWorld|新增显示lift→−0.70 world|v3.18|整组OC转子/三环从world y0降到贴近桌面的位置；只是视觉刚体平移，不改相对高度/点偶极动力学
+PARAM|OC_ORBIT.target.y|−0.24→−0.625 world|v3.18|机型降低后同步下移取景中心，配合原有pitch.62/zoom1.08
+PARAM|OC_CONST.rotorBottomGapWorld|派生→.06475 world|v3.18|转子盘底y−.79525−台面−.86=6.475mm净空；最低定子环底距台面约.018172world=1.817mm
+PARAM|OC视觉支柱高度|.74world量级→.040/.160/.280world|v3.18|A/B/C支柱随降姿缩短，A不再加红套；脚垫薄.012world；中心轴缩短下移

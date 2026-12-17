@@ -1,4 +1,4 @@
-# OC MPMM 复刻布局：几何来源、点偶极模型、可调高度与验证边界（v3.15）
+# OC MPMM 复刻布局：几何来源、点偶极模型、可调高度与验证边界（v3.15建模；v3.18近地姿态）
 
 > 状态：**点偶极运动学/动力学类比，尚未复现“加速到某转速后持续自转”。** 不注入假说功率，不把原视频或历史论坛叙述当测量证据。
 
@@ -23,6 +23,8 @@
 | 3枚定子高度逐渐增高、默认线性梯度、各自可调 | A/B/C=-12/0/+12mm | `ocHeightA/B/C` | 局部轴x=world y，即竖直高度；范围−40..+40mm |
 
 **重要方向**：OC模式下`rig.rotation.z=+π/2`，把原仿真局部轴x映射到世界+y；因此转子圆盘位于水平xz面，轴竖直，三枚定子的高度就是各自竖直向上/y世界坐标。原夹心实验台对象运行时隐藏，换回lab时全部恢复；OC桌板、四个脚、中心轴与高度支柱为另建世界坐标对象。
+
+**v3.18近地降姿（只改显示的刚体平移，不改物理）**：之前OC组放在局部x=0→世界y=0，离台面(-.86world)太高，支柱呈长杆。现令`OC_CONST.rotorPlaneYWorld=-.70world`，仅将`ocVisualGroup.position.x`设为-.70（rig旋转后=世界y），相对高度`ocHeightA/B/C`和点偶极动力学原样不动；`OC_CONST.tableTopYWorld=-.86`。默认结果：转子盘中心世界y=-.70，盘厚.1905→底y=-.79525world，底距台面**.06475world=6.475mm**，盘中心距台面16.0mm；三定子中心world y=[-.82,-.70,-.58]，A中心只比台面高.04world=4mm，环管半厚.021828→最低环底=-.841828world、距台面**.018172world≈1.817mm**。支柱从台面到各自中心高度变为**[.040,.160,.280]world**（原大致.74起）；底脚改为薄.012world法兰；A环过低不再放红套，B/C保留；中心轴长度与位置随lift缩短下移；相机目标`OC_ORBIT`改`y=tableCenter+.28=-.625`。`getTelemetry`的相对高度仍读mm；视觉绝对world坐标见QA `report.ocGroundPose`。改高度−5/+3/+17mm后world y=[-.75,-.67,-.53]，转子仍-.70；所有自由旋转/切回lab回归保持。`ocLayout.posts`公开以验支柱。
 
 ## 3. 参数化磁体与自由角度
 
@@ -93,14 +95,14 @@ R_{\rm num}=E_{\rm mech}-(E_0+W_{\rm drive}+W_{\rm hyp}-Q_{\rm heat}).
 ## 5. 操作与显示
 
 - 参数面板最上“00 整机布局”：下拉`layoutMode`从`lab`切到`oc`。默认`lab`保持v3.14原行为不变。
-- 切到oc：标题改“OC MPMM 磁轮”；原夹心台、支撑、轴、定子圆环及3D场线/等磁密面隐藏；新的水平转子盘、8个红蓝D48DIA点偶极、3个带孔红蓝R834DIA环和竖直支柱显示。右侧2D |B|截面改画OC模型。
+- 切到oc：标题改“OC MPMM 磁轮”；原夹心台、支撑、轴、定子圆环及3D场线/等磁密面隐藏；新的水平转子盘、8个红蓝D48DIA点偶极、3个带孔红蓝R834DIA环和短竖直支柱显示，**v3.18整组贴近台面**（见§2末）。右侧2D |B|截面改画OC模型。
 - 控件：三个高度滑杆`ocHeightA/B/C`；三个槽位`ocSlotA/B/C`(0..12)；三环共用阻尼`ocStatorDamping`。默认槽#0/#4/#8，高度A/B/C=−12/0/+12mm；改变高度/槽位会重新configure、复位。可设为任意独立高度，例−5/+3/+17mm；槽位可独立改（实验时请取不同槽，重合槽会物理重叠）。
 - 切回lab：所有原参数/对象/场线与视角恢复；OC表、环隐藏。
 - HUD/参数窗`ocReadout`实时显示转子与三环rpm、角度/高度、Krot/K环/U/热/数值残差；公开API `window.__rotorLab.ocLayout`含`group/bench/visual/constants/apply`，`getTelemetry()`新增layout/ocRpm/ocAngles/ocSlots/ocHeightMm/Ksecondary_mJ。
 
 ## 6. v3.15 实测（点偶极模型，不冒充实验）
 
-QA范围：默认lab所有老断言仍通过；切oc后实测`Ns=3,Nr=8`，桌板2.159×1.9685world，转子8磁体、3环各含红/北半+蓝/南半/轴，局部x高度−.12/0/+.12world严格对应世界y高度（rig旋转后）；A/B/C槽0/4/8→间隔110.769/110.769/138.462°。改变高度为−5/+3/+17mm、B槽4→5：physics/pivots/readout同步。切回lab，原10/12、damping.012、hypothesisMode=true、phase22.5°等全部恢复，field lines可见，无page error。
+QA范围（v3.15基线，v3.18仍测）：默认lab所有老断言仍通过；切oc后实测`Ns=3,Nr=8`，桌板2.159×1.9685world，转子8磁体、3环各含红/北半+蓝/南半/轴。v3.15当时组在worldy=0，相对高度−.12/0/+.12→world y同值；**v3.18降姿后**旋转组整体lift=−.70world：相对pivot.position.x仍−.12/0/+.12，世界y变[−.82,−.70,−.58]，转子中心−.70；A/B/C槽0/4/8→间隔110.769/110.769/138.462°。改变高度−5/+3/+17mm→world y[−.75,−.67,−.53]、B槽4→5：physics/pivots/readout同步。切回lab，原10/12、damping.012、hypothesisMode=true、phase22.5°等全部恢复，field lines可见，无page error。
 
 **自由三环确实被磁耦合驱动**：从80rpm转子初速、三环0起（0.96s，OC默认无隐源）：
 

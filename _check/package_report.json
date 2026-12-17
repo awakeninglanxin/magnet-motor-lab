@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.17.0",
+  "appVersion": "3.18.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",

@@ -145,7 +145,10 @@
     statorOuterRWorld: 0.25 * 0.254, statorInnerRWorld: 0.09375 * 0.254, statorThickWorld: 0.25 * 0.254,
     statorVolumeM3: Math.PI * (Math.pow(0.0254 * 0.25, 2) - Math.pow(0.0254 * 0.09375, 2)) * (0.0254 * 0.25),
     Irotor: 0.00115, Isecondary: 2.4e-6,
-    tableTopYWorld: -0.86, tableCenterYWorld: -0.905, baseWWorld: 8.5 * 0.254, baseDWorld: 7.75 * 0.254
+    tableTopYWorld: -0.86, tableCenterYWorld: -0.905, baseWWorld: 8.5 * 0.254, baseDWorld: 7.75 * 0.254,
+    // v3.18: the whole OC rotating assembly sits just above the tabletop (rotor midplane 16.0mm above table).
+    // This is a rigid display offset only; heights A/B/C remain relative to the rotor plane in physics.
+    rotorPlaneYWorld: -0.70, rotorBottomGapWorld: -0.70 - 0.75 * 0.254 / 2 - (-0.86), lowestStatorCenterGapWorld: 0.04
   };
 
   const rig = new THREE.Group();
@@ -369,12 +372,13 @@
     const table = new THREE.Mesh(new THREE.BoxGeometry(OC_CONST.baseWWorld, 0.09, OC_CONST.baseDWorld), matGlassBase); table.position.y = OC_CONST.tableCenterYWorld; table.receiveShadow = true; table.castShadow = true; ocBenchGroup.add(table);
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(table.geometry, 20), matGlassEdge); edge.position.y = OC_CONST.tableCenterYWorld; ocBenchGroup.add(edge);
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.17, 24), matDark); foot.position.set(sx * (OC_CONST.baseWWorld / 2 - 0.14), OC_CONST.tableCenterYWorld - 0.105, sz * (OC_CONST.baseDWorld / 2 - 0.14)); ocBenchGroup.add(foot); }
-    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.77, 28), matChrome); spindle.position.y = -0.49; ocBenchGroup.add(spindle);
+    const spindleH = (OC_CONST.rotorPlaneYWorld - OC_CONST.tableTopYWorld) + 0.15, spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, spindleH, 28), matChrome); spindle.position.y = OC_CONST.tableTopYWorld + spindleH / 2; ocBenchGroup.add(spindle);
     ocBenchGroup.add(ocPostGroup);
   })();
   function rebuildOcVisuals() {
     const isOc = params.layoutMode === 'oc';
     ocVisualGroup.visible = isOc; ocBenchGroup.visible = isOc;
+    ocVisualGroup.position.set(isOc ? OC_CONST.rotorPlaneYWorld : 0, 0, 0);
     for (const o of labBenchObjects) o.visible = !isOc;
     rig.rotation.z = isOc ? Math.PI / 2 : 0;
     if (!isOc) return;
@@ -391,11 +395,11 @@
     const slots = physics.layout === 'oc' ? physics.ocSlots : [params.ocSlotA, params.ocSlotB, params.ocSlotC].map((v) => ((Math.round(v) % 13) + 13) % 13);
     const heights = [params.ocHeightA, params.ocHeightB, params.ocHeightC].map((v) => v / 100);
     for (let j = 0; j < 3; j++) {
-      const b = slots[j] * TAU / 13, hw = heights[j], y = OC_CONST.statorOrbitWorld * Math.cos(b), z = OC_CONST.statorOrbitWorld * Math.sin(b);
+      const b = slots[j] * TAU / 13, hw = heights[j], worldH = OC_CONST.rotorPlaneYWorld + hw, y = OC_CONST.statorOrbitWorld * Math.cos(b), z = OC_CONST.statorOrbitWorld * Math.sin(b);
       const pg = ocVisual.statorPivots[j]; pg.position.set(hw, y, z); pg.rotation.x = sim.ocAngles[j] ?? b; pg.userData.slot = slots[j]; pg.userData.heightMm = params[['ocHeightA', 'ocHeightB', 'ocHeightC'][j]];
-      const postH = Math.max(0.04, hw - OC_CONST.tableTopYWorld), post = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, postH, 20), matChrome); post.position.set(-y, OC_CONST.tableTopYWorld + postH / 2, z); ocPostGroup.add(post);
-      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.045, 24), matDark); foot.position.set(-y, OC_CONST.tableTopYWorld + 0.0225, z); ocPostGroup.add(foot);
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.035, 24), matRedCollar); collar.position.set(-y, hw - OC_CONST.statorThickWorld * 0.42, z); ocPostGroup.add(collar);
+      const postH = Math.max(0.015, worldH - OC_CONST.tableTopYWorld), post = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, postH, 20), matChrome); post.position.set(-y, OC_CONST.tableTopYWorld + postH / 2, z); ocPostGroup.add(post);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.012, 24), matDark); foot.position.set(-y, OC_CONST.tableTopYWorld + 0.006, z); ocPostGroup.add(foot);
+      if (worldH - OC_CONST.tableTopYWorld > 0.09) { const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.035, 24), matRedCollar); collar.position.set(-y, worldH - OC_CONST.statorThickWorld * 0.42, z); ocPostGroup.add(collar); }
     }
   }
   function syncOcVisualPose() {
@@ -934,7 +938,7 @@
   function resetOrbit() {
     const d = params.layoutMode === 'oc' ? OC_ORBIT : DEFAULT_ORBIT;
     orbit.yaw = d.yaw; orbit.pitch = d.pitch; orbit.zoom = d.zoom;
-    orbit.target.set(0, params.layoutMode === 'oc' ? -0.24 : -0.02, 0);
+    orbit.target.set(0, params.layoutMode === 'oc' ? OC_CONST.tableCenterYWorld + 0.28 : -0.02, 0);
     updateCamera();
   }
 
@@ -4007,9 +4011,9 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.17.0',
+      version: '3.18.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
-      ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
+      ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,
