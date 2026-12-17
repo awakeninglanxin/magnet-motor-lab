@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 14507,
+  "size": 14815,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.13.0",
+  "appVersion": "3.14.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",
@@ -26,7 +26,7 @@
     "fourier-auto-history.csv"
   ],
   "csvRows": {
-    "current-parameters.csv": 54,
+    "current-parameters.csv": 63,
     "gap-sweep-4points.csv": 4,
     "golden-egg-phases.csv": 8,
     "fourier-components.csv": 22,
@@ -34,5 +34,16 @@
     "m0-poincare-summary.csv": 11,
     "egg-spiral-layers.csv": 14,
     "fourier-auto-history.csv": 3
-  }
+  },
+  "koilonParams": [
+    "showKoilonFlow,false,non-B kinematic hypothesis layer",
+    "koilonR,1.1,rho_e equatorial radius",
+    "koilonZ,1.55,half-height",
+    "koilonSkew,0.2,egg skew",
+    "koilonKnifeN,3,knife harmonic order",
+    "koilonKnifeEps,0.08,knife amplitude",
+    "koilonM1,0.08,m=1 amplitude",
+    "koilonSwirl,2,azimuthal swirl",
+    "koilonPhase,0.35,rad snapshot"
+  ]
 }

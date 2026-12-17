@@ -5,10 +5,10 @@
         1280,
         720
       ],
-      "luminanceStd": 98.51,
-      "nonBackgroundPct": 72.13,
-      "saturatedColourPct": 14.48,
-      "uniqueColorsSample": 23797,
+      "luminanceStd": 98.34,
+      "nonBackgroundPct": 72.11,
+      "saturatedColourPct": 14.46,
+      "uniqueColorsSample": 23909,
       "pass": true
     },
     "desktop-1440-arrows.png": {
@@ -19,7 +19,7 @@
       "luminanceStd": 93.92,
       "nonBackgroundPct": 65.53,
       "saturatedColourPct": 16.35,
-      "uniqueColorsSample": 27525,
+      "uniqueColorsSample": 27534,
       "pass": true
     },
     "desktop-1440-density4.png": {
@@ -30,7 +30,7 @@
       "luminanceStd": 93.92,
       "nonBackgroundPct": 65.38,
       "saturatedColourPct": 16.67,
-      "uniqueColorsSample": 27194,
+      "uniqueColorsSample": 27201,
       "pass": true
     },
     "desktop-1440-density8.png": {
@@ -41,7 +41,7 @@
       "luminanceStd": 93.78,
       "nonBackgroundPct": 65.4,
       "saturatedColourPct": 17.61,
-      "uniqueColorsSample": 26797,
+      "uniqueColorsSample": 26796,
       "pass": true
     },
     "desktop-1440-driven.png": {
@@ -49,10 +49,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 94.27,
-      "nonBackgroundPct": 65.31,
-      "saturatedColourPct": 16.09,
-      "uniqueColorsSample": 27204,
+      "luminanceStd": 94.26,
+      "nonBackgroundPct": 65.33,
+      "saturatedColourPct": 16.11,
+      "uniqueColorsSample": 27217,
       "pass": true
     },
     "desktop-1440-egg-adaptive-10-12.png": {
@@ -60,10 +60,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 92.93,
+      "luminanceStd": 92.92,
       "nonBackgroundPct": 66.65,
-      "saturatedColourPct": 17.1,
-      "uniqueColorsSample": 29390,
+      "saturatedColourPct": 17.15,
+      "uniqueColorsSample": 29429,
       "pass": true
     },
     "desktop-1440-envelopes.png": {
@@ -71,10 +71,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 93.62,
-      "nonBackgroundPct": 65.5,
-      "saturatedColourPct": 16.6,
-      "uniqueColorsSample": 27804,
+      "luminanceStd": 93.49,
+      "nonBackgroundPct": 65.43,
+      "saturatedColourPct": 16.53,
+      "uniqueColorsSample": 27702,
       "pass": true
     },
     "desktop-1440-fieldlines-autoframed.png": {
@@ -85,7 +85,7 @@
       "luminanceStd": 95.95,
       "nonBackgroundPct": 54.23,
       "saturatedColourPct": 13.76,
-      "uniqueColorsSample": 18640,
+      "uniqueColorsSample": 18641,
       "pass": true
     },
     "desktop-1440-flux-audit.png": {
@@ -93,10 +93,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 92.87,
+      "luminanceStd": 92.85,
       "nonBackgroundPct": 66.38,
-      "saturatedColourPct": 17.14,
-      "uniqueColorsSample": 27782,
+      "saturatedColourPct": 17.16,
+      "uniqueColorsSample": 27834,
       "pass": true
     },
     "desktop-1440-gap-dialog.png": {
@@ -107,7 +107,7 @@
       "luminanceStd": 94.28,
       "nonBackgroundPct": 96.27,
       "saturatedColourPct": 23.54,
-      "uniqueColorsSample": 29599,
+      "uniqueColorsSample": 29603,
       "pass": true
     },
     "desktop-1440-gap10.png": {
@@ -118,7 +118,7 @@
       "luminanceStd": 94.27,
       "nonBackgroundPct": 65.12,
       "saturatedColourPct": 16.38,
-      "uniqueColorsSample": 26990,
+      "uniqueColorsSample": 26975,
       "pass": true
     },
     "desktop-1440-golden-egg-analysis.png": {
@@ -126,10 +126,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 100.59,
-      "nonBackgroundPct": 66.32,
-      "saturatedColourPct": 8.12,
-      "uniqueColorsSample": 18563,
+      "luminanceStd": 100.55,
+      "nonBackgroundPct": 66.37,
+      "saturatedColourPct": 8.24,
+      "uniqueColorsSample": 18716,
       "pass": true
     },
     "desktop-1440-golden-egg.png": {
@@ -140,7 +140,7 @@
       "luminanceStd": 93.19,
       "nonBackgroundPct": 66.38,
       "saturatedColourPct": 17.14,
-      "uniqueColorsSample": 27903,
+      "uniqueColorsSample": 27901,
       "pass": true
     },
     "desktop-1440-hypothesis-control.png": {
@@ -148,10 +148,21 @@
         1440,
         1000
       ],
-      "luminanceStd": 99.65,
-      "nonBackgroundPct": 67.62,
-      "saturatedColourPct": 5.22,
-      "uniqueColorsSample": 20210,
+      "luminanceStd": 99.7,
+      "nonBackgroundPct": 67.7,
+      "saturatedColourPct": 5.13,
+      "uniqueColorsSample": 20361,
+      "pass": true
+    },
+    "desktop-1440-koilon-hypothesis.png": {
+      "size": [
+        1440,
+        1000
+      ],
+      "luminanceStd": 92.44,
+      "nonBackgroundPct": 67.72,
+      "saturatedColourPct": 18.87,
+      "uniqueColorsSample": 30722,
       "pass": true
     },
     "desktop-1440-panel-open.png": {
@@ -159,10 +170,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 100.15,
-      "nonBackgroundPct": 67.58,
-      "saturatedColourPct": 5.0,
-      "uniqueColorsSample": 20396,
+      "luminanceStd": 100.18,
+      "nonBackgroundPct": 67.6,
+      "saturatedColourPct": 5.01,
+      "uniqueColorsSample": 20440,
       "pass": true
     },
     "desktop-1440-phase-mixed.png": {
@@ -173,7 +184,7 @@
       "luminanceStd": 93.87,
       "nonBackgroundPct": 65.23,
       "saturatedColourPct": 16.59,
-      "uniqueColorsSample": 27843,
+      "uniqueColorsSample": 27846,
       "pass": true
     },
     "desktop-1440-reset.png": {
@@ -184,7 +195,7 @@
       "luminanceStd": 93.92,
       "nonBackgroundPct": 65.52,
       "saturatedColourPct": 16.31,
-      "uniqueColorsSample": 27285,
+      "uniqueColorsSample": 27283,
       "pass": true
     },
     "desktop-1440-torus-mirror-mobius.png": {
@@ -192,10 +203,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 94.36,
-      "nonBackgroundPct": 63.58,
-      "saturatedColourPct": 17.87,
-      "uniqueColorsSample": 24148,
+      "luminanceStd": 94.08,
+      "nonBackgroundPct": 63.49,
+      "saturatedColourPct": 17.85,
+      "uniqueColorsSample": 23833,
       "pass": true
     },
     "desktop-1440-torus-mobius.png": {
@@ -203,10 +214,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 92.9,
-      "nonBackgroundPct": 66.7,
-      "saturatedColourPct": 19.21,
-      "uniqueColorsSample": 28936,
+      "luminanceStd": 93.23,
+      "nonBackgroundPct": 66.54,
+      "saturatedColourPct": 19.11,
+      "uniqueColorsSample": 29055,
       "pass": true
     },
     "desktop-1440-tuned.png": {
@@ -217,7 +228,7 @@
       "luminanceStd": 94.06,
       "nonBackgroundPct": 65.27,
       "saturatedColourPct": 16.19,
-      "uniqueColorsSample": 27018,
+      "uniqueColorsSample": 27020,
       "pass": true
     },
     "desktop-1440.png": {
@@ -225,10 +236,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 94.02,
-      "nonBackgroundPct": 65.5,
-      "saturatedColourPct": 16.52,
-      "uniqueColorsSample": 27044,
+      "luminanceStd": 93.54,
+      "nonBackgroundPct": 65.37,
+      "saturatedColourPct": 16.49,
+      "uniqueColorsSample": 27525,
       "pass": true
     },
     "desktop-1920-three-column.png": {
@@ -236,10 +247,10 @@
         1920,
         1000
       ],
-      "luminanceStd": 97.12,
-      "nonBackgroundPct": 73.53,
-      "saturatedColourPct": 13.54,
-      "uniqueColorsSample": 34362,
+      "luminanceStd": 97.11,
+      "nonBackgroundPct": 73.55,
+      "saturatedColourPct": 13.49,
+      "uniqueColorsSample": 34165,
       "pass": true
     },
     "gap-compare-10.png": {
@@ -247,10 +258,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 94.38,
-      "nonBackgroundPct": 65.38,
-      "saturatedColourPct": 16.36,
-      "uniqueColorsSample": 26914,
+      "luminanceStd": 94.42,
+      "nonBackgroundPct": 65.23,
+      "saturatedColourPct": 16.33,
+      "uniqueColorsSample": 26957,
       "pass": true
     },
     "gap-compare-160.png": {
@@ -258,10 +269,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 92.06,
-      "nonBackgroundPct": 71.33,
-      "saturatedColourPct": 19.14,
-      "uniqueColorsSample": 28204,
+      "luminanceStd": 92.12,
+      "nonBackgroundPct": 71.11,
+      "saturatedColourPct": 19.04,
+      "uniqueColorsSample": 28086,
       "pass": true
     },
     "gap-compare-28.png": {
@@ -269,10 +280,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 94.02,
-      "nonBackgroundPct": 65.78,
-      "saturatedColourPct": 16.3,
-      "uniqueColorsSample": 27265,
+      "luminanceStd": 94.06,
+      "nonBackgroundPct": 65.63,
+      "saturatedColourPct": 16.29,
+      "uniqueColorsSample": 27168,
       "pass": true
     },
     "gap-compare-4panel.png": {
@@ -291,10 +302,10 @@
         1440,
         1000
       ],
-      "luminanceStd": 92.74,
-      "nonBackgroundPct": 68.01,
-      "saturatedColourPct": 17.89,
-      "uniqueColorsSample": 27785,
+      "luminanceStd": 92.79,
+      "nonBackgroundPct": 67.84,
+      "saturatedColourPct": 17.85,
+      "uniqueColorsSample": 27807,
       "pass": true
     },
     "mobile-390-panel-open.png": {
@@ -302,10 +313,10 @@
         780,
         1688
       ],
-      "luminanceStd": 49.03,
+      "luminanceStd": 48.87,
       "nonBackgroundPct": 97.36,
-      "saturatedColourPct": 5.16,
-      "uniqueColorsSample": 7422,
+      "saturatedColourPct": 5.07,
+      "uniqueColorsSample": 7400,
       "pass": true
     },
     "mobile-390.png": {
@@ -315,8 +326,8 @@
       ],
       "luminanceStd": 93.71,
       "nonBackgroundPct": 42.14,
-      "saturatedColourPct": 3.55,
-      "uniqueColorsSample": 11475,
+      "saturatedColourPct": 3.56,
+      "uniqueColorsSample": 11489,
       "pass": true
     }
   },

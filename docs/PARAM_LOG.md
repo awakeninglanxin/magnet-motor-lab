@@ -1,0 +1,17 @@
+# PARAM 台账（增量，从 v3.14 起）
+
+格式：`PARAM|参数名|旧值→新值|版本|触发原因`。旧版参数默认值见仓库历史与本文件创建时的 v3.13 README；本版只记新增/改动的默认值，避免回填捏造历史。
+
+PARAM|showKoilonFlow|新增(未定义)→false|v3.14|独立Koilon运动学假说层默认隐藏；避免自动加图/误认为真实B场
+PARAM|koilonR|新增→1.10 world|v3.14|ρ_e参数化赤道半径；可调0.70–1.40
+PARAM|koilonZ|新增→1.55 world|v3.14|ρ_e参数化轴向半高；可调1.00–2.00
+PARAM|koilonSkew|新增→0.20|v3.14|蛋形/上下不对称偏度；范围−0.35–0.35
+PARAM|koilonKnifeN|新增→3|v3.14|刀瓣方位谐波n；整数2–8
+PARAM|koilonKnifeEps|新增→0.08|v3.14|刀瓣幅度ε；0–0.30
+PARAM|koilonM1|新增→0.08|v3.14|m=1偶极偏心幅度；0–0.30
+PARAM|koilonSwirl|新增→2.0|v3.14|环向旋流Ω；0–6
+PARAM|koilonPhase|新增→0.35 rad|v3.14|刀瓣/M1静态快照相位；0–6.28
+PARAM|koilonKz|固定1.8（非UI参数）|v3.14|本版无散ansatz刀瓣轴向波数
+PARAM|torqueLedger.thetaSamples|固定默认512|v3.14|闭合积分审计的θ采样密度；API可改但UI固定
+PARAM|torqueLedger.bootstrap|固定默认400|v3.14|确定种子moving-block bootstrap次数；不参与主仿真
+PARAM|torqueLedger.biasTorque|固定默认0.25 N·m|v3.14|阳性对照κ_probe；只注入审计样本，不是物理参数、不改主物理

@@ -447,7 +447,8 @@
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
     showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1, torusTopology: 'single', torusWidth: 0.14, torusSeparation: 0.30,
-    fieldLineColorMode: 'termination', fluxTargetRadius: 0.925, fluxOuterRadius: 1.50
+    fieldLineColorMode: 'termination', fluxTargetRadius: 0.925, fluxOuterRadius: 1.50,
+    showKoilonFlow: false, koilonR: 1.10, koilonZ: 1.55, koilonSkew: 0.20, koilonKnifeEps: 0.08, koilonKnifeN: 3, koilonM1: 0.08, koilonSwirl: 2.0, koilonPhase: 0.35
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
   // |B|=1.0 mT contour at theta0=22.5°, Δx=28mm, 8/8 alt-radial, Br1.30T.  120-ray RMS radial error 0.535%.
@@ -838,7 +839,7 @@
     fieldLineMeshTelemetry: $('#fieldLineMeshTelemetry'), eggSpiralMode: $('#eggSpiralMode'), eggSpiralN: $('#eggSpiralN'), eggSpiralNOut: $('#eggSpiralNOut'), eggSpiralTotal: $('#eggSpiralTotal'), eggSpiralTotalOut: $('#eggSpiralTotalOut'), eggAngleLaw: $('#eggAngleLaw'), eggAngleLawOut: $('#eggAngleLawOut'), eggK: $('#eggK'), eggKOut: $('#eggKOut'), eggB: $('#eggB'), eggBOut: $('#eggBOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
-    showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusTopology: $('#torusTopology'), torusWidth: $('#torusWidth'), torusWidthOut: $('#torusWidthOut'), torusSeparation: $('#torusSeparation'), torusSeparationOut: $('#torusSeparationOut'), torusVerifyReadout: $('#torusVerifyReadout'),
+    showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusTopology: $('#torusTopology'), torusWidth: $('#torusWidth'), torusWidthOut: $('#torusWidthOut'), torusSeparation: $('#torusSeparation'), torusSeparationOut: $('#torusSeparationOut'), torusVerifyReadout: $('#torusVerifyReadout'), showKoilonFlow: $('#showKoilonFlow'), koilonReadout: $('#koilonReadout'), btnTorqueAudit: $('#btnTorqueAudit'), btnExportTorqueCsv: $('#btnExportTorqueCsv'), torqueAuditReadout: $('#torqueAuditReadout'),
     btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'), btnScanM0: $('#btnScanM0'), m0ScanReadout: $('#m0ScanReadout'), m0HeatmapCanvas: $('#m0HeatmapCanvas'), m0HeatmapReadout: $('#m0HeatmapReadout'), m0HeatmapPhase: $('#m0HeatmapPhase'), btnExportM0GridCsv: $('#btnExportM0GridCsv'), btnExportM0HeatmapPng: $('#btnExportM0HeatmapPng'), btnScanM0Extended: $('#btnScanM0Extended'), btnExportM0ExtendedGridCsv: $('#btnExportM0ExtendedGridCsv'), btnExportM0ExtendedHeatmapPng: $('#btnExportM0ExtendedHeatmapPng'), m0ExtHeatmapCanvas: $('#m0ExtHeatmapCanvas'), m0ExtHeatmapReadout: $('#m0ExtHeatmapReadout'), m0ExtScanReadout: $('#m0ExtScanReadout'), btnScanM0Boundary: $('#btnScanM0Boundary'), btnExportM0BoundaryCsv: $('#btnExportM0BoundaryCsv'), m0BoundaryReadout: $('#m0BoundaryReadout'),
     btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'), btnExportGif: $('#btnExportGif'), gifMode: $('#gifMode'), gifFrames: $('#gifFrames'), gifOverlay: $('#gifOverlay'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
@@ -945,6 +946,8 @@
     ui.torusTopology.value = params.torusTopology; ui.torusWidth.value = String(params.torusWidth); ui.torusWidthOut.textContent = Number(params.torusWidth).toFixed(2);
     ui.torusSeparation.value = String(params.torusSeparation); ui.torusSeparationOut.textContent = Number(params.torusSeparation).toFixed(2);
     ui.torusTwist.value = params.torusTwist; ui.torusTwistOut.textContent = String(params.torusTwist);
+    ui.showKoilonFlow.checked = params.showKoilonFlow;
+    for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) { const el = $('#' + k), out = $('#' + k + 'Out'); if (el) el.value = String(params[k]); if (out) out.textContent = k === 'koilonKnifeN' ? String(Math.round(params[k])) : Number(params[k]).toFixed(2); }
     updateDriveNote();
     updateHypReadout();
   }
@@ -1249,7 +1252,7 @@
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
     add('hypP0Effective_mW', (sim.hypP0EffW * 1000).toFixed(4), 'mW'); add('hypSpeedFactor', sim.hypSpeedFactor.toFixed(8), ''); add('hypSpeedRefRpm', HYP_SPEED_REF_RPM, 'rpm'); add('hypPowerAtRefSpeed_mW', (params.hypPower * sim.hypG * 1000).toFixed(4), 'mW'); add('hypSpeedLaw', 'S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref', '');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
-    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'world center distance x=±d'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world');
+    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'world center distance x=±d'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world'); add('showKoilonFlow', params.showKoilonFlow, 'non-B kinematic hypothesis layer'); add('koilonR', params.koilonR, 'rho_e equatorial radius'); add('koilonZ', params.koilonZ, 'half-height'); add('koilonSkew', params.koilonSkew, 'egg skew'); add('koilonKnifeN', params.koilonKnifeN, 'knife harmonic order'); add('koilonKnifeEps', params.koilonKnifeEps, 'knife amplitude'); add('koilonM1', params.koilonM1, 'm=1 amplitude'); add('koilonSwirl', params.koilonSwirl, 'azimuthal swirl'); add('koilonPhase', params.koilonPhase, 'rad snapshot');
     add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggAngleLaw', params.eggAngleLaw, 'uniform|golden'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
     const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_at_rest_mW', 'idle_rpm', 'power_ref_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule', 'P_at_ref_speed_mW', 'speed_factor_at_rest', 'speed_ref_rpm']];
@@ -1566,6 +1569,8 @@
     });
     ui.torusWidth.addEventListener('input', () => { params.torusWidth = +ui.torusWidth.value; syncControlUI(); updateTorusReference(); });
     ui.torusSeparation.addEventListener('input', () => { params.torusSeparation = +ui.torusSeparation.value; syncControlUI(); updateTorusReference(); });
+    ui.showKoilonFlow.addEventListener('change', () => { params.showKoilonFlow = ui.showKoilonFlow.checked; updateKoilonFlow(); });
+    for (const k of ['koilonR', 'koilonZ', 'koilonSkew', 'koilonKnifeEps', 'koilonKnifeN', 'koilonM1', 'koilonSwirl', 'koilonPhase']) { const el = $('#' + k); if (el) el.addEventListener('input', () => { params[k] = +el.value; syncControlUI(); updateKoilonFlow(); }); }
     ui.btnFourier.addEventListener('click', () => { runFourierReadout('manual'); });
     ui.btnScanM0.addEventListener('click', () => {
       ui.m0ScanReadout.textContent = '网格扫描中：19θ × 11Δx × 3相位 = 627 状态…'; ui.m0HeatmapReadout.textContent = '正在重算m=0场、闭合ψ等值线及ι…';
@@ -1612,6 +1617,11 @@
     for (const [key, el] of [['fluxTargetRadius', ui.fluxTargetRadius], ['fluxOuterRadius', ui.fluxOuterRadius]]) {
       el.addEventListener('input', () => { params[key] = +el.value; syncControlUI(); ui.fluxAuditReadout.textContent = '磁通积分参数已改；点“积分磁通”重新计算当前θ/Δx/相位下的面通量。'; });
     }
+    ui.btnTorqueAudit.addEventListener('click', () => {
+      ui.torqueAuditReadout.textContent = '闭合转矩台账审计运行中：多组几何 × 512θ/圈 + 块bootstrap…';
+      setTimeout(() => { try { ui.torqueAuditReadout.textContent = formatTorqueLedger(runTorqueLedgerAudit()); } catch (e) { ui.torqueAuditReadout.textContent = '转矩台账审计失败：' + e.message; } }, 30);
+    });
+    ui.btnExportTorqueCsv.addEventListener('click', () => { try { const x = downloadTorqueLedgerCsv(); ui.torqueAuditReadout.textContent += ' ；已导出 ' + x.name + '（' + x.rows + '行/' + x.size + 'B）'; } catch (e) { ui.torqueAuditReadout.textContent = '转矩台账CSV导出失败：' + e.message; } });
     ui.fieldLineDensity.addEventListener('input', () => {
       params.fieldLineDensity = +ui.fieldLineDensity.value; syncControlUI(); updateFieldLines(true);
     });
@@ -2401,6 +2411,64 @@
       '解释：这是指定圆柱面的实际B通量积分和几何归属代理，不是材料磁导/能量效率，也不是实验漏磁系数；“漏磁代理”=目标正向出流中未在外返面向心返回、在内外柱面之间闭合的部分。';
   }
 
+  /* ───────────── v3.14 torque-angle closed-cycle ledger audit (falsification test, zero-gain null) ───────────── */
+  let lastTorqueLedger = null;
+  function torqueAuditConfigList() {
+    const out = [], seen = new Set();
+    const add = (group, label, over) => { const c = Object.assign({ statorCount: 8, rotorCount: 8, pattern: 'alt-radial', br: 1.3, gapMm: 28, phaseDeg: sim.theta / RAD, globalPhaseDeg: 180, pairPhasesDeg: new Array(8).fill(180) }, over); const key = [c.statorCount, c.rotorCount, c.pattern, (+c.br).toFixed(4), (+c.gapMm).toFixed(4), (+c.phaseDeg).toFixed(4), c.pairPhasesDeg.map(v => (+v).toFixed(4)).join(';')].join('|'); if (seen.has(key)) return; seen.add(key); out.push(Object.assign({ id: out.length + 1, group, label }, c)); };
+    add('baseline', '8/8 all180 · Br1.3 · Δx28mm', { pairPhasesDeg: new Array(8).fill(180) });
+    for (const ns of [8, 10, 12]) for (const nr of [8, 10, 12]) add('counts', '定子' + ns + '枚/层 × 转子' + nr + ' · all180', { statorCount: ns, rotorCount: nr, pairPhasesDeg: new Array(ns).fill(180) });
+    for (const br of [1.0, 1.3, 1.6, 2.0]) add('br', 'Br ' + br.toFixed(1) + 'T · 8/8 all180', { br });
+    for (const gap of [10, 28, 60, 110, 160]) add('gap', 'Δx ' + gap + 'mm · 8/8 all180', { gapMm: gap });
+    add('phase', '8/8 half-egg · Δx28mm', { pairPhasesDeg: EGG_GOLDEN.phasesDeg.map(v => 180 + 0.5 * (v - 180)) });
+    add('phase', '8/8 egg · Δx28mm', { pairPhasesDeg: EGG_GOLDEN.phasesDeg.slice(), gapMm: 28, phaseDeg: 22.5 });
+    add('pattern', '8/8 halbach · all0相位', { pattern: 'halbach', globalPhaseDeg: 0, pairPhasesDeg: new Array(8).fill(0) });
+    add('pattern', '8/8 alt-tangential · all180', { pattern: 'alt-tangential', pairPhasesDeg: new Array(8).fill(180) });
+    add('current', '当前UI快照', { statorCount: params.statorCount, rotorCount: params.rotorCount, pattern: params.pattern, br: params.br, gapMm: params.gapMm, phaseDeg: sim.theta / RAD, pairPhasesDeg: params.pairPhasesDeg.slice() });
+    return out;
+  }
+  function runTorqueLedgerAudit(opts = {}) {
+    const configs = torqueAuditConfigList(), N = Math.max(64, Math.round(opts.samples || 512)), bs = Math.max(50, Math.round(opts.bootstrap || 400)), dt = TAU / N, biasTorque = opts.biasTorque === undefined ? 0.25 : +opts.biasTorque, t0 = performance.now();
+    const rows = [], savedTheta = sim.theta;
+    for (let ci = 0; ci < configs.length; ci++) {
+      const c = configs[ci];
+      try {
+        physics.configure(c, true);
+        const taus = new Float64Array(N), U = new Float64Array(N);
+        for (let k = 0; k < N; k++) { const th = k * dt; taus[k] = physics.torque(th); U[k] = physics.potential(th); }
+        let W = 0, Wabs = 0, tauMin = Infinity, tauMax = -Infinity; for (let k = 0; k < N; k++) { W += taus[k] * dt; Wabs += Math.abs(taus[k]) * dt; tauMin = Math.min(tauMin, taus[k]); tauMax = Math.max(tauMax, taus[k]); }
+        const Ustart = U[0], Uend = physics.potential(TAU), deltaU = Uend - Ustart, R_T = W + deltaU;
+        // Numerical quadrature error indicator: compare full periodic trapezoid with the even-node subset.
+        let Wh = 0; for (let k = 0; k < N; k += 2) Wh += taus[k] * 2 * dt; const quadErr = Math.abs(W - Wh), roundoff = 4 * Number.EPSILON * Math.max(Wabs, 1e-30), noise = Math.max(quadErr, roundoff);
+        // Deterministic moving-block bootstrap of the mean torque -> energy residual confidence interval. This is a sampling interval over phase blocks, not a measurement claim.
+        const rng = eggMulberry32(0xC1B0A5 + ci * 7919), block = Math.max(1, Math.floor(N / 16)), B = bs, boot = new Float64Array(B);
+        for (let b = 0; b < B; b++) { let sum = 0, cnt = 0; while (cnt < N) { const start = Math.floor(rng() * N); for (let j = 0; j < block && cnt < N; j++) { sum += taus[(start + j) % N]; cnt++; } } boot[b] = sum * TAU / N + deltaU; }
+        const sorted = Array.from(boot).sort((a, b) => a - b), q = (p) => sorted[Math.min(B - 1, Math.max(0, Math.floor(p * (B - 1))))], ciLow = q(0.025), ciHigh = q(0.975), ciHalf = (ciHigh - ciLow) / 2;
+        const denom = Math.max(ciHalf, noise, 1e-30), z = Math.abs(R_T) / denom, passZero = ciLow <= 0 && ciHigh >= 0 && Math.abs(R_T) <= Math.max(ciHalf, noise);
+        const Wbias = biasTorque * TAU, Rctrl = R_T + Wbias, ctrlLow = ciLow + Wbias, ctrlHigh = ciHigh + Wbias, controlDetected = ctrlLow > 0 || ctrlHigh < 0;
+        rows.push({ id: c.id, group: c.group, label: c.label, statorCount: c.statorCount, rotorCount: c.rotorCount, pattern: c.pattern, brT: c.br, gapMm: c.gapMm, phaseRule: c.pairPhasesDeg.every(v => Math.abs(v - 180) < 1e-9) ? 'all180' : (c.pairPhasesDeg.every(v => Math.abs(v) < 1e-9) ? 'all0' : 'custom'), phasesDeg: c.pairPhasesDeg.map(v => +(+v).toFixed(3)).join(';'), samples: N, torqueMin_Nm: tauMin, torqueMax_Nm: tauMax, W_abs_mJ: Wabs * 1000, W_torque_mJ: W * 1000, U_start_mJ: Ustart * 1000, U_end_mJ: Uend * 1000, deltaU_mJ: deltaU * 1000, R_T_mJ: R_T * 1000, R_T_over_Wabs: Wabs > 0 ? R_T / Wabs : null, quadratureDiff_mJ: quadErr * 1000, noiseFloor_mJ: noise * 1000, ci95Low_mJ: ciLow * 1000, ci95High_mJ: ciHigh * 1000, ci95Half_mJ: ciHalf * 1000, zAbs: z, passZero, controlBiasTorque_Nm: biasTorque, controlAddedW_mJ: Wbias * 1000, controlR_T_mJ: Rctrl * 1000, controlCiLow_mJ: ctrlLow * 1000, controlCiHigh_mJ: ctrlHigh * 1000, controlDetected });
+      } finally { }
+    }
+    try { physics.configure(params, true); physics.prepareField(savedTheta); } catch (_) {}
+    const meaningful = rows.filter(r => r.W_abs_mJ > 1e-6);
+    const res = { label: '闭合转矩积分/零增益审计', hypothesis: 'H0: R_T = ∮τmag dθ + ΔU = 0 on a closed static cycle; κ=0', R_T_definition: 'R_T = W_torque + (U_end − U_start); U is the same point-dipole potential that defines τ=−dU/dθ', samples: N, bootstrap: bs, bootstrapBlock: Math.max(1, Math.floor(N / 16)), biasTorque_Nm: biasTorque, configs: configs.length, rows, allPassZero: rows.every(r => r.passZero), controlAllDetected: rows.every(r => r.controlDetected), maxAbsR_T_mJ: Math.max(...rows.map(r => Math.abs(r.R_T_mJ))), maxAbsR_T_over_Wabs: Math.max(...meaningful.map(r => Math.abs(r.R_T_over_Wabs) || 0)), meaningfulTorqueConfigs: meaningful.length, elapsedMs: +(performance.now() - t0).toFixed(1), status: 'This is a deterministic conservative point-dipole null test, not an experimental measurement; a nonzero R_T would only motivate a separately powered hypothesis term.' };
+    lastTorqueLedger = res; return res;
+  }
+  function formatTorqueLedger(r) {
+    return '闭合转矩积分审计（H0: R_T=∮τmag dθ+ΔU=0；静态点偶极零假设，非实测）\n' + r.configs + '组几何：定子/转子数、Br、Δx、相位、pattern；N=' + r.samples + ' θ/圈，moving-block bootstrap B=' + r.bootstrap + '（块长' + r.bootstrapBlock + '）\n全部闭合残差在数值噪声内=' + r.allPassZero + '；注入+κ恒定探针 τbias=' + r.biasTorque_Nm + 'Nm 的对照全部检出=' + r.controlAllDetected + '；最大|R_T|=' + r.maxAbsR_T_mJ.toExponential(3) + 'mJ，最大|R_T|/∫|τ|dθ=' + r.maxAbsR_T_over_Wabs.toExponential(3) + '；耗时' + r.elapsedMs + 'ms。\nR_T定义：W_torque=∮τmag dθ，ΔU=Uend−Ustart，R_T=W_torque+ΔU。bootstrap 95%区间是对θ区块重采样的离散不确定性，不是实验置信度。\n注意：这里∮τdθ来自同一势能数值差分，若系统无额外非保守项它应闭合到数值误差；真正发现额外能量还需装置实测输入/输出/热/内部能，本表不能把“0”当作已经证明不存在任何新物理。';
+  }
+  function torqueLedgerCsv(r) {
+    const headers = ['id', 'group', 'label', 'stator_count', 'rotor_count', 'pattern', 'br_T', 'gap_mm', 'phase_rule', 'phases_deg', 'theta_samples', 'torque_min_Nm', 'torque_max_Nm', 'W_abs_mJ', 'W_torque_mJ', 'U_start_mJ', 'U_end_mJ', 'deltaU_mJ', 'R_T_mJ', 'R_T_over_Wabs', 'quadratureDiff_mJ', 'noiseFloor_mJ', 'ci95Low_mJ', 'ci95High_mJ', 'ci95Half_mJ', 'zAbs', 'passZero', 'controlBiasTorque_Nm', 'controlAddedW_mJ', 'controlR_T_mJ', 'controlCiLow_mJ', 'controlCiHigh_mJ', 'controlDetected'];
+    const rows = [headers]; const f = (v) => v == null || !Number.isFinite(v) ? '' : (typeof v === 'number' ? v.toExponential(10) : String(v));
+    for (const x of r.rows) rows.push([x.id, x.group, x.label, x.statorCount, x.rotorCount, x.pattern, x.brT, x.gapMm, x.phaseRule, x.phasesDeg, x.samples, f(x.torqueMin_Nm), f(x.torqueMax_Nm), f(x.W_abs_mJ), f(x.W_torque_mJ), f(x.U_start_mJ), f(x.U_end_mJ), f(x.deltaU_mJ), f(x.R_T_mJ), f(x.R_T_over_Wabs), f(x.quadratureDiff_mJ), f(x.noiseFloor_mJ), f(x.ci95Low_mJ), f(x.ci95High_mJ), f(x.ci95Half_mJ), f(x.zAbs), x.passZero, x.controlBiasTorque_Nm, f(x.controlAddedW_mJ), f(x.controlR_T_mJ), f(x.controlCiLow_mJ), f(x.controlCiHigh_mJ), x.controlDetected]);
+    return csvTable(rows);
+  }
+  function downloadTorqueLedgerCsv() {
+    if (!lastTorqueLedger) throw new Error('请先运行闭合转矩台账审计');
+    const blob = new Blob([torqueLedgerCsv(lastTorqueLedger)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'magnet-motor-lab-torque-ledger-audit.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastTorqueLedger.rows.length };
+  }
+
   function updateFieldParticles(now) {
     const st = fieldParticleState;
     if (!params.showFieldProbes || !(params.showLocalLines || params.showGlobalLines) || !st.items.length) { fieldParticleMesh.visible = false; return; }
@@ -2592,6 +2660,76 @@
       _torusParticleMatrix.makeTranslation(px, py, pz); torusParticleMesh.setMatrixAt(i, _torusParticleMatrix);
     }
     torusParticleMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  /* ───────────── v3.14 Koilon kinematic hypothesis layer (NON-B-FIELD; separate from dipole B) ───────────── */
+  // This is a deliberately labelled toy/hypothesis flow. It reads psi = z_K rho^2 (1-eta^2), eta=rho/rho_e(z_K),
+  // with a parametric equatorial radius R, half-height Z and egg skew a. Knife harmonics and an m=1 term are added
+  // as a solenoidal kinematic ansatz (v_phi contains the compensating 1/rho * d/dphi terms). It is not Maxwell B,
+  // is not calibrated to a magnet, and does not enter the torque/energy ledger.
+  const KOILON_FLOW_STYLE = { color: 0xf45cff, shellColor: 0x8a6cff };
+  const koilonFlowGroup = new THREE.Group(); koilonFlowGroup.name = 'koilon-hypothesis-flow-non-B'; koilonFlowGroup.visible = false; rig.add(koilonFlowGroup);
+  let koilonFlowStats = { visible: false, kind: 'kinematic non-B hypothesis field', lines: 0, points: 0, maxSteps: 0, ms: 0, formula: 'psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)', axisMap: 'z_K -> lab x; rho=sqrt(y^2+z^2)', params: null };
+  function koilonRhoE(z) { const Z = params.koilonZ, u = z / Z; if (Math.abs(u) >= 1) return 0; return Math.max(0, params.koilonR * Math.sqrt(1 - u * u) * (1 + params.koilonSkew * u)); }
+  function koilonPsiBase(rho, z) { const re = koilonRhoE(z); if (!(rho > 0 && re > 0)) return 0; const eta = rho / re; return z * rho * rho * (1 - eta * eta); }
+  function koilonVelocityWorld(p) {
+    const x = p[0], rho = Math.hypot(p[1], p[2]), Z = params.koilonZ, u = x / Z, R = params.koilonR, skew = params.koilonSkew;
+    if (!(rho > 0.025) || Math.abs(u) >= 0.985) return [0, 0, 0];
+    const root = Math.sqrt(Math.max(0, 1 - u * u)), re = Math.max(0, R * root * (1 + skew * u));
+    if (!(re > 0.03) || rho >= re * 0.985) return [0, 0, 0];
+    const F = re * re, h = 1e-4, zp = Math.min(Z * 0.999, x + h), zm = Math.max(-Z * 0.999, x - h);
+    const rp = koilonRhoE(zp), rm = koilonRhoE(zm), Fz = (rp * rp - rm * rm) / (zp - zm);
+    const vrho0 = -rho * (1 - rho * rho / F + x * rho * rho * Fz / (F * F));
+    const vz0 = 2 * x * (1 - 2 * rho * rho / F);
+    const phi = Math.atan2(p[2], p[1]), n = Math.max(1, Math.round(params.koilonKnifeN)), eps = params.koilonKnifeEps, m1 = params.koilonM1;
+    const chi = n * phi + 1.8 * x - params.koilonPhase, chi1 = phi - params.koilonPhase;
+    const vrho = vrho0 + eps * rho * Math.sin(chi) + m1 * rho * Math.sin(chi1);
+    // Divergence-free completion of the radial harmonic terms: (1/rho)d(vphi)/dphi cancels (1/rho)d(rho*vrho)/d rho.
+    const vphi = rho * params.koilonSwirl / Math.pow(rho + 0.25, 1.5) + (2 * eps * rho / n) * Math.cos(chi) + 2 * m1 * rho * Math.cos(chi1);
+    if (!(Number.isFinite(vrho) && Number.isFinite(vphi) && Number.isFinite(vz0))) return [0, 0, 0];
+    return [vz0, vrho * Math.cos(phi) - vphi * Math.sin(phi), vrho * Math.sin(phi) + vphi * Math.cos(phi)];
+  }
+  function traceKoilonDirection(seed, direction = 1, h = 0.022, maxSteps = 260) {
+    const out = [seed.slice()]; let p = seed.slice();
+    const nrm = (v) => { const m = Math.hypot(v[0], v[1], v[2]); return m > 1e-14 ? [v[0] / m, v[1] / m, v[2] / m] : [0, 0, 0]; };
+    for (let s = 0; s < maxSteps; s++) {
+      const k1 = nrm(koilonVelocityWorld(p)); if (k1[0] === 0 && k1[1] === 0 && k1[2] === 0) break;
+      const q = (a, d) => [p[0] + a * k1[0] * direction * h + d[0], p[1] + a * k1[1] * direction * h + d[1], p[2] + a * k1[2] * direction * h + d[2]];
+      const k2 = nrm(koilonVelocityWorld(q(0.5, [0, 0, 0]))); if (!(k2[0] || k2[1] || k2[2])) break;
+      const k3 = nrm(koilonVelocityWorld(q(0.5, [0.5 * (k2[0] - k1[0]) * direction * h, 0.5 * (k2[1] - k1[1]) * direction * h, 0.5 * (k2[2] - k1[2]) * direction * h]))); if (!(k3[0] || k3[1] || k3[2])) break;
+      const k4 = nrm(koilonVelocityWorld(q(1, [(k3[0] - k1[0]) * direction * h, (k3[1] - k1[1]) * direction * h, (k3[2] - k1[2]) * direction * h]))); if (!(k4[0] || k4[1] || k4[2])) break;
+      const np = [0, 0, 0]; for (let j = 0; j < 3; j++) np[j] = p[j] + direction * h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);
+      if (!np.every(Number.isFinite)) break; const rn = Math.hypot(np[1], np[2]); if (rn <= 0.02 || Math.abs(np[0]) >= params.koilonZ * 0.992) break;
+      out.push(np); p = np;
+    }
+    return out;
+  }
+  function updateKoilonFlow() {
+    koilonFlowGroup.visible = !!params.showKoilonFlow;
+    if (!params.showKoilonFlow) { koilonFlowStats.visible = false; if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon流场（非B场/假说）已隐藏；勾选后显示ψ等值流线，不参与磁通/转矩/能量账本。'; return; }
+    const t0 = performance.now();
+    for (const ch of koilonFlowGroup.children) { if (ch.geometry) ch.geometry.dispose(); if (ch.material) ch.material.dispose(); }
+    koilonFlowGroup.clear();
+    const Z = params.koilonZ, R = params.koilonR, levelZ = [-0.62, -0.38, -0.14, 0.14, 0.38, 0.62], phi0 = [0.35, 2.45, 4.55], seeds = [];
+    for (const lv of levelZ) { const z = lv * Z, re = koilonRhoE(z); for (const ph of phi0) { const rho = re * (0.38 + 0.34 * ((Math.round(ph * 10) % 5) / 4)); seeds.push([z, rho * Math.cos(ph), rho * Math.sin(ph)]); } }
+    let totalPts = 0, used = 0, maxSteps = 0;
+    const linesMat = new THREE.LineBasicMaterial({ color: KOILON_FLOW_STYLE.color, transparent: true, opacity: 0.88, depthWrite: false, toneMapped: false });
+    for (const seed of seeds) {
+      const fwd = traceKoilonDirection(seed, 1), bwd = traceKoilonDirection(seed, -1), pts = [];
+      for (let i = bwd.length - 1; i >= 1; i--) pts.push(bwd[i]); for (let i = 0; i < fwd.length; i++) pts.push(fwd[i]);
+      if (pts.length < 12) continue;
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
+      const ln = new THREE.Line(geo, linesMat.clone()); ln.name = 'koilon-hypothesis-streamline-' + (++used); ln.renderOrder = 12; ln.frustumCulled = false; koilonFlowGroup.add(ln); totalPts += pts.length; maxSteps = Math.max(maxSteps, Math.max(fwd.length, bwd.length));
+    }
+    // Faint envelope wireframe eta=1: meridians around axis + latitude rings, same violet family but dimmer than streamlines.
+    const wire = [], lat = [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75];
+    for (let k = 0; k < 12; k++) { const ph = TAU * k / 12, cp = Math.cos(ph), sp = Math.sin(ph); let prev = null; for (let j = 0; j <= 48; j++) { const z = -Z * 0.999 + 2 * Z * 0.999 * j / 48, re = koilonRhoE(z), p = [z, re * cp, re * sp]; if (prev) wire.push(...prev, ...p); prev = p; } }
+    for (const lv of lat) { const z = lv * Z, re = koilonRhoE(z), segs = 48; for (let j = 0; j < segs; j++) { const a = TAU * j / segs, b = TAU * (j + 1) / segs; wire.push(z, re * Math.cos(a), re * Math.sin(a), z, re * Math.cos(b), re * Math.sin(b)); } }
+    const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wire, 3));
+    const wm = new THREE.LineBasicMaterial({ color: KOILON_FLOW_STYLE.shellColor, transparent: true, opacity: 0.17, depthWrite: false, toneMapped: false });
+    const shell = new THREE.LineSegments(wg, wm); shell.name = 'koilon-eta1-envelope-wire'; shell.renderOrder = 11; shell.frustumCulled = false; koilonFlowGroup.add(shell);
+    koilonFlowStats = Object.assign(koilonFlowStats, { visible: true, lines: used, points: totalPts, maxSteps: Math.max(maxSteps, 1), ms: +(performance.now() - t0).toFixed(1), envelopeWireWorld: wire.length / 3, color: '#f45cff', shellColor: '#8a6cff', params: { R, Z, skew: params.koilonSkew, knifeEps: params.koilonKnifeEps, knifeN: Math.round(params.koilonKnifeN), M1: params.koilonM1, swirl: params.koilonSwirl, phase: params.koilonPhase }, seedCount: seeds.length });
+    if (ui.koilonReadout) ui.koilonReadout.textContent = 'Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=' + R.toFixed(2) + ', Z=' + Z.toFixed(2) + ', a=' + params.koilonSkew.toFixed(2) + ', 刀瓣n=' + Math.round(params.koilonKnifeN) + ', ε=' + params.koilonKnifeEps.toFixed(2) + ', M₁=' + params.koilonM1.toFixed(2) + ', 旋流Ω=' + params.koilonSwirl.toFixed(1) + ', 相位=' + params.koilonPhase.toFixed(2) + '；' + used + '条流线/' + totalPts + '点，' + koilonFlowStats.ms + 'ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。';
   }
 
   /* ───────────── azimuthal Fourier decomposition of the actual dipole field ───────────── */
@@ -3648,6 +3786,7 @@
     if (bootDensity !== 1) { params.fieldLineDensity = 1; updateFieldLines(true); params.fieldLineDensity = bootDensity; }
     resizeAll();
     updateTorusReference();
+    updateKoilonFlow();
     updateHud(performance.now());
     document.body.classList.add('ready', 'webgl-ok');
     document.body.dataset.webgl = 'ok';
@@ -3655,13 +3794,15 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.13.0',
+      version: '3.14.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },
       torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
+      koilonFlow: { group: koilonFlowGroup, stats: koilonFlowStats, update: updateKoilonFlow, rhoE: koilonRhoE, psiBase: koilonPsiBase, velocityWorld: koilonVelocityWorld, traceDirection: traceKoilonDirection },
+      torqueLedger: { configs: torqueAuditConfigList, run: runTorqueLedgerAudit, last: () => lastTorqueLedger, csv: () => lastTorqueLedger ? torqueLedgerCsv(lastTorqueLedger) : '', format: formatTorqueLedger, download: downloadTorqueLedgerCsv },
       fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology, gridLast: () => lastM0Grid, gridCsv: () => lastM0Grid ? m0GridCsv(lastM0Grid) : '', drawGrid: drawM0Heatmap, rationalTargets: M0_RATIONAL_TARGETS, scanM0Extended: scanM0ExtendedGrid, formatScanExtended: formatM0ExtendedScan, extendedLast: () => lastM0ExtGrid, extendedCsv: () => lastM0ExtGrid ? m0ExtendedCsv(lastM0ExtGrid) : '', drawExtended: drawM0ExtendedHeatmap, scanBoundary: scanM0BifurcationBoundary, boundaryLast: () => lastM0Boundary, boundaryCsv: () => lastM0Boundary ? m0BoundaryCsv(lastM0Boundary) : '', formatBoundary: formatM0Boundary, matchFluxContours, historyColumns: () => ['seq','time_iso','perf_ms','sim_time_s','theta_deg','trigger','Etor_Epol','toroidalFraction','pol_m0','tor_m0','pol_m8_pair','tor_m8_pair','dominantPolMode','dominantTorMode','m0_significant','m0_closedLoops','nearRationalGlobalStreamlines','gap_mm','phase_signature','m0_fluxExtrema','m0_fluxIds','m0_iota_first','m0_iotaMedian','m0_iotaMin','m0_iotaMax','m0_bestRational','m0_bestRationalDistance','m0_rangeContains1_12','m0_rangeContains1_8','m0_near1_12','m0_near1_8'] },
       hypModel: { speedFactor: hypSpeedFactor, idleRpm: hypotheticalIdleRpm, refreshInstantaneous: refreshHypInstantaneous, refreshReadout: updateHypReadout, speedRefRpm: HYP_SPEED_REF_RPM },
       gapCsv: { text: buildGapCsvText },
