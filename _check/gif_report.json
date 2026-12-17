@@ -1,0 +1,17 @@
+{
+  "file": "qa-sticker-test.gif",
+  "sizeBytes": 696907,
+  "width": 360,
+  "height": 360,
+  "frames": 16,
+  "delayMs": 110,
+  "loop": 0,
+  "first6": [
+    71,
+    73,
+    70,
+    56,
+    57,
+    97
+  ]
+}

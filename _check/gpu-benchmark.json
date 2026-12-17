@@ -1,0 +1,140 @@
+[
+  {
+    "mode": "warp",
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "dpr": 1,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "densities": {
+      "1": {
+        "frames": 23,
+        "ms": 1819.2,
+        "fps": 12.64,
+        "telemetryFps": 20,
+        "triangles": 152214,
+        "lines": 80,
+        "local": 64,
+        "global": 16,
+        "probes": 40,
+        "vertices": 6240,
+        "drawMeshes": 2,
+        "buildMs": 16.2
+      },
+      "4": {
+        "frames": 22,
+        "ms": 1806.9,
+        "fps": 12.18,
+        "telemetryFps": 20,
+        "triangles": 180294,
+        "lines": 304,
+        "local": 240,
+        "global": 64,
+        "probes": 64,
+        "vertices": 25536,
+        "drawMeshes": 2,
+        "buildMs": 98.5
+      },
+      "8": {
+        "frames": 23,
+        "ms": 1837.1,
+        "fps": 12.52,
+        "telemetryFps": 20,
+        "triangles": 217086,
+        "lines": 624,
+        "local": 496,
+        "global": 128,
+        "probes": 64,
+        "vertices": 51344,
+        "drawMeshes": 2,
+        "buildMs": 126.5
+      },
+      "2.5": {
+        "frames": 23,
+        "ms": 1810.2,
+        "fps": 12.71,
+        "telemetryFps": 20,
+        "triangles": 168702,
+        "lines": 216,
+        "local": 176,
+        "global": 40,
+        "probes": 64,
+        "vertices": 17456,
+        "drawMeshes": 2,
+        "buildMs": 62.9
+      }
+    },
+    "errors": []
+  },
+  {
+    "mode": "gpu",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "dpr": 1,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "densities": {
+      "1": {
+        "frames": 109,
+        "ms": 1801.2,
+        "fps": 60.52,
+        "telemetryFps": 60,
+        "triangles": 150734,
+        "lines": 80,
+        "local": 64,
+        "global": 16,
+        "probes": 40,
+        "vertices": 6224,
+        "drawMeshes": 2,
+        "buildMs": 11.5
+      },
+      "4": {
+        "frames": 109,
+        "ms": 1814.2,
+        "fps": 60.08,
+        "telemetryFps": 60,
+        "triangles": 178838,
+        "lines": 304,
+        "local": 240,
+        "global": 64,
+        "probes": 64,
+        "vertices": 25536,
+        "drawMeshes": 2,
+        "buildMs": 49.3
+      },
+      "8": {
+        "frames": 109,
+        "ms": 1801,
+        "fps": 60.52,
+        "telemetryFps": 60,
+        "triangles": 216110,
+        "lines": 624,
+        "local": 496,
+        "global": 128,
+        "probes": 64,
+        "vertices": 51664,
+        "drawMeshes": 2,
+        "buildMs": 86.6
+      },
+      "2.5": {
+        "frames": 109,
+        "ms": 1801.1,
+        "fps": 60.52,
+        "telemetryFps": 60,
+        "triangles": 167198,
+        "lines": 216,
+        "local": 176,
+        "global": 40,
+        "probes": 64,
+        "vertices": 17424,
+        "drawMeshes": 2,
+        "buildMs": 69.9
+      }
+    },
+    "errors": []
+  }
+]

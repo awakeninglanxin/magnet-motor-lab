@@ -1,6 +1,6 @@
 {
   "page": "index.html",
-  "bytes": 2391666,
+  "bytes": 2302860,
   "passed": 6,
   "total": 6,
   "checks": [
@@ -12,7 +12,7 @@
     {
       "name": "JS语法",
       "ok": true,
-      "detail": "2 个内联块全过"
+      "detail": "3 个内联块全过"
     },
     {
       "name": "CDN依赖",

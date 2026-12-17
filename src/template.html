@@ -77,8 +77,8 @@
     </div>
     <div class="field-line-sliders">
       <div class="field field-inline">
-        <div class="field-head"><label for="fieldLineDensity">场线密度</label><output id="fieldLineDensityOut" for="fieldLineDensity">1.00×</output></div>
-    <input id="fieldLineDensity" type="range" min="0.5" max="4" step="0.25" value="1" aria-label="3D磁力线种子密度倍率，最高4倍">
+        <div class="field-head"><label for="fieldLineDensity">场线密度</label><output id="fieldLineDensityOut" for="fieldLineDensity">2.50×</output></div>
+    <input id="fieldLineDensity" type="range" min="0.5" max="8" step="0.25" value="2.5" aria-label="3D磁力线种子密度倍率，默认2.5倍，最高8倍">
       </div>
       <div class="field field-inline">
         <div class="field-head"><label for="fieldProbeSpeed">探针流速</label><output id="fieldProbeSpeedOut" for="fieldProbeSpeed">1.0×</output></div>
@@ -91,6 +91,12 @@
       <button class="egg-apply-btn" id="btnEggPhase" type="button" title="把8对相位套用为黄金极限蛋反演解；结构回到8/8、180°邻域分布、Δx28mm、θ0=22.5°，中面切面并暂停以便观察">套用蛋形调相</button>
       <span class="egg-fit-readout" id="eggFitReadout">θ0 22.5° · B₀1.0mT · RMS 0.54% · 蛋螺旋14层/540°</span>
     </div>
+    <div class="egg-spiral-controls" id="eggSpiralControls">
+      <label title="Fibonacci逐层：每层用参考页真实 k_n=F(n+1)/F(n+2)、b_n=F(n+3)/F(n+2)、amp=√n；固定母型：同形黄金轮廓√(n/N)缩放旋转。"><span>蛋螺旋模型</span><select id="eggSpiralMode"><option value="fibonacci">Fibonacci逐层</option><option value="fixed">固定母型</option></select></label>
+      <label title="蛋螺旋层数 N；外轮廓仍用当前模型的最外层"><span>N</span><input id="eggSpiralN" type="range" min="3" max="32" step="1" value="14"><output id="eggSpiralNOut" for="eggSpiralN">14</output></label>
+      <label title="蛋螺旋总旋转角（逐层从最外层0相对转到此角度）"><span>总转角</span><input id="eggSpiralTotal" type="range" min="0" max="2520" step="90" value="540"><output id="eggSpiralTotalOut" for="eggSpiralTotal">540°</output></label>
+    </div>
+    <div class="density-hint is-high" id="fieldDensityHint" aria-live="polite">高密度模式：场线密度 2.50×（默认）>1.5×，探针自动封顶64；低性能设备可直接关闭“磁探针”。</div>
     <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。金色多层螺旋是以黄金极限蛋为母型、以蛋中心为旋转中心的蛋螺旋参照（设计对照，非 B 场附加项；最外层是 B0=1.0mT 的拟合边界）。</p>
     <div class="gap-export-row">
       <button class="gap-thumb-btn" id="btnGapCompare" type="button" aria-haspopup="dialog" aria-controls="gapCompareDialog" title="点击放大 Δx 四联对照图">
@@ -123,6 +129,8 @@
           <pre class="fourier-out" id="fourierReadout" aria-live="polite">展开本区后自动更新：输出 m=0 / m=±8 分量、E环/E极 与全局纽结流线判据。固定采样：x±0.85、R0.22–1.68 world、16×24×64网格、30mm显示软化。</pre>
           <canvas class="poincare-canvas" id="poincareCanvas" width="860" height="360" aria-label="m=0轴对称平均场的极向流线Poincaré截面"></canvas>
           <div class="torus-verify" id="poincareReadout">m=0 Poincaré 截面：等待自动计算…</div>
+          <button class="egg-apply-btn" id="btnScanM0" type="button" title="临时扫 4个θ × 4个Δx × 3组相位（全180°/蛋相位/半插值），完成后恢复当前状态">扫描 θ / Δx / 相位 的 m=0 通量面</button>
+          <pre class="fourier-out" id="m0ScanReadout" aria-live="polite">尚未扫描：点击后检查各状态 m=0 极向磁通 ψ 的闭合等值线与转数 ι=Δφ/2π。</pre>
         </div>
       </div>
     </details>
@@ -143,7 +151,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.2.1：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（密度上限4.0×） · 黄金极限蛋相位反演与14层/540°蛋螺旋参照 · 可选环面纽结/Möbius多扭转与粒子（非B场） · 自动环向傅里叶分解/m=0 Poincaré截面 · Δx四联缩略图与ZIP数据包 · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v3.3：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（默认2.5×，上限8×，高密度探针封顶64；合并网格遥测） · 黄金极限蛋相位反演与真Fibonacci逐层蛋螺旋（N/总转角可调） · 可选环面纽结多扭转与粒子 · 自动环向FFT/m=0 ψ等值线+转数扫描 · Δx四联缩略图/10文件ZIP · 一键360°转台+三切片GIF（≤5MB） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -344,6 +352,7 @@
     </div>
     <canvas id="energyChart" aria-label="机械能、累计热耗、累计外功与假说隐源累计功随时间变化曲线"></canvas>
   </div>
+  <div class="line-mesh-telemetry" id="fieldLineMeshTelemetry" aria-live="polite">场线合并网格：等待首次生成…</div>
   <div class="hud-foot">
     <div class="foot-left">
       <span class="closure">能量账本误差 <b id="closureErr">0.0</b> µJ</span>
@@ -355,6 +364,8 @@
   </div>
 </section>
 
+<button class="gif-export-btn" id="btnExportGif" type="button" title="一键生成360×360循环GIF（≤5MB）：上半=当前3D场景360°转台，下半=左/中/右三个2D磁感应云图（−a / x=0 / +a）横向拼接"><span class="gif-ico">GIF</span><span><b>导出微信动图</b><small>360×360 · 转台 + 三切片</small></span></button>
+
 <div id="loader" role="status" aria-live="polite"><div class="load-inner"><div class="spin" aria-hidden="true"></div><div class="load-text">正在装配偶极场 · INITIALIZING ROTOR LAB</div></div></div>
 
 <div class="error-layer" id="errorLayer" role="alert">
@@ -365,6 +376,7 @@
 </div>
 
 <script id="three-vendor">/*__THREE__*/</script>
+<script id="gifenc-vendor">/*__GIFENC__*/</script>
 <script>
 /*__APP__*/
 </script>

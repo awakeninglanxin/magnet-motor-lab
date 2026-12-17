@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 7878,
+  "size": 10725,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -10,26 +10,30 @@
     "fourier-components.csv",
     "fourier-mode-energies.csv",
     "m0-poincare-summary.csv",
+    "egg-spiral-layers.csv",
+    "fourier-auto-history.csv",
     "README.txt"
   ],
   "files": {
     "manifest.json": {
-      "bytes": 1164,
+      "bytes": 1291,
       "bom": false,
-      "appVersion": "3.2.1",
+      "appVersion": "3.3.0",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
         "golden-egg-phases.csv",
         "fourier-components.csv",
         "fourier-mode-energies.csv",
-        "m0-poincare-summary.csv"
+        "m0-poincare-summary.csv",
+        "egg-spiral-layers.csv",
+        "fourier-auto-history.csv"
       ]
     },
     "current-parameters.csv": {
-      "bytes": 877,
+      "bytes": 999,
       "bom": true,
-      "rows": 35,
+      "rows": 40,
       "columns": [
         "key",
         "value",
@@ -37,7 +41,7 @@
       ],
       "sample": [
         "app_version",
-        "3.2.1",
+        "3.3.0",
         ""
       ]
     },
@@ -93,7 +97,7 @@
       ]
     },
     "fourier-components.csv": {
-      "bytes": 878,
+      "bytes": 829,
       "bom": true,
       "rows": 22,
       "columns": [
@@ -137,8 +141,68 @@
         "deg"
       ]
     },
+    "egg-spiral-layers.csv": {
+      "bytes": 1497,
+      "bom": true,
+      "rows": 14,
+      "columns": [
+        "mode",
+        "N",
+        "total_deg",
+        "n",
+        "k_n",
+        "b_n",
+        "amp_n",
+        "scale_rel_outer",
+        "rotation_rel_deg",
+        "rotation_world_deg",
+        "max_radius_world",
+        "vertices"
+      ],
+      "sample": [
+        "fibonacci",
+        "14",
+        "540",
+        "1"
+      ]
+    },
+    "fourier-auto-history.csv": {
+      "bytes": 661,
+      "bom": true,
+      "rows": 3,
+      "columns": [
+        "seq",
+        "time_iso",
+        "perf_ms",
+        "sim_time_s",
+        "theta_deg",
+        "trigger",
+        "Etor_Epol",
+        "toroidalFraction",
+        "pol_m0",
+        "tor_m0",
+        "pol_m8_pair",
+        "tor_m8_pair",
+        "dominantPolMode",
+        "dominantTorMode",
+        "m0_significant",
+        "m0_closedLoops",
+        "nearRationalGlobalStreamlines"
+      ],
+      "sample": [
+        "1",
+        "2026-12-17T05:02:43.702Z",
+        "48.6",
+        "0"
+      ],
+      "perfMs_values": [
+        48.6,
+        14.7,
+        20.5
+      ]
+    },
     "README.txt": {
-      "bytes": 904,
+      "bytes": 1151,
       "bom": false
     }
   }
