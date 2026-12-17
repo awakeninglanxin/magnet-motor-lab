@@ -8,3 +8,6 @@ tools/pixel-run.json
 tools/.chrome-profile-qa/
 .DS_Store
 Thumbs.db
+
+# Local diagnostic outputs
+_scratch/
