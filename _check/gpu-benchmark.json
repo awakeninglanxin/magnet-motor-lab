@@ -11,59 +11,59 @@
     "densities": {
       "1": {
         "frames": 24,
-        "ms": 1834.6,
+        "ms": 1834.2,
         "fps": 13.08,
         "telemetryFps": 20,
-        "triangles": 150046,
+        "triangles": 152158,
         "lines": 80,
         "local": 64,
         "global": 16,
         "probes": 40,
-        "vertices": 6224,
+        "vertices": 6240,
         "drawMeshes": 2,
-        "buildMs": 14.5
+        "buildMs": 22.9
       },
       "4": {
         "frames": 24,
-        "ms": 1857.8,
-        "fps": 12.92,
+        "ms": 1865.4,
+        "fps": 12.87,
         "telemetryFps": 20,
-        "triangles": 178006,
+        "triangles": 180478,
         "lines": 304,
         "local": 240,
         "global": 64,
         "probes": 64,
-        "vertices": 25440,
+        "vertices": 25696,
         "drawMeshes": 2,
-        "buildMs": 77.4
+        "buildMs": 77.6
       },
       "8": {
         "frames": 23,
-        "ms": 1869,
-        "fps": 12.31,
+        "ms": 1810.8,
+        "fps": 12.7,
         "telemetryFps": 20,
-        "triangles": 215206,
+        "triangles": 217270,
         "lines": 624,
         "local": 496,
         "global": 128,
         "probes": 64,
-        "vertices": 51520,
+        "vertices": 51504,
         "drawMeshes": 2,
-        "buildMs": 126.8
+        "buildMs": 110.3
       },
       "2.5": {
         "frames": 24,
-        "ms": 1879.7,
-        "fps": 12.77,
+        "ms": 1812.7,
+        "fps": 13.24,
         "telemetryFps": 20,
-        "triangles": 166318,
+        "triangles": 168838,
         "lines": 216,
         "local": 176,
         "global": 40,
         "probes": 64,
-        "vertices": 17296,
+        "vertices": 17584,
         "drawMeshes": 2,
-        "buildMs": 81.8
+        "buildMs": 69.3
       }
     },
     "errors": []
@@ -80,59 +80,59 @@
     "densities": {
       "1": {
         "frames": 102,
-        "ms": 1800.1,
-        "fps": 56.66,
+        "ms": 1801.7,
+        "fps": 56.61,
         "telemetryFps": 57,
-        "triangles": 150654,
+        "triangles": 151358,
         "lines": 80,
         "local": 64,
         "global": 16,
         "probes": 40,
-        "vertices": 6208,
+        "vertices": 6256,
         "drawMeshes": 2,
-        "buildMs": 10.8
+        "buildMs": 14.8
       },
       "4": {
-        "frames": 103,
-        "ms": 1803,
-        "fps": 57.13,
+        "frames": 102,
+        "ms": 1802.1,
+        "fps": 56.6,
         "telemetryFps": 57,
-        "triangles": 178878,
+        "triangles": 179150,
         "lines": 304,
         "local": 240,
         "global": 64,
         "probes": 64,
-        "vertices": 25600,
+        "vertices": 25360,
         "drawMeshes": 2,
-        "buildMs": 47.4
+        "buildMs": 42.5
       },
       "8": {
         "frames": 103,
-        "ms": 1809.2,
-        "fps": 56.93,
-        "telemetryFps": 56,
-        "triangles": 215934,
+        "ms": 1810.2,
+        "fps": 56.9,
+        "telemetryFps": 57,
+        "triangles": 216086,
         "lines": 624,
         "local": 496,
         "global": 128,
         "probes": 64,
-        "vertices": 51584,
+        "vertices": 51264,
         "drawMeshes": 2,
-        "buildMs": 80.8
+        "buildMs": 81.3
       },
       "2.5": {
         "frames": 103,
-        "ms": 1803,
-        "fps": 57.13,
+        "ms": 1809.7,
+        "fps": 56.92,
         "telemetryFps": 57,
-        "triangles": 167238,
+        "triangles": 168038,
         "lines": 216,
         "local": 176,
         "global": 40,
         "probes": 64,
-        "vertices": 17488,
+        "vertices": 17600,
         "drawMeshes": 2,
-        "buildMs": 36.7
+        "buildMs": 60.5
       }
     },
     "errors": []

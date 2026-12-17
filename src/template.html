@@ -35,7 +35,7 @@
       </div>
       <div class="field-head-side">
         <span class="field-unit">对数色标 · mT</span>
-        <span class="field-engine-readout" id="fieldEngineReadout">G结构 1.000 · P隐 68.0 mW · 怠速≈22.2 rpm</span>
+<span class="field-engine-readout" id="fieldEngineReadout">G结构 1.000 · S速度 0.500 · P隐 34.0 mW · 怠速≈22.2 rpm</span>
       </div>
     </div>
     <div class="field-canvas-wrap" id="fieldWrap">
@@ -155,7 +155,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.4：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（默认2.5×，上限8×，高密度探针封顶64；合并网格遥测） · 黄金极限蛋相位反演与蛋螺旋（真Fibonacci逐层 / 固定母型 / 手动k·b；N、总转角、均匀总转角/Fibonacci黄金角数列→137.508°） · 可选环面纽结多扭转与粒子 · 自动环向FFT/m=0 ψ等值线+转数扫描 · Δx四联缩略图/10文件ZIP · 一键360°转台+三切片GIF（≤5MB） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v3.5：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（默认2.5×，上限8×） · 黄金极限蛋相位反演与蛋螺旋（Fibonacci逐层/固定母型/手动k·b；N、总转角、均匀或黄金角数列） · 可选环面纽结多扭转与粒子 · 自动FFT/m=0 ψ等值线+转数扫描 · Δx四联缩略图/10文件ZIP · 一键GIF · 「假说自激」默认开启：P₀,eff=P₀*·G结构·S速度，随磁场作用密度与ω实时变化（人为唯象假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -267,10 +267,10 @@
         </div>
         <p class="hyp-warning"><b>不是已验证的多维取能，也不是从 Kryon 文件推出的真实漏洞。</b>现有资料没有给出可计算的耦合；这里只把未知隐源抽象为唯象自激引擎，用于 what-if。它的功单独记 <b>W隐</b>；关掉后回到标准守恒模型。</p>
         <div class="field warm">
-          <div class="field-head"><label for="hypPower">假说隐源基准功率 P₀</label><output id="hypPowerOut" for="hypPower">68 mW</output></div>
-          <input id="hypPower" type="range" min="0" max="250" step="1" value="68" aria-label="假说模式隐源基准功率，毫瓦">
-          <div class="hyp-readout" id="hypReadout">G结构=1.000 · P隐=68.0 mW · 预估怠速≈22.3 rpm</div>
-          <p class="hint">实际注入功率 <b>P隐 = P₀ × G结构</b>；G结构由当前3D磁场能量积分相对默认8/8+全180°、Δx28mm标定。模型用<b>正则化恒功率自激</b> τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)，所以有稳定怠速：拨一下只改变瞬态，会回到由磁路结构×阻尼决定的巡航速度。Δx/数量/Br/相位/θ₀ 改动会重算 G结构。c=0 时无稳态、会加速至限速停机。</p>
+          <div class="field-head"><label for="hypPower">假说隐源标定功率 P₀*（ω_ref标定）</label><output id="hypPowerOut" for="hypPower">68 mW</output></div>
+          <input id="hypPower" type="range" min="0" max="250" step="1" value="68" aria-label="假说模式隐源标定功率P0*，在omega_ref与G=1时标定，毫瓦">
+          <div class="hyp-readout" id="hypReadout">G结构=1.000 · S速度=0.500 · P₀,eff=34.0 mW · P隐=34.0 mW · 预估怠速≈22.2 rpm</div>
+          <p class="hint">v3.5：基准不再固定。<b>P₀,eff=P₀* × G结构 × S速度</b>，<b>P隐=P₀,eff</b>。G结构=(B_rms/B_rms,ref)² 随磁场作用密度变；S速度=(1+3(ω/ω_ref)²)/(2(1+(ω/ω_ref)²))，ω_ref=22.240186 rpm，S∈[½,3/2] 随转子速度实时变化。滑杆P₀*只是(ω_ref,G=1)时的标定值。τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)，估计怠速用含S(ω)的自洽方程求解。c=0 无稳态；关假说/把P₀*设0回标准守恒模型。这些都是人为唯象假设。</p>
         </div>
       </div>
     </section>
@@ -299,7 +299,7 @@
         <p><b>v2.3 磁场显示（和左列 3D 同源）：</b>每枚磁体的场 <code>B_i = (μ₀/4πr³)[3(m_i·r̂)r̂ − m_i]</code>，对当前全部定子+转子磁矩求和。右侧在 YZ 平面取 160×160 网格，按 |B| 画对数色标热图（约 3.2 个数量级）并用 marching squares 画 5 条等值线；可切换左/中/右轴向切面。左侧 3D 场箭头在 x=−90/0/+90 mm 三层空间格点采样，只绘出最强的一批矢量，长度/颜色随 |B| 变化。为保证偶极中心有限，显示计算加了 14 mm（3D 为18 mm）软化半径；它只影响图，不进入 U(θ)/力矩。该云图是点偶极场的解析叠加后处理，<b>不是有限元网格解</b>。</p>
         <p><b>v2.4 初始拨动与能量边界：</b>重置初态时中心转子取 <code>ω₀ = initialRpm·2π/60</code>，且 <code>E(0)=U(θ₀)+½Iᵣω₀²</code>（初动能是初始条件，不是外功）。在 <b>c=0、τext=0</b> 的理想保守情形中，若 <code>E(0) &gt; Umax</code>，每个势垒顶仍有余动能，转子会一直同向转动；这是无摩擦+一次初动能的惯性转动，<b>不对外做功，不是永动机</b>。若 c&gt;0 且 τext=0，dE/dt=−cω²&lt;0，任何非零转动最终都会停；若 c&gt;0 且 τext≠0，可存在受迫稳态，但必须有持续外功。</p>
         <p><b>v2.5 四套一键调优方案（全部锁定原视频结构）：</b>每次应用都强制 <b>外圈每层8枚、两层对望8对全部180°反相、中间转子8枚、交替径向、Br1.30T、Δx28mm、θ₀22.5°</b>。在这个严格镜像反相模型中，每对磁矩反向、轴面镜像，偶极势能 <code>U(θ)=常数</code>（实测数值≈1e-15 J量级）、<code>Q(θ)≈0</code>；因此无论再调 Br/Δx/θ₀，都不会出现净磁力矩。四套方案只改动力学：①c=0、τ=0、ω₀=22rpm → 理想恒速22rpm；②c=0、τ=0、ω₀=0.5rpm → 最小非零档恒速；③c=0.5mN·m·s/rad、τ=0、ω₀=80rpm → ω(t)=80e^(−t/64s)、半速44.36s、有限滑行；④c=5mN·m·s/rad、τext=+10mN·m、ω₀=0 → 稳态ω=τ/c=2rad/s≈19.10rpm，靠持续外功W外维持。前两套是理想无耗散恒速（非永动机）；第三套不是永久解；第四套不是单次拨动解。</p>
-        <p><b>v2.7 假说自激（默认开启，仍是人为唯象模型）：</b>先把固定3D磁场在12×16×16网格上求 RMS：<code>B_rms=sqrt(mean|B|²)</code>（30mm软化，压掉单点自场尖峰以突出外层↔转子的集体耦合）；相对页面默认8/8+全180°、Δx28mm、Br1.30T、θ₀22.5°的初值定义 <code>G结构=(B_rms/B_rms,ref)²</code>。假说隐源实际功率 <code>P隐=P₀×G结构</code>（P₀默认68mW，可调0–250mW），人为扭矩曲线为 <code>τ隐=P隐(ω+ω_b)/((ω+ω_b)²+ω_k²)</code>，ω_b=ω_k=0.1rad/s：它是正则化恒功率自激曲线，能从静止起转，低速供能、高速限扭；与粘滞阻尼 c 平衡给唯一稳定怠速。Δx、Br、数量、相位、θ₀改变会重算G结构（改结构/重置会更新），拨一下只改变瞬态并回到该怠速；c=0时无粘滞稳态，会加速到保护限速。能量账本把其功单独记<code>W隐+=τ隐ωdt</code>，校验式<code>E−E0=W外+W隐−Q热+残差</code>。四套固定结构方案仍自动关闭假说。</p>
+        <p><b>v2.7–v3.5 假说自激（默认开启，仍是人为唯象模型）：</b>先把固定3D磁场在12×16×16网格上求 RMS：<code>B_rms=sqrt(mean|B|²)</code>（30mm软化，压掉单点自场尖峰以突出外层↔转子的集体耦合）；相对页面默认8/8+全180°、Δx28mm、Br1.30T、θ₀22.5°的初值定义 <code>G结构=(B_rms/B_rms,ref)²</code>（磁场作用密度因子）。<b>v3.5起滑杆P₀*只是ω_ref=22.240186rpm、G=1处的标定值（默认68mW，可调0–250mW），实际基准功率随磁场作用密度和转子速度变化：</b><code>P₀,eff=P₀*·G结构·S速度</code>，<code>S速度=(1+3(ω/ω_ref)²)/(2(1+(ω/ω_ref)²))</code>，因此S(0)=½、S(ω_ref)=1、S(∞)→3/2；实际注入<code>P隐=P₀,eff</code>（把旧式P₀×G合并为基准）。人为扭矩曲线为 <code>τ隐=P隐(ω+ω_b)/((ω+ω_b)²+ω_k²)</code>，ω_b=ω_k=0.1rad/s：它是正则化恒功率自激曲线，能从静止起转，低速供能、高速限扭；与粘滞阻尼 c 平衡给稳定怠速，预测怠速时对含S(ω)的方程做自洽求解。默认档在静止时P₀,eff=34.0mW，在ω_ref处回到68.0mW，旧默认怠速22.240186rpm不变。Δx、Br、数量、相位、θ₀改变会重算G结构，ω变化即时重算S与P₀,eff；拨一下先改变瞬态/速度相关功率，再回到该怠速；c=0时无粘滞稳态，会加速到保护限速。能量账本把其功单独记<code>W隐+=τ隐ωdt</code>，校验式<code>E−E0=W外+W隐−Q热+残差</code>。四套固定结构方案仍自动关闭假说。</p>
         <p><b>关于Kryon/元宝“六条公式”：</b>老师给的两段元宝回答本身注明那是教学编译、不是Kryon亲给的工程方程。其中②③⑥是<code>ψ̄=CPT·ψ(−z,t+δt)</code>、<code>⟨Ô⟩ε=χε+O(ε³), ΔF=−½χε²</code>、<code>W_N=Nw₀+(J/2)N(N−1)⟨σ⟩², ⟨σ⟩=tanh(μB_g/k_BT_g)</code>、<code>Δ_unseen=(J/2)N(N−1)⟨σ⟩²</code>；但同一回答的④明确写<code>W_out=½χε², W_reset≥½χε², ∮W≤0</code>，并且Δ_unseen只是自旋/极化交叉作用能，不是可对外净输出的自由能。这些公式没有给出与转子运动方程耦合的额外正功率项；相反，它们含守恒/还账条款。所以本页的G结构、P隐、τ隐曲线是<b>为演示“稳定怠速”而人为选的唯象假设，不是从上述公式推导出来的真实物理漏洞</b>，也没有可证伪的新物理预言。若要寻找真实新物理，只能靠独立实验检验额外场/异常功率，而不是调一个能凭空持续转的项。</p>
       </div>
     </details>

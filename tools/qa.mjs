@@ -141,12 +141,12 @@ try {
   // v2.8 four-panel Δx comparison source frames; the right field-card readout is live.
   report.gapCompare = {};
   for (const gmm of [10, 28, 60, 160]) {
-    await evalJS(`(()=>{const g=document.getElementById('gap');g.value='${gmm}';g.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    await evalJS(`(()=>{const g=document.getElementById('gap');g.value='${gmm}';g.dispatchEvent(new Event('input',{bubbles:true}));const L=window.__rotorLab;if(L.sim.playing)document.getElementById('btnPlay').click();})()`);
     await sleep(650);
     report.gapCompare[gmm] = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),d=document.getElementById('fieldDock').getBoundingClientRect(),rr=document.getElementById('fieldEngineReadout').getBoundingClientRect();return{gap:L.params.gapMm,G:+t.hypG.toFixed(5),P_mW:+t.hypPower_mW.toFixed(3),idleRpm:+t.hypIdleRpm.toFixed(3),cardReadout:document.getElementById('fieldEngineReadout').textContent,cardVisible:document.getElementById('fieldCard').checkVisibility(),dock:d.toJSON(),readoutBox:{x:+(rr.x-d.x).toFixed(1),y:+(rr.y-d.y).toFixed(1),w:+rr.width.toFixed(1),h:+rr.height.toFixed(1)}};})()`);
     report.screenshots['gapCompare' + gmm] = await shot(`gap-compare-${gmm}.png`);
   }
-  await evalJS("(()=>{const g=document.getElementById('gap');g.value='28';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await evalJS("(()=>{const g=document.getElementById('gap');g.value='28';g.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('btnPlay').click();})()");
   await sleep(500);
   // v3.0: clickable embedded Δx comparison thumbnail opens in-page dialog
   await evalJS("document.getElementById('btnGapCompare').click()");
@@ -206,18 +206,22 @@ try {
     // v2.7 default-on hypothesis engine: structure-coupled regularised constant-power source
     out.hypothesisInitial = {uiOn:document.getElementById('hypothesisMode').checked, params:JSON.parse(JSON.stringify(L.params)), telemetry:L.getTelemetry(), hypWorkText:document.getElementById('hypWorkVal').textContent, status:document.getElementById('statusBadge').textContent};
     L.resetSim();
+    const hm=L.hypModel,refW=hm.speedRefRpm*Math.PI*2/60;
+    out.hypothesisSpeedLaw={refRpm:hm.speedRefRpm,S0:hm.speedFactor(0),Sref:hm.speedFactor(refW),S2ref:hm.speedFactor(2*refW),S10ref:hm.speedFactor(10*refW),SnegRef:hm.speedFactor(-refW),Sinf:hm.speedFactor(1e12)};
+    const hRest=L.getTelemetry();
+    out.hypothesisRest={rpm:hRest.rpm,hypG:hRest.hypG,hypPowerBase_mW:hRest.hypPowerBase_mW,hypP0Effective_mW:hRest.hypP0Effective_mW,hypPowerAtRefSpeed_mW:hRest.hypPowerAtRefSpeed_mW,hypPower_mW:hRest.hypPower_mW,hypSpeedFactor:hRest.hypSpeedFactor,hypIdleRpm:hRest.hypIdleRpm,readout:document.getElementById('hypReadout').textContent};
     let hPrev=L.sim.theta,hTotal=0,hMinW=Infinity,hMaxW=-Infinity;
     for(let i=0;i<60000;i++){L.stepPhysics(0.0005);const w=L.sim.w;if(w<hMinW)hMinW=w;if(w>hMaxW)hMaxW=w;hTotal+=L.sim.theta-hPrev;hPrev=L.sim.theta;}
-    const hEnd=L.getTelemetry();
-    out.hypothesisRun30s={steps:60000,time_s:30,guard:hEnd.guard,minRpm:hMinW/(Math.PI*2/60),maxRpm:hMaxW/(Math.PI*2/60),finalRpm:hEnd.rpm,hypIdleRpm:hEnd.hypIdleRpm,hypG:hEnd.hypG,hypRms_T:hEnd.hypRms_T,hypPowerBase_mW:hEnd.hypPowerBase_mW,hypPower_mW:hEnd.hypPower_mW,revolutions:hTotal/(Math.PI*2),E_mJ:hEnd.E_mJ,heat_mJ:hEnd.heat_mJ,hypWork_mJ:hEnd.hypWork_mJ,work_mJ:hEnd.work_mJ,initialE_mJ:hEnd.initialE_mJ,residual_uJ:hEnd.residual_uJ,readout:document.getElementById('hypReadout').textContent};
+    L.hypModel.refreshReadout(); const hEnd=L.getTelemetry();
+    out.hypothesisRun30s={steps:60000,time_s:30,guard:hEnd.guard,minRpm:hMinW/(Math.PI*2/60),maxRpm:hMaxW/(Math.PI*2/60),finalRpm:hEnd.rpm,hypIdleRpm:hEnd.hypIdleRpm,hypG:hEnd.hypG,hypRms_T:hEnd.hypRms_T,hypPowerBase_mW:hEnd.hypPowerBase_mW,hypPower_mW:hEnd.hypPower_mW,hypP0Effective_mW:hEnd.hypP0Effective_mW,hypPowerAtRefSpeed_mW:hEnd.hypPowerAtRefSpeed_mW,hypSpeedFactor:hEnd.hypSpeedFactor,revolutions:hTotal/(Math.PI*2),E_mJ:hEnd.E_mJ,heat_mJ:hEnd.heat_mJ,hypWork_mJ:hEnd.hypWork_mJ,work_mJ:hEnd.work_mJ,initialE_mJ:hEnd.initialE_mJ,residual_uJ:hEnd.residual_uJ,readout:document.getElementById('hypReadout').textContent};
     // nudge (+22 rpm) then 60 s: it must decelerate back to the geometry-defined idle, not run away
-    L.kick(); L.sim.playing=false; const kickStartRpm=L.getTelemetry().rpm;
+    L.kick(); L.sim.playing=false; const kickTel=L.getTelemetry(),kickStartRpm=kickTel.rpm;
     for(let i=0;i<120000;i++)L.stepPhysics(0.0005);
     const hKick=L.getTelemetry();
-    out.hypothesisKickReturn={nudgedToRpm:kickStartRpm,finalRpm:hKick.rpm,idleRpm:hKick.hypIdleRpm,guard:hKick.guard,residual_uJ:hKick.residual_uJ,work_mJ:hKick.work_mJ};
+    out.hypothesisKickReturn={nudgedToRpm:kickStartRpm,powerAtKick_mW:kickTel.hypPower_mW,p0effAtKick_mW:kickTel.hypP0Effective_mW,speedFactorAtKick:kickTel.hypSpeedFactor,finalRpm:hKick.rpm,finalPower_mW:hKick.hypPower_mW,finalSpeedFactor:hKick.hypSpeedFactor,idleRpm:hKick.hypIdleRpm,guard:hKick.guard,residual_uJ:hKick.residual_uJ,work_mJ:hKick.work_mJ};
     // Δx must change the 3D magnetic energy metric → P implicit → idle speed
     const gapTune=document.getElementById('gap'); const couplingByGap={};
-    for(const gmm of [10,28,60,90,120,160]){gapTune.value=String(gmm);gapTune.dispatchEvent(new Event('input',{bubbles:true}));const gt=L.getTelemetry();couplingByGap[gmm]={G:+gt.hypG.toFixed(5),P_mW:+gt.hypPower_mW.toFixed(3),idleRpm:+gt.hypIdleRpm.toFixed(3)};}
+    for(const gmm of [10,28,60,90,120,160]){gapTune.value=String(gmm);gapTune.dispatchEvent(new Event('input',{bubbles:true}));const gt=L.getTelemetry();couplingByGap[gmm]={G:+gt.hypG.toFixed(5),P_mW:+gt.hypPower_mW.toFixed(3),P_at_ref_speed_mW:+gt.hypPowerAtRefSpeed_mW.toFixed(3),P0eff_mW:+gt.hypP0Effective_mW.toFixed(3),speedFactor:+gt.hypSpeedFactor.toFixed(4),idleRpm:+gt.hypIdleRpm.toFixed(3)};}
     out.hypothesisCouplingByGap=couplingByGap;
     gapTune.value='28';gapTune.dispatchEvent(new Event('input',{bubbles:true}));
     const hc=document.getElementById('hypothesisMode'); hc.checked=false; hc.dispatchEvent(new Event('change',{bubbles:true}));

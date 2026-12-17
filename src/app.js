@@ -564,13 +564,17 @@
   const sim = {
     theta: 22.5 * RAD, w: 0,
     heat: 0, work: 0, hypWork: 0, t: 0, initialE: 0, playing: true, guard: false,
-    hypRefRms: 0, hypRmsT: 0, hypG: 1, hypPowerW: 0.068, hypIdleRpm: 0
+    hypRefRms: 0, hypRmsT: 0, hypG: 1, hypPowerW: 0.034, hypP0EffW: 0.034, hypSpeedFactor: 0.5, hypIdleRpm: 0
   };
   const hist = { t: [], mech: [], heat: [], work: [], hyp: [] };
   const H_STEP = 0.0005;
   // v2.7 hypothetical self-excited source: regularised constant-power torque curve.
   // These two speed scales are phenomenological smoothing, not a derivation from any data.
   const HYP_BIAS_RAD = 0.10, HYP_KNEE_RAD = 0.10;
+  // v3.5: the slider is the calibrated reference P0* at (omega_ref, G=1).
+  // Dynamic baseline P0,eff = P0* · G · S(omega); S(0)=1/2, S(omega_ref)=1, S(inf)=3/2.
+  const HYP_SPEED_REF_RPM = 22.240186030869, HYP_SPEED_REF = HYP_SPEED_REF_RPM * RPM;
+  function hypSpeedFactor(w) { const q = (w / HYP_SPEED_REF) ** 2; if (!isFinite(q)) return 1.5; return (1 + 3 * q) / (2 * (1 + q)); }
   let maxSteps = 220;
   let lastSampleT = -1;
 
@@ -605,35 +609,43 @@
     }
     return Math.sqrt(sum / n);
   }
-  function hypotheticalIdleRpm(P, c) {
-    if (!(P > 0) || !(c > 0)) return 0;
-    let lo = 0, hi = Math.max(10, Math.sqrt(P / c) * 4 + 1);
-    for (let i = 0; i < 56; i++) {
+  function hypotheticalIdleRpm(Pbase, c) {
+    // Pbase = P0* · G is the nominal power at omega_ref (S=1). Solve self-consistently:
+    // c·ω = Pbase·S(ω)·(ω+ω_b)/((ω+ω_b)²+ω_k²). S is bounded (1/2..3/2), so c>0 has a finite root.
+    if (!(Pbase > 0) || !(c > 0)) return 0;
+    let lo = 0, hi = Math.max(10, Math.sqrt(Pbase / c) * 4 + 1);
+    for (let i = 0; i < 64; i++) {
       const mid = 0.5 * (lo + hi), we = mid + HYP_BIAS_RAD;
-      const f = c * mid - P * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
+      const f = c * mid - Pbase * hypSpeedFactor(mid) * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
       if (f < 0) lo = mid; else hi = mid;
     }
     return 0.5 * (lo + hi) / RPM;
+  }
+  function refreshHypInstantaneous() {
+    const base = params.hypPower * sim.hypG;
+    sim.hypSpeedFactor = hypSpeedFactor(sim.w);
+    sim.hypP0EffW = base * sim.hypSpeedFactor;
+    sim.hypPowerW = sim.hypP0EffW;
   }
   function refreshHypCoupling() {
     const raw = measureMagneticCoupling(sim.theta);
     if (sim.hypRefRms === 0 && raw > 0) sim.hypRefRms = raw;
     sim.hypRmsT = raw;
     sim.hypG = sim.hypRefRms > 0 ? Math.pow(raw / sim.hypRefRms, 2) : 1;
-    sim.hypPowerW = params.hypPower * sim.hypG;
-    sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+    refreshHypInstantaneous();
+    sim.hypIdleRpm = hypotheticalIdleRpm(params.hypPower * sim.hypG, params.damping);
   }
   function updateHypReadout() {
     if (!ui.hypReadout) return;
     const p = sim.hypPowerW;
-    let s = 'G结构=' + sim.hypG.toFixed(3) + ' · P隐=' + (p * 1000).toFixed(1) + ' mW';
+    let s = 'G结构=' + sim.hypG.toFixed(3) + ' · S速度=' + sim.hypSpeedFactor.toFixed(3) + ' · P₀,eff=' + (sim.hypP0EffW * 1000).toFixed(1) + ' mW · P隐=' + (p * 1000).toFixed(1) + ' mW';
     if (!params.hypothesisMode) s += ' · 假说已关闭';
     else if (params.damping <= 0) s += ' · c=0：无粘滞稳态';
-    else s += ' · 预估怠速≈' + (hypotheticalIdleRpm(p, params.damping)).toFixed(1) + ' rpm';
+    else s += ' · 预估怠速≈' + sim.hypIdleRpm.toFixed(1) + ' rpm';
     ui.hypReadout.textContent = s;
     if (ui.fieldEngineReadout) {
-      const short = 'G结构 ' + sim.hypG.toFixed(3) + ' · P隐 ' + (p * 1000).toFixed(1) + ' mW · ' +
-        (params.damping > 0 ? '怠速 ' + hypotheticalIdleRpm(p, params.damping).toFixed(1) + ' rpm' : '怠速 — (c=0)');
+      const short = 'G结构 ' + sim.hypG.toFixed(3) + ' · S速度 ' + sim.hypSpeedFactor.toFixed(2) + ' · P隐 ' + (p * 1000).toFixed(1) + ' mW · ' +
+        (params.damping > 0 ? '怠速 ' + sim.hypIdleRpm.toFixed(1) + ' rpm' : '怠速 — (c=0)');
       ui.fieldEngineReadout.textContent = short + (params.hypothesisMode ? '' : ' · 假说关');
       ui.fieldEngineReadout.classList.toggle('is-off', !params.hypothesisMode);
     }
@@ -655,9 +667,10 @@
     const q = physics.torque(sim.theta);
     const oldW = sim.w;
     let tauHyp = 0;
-    if (params.hypothesisMode && sim.hypPowerW > 0) {
+    const pStep = params.hypPower * sim.hypG * hypSpeedFactor(oldW);
+    if (params.hypothesisMode && pStep > 0) {
       const we = oldW + HYP_BIAS_RAD;
-      tauHyp = sim.hypPowerW * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
+      tauHyp = pStep * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
     }
     const newW = oldW + ((q - params.damping * oldW + params.drive + tauHyp) / PHYS_CONST.Irotor) * h;
     if (Math.abs(newW) > PHYS_CONST.maxOmega) {
@@ -670,6 +683,7 @@
     sim.work += params.drive * 0.5 * (oldW + newW) * h;
     sim.hypWork += tauHyp * 0.5 * (oldW + newW) * h;
     sim.t += h;
+    refreshHypInstantaneous();
     if (Math.abs(sim.theta) > 1e4) sim.theta -= Math.floor(sim.theta / TAU) * TAU;
   }
 
@@ -933,7 +947,7 @@
     const allSame = params.pairPhasesDeg.every((v) => Math.abs(v) < 1e-6 || Math.abs(v - 360) < 1e-6);
     const hypActive = params.hypothesisMode && sim.hypPowerW > 1e-9;
     if (hypActive) {
-      text = '<b>假说自激 ON · 结构耦合恒功率模型</b>：P隐=P₀ ' + (params.hypPower * 1000).toFixed(0) + ' mW × G结构 ' + sim.hypG.toFixed(3) + ' = ' + (sim.hypPowerW * 1000).toFixed(1) + ' mW（人为假设）。τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)；这不是已验证的多维物理，也不从 Kryon 文本推导。其功单独记 W隐；关掉后回标准守恒模型。';
+      text = '<b>假说自激 ON · 结构/速度耦合动态基准模型</b>：P₀*= ' + (params.hypPower * 1000).toFixed(0) + ' mW（ω_ref=22.240186rpm标定）→ G结构 ' + sim.hypG.toFixed(3) + ' × S速度 ' + sim.hypSpeedFactor.toFixed(3) + ' → P₀,eff=P隐=' + (sim.hypPowerW * 1000).toFixed(1) + ' mW（人为假设）。S速度=(1+3(ω/ω_ref)²)/(2(1+(ω/ω_ref)²))，值域½–3/2；τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)。这不是已验证的多维物理，也不从 Kryon 文本推导。其功单独记 W隐；关掉后回标准守恒模型。';
       warn = true;
     } else if (params.drive === 0 && params.damping === 0) {
       text = '<b>无耗散 c=0、无外驱 τ=0</b>：机械能守恒。初始拨动动能超过全部磁势垒时可持续转动（速度随势能起伏）；它靠理想零摩擦与一次性初动能，不会对外输出净能量。';
@@ -989,8 +1003,8 @@
   function csvTable(rows) { return '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
   function buildGapCsvText() {
     const rows = [
-      ['delta_x_mm', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'hypothesis_mode', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta_deg_at_export'],
-      [params.gapMm, sim.hypG.toFixed(6), (sim.hypPowerW * 1000).toFixed(4), sim.hypIdleRpm.toFixed(4), params.hypothesisMode ? 'true' : 'false', (params.hypPower * 1000).toFixed(1), params.damping.toFixed(6), (sim.theta / RAD).toFixed(3)]
+      ['delta_x_mm', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'hypothesis_mode', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta_deg_at_export', 'P0_eff_mW', 'speed_factor', 'speed_ref_rpm'],
+      [params.gapMm, sim.hypG.toFixed(6), (sim.hypPowerW * 1000).toFixed(4), sim.hypIdleRpm.toFixed(4), params.hypothesisMode ? 'true' : 'false', (params.hypPower * 1000).toFixed(1), params.damping.toFixed(6), (sim.theta / RAD).toFixed(3), (sim.hypP0EffW * 1000).toFixed(4), sim.hypSpeedFactor.toFixed(6), HYP_SPEED_REF_RPM.toFixed(6)]
     ];
     return csvTable(rows);
   }
@@ -1006,8 +1020,8 @@
         physics.configure(test, true);
         const raw = measureMagneticCoupling(22.5 * RAD);
         const G = sim.hypRefRms > 0 ? Math.pow(raw / sim.hypRefRms, 2) : 1;
-        const Pw = params.hypPower * G;
-        out.push({ gapMm: gmm, rawRmsT: raw, G, P_mW: Pw * 1000, idleRpm: hypotheticalIdleRpm(Pw, params.damping) });
+        const Pw = params.hypPower * G, s0 = hypSpeedFactor(0);
+        out.push({ gapMm: gmm, rawRmsT: raw, G, P_ref_mW: Pw * 1000, P_mW: Pw * s0 * 1000, speedFactorAtRest: s0, idleRpm: hypotheticalIdleRpm(Pw, params.damping) });
       }
     } finally {
       physics.configure(params); physics.Umin = savedUmin; physics.prepareField(sim.theta);
@@ -1048,12 +1062,13 @@
     add('pairPhasesDeg', params.pairPhasesDeg.join(';'), 'deg; pair order'); add('phaseDeg', params.phaseDeg, 'deg'); add('Br_T', params.br, 'T'); add('gapMm', params.gapMm, 'mm');
     add('damping_Nm_s_per_rad', params.damping, 'N·m·s/rad'); add('drive_Nm', params.drive, 'N·m'); add('initialRpm', params.initialRpm, 'rpm'); add('simSpeed', params.simSpeed, '×');
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
+    add('hypP0Effective_mW', (sim.hypP0EffW * 1000).toFixed(4), 'mW'); add('hypSpeedFactor', sim.hypSpeedFactor.toFixed(8), ''); add('hypSpeedRefRpm', HYP_SPEED_REF_RPM, 'rpm'); add('hypPowerAtRefSpeed_mW', (params.hypPower * sim.hypG * 1000).toFixed(4), 'mW'); add('hypSpeedLaw', 'S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref', '');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
     add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns');
     add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggAngleLaw', params.eggAngleLaw, 'uniform|golden'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
-    const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule']];
-    for (const g of gapSweep) gapRows.push([g.gapMm, g.rawRmsT.toExponential(7), g.G.toFixed(6), g.P_mW.toFixed(4), g.idleRpm.toFixed(4), (params.hypPower * 1000).toFixed(2), params.damping.toFixed(6), '22.5', '8', '8', '1.30', 'alt-radial', '8 pairs x180deg']);
+    const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_at_rest_mW', 'idle_rpm', 'power_ref_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule', 'P_at_ref_speed_mW', 'speed_factor_at_rest', 'speed_ref_rpm']];
+    for (const g of gapSweep) gapRows.push([g.gapMm, g.rawRmsT.toExponential(7), g.G.toFixed(6), g.P_mW.toFixed(4), g.idleRpm.toFixed(4), (params.hypPower * 1000).toFixed(2), params.damping.toFixed(6), '22.5', '8', '8', '1.30', 'alt-radial', '8 pairs x180deg', g.P_ref_mW.toFixed(4), g.speedFactorAtRest.toFixed(6), HYP_SPEED_REF_RPM.toFixed(6)]);
     const gapCsv = csvTable(gapRows);
     const eggRows = [['pair_index', 'phase_deg', 'delta_from_180_deg', 'target_name', 'kE_star', 'alpha_deg', 'z0', 'theta0_deg', 'B0_mT', 'rms_rel', 'target_aspect', 'measured_aspect']];
     EGG_GOLDEN.phasesDeg.forEach((p, i) => eggRows.push([i + 1, p.toFixed(6), (p - 180).toFixed(6), 'golden-limit egg', '1.937087243', '31.717474411', '1.618033989', '22.5', '1.0', EGG_GOLDEN.rmsRel.toFixed(8), EGG_GOLDEN.targetAspect.toFixed(6), EGG_GOLDEN.measuredAspect.toFixed(6)]));
@@ -1091,7 +1106,7 @@
     const manifest = {
       package: 'magnet-motor-lab data package', generatedAt: stamp, appVersion: window.__rotorLab.version,
       description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF.',
-      gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBase_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm' },
+      gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBaseRef_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm', P0eff_definition: 'P0* × G_structure × S(omega); S=(1+3u²)/(2(1+u²)), u=omega/omega_ref', speedRef_rpm: 22.240186030869, gapSweepPconvention: 'P_hyp_at_rest_mW=P0*·G·S(0), S(0)=0.5; P_at_ref_speed_mW=P0*·G; idle_rpm solves S(omega) self-consistently' },
       honesty: 'The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.',
       files: files.map((x) => x.name)
     };
@@ -1225,7 +1240,7 @@
     });
     ui.damping.addEventListener('input', () => {
       params.damping = +ui.damping.value / 1000;
-      sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+      sim.hypIdleRpm = hypotheticalIdleRpm(params.hypPower * sim.hypG, params.damping);
       syncControlUI(); updateDriveNote();
     });
     ui.initialRpm.addEventListener('input', () => {
@@ -1236,8 +1251,8 @@
     });
     ui.hypPower.addEventListener('input', () => {
       params.hypPower = +ui.hypPower.value / 1000;
-      sim.hypPowerW = params.hypPower * sim.hypG;
-      sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+      refreshHypInstantaneous();
+      sim.hypIdleRpm = hypotheticalIdleRpm(params.hypPower * sim.hypG, params.damping);
       syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
     });
     ui.hypothesisMode.addEventListener('change', () => {
@@ -1302,6 +1317,7 @@
   function kick() {
     const before = 0.5 * PHYS_CONST.Irotor * sim.w * sim.w;
     sim.w += 22 * RPM;
+    refreshHypInstantaneous();
     const after = 0.5 * PHYS_CONST.Irotor * sim.w * sim.w;
     sim.work += after - before;
     if (sim.guard) { sim.guard = false; sim.playing = true; }
@@ -1450,6 +1466,7 @@
     ui.closureErr.textContent = fmtSigned(residual * 1e6, 1);
     ui.hypWorkVal.textContent = (sim.hypWork * 1000).toFixed(2);
     ui.simClock.textContent = sim.t.toFixed(1);
+    updateHypReadout();
     ui.fpsVal.textContent = fps ? String(fps) : '—';
     ui.triVal.textContent = renderer.info.render.triangles ? renderer.info.render.triangles.toLocaleString('en-US') : '—';
     const st = statusInfo();
@@ -2756,7 +2773,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.4.0',
+      version: '3.5.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
@@ -2764,6 +2781,7 @@
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },
       torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
       fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology },
+      hypModel: { speedFactor: hypSpeedFactor, idleRpm: hypotheticalIdleRpm, refreshInstantaneous: refreshHypInstantaneous, refreshReadout: updateHypReadout, speedRefRpm: HYP_SPEED_REF_RPM },
       gapCsv: { text: buildGapCsvText },
       dataPackage: { files: buildDataPackageFiles, zip: () => makeStoreZip(buildDataPackageFiles()), zipFiles: makeStoreZip, download: downloadDataPackage, gapSweep: computeGapSweepReference },
       gif: { make: exportGifSticker, last: () => lastGifResult },
@@ -2777,7 +2795,9 @@
           rpm: sim.w / RPM, K_mJ: e.K * 1000, U_mJ: e.U * 1000, E_mJ: e.total * 1000,
           heat_mJ: sim.heat * 1000, work_mJ: sim.work * 1000, hypWork_mJ: sim.hypWork * 1000, initialE_mJ: sim.initialE * 1000,
           hypothesisMode: params.hypothesisMode, hypPowerBase_mW: params.hypPower * 1000,
-          hypPower_mW: sim.hypPowerW * 1000, hypG: sim.hypG, hypRms_T: sim.hypRmsT, hypIdleRpm: sim.hypIdleRpm,
+          hypPower_mW: sim.hypPowerW * 1000, hypP0Effective_mW: sim.hypP0EffW * 1000,
+          hypPowerAtRefSpeed_mW: params.hypPower * sim.hypG * 1000, hypSpeedFactor: sim.hypSpeedFactor, hypSpeedRefRpm: HYP_SPEED_REF_RPM,
+          hypG: sim.hypG, hypRms_T: sim.hypRmsT, hypIdleRpm: sim.hypIdleRpm,
           residual_uJ: residual * 1e6,
           statorMagnets: statorLayers.reduce((s, l) => s + l.magnets.children.length, 0),
           rotorMagnets: rotorVisual.magnets.children.length,

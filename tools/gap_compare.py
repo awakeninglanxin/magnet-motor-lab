@@ -60,7 +60,7 @@ draw = ImageDraw.Draw(img)
 # header
 draw.rectangle((0, 0, width, 9), fill=(34, 72, 135))
 draw.text((margin, 24), "Δx 四联对照 · 从磁路结构到假说怠速", font=font(42, True), fill=INK)
-draw.text((margin + 2, 86), "同一 8/8 · 全180° · Br 1.30 T · c=12 mN·m·s/rad · ω0=0；每张图卡右上角直接读出 G结构 / P隐 / 预估怠速。", font=font(19), fill=SUB)
+draw.text((margin + 2, 86), "同一 8/8 · 全180° · Br 1.30 T · c=12 mN·m·s/rad · 暂停在 ω=0；每张图卡右上角直接读出 G结构 / 动态 P隐(ω=0) / 预估怠速。", font=font(19), fill=SUB)
 
 for col, g in enumerate(GAPS):
     e = entries[g]
@@ -100,8 +100,8 @@ for col, g in enumerate(GAPS):
 # footer — values/semantics are measured, not an energy claim
 fy = card_top + card_h + 20
 draw.line((margin, fy, width - margin, fy), fill=(164, 189, 223), width=1)
-line1 = "G结构=(B_rms/B_rms,ref)²，参考=页面默认 Δx=28 mm；P隐=P0×G结构（P0=68 mW）；τ隐=P隐(ω+0.1)/[(ω+0.1)²+0.1²]。"
-line2 = "Δx → 三维磁场能量指标 G结构 → P隐 → 与 c 平衡的假说怠速。该自激模型是人为唯象假设，不是从 Kryon 文本推导，也不是永动机证据。"
+line1 = "动态基准：P隐=P0,eff=P0*·G结构·S(ω)，P0*=68 mW；S=(1+3u²)/(2(1+u²))，u=ω/ω_ref，ω_ref=22.240186 rpm。本图 ω=0 → S=0.50。"
+line2 = "Δx → G结构 → 动态 P隐 → 与 c 平衡并自洽求解 S(ω) 的假说怠速。该自激模型是人为唯象假设，不是从 Kryon 文本推导，也不是永动机证据。"
 draw.text((margin, fy + 13), line1, font=font(18), fill=INK)
 draw.text((margin, fy + 44), line2, font=font(18, True), fill=(121, 58, 20))
 
