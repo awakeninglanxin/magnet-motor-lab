@@ -1,8 +1,8 @@
 {
   "page": "index.html",
-  "browser": "Google Chrome (local test runner)",
+  "browser": "Google Chrome",
   "chrome": "Chrome/159.0.8154.58",
-  "settleMs": 3000,
+  "settleMs": 5000,
   "viewport": {
     "width": 390,
     "height": 844,
@@ -30,24 +30,24 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 19,
+        "frames": 42,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 556,
-            "nonblankRatio": 0.1368,
+            "uniqColors": 623,
+            "nonblankRatio": 0.1201,
             "via": "raf"
           },
           {
             "i": 1,
-            "uniqColors": 3811,
-            "nonblankRatio": 1,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
             "via": "raf"
           },
           {
             "i": 2,
-            "uniqColors": 243,
-            "nonblankRatio": 0.2484,
+            "uniqColors": 237,
+            "nonblankRatio": 0.2676,
             "via": "raf"
           }
         ]
@@ -71,7 +71,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 1060481,
+        "bytes": 1067847,
         "file": "page_mobile.png"
       }
     },
@@ -93,7 +93,7 @@
     "docW": 390,
     "clientW": 390,
     "overflowX": false,
-    "frames": 19,
+    "frames": 42,
     "canvases": [
       {
         "i": 0,
@@ -104,10 +104,10 @@
       },
       {
         "i": 1,
-        "cssW": 300,
-        "cssH": 268,
-        "bufW": 600,
-        "bufH": 536
+        "cssW": 0,
+        "cssH": 0,
+        "bufW": 300,
+        "bufH": 150
       },
       {
         "i": 2,
@@ -120,20 +120,20 @@
     "samples": [
       {
         "i": 0,
-        "uniqColors": 556,
-        "nonblankRatio": 0.1368,
+        "uniqColors": 623,
+        "nonblankRatio": 0.1201,
         "via": "raf"
       },
       {
         "i": 1,
-        "uniqColors": 3811,
-        "nonblankRatio": 1,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
         "via": "raf"
       },
       {
         "i": 2,
-        "uniqColors": 243,
-        "nonblankRatio": 0.2484,
+        "uniqColors": 237,
+        "nonblankRatio": 0.2676,
         "via": "raf"
       }
     ],

@@ -438,16 +438,20 @@
     statorCount: 8, rotorCount: 8, pattern: 'alt-radial',
     globalPhaseDeg: 180, pairPhasesDeg: Array(8).fill(180), pairIndex: 0,
     phaseDeg: 22.5,
-    br: 1.3, gapMm: 120, damping: 0.012, drive: 0, initialRpm: 0, simSpeed: 1, showArrows: false,
-    hypothesisMode: true, hypTorque: 0.028,
-    fieldSlice: 'right', showField3D: true
+    br: 1.3, gapMm: 28, damping: 0.012, drive: 0, initialRpm: 0, simSpeed: 1, showArrows: false,
+    hypothesisMode: true, hypPower: 0.068,
+    fieldSlice: 'right', showField3D: false, showFieldLines: true, showFieldShells: true
   };
   const sim = {
     theta: 22.5 * RAD, w: 0,
-    heat: 0, work: 0, hypWork: 0, t: 0, initialE: 0, playing: true, guard: false
+    heat: 0, work: 0, hypWork: 0, t: 0, initialE: 0, playing: true, guard: false,
+    hypRefRms: 0, hypRmsT: 0, hypG: 1, hypPowerW: 0.068, hypIdleRpm: 0
   };
   const hist = { t: [], mech: [], heat: [], work: [], hyp: [] };
   const H_STEP = 0.0005;
+  // v2.7 hypothetical self-excited source: regularised constant-power torque curve.
+  // These two speed scales are phenomenological smoothing, not a derivation from any data.
+  const HYP_BIAS_RAD = 0.10, HYP_KNEE_RAD = 0.10;
   let maxSteps = 220;
   let lastSampleT = -1;
 
@@ -461,20 +465,75 @@
     }
   }
 
+  // Time-averaged magnetic energy density proxy: RMS of |B| on a fixed coarse 3D grid.
+  // Used ONLY by the explicitly hypothetical source; G is normalised to the first (default)
+  // reset of the page, so the default 8/8 + 180° + Δx=28mm structure has G=1.
+  function measureMagneticCoupling(theta) {
+    // 30 mm softening suppresses single-grid-point self-field spikes and leaves the
+    // collective outer-layer↔rotor coupling, which is what makes G depend on Δx.
+    const nx = 12, ny = 16, nz = 16, soft = 0.030;
+    let sum = 0, n = 0;
+    for (let k = 0; k < nz; k++) {
+      const z = -1.55 + 3.10 * k / (nz - 1);
+      for (let j = 0; j < ny; j++) {
+        const y = -1.55 + 3.10 * j / (ny - 1);
+        for (let i = 0; i < nx; i++) {
+          const x = -1.20 + 2.40 * i / (nx - 1);
+          const b = physics.fieldAt(x * 0.1, y * 0.1, z * 0.1, theta, soft);
+          sum += b[0] * b[0] + b[1] * b[1] + b[2] * b[2]; n++;
+        }
+      }
+    }
+    return Math.sqrt(sum / n);
+  }
+  function hypotheticalIdleRpm(P, c) {
+    if (!(P > 0) || !(c > 0)) return 0;
+    let lo = 0, hi = Math.max(10, Math.sqrt(P / c) * 4 + 1);
+    for (let i = 0; i < 56; i++) {
+      const mid = 0.5 * (lo + hi), we = mid + HYP_BIAS_RAD;
+      const f = c * mid - P * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
+      if (f < 0) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi) / RPM;
+  }
+  function refreshHypCoupling() {
+    const raw = measureMagneticCoupling(sim.theta);
+    if (sim.hypRefRms === 0 && raw > 0) sim.hypRefRms = raw;
+    sim.hypRmsT = raw;
+    sim.hypG = sim.hypRefRms > 0 ? Math.pow(raw / sim.hypRefRms, 2) : 1;
+    sim.hypPowerW = params.hypPower * sim.hypG;
+    sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+  }
+  function updateHypReadout() {
+    if (!ui.hypReadout) return;
+    const p = sim.hypPowerW;
+    let s = 'G结构=' + sim.hypG.toFixed(3) + ' · P隐=' + (p * 1000).toFixed(1) + ' mW';
+    if (!params.hypothesisMode) s += ' · 假说已关闭';
+    else if (params.damping <= 0) s += ' · c=0：无粘滞稳态';
+    else s += ' · 预估怠速≈' + (hypotheticalIdleRpm(p, params.damping)).toFixed(1) + ' rpm';
+    ui.hypReadout.textContent = s;
+  }
+
   function resetSim() {
     sim.theta = params.phaseDeg * RAD;
     sim.w = params.initialRpm * RPM; sim.heat = 0; sim.work = 0; sim.hypWork = 0; sim.t = 0; sim.guard = false;
     sim.initialE = physics.mechEnergy(sim.theta, sim.w).total;
+    refreshHypCoupling();
     hist.t.length = 0; hist.mech.length = 0; hist.heat.length = 0; hist.work.length = 0; hist.hyp.length = 0;
     lastSampleT = -1;
     sampleHistory(true);
     lastHudDraw = -1e9;
+    updateHypReadout();
   }
 
   function physicsStep(h) {
     const q = physics.torque(sim.theta);
     const oldW = sim.w;
-    const tauHyp = params.hypothesisMode ? params.hypTorque : 0;
+    let tauHyp = 0;
+    if (params.hypothesisMode && sim.hypPowerW > 0) {
+      const we = oldW + HYP_BIAS_RAD;
+      tauHyp = sim.hypPowerW * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
+    }
     const newW = oldW + ((q - params.damping * oldW + params.drive + tauHyp) / PHYS_CONST.Irotor) * h;
     if (Math.abs(newW) > PHYS_CONST.maxOmega) {
       sim.guard = true; sim.playing = false; syncPlayButton();
@@ -539,11 +598,11 @@
 
   function updateProjection() {
     const W = window.innerWidth, H = window.innerHeight;
-    const panelVisible = !mqMobile.matches;
     const hudRect = $('#hud').getBoundingClientRect();
-    const panelRect = $('#panel').getBoundingClientRect();
+    const dock = $('#fieldDock'), dockRect = dock.getBoundingClientRect();
+    const dockVisible = !mqMobile.matches && getComputedStyle(dock).display !== 'none' && dockRect.width > 10;
     const B = clamp(Math.round(H - hudRect.top + 10), 0, Math.round(H * 0.45));
-    const P = panelVisible ? clamp(Math.round(W - panelRect.left + 16), 0, Math.round(W * 0.42)) : 0;
+    const P = dockVisible ? clamp(Math.round(W - dockRect.left + 16), 0, Math.round(W * 0.46)) : 0;
     view.W = W; view.H = H; view.P = P; view.B = B;
     view.fullW = W + P; view.fullH = H + B;
     camera.aspect = view.fullW / view.fullH;
@@ -618,7 +677,7 @@
     statorCount: $('#statorCount'), rotorCount: $('#rotorCount'), pattern: $('#pattern'),
     globalPhase: $('#globalPhase'), pairIndex: $('#pairIndex'), pairPhase: $('#pairPhase'), syncPhaseBtn: $('#syncPhaseBtn'), phase: $('#phase'),
     br: $('#br'), gap: $('#gap'), damping: $('#damping'), initialRpm: $('#initialRpm'), drive: $('#drive'), simSpeed: $('#simSpeed'),
-    showArrows: $('#showArrows'), panel: $('#panel'), scrim: $('#scrim'), panelToggle: $('#panelToggle'),
+    showArrows: $('#showArrows'), panel: $('#panel'), scrim: $('#scrim'), panelToggle: $('#panelToggle'), panelToggleText: $('#panelToggleText'),
     closePanel: $('#closePanel'), btnPlay: $('#btnPlay'), btnPlayText: $('#btnPlayText'), btnKick: $('#btnKick'),
     btnReset: $('#btnReset'), btnCameraReset: $('#btnCameraReset'), hud: $('#hud'), status: $('#statusBadge'),
     rpmRotor: $('#rpmRotor'), rotorAngle: $('#rotorAngle'), kineticEnergy: $('#kineticEnergy'), mechEnergy: $('#mechEnergy'),
@@ -627,8 +686,8 @@
     statorCountOut: $('#statorCountOut'), rotorCountOut: $('#rotorCountOut'), patternOut: $('#patternOut'),
     globalPhaseOut: $('#globalPhaseOut'), pairPhaseOut: $('#pairPhaseOut'), phaseSummary: $('#phaseSummary'),
     fieldCanvas: $('#fieldCanvas'), fieldBadge: $('#fieldBadge'), fieldMin: $('#fieldMin'), fieldMax: $('#fieldMax'),
-    fieldSlice: $('#fieldSlice'), showField3D: $('#showField3D'),
-    hypothesisMode: $('#hypothesisMode'), hypTorque: $('#hypTorque'), hypTorqueOut: $('#hypTorqueOut'), hypWorkVal: $('#hypWorkVal'),
+    fieldSlice: $('#fieldSlice'), showField3D: $('#showField3D'), showFieldLines: $('#showFieldLines'), showFieldShells: $('#showFieldShells'),
+    hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
     driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
     btnTune: $('#btnTune'), tuneStatus: $('#tuneStatus'), planBtns: $$('.plan-btn')
@@ -677,7 +736,7 @@
     ui.gapOut.textContent = params.gapMm + ' mm';
     ui.dampingOut.textContent = (params.damping * 1000).toFixed(1) + ' mN·m·s/rad';
     ui.initialRpmOut.textContent = params.initialRpm.toFixed(1) + ' rpm';
-    ui.hypTorqueOut.textContent = (params.hypTorque * 1000 >= 0 ? '+' : '−') + Math.abs(params.hypTorque * 1000).toFixed(0) + ' mN·m';
+    ui.hypPowerOut.textContent = (params.hypPower * 1000).toFixed(0) + ' mW';
     ui.driveOut.textContent = (params.drive * 1000 >= 0 ? '+' : '−') + Math.abs(params.drive * 1000).toFixed(0) + ' mN·m';
     ui.simSpeedOut.textContent = '×' + params.simSpeed.toFixed(2);
     ui.phaseHint.textContent = '相对两层外圈的零相位。半齿距参考 = 180°/N转子 = ' + (180 / params.rotorCount).toFixed(1) + '°；不是视频实测值。';
@@ -686,22 +745,25 @@
       ui.globalPhase.value = params.globalPhaseDeg;
       ui.phase.value = params.phaseDeg; ui.br.value = params.br; ui.gap.value = params.gapMm;
       ui.damping.value = params.damping * 1000; ui.initialRpm.value = params.initialRpm; ui.drive.value = params.drive * 1000; ui.simSpeed.value = params.simSpeed;
-      ui.hypTorque.value = params.hypTorque * 1000; ui.hypothesisMode.checked = params.hypothesisMode;
+      ui.hypPower.value = params.hypPower * 1000; ui.hypothesisMode.checked = params.hypothesisMode;
     }
-    for (const el of [ui.statorCount, ui.rotorCount, ui.phase, ui.br, ui.gap, ui.damping, ui.initialRpm, ui.drive, ui.simSpeed, ui.globalPhase, ui.pairPhase, ui.hypTorque]) paintRange(el);
+    for (const el of [ui.statorCount, ui.rotorCount, ui.phase, ui.br, ui.gap, ui.damping, ui.initialRpm, ui.drive, ui.simSpeed, ui.globalPhase, ui.pairPhase, ui.hypPower]) paintRange(el);
     ui.showArrows.checked = params.showArrows;
     ui.fieldSlice.value = params.fieldSlice;
     ui.showField3D.checked = params.showField3D;
+    ui.showFieldLines.checked = params.showFieldLines;
+    ui.showFieldShells.checked = params.showFieldShells;
     updateDriveNote();
+    updateHypReadout();
   }
 
   function updateDriveNote() {
     let text, warn = false;
     const allAnti = params.pairPhasesDeg.every((v) => Math.abs(v - 180) < 1e-6);
     const allSame = params.pairPhasesDeg.every((v) => Math.abs(v) < 1e-6 || Math.abs(v - 360) < 1e-6);
-    const hypActive = params.hypothesisMode && Math.abs(params.hypTorque) > 1e-9;
+    const hypActive = params.hypothesisMode && sim.hypPowerW > 1e-9;
     if (hypActive) {
-      text = '<b>假说模式 ON · τ隐 = +' + (params.hypTorque * 1000).toFixed(0) + ' mN·m（人为隐源）</b>：不是已验证的多维取能，也不是磁力矩。它的功单独记 W隐；账本 E−E0 = W外 + W隐 − Q热 + 残差。关掉假说模式后回到标准物理。';
+      text = '<b>假说自激 ON · 结构耦合恒功率模型</b>：P隐=P₀ ' + (params.hypPower * 1000).toFixed(0) + ' mW × G结构 ' + sim.hypG.toFixed(3) + ' = ' + (sim.hypPowerW * 1000).toFixed(1) + ' mW（人为假设）。τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)；这不是已验证的多维物理，也不从 Kryon 文本推导。其功单独记 W隐；关掉后回标准守恒模型。';
       warn = true;
     } else if (params.drive === 0 && params.damping === 0) {
       text = '<b>无耗散 c=0、无外驱 τ=0</b>：机械能守恒。初始拨动动能超过全部磁势垒时可持续转动（速度随势能起伏）；它靠理想零摩擦与一次性初动能，不会对外输出净能量。';
@@ -777,7 +839,9 @@
       params.gapMm = +ui.gap.value; applyGapPositions(); syncControlUI(); configurePhysicsAndReset();
     });
     ui.damping.addEventListener('input', () => {
-      params.damping = +ui.damping.value / 1000; syncControlUI(); updateDriveNote();
+      params.damping = +ui.damping.value / 1000;
+      sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+      syncControlUI(); updateDriveNote();
     });
     ui.initialRpm.addEventListener('input', () => {
       params.initialRpm = +ui.initialRpm.value; syncControlUI(); resetSim(); syncPlayButton(); lastHudDraw = -1e9;
@@ -785,8 +849,11 @@
     ui.drive.addEventListener('input', () => {
       params.drive = +ui.drive.value / 1000; syncControlUI(); updateDriveNote();
     });
-    ui.hypTorque.addEventListener('input', () => {
-      params.hypTorque = +ui.hypTorque.value / 1000; syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
+    ui.hypPower.addEventListener('input', () => {
+      params.hypPower = +ui.hypPower.value / 1000;
+      sim.hypPowerW = params.hypPower * sim.hypG;
+      sim.hypIdleRpm = hypotheticalIdleRpm(sim.hypPowerW, params.damping);
+      syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
     });
     ui.hypothesisMode.addEventListener('change', () => {
       params.hypothesisMode = ui.hypothesisMode.checked; syncControlUI(); updateDriveNote(); lastHudDraw = -1e9;
@@ -805,6 +872,14 @@
     });
     ui.showField3D.addEventListener('change', () => {
       params.showField3D = ui.showField3D.checked;
+      updateFieldVisuals(true);
+    });
+    ui.showFieldLines.addEventListener('change', () => {
+      params.showFieldLines = ui.showFieldLines.checked;
+      updateFieldVisuals(true);
+    });
+    ui.showFieldShells.addEventListener('change', () => {
+      params.showFieldShells = ui.showFieldShells.checked;
       updateFieldVisuals(true);
     });
     ui.drive.addEventListener('change', () => { lastHudDraw = -1e9; });
@@ -842,29 +917,27 @@
   });
   ui.btnCameraReset.addEventListener('click', resetOrbit);
 
-  // panel drawer for tablet / mobile
+  // parameter console = collapsible drawer on every viewport; 2D field dock stays separate
   let panelOpen = false;
   function setPanel(open) {
     panelOpen = !!open;
     ui.panel.classList.toggle('open', panelOpen);
     document.body.classList.toggle('panel-open', panelOpen);
     ui.panelToggle.setAttribute('aria-expanded', String(panelOpen));
-    if (mqMobile.matches) ui.panel.inert = !panelOpen; else ui.panel.inert = false;
+    ui.panel.inert = !panelOpen;
+    if (ui.panelToggleText) ui.panelToggleText.textContent = panelOpen ? '收起参数' : '参数面板';
   }
   function syncMode() {
-    if (!mqMobile.matches) {
-      ui.panel.classList.remove('open'); document.body.classList.remove('panel-open'); panelOpen = false;
-      ui.panelToggle.setAttribute('aria-expanded', 'false'); ui.panel.inert = false;
-    } else {
-      ui.panel.inert = !panelOpen;
-    }
+    ui.panel.inert = !panelOpen;
+    ui.panelToggle.setAttribute('aria-expanded', String(panelOpen));
+    if (ui.panelToggleText) ui.panelToggleText.textContent = panelOpen ? '收起参数' : '参数面板';
     updateProjection(); updateCamera();
   }
   ui.panelToggle.addEventListener('click', () => setPanel(!panelOpen));
   ui.closePanel.addEventListener('click', () => setPanel(false));
   ui.scrim.addEventListener('click', () => setPanel(false));
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && panelOpen && mqMobile.matches) setPanel(false);
+    if (e.key === 'Escape' && panelOpen) setPanel(false);
     if ((e.code === 'Space') && !e.repeat) {
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (!/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(tag)) { e.preventDefault(); onPlayPause(); }
@@ -934,7 +1007,7 @@
   function statusInfo() {
     if (sim.guard) return { text: '数值保护停机', cls: 'is-warn' };
     if (!sim.playing) return { text: '已暂停', cls: 'is-idle' };
-    if (params.hypothesisMode && Math.abs(params.hypTorque) > 1e-9) return { text: '假说模式 · 隐源 τ隐供能中', cls: 'is-warn' };
+    if (params.hypothesisMode && sim.hypPowerW > 1e-9) return { text: '假说自激 · 结构耦合供能中', cls: 'is-warn' };
     if (params.drive !== 0) return { text: '外部驱动中', cls: '' };
     const e = physics.mechEnergy(sim.theta, sim.w);
     if (params.pairPhasesDeg.every((v) => Math.abs(v - 180) < 1e-6) && Math.abs(sim.w) < 0.02) return { text: '全对 180° 反相 · 净磁力矩≈0', cls: 'is-idle' };
@@ -1193,9 +1266,273 @@
     if (fieldArrowMesh.instanceColor) fieldArrowMesh.instanceColor.needsUpdate = true;
     fieldStats.arrows = active; fieldStats.arrowMax_mT = maxMag * 1000;
   }
+
+  /* ───────────── full-3D magnetic field lines: streamlines integrated along B ───────────── */
+  // Unlike the right-hand 2D slice, these curves live in the full 3D rig. Seeds sit on a
+  // small cone around each magnet's north pole; forward RK4 integration follows B until
+  // the line reaches a south-pole region or leaves the display box. Tubes are coloured
+  // by local |B| (same rainbow lookup as the 2D map).
+  const FIELD_LINE_STEP = 0.026, FIELD_LINE_MAX_STEPS = 150, FIELD_LINE_SOFT = 0.013;
+  const FIELD_LINE_DA = 3.0;
+  const FIELD_LINE_LIN = new Float32Array(256 * 3);
+  (function makeFieldLineLut() {
+    const c = new THREE.Color();
+    for (let i = 0; i < 256; i++) {
+      c.setRGB(FIELD_LUT[i * 3] / 255, FIELD_LUT[i * 3 + 1] / 255, FIELD_LUT[i * 3 + 2] / 255, THREE.SRGBColorSpace);
+      FIELD_LINE_LIN[i * 3] = c.r; FIELD_LINE_LIN[i * 3 + 1] = c.g; FIELD_LINE_LIN[i * 3 + 2] = c.b;
+    }
+  })();
+  const fieldLineGroup = new THREE.Group(); fieldLineGroup.name = '3d-magnetic-field-lines'; rig.add(fieldLineGroup);
+  const fieldLineMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false });
+  const fieldLineStats = { lines: 0, seeds: 0, points: 0, maxMag_mT: 0, ms: 0, soft_m: FIELD_LINE_SOFT, step_world: FIELD_LINE_STEP, maxSteps: FIELD_LINE_MAX_STEPS };
+  let fieldLineSig = '', fieldLineLastUpdate = -1e9;
+  // Moving “tracer magnetic probes” along the lines make the B-direction visible.
+  // They are visual test particles following the streamlines, not Coulomb/Lorentz-force outputs.
+  const FIELD_PARTICLE_MAX = 40;
+  const fieldParticleMesh = new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(0.024, 0), new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0.96, depthWrite: false, toneMapped: false }), FIELD_PARTICLE_MAX
+  );
+  fieldParticleMesh.name = 'magnetic-tracer-probes-on-streamlines'; fieldParticleMesh.count = 0; fieldParticleMesh.frustumCulled = false; fieldParticleMesh.renderOrder = 14; rig.add(fieldParticleMesh);
+  const fieldParticleState = { items: [], lastT: -1e9 };
+  const _fieldParticleMatrix = new THREE.Matrix4();
+
+  function traceFieldLine(seed, sources, sign = 1) {
+    const h = FIELD_LINE_STEP, pts = [], mags = [];
+    let x = seed[0], y = seed[1], z = seed[2];
+    for (let step = 0; step < FIELD_LINE_MAX_STEPS; step++) {
+      // stop at the finite display domain
+      if (Math.abs(x) > 1.72 || Math.abs(y) > 1.88 || Math.abs(z) > 1.88) break;
+      // stop when swallowed by a pole (display softening makes B finite there)
+      let nearSource = false;
+      for (let si = 0; si < sources.length; si++) {
+        const s = sources[si], dx = x - s[0], dy = y - s[1], dz = z - s[2];
+        if (dx * dx + dy * dy + dz * dz < 0.0121) { nearSource = true; break; } // 0.11 world = 11 mm
+      }
+      if (nearSource) break;
+      const b0 = physics.fieldAt(x * 0.1, y * 0.1, z * 0.1, sim.theta, FIELD_LINE_SOFT);
+      const m0 = Math.hypot(b0[0], b0[1], b0[2]);
+      if (!(m0 > 1e-16) || !isFinite(m0)) break;
+      pts.push([x, y, z]); mags.push(m0);
+      if (step === FIELD_LINE_MAX_STEPS - 1) break;
+      // RK4 on dx/ds = B/|B| (world coordinates; fieldAt converts to metres)
+      const k1x = sign * b0[0] / m0, k1y = sign * b0[1] / m0, k1z = sign * b0[2] / m0;
+      const b1 = physics.fieldAt((x + 0.5 * h * k1x) * 0.1, (y + 0.5 * h * k1y) * 0.1, (z + 0.5 * h * k1z) * 0.1, sim.theta, FIELD_LINE_SOFT);
+      const m1 = Math.hypot(b1[0], b1[1], b1[2]); if (!(m1 > 1e-16)) break;
+      const k2x = sign * b1[0] / m1, k2y = sign * b1[1] / m1, k2z = sign * b1[2] / m1;
+      const b2 = physics.fieldAt((x + 0.5 * h * k2x) * 0.1, (y + 0.5 * h * k2y) * 0.1, (z + 0.5 * h * k2z) * 0.1, sim.theta, FIELD_LINE_SOFT);
+      const m2 = Math.hypot(b2[0], b2[1], b2[2]); if (!(m2 > 1e-16)) break;
+      const k3x = sign * b2[0] / m2, k3y = sign * b2[1] / m2, k3z = sign * b2[2] / m2;
+      const b3 = physics.fieldAt((x + h * k3x) * 0.1, (y + h * k3y) * 0.1, (z + h * k3z) * 0.1, sim.theta, FIELD_LINE_SOFT);
+      const m3 = Math.hypot(b3[0], b3[1], b3[2]); if (!(m3 > 1e-16)) break;
+      const k4x = sign * b3[0] / m3, k4y = sign * b3[1] / m3, k4z = sign * b3[2] / m3;
+      x += h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);
+      y += h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y);
+      z += h / 6 * (k1z + 2 * k2z + 2 * k3z + k4z);
+      if (!isFinite(x + y + z)) break;
+    }
+    return pts.length >= 7 ? { pts, mags } : null;
+  }
+
+  function updateFieldLines(force) {
+    if (!params.showFieldLines) { fieldLineGroup.visible = false; fieldParticleMesh.visible = false; return; }
+    fieldLineGroup.visible = true;
+    const now = performance.now();
+    if (!force && (now - fieldLineLastUpdate < 430)) return;
+    const sig = fieldSignature();
+    if (!force && sig === fieldLineSig) return;
+    fieldLineLastUpdate = now;
+    const t0 = performance.now();
+    for (const ch of fieldLineGroup.children) ch.geometry.dispose();
+    fieldLineGroup.clear();
+    physics.prepareField(sim.theta);
+    const sources = [], seeds = [];
+    for (const st of physics.stator) sources.push([st.x * 10, st.y * 10, st.z * 10]);
+    for (const rr of physics._fieldRotor) sources.push([0, rr.y * 10, rr.z * 10]);
+    const addSeeds = (px, py, pz, my, mz, radius) => {
+      const mm = Math.hypot(my, mz); if (!(mm > 1e-15)) return;
+      const ay = my / mm, az = mz / mm, ny = -az, nz = ay;
+      const cone = 52 * RAD, sc = Math.sin(cone), cc = Math.cos(cone), dist = radius * 1.14;
+      for (let q = 0; q < 3; q++) {
+        const azim = q * TAU / 3, ss = Math.sin(azim);
+        const dx = sc * Math.cos(azim), dy = cc * ay + sc * ss * ny, dz = cc * az + sc * ss * nz;
+        seeds.push([px + dx * dist, py + dy * dist, pz + dz * dist]);
+      }
+    };
+    for (const st of physics.stator) addSeeds(st.x * 10, st.y * 10, st.z * 10, st.my, st.mz, GEO.outerMagR);
+    for (const rr of physics._fieldRotor) addSeeds(0, rr.y * 10, rr.z * 10, rr.my, rr.mz, GEO.rotorMagR);
+    // Global return lines: seeds on an outer toroidal halo (r=1.70 world, midplane).
+    // They are integrated in BOTH directions, so one seed yields a long field line that
+    // can sweep around the whole stator and return to another pole — the “整体场” view.
+    const globalSeeds = [];
+    for (let k = 0; k < 16; k++) {
+      const ang = k * TAU / 16 + TAU / 32;
+      globalSeeds.push([0, 1.70 * Math.cos(ang), 1.70 * Math.sin(ang)]);
+    }
+    const traces = []; let maxMag = 0, totalPts = 0, globalLines = 0;
+    for (const sd of seeds) {
+      const tr = traceFieldLine(sd, sources); if (!tr) continue;
+      traces.push(tr); totalPts += tr.pts.length;
+      for (const m of tr.mags) if (m > maxMag) maxMag = m;
+    }
+    for (const gs of globalSeeds) {
+      const fw = traceFieldLine(gs, sources, 1), bw = traceFieldLine(gs, sources, -1);
+      if (!fw && !bw) continue;
+      const pts = [], mags = [];
+      if (bw) { for (let i = bw.pts.length - 1; i >= 1; i--) { pts.push(bw.pts[i]); mags.push(bw.mags[i]); } }
+      if (fw) { for (let i = 0; i < fw.pts.length; i++) { pts.push(fw.pts[i]); mags.push(fw.mags[i]); } }
+      if (pts.length < 10) continue;
+      traces.push({ pts, mags, global: true }); totalPts += pts.length; globalLines++;
+      for (const m of mags) if (m > maxMag) maxMag = m;
+    }
+    if (!(maxMag > 1e-15)) maxMag = 1e-15;
+    for (const tr of traces) {
+      const curve = new THREE.CatmullRomCurve3(tr.pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal', 0.5);
+      const segs = Math.max(8, tr.pts.length - 1);
+      const geo = new THREE.TubeGeometry(curve, segs, tr.global ? 0.0095 : 0.0085, 3, false);
+      const vertCount = geo.attributes.position.count, colors = new Float32Array(vertCount * 3);
+      const radialRows = 4; // TubeGeometry radialSegments=3 → 4 vertices per ring
+      for (let i = 0; i <= segs; i++) {
+        const src = Math.min(tr.mags.length - 1, Math.round(i / segs * (tr.mags.length - 1)));
+        const ratio = tr.mags[src] / maxMag;
+        let t = ratio > 1e-8 ? clamp((Math.log10(ratio) + FIELD_LINE_DA) / FIELD_LINE_DA, 0, 1) : 0;
+        const ki = Math.min(255, Math.max(0, Math.round(t * 255))) * 3;
+        for (let j = 0; j < radialRows; j++) {
+          const vi = (i * radialRows + j) * 3;
+          colors[vi] = FIELD_LINE_LIN[ki]; colors[vi + 1] = FIELD_LINE_LIN[ki + 1]; colors[vi + 2] = FIELD_LINE_LIN[ki + 2];
+        }
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const mesh = new THREE.Mesh(geo, fieldLineMat); mesh.renderOrder = 11; mesh.frustumCulled = false;
+      mesh.name = (tr.global ? 'global-' : 'local-') + 'field-line-' + fieldLineGroup.children.length; fieldLineGroup.add(mesh);
+    }
+    fieldLineStats.lines = traces.length; fieldLineStats.seeds = seeds.length + globalSeeds.length; fieldLineStats.points = totalPts;
+    fieldLineStats.localLines = traces.length - globalLines; fieldLineStats.globalLines = globalLines;
+    fieldLineStats.maxMag_mT = maxMag * 1000; fieldLineStats.ms = performance.now() - t0;
+    // Tracer probes: two per global sweeper, then fill with a sparse sample of local loops.
+    const items = [];
+    for (const tr of traces) {
+      if (!tr.global) continue;
+      for (let q = 0; q < 2 && items.length < FIELD_PARTICLE_MAX; q++) items.push({ path: tr.pts, u: (0.17 + q * 0.47 + items.length * 0.013) % 1, speed: 0.30 });
+    }
+    const localTraces = traces.filter((tr) => !tr.global);
+    for (let li = 0; li < localTraces.length && items.length < FIELD_PARTICLE_MAX; li += Math.max(1, Math.floor(localTraces.length / 8))) {
+      items.push({ path: localTraces[li].pts, u: (li * 0.173) % 1, speed: 0.21 });
+    }
+    for (const it of items) it.length = Math.max(FIELD_LINE_STEP, (it.path.length - 1) * FIELD_LINE_STEP);
+    fieldParticleState.items = items; fieldParticleState.lastT = now;
+    fieldParticleMesh.count = items.length; fieldParticleMesh.visible = items.length > 0;
+    fieldLineStats.particles = items.length;
+    fieldLineSig = sig;
+  }
+
+  function updateFieldParticles(now) {
+    const st = fieldParticleState;
+    if (!params.showFieldLines || !st.items.length) { fieldParticleMesh.visible = false; return; }
+    fieldParticleMesh.visible = true;
+    let dt = (now - st.lastT) / 1000; if (!(dt > 0)) dt = 0; st.lastT = now;
+    dt = Math.min(0.05, dt);
+    if (sim.playing) {
+      const rate = Math.max(0, params.simSpeed || 1);
+      for (const it of st.items) { it.u = (it.u + dt * rate * it.speed / it.length) % 1; if (it.u < 0) it.u += 1; }
+    }
+    for (let i = 0; i < st.items.length; i++) {
+      const it = st.items[i], pts = it.path, f = it.u * (pts.length - 1), a = Math.min(pts.length - 2, Math.floor(f)), fr = f - a;
+      const pa = pts[a], pb = pts[a + 1];
+      _fieldParticleMatrix.makeTranslation(pa[0] + (pb[0] - pa[0]) * fr, pa[1] + (pb[1] - pa[1]) * fr, pa[2] + (pb[2] - pa[2]) * fr);
+      fieldParticleMesh.setMatrixAt(i, _fieldParticleMatrix);
+    }
+    fieldParticleMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  /* ───────────── 3D isosurfaces of |B|: translucent “field envelope” shells ───────────── */
+  // A coarse full-3D scalar grid is contoured by marching tetrahedra. They are not force
+  // surfaces and do not bound a hard mechanical object: they are iso-|B| levels (mT).
+  const FIELD_SHELL_NX = 24, FIELD_SHELL_NY = 36, FIELD_SHELL_NZ = 36;
+  const FIELD_SHELL_BOUNDS = { xmin: -1.20, xmax: 1.20, ymin: -1.66, ymax: 1.66, zmin: -1.66, zmax: 1.66 };
+  const FIELD_SHELL_CUBE = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+  const FIELD_SHELL_TETS = [[0, 1, 2, 6], [0, 2, 3, 6], [0, 3, 7, 6], [0, 7, 4, 6], [0, 4, 5, 6], [0, 5, 1, 6]];
+  const fieldShellGroup = new THREE.Group(); fieldShellGroup.name = '3d-isomagnetic-envelope-shells'; rig.add(fieldShellGroup);
+  const fieldShellCollider = new THREE.MeshBasicMaterial({ color: 0x6ad8ff, transparent: true, opacity: 0.105, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const fieldShellHighMat = new THREE.MeshBasicMaterial({ color: 0xffa34f, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const fieldShellStats = { tris: 0, levels_mT: [], grid: [FIELD_SHELL_NX, FIELD_SHELL_NY, FIELD_SHELL_NZ], max_mT: 0, ms: 0 };
+  let fieldShellSig = '', fieldShellLastUpdate = -1e9;
+
+  function buildIsoEnvelope(values, level, bounds) {
+    const nx = FIELD_SHELL_NX, ny = FIELD_SHELL_NY, nz = FIELD_SHELL_NZ;
+    const dx = (bounds.xmax - bounds.xmin) / (nx - 1), dy = (bounds.ymax - bounds.ymin) / (ny - 1), dz = (bounds.zmax - bounds.zmin) / (nz - 1);
+    const positions = [];
+    const push3 = (a, b, c) => { positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); };
+    const xs = new Float32Array(8), ys = new Float32Array(8), zs = new Float32Array(8), vs = new Float32Array(8);
+    for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      for (let c = 0; c < 8; c++) {
+        const co = FIELD_SHELL_CUBE[c], ci = i + co[0], cj = j + co[1], ck = k + co[2];
+        xs[c] = bounds.xmin + ci * dx; ys[c] = bounds.ymin + cj * dy; zs[c] = bounds.zmin + ck * dz;
+        vs[c] = values[ci + nx * (cj + ny * ck)];
+      }
+      for (let tt = 0; tt < 6; tt++) {
+        const tet = FIELD_SHELL_TETS[tt], ins = [], outs = [];
+        for (let q = 0; q < 4; q++) (vs[tet[q]] >= level ? ins : outs).push(tet[q]);
+        if (!ins.length || !outs.length) continue;
+        const ip = (a, b) => {
+          const va = vs[a], vb = vs[b], t = (level - va) / (vb - va);
+          return [xs[a] + (xs[b] - xs[a]) * t, ys[a] + (ys[b] - ys[a]) * t, zs[a] + (zs[b] - zs[a]) * t];
+        };
+        if (ins.length === 1) {
+          const a = ins[0];
+          push3(ip(a, outs[0]), ip(a, outs[1]), ip(a, outs[2]));
+        } else if (ins.length === 3) {
+          const a = outs[0];
+          push3(ip(a, ins[0]), ip(a, ins[1]), ip(a, ins[2]));
+        } else {
+          const p00 = ip(ins[0], outs[0]), p01 = ip(ins[0], outs[1]);
+          const p10 = ip(ins[1], outs[0]), p11 = ip(ins[1], outs[1]);
+          push3(p00, p01, p11); push3(p00, p11, p10);
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+    return geo;
+  }
+
+  function updateFieldShells(force) {
+    if (!params.showFieldShells) { fieldShellGroup.visible = false; return; }
+    fieldShellGroup.visible = true;
+    const now = performance.now();
+    if (!force && now - fieldShellLastUpdate < 850) return;
+    const sig = fieldSignature();
+    if (!force && sig === fieldShellSig) return;
+    fieldShellLastUpdate = now;
+    const t0 = performance.now();
+    for (const ch of fieldShellGroup.children) ch.geometry.dispose();
+    fieldShellGroup.clear();
+    const nx = FIELD_SHELL_NX, ny = FIELD_SHELL_NY, nz = FIELD_SHELL_NZ, b = FIELD_SHELL_BOUNDS;
+    const vals = new Float32Array(nx * ny * nz); let maxB = 0;
+    for (let k = 0; k < nz; k++) {
+      const z = b.zmin + (b.zmax - b.zmin) * k / (nz - 1);
+      for (let j = 0; j < ny; j++) {
+        const y = b.ymin + (b.ymax - b.ymin) * j / (ny - 1);
+        for (let i = 0; i < nx; i++) {
+          const x = b.xmin + (b.xmax - b.xmin) * i / (nx - 1);
+          const bv = physics.fieldAt(x * 0.1, y * 0.1, z * 0.1, sim.theta, 0.016);
+          const mT = Math.hypot(bv[0], bv[1], bv[2]) * 1000;
+          vals[i + nx * (j + ny * k)] = mT; if (mT > maxB) maxB = mT;
+        }
+      }
+    }
+    const low = Math.max(0.05, maxB * 0.055), high = Math.max(low + 0.03, maxB * 0.18);
+    let tris = 0;
+    const geoLow = buildIsoEnvelope(vals, low, b), geoHigh = buildIsoEnvelope(vals, high, b);
+    const mLow = new THREE.Mesh(geoLow, fieldShellCollider); mLow.name = 'iso-low'; mLow.renderOrder = 9; mLow.frustumCulled = false; fieldShellGroup.add(mLow);
+    const mHigh = new THREE.Mesh(geoHigh, fieldShellHighMat); mHigh.name = 'iso-high'; mHigh.renderOrder = 10; mHigh.frustumCulled = false; fieldShellGroup.add(mHigh);
+    tris = geoLow.attributes.position.count / 3 + geoHigh.attributes.position.count / 3;
+    fieldShellStats.tris = tris; fieldShellStats.levels_mT = [low, high]; fieldShellStats.max_mT = maxB; fieldShellStats.ms = performance.now() - t0;
+    fieldShellSig = sig;
+  }
+
   function updateFieldVisuals(force) {
     lastFieldFrame = performance.now();
-    drawFieldMap(force); updateFieldVectors();
+    drawFieldMap(force); updateFieldVectors(); updateFieldLines(force); updateFieldShells(force);
   }
 
   /* ───────────────────── one-click ideal sustained-rotation tuner ───────────────────── */
@@ -1358,14 +1695,14 @@
   /* ───────── v2.5: four one-click schemes locked to the video structure ───────── */
   // Locked for every scheme: Ns=8 (per axial layer), Nr=8, alt-radial, and all
   // eight one-to-one facing pairs across the two layers = 180°. theta0=22.5°,
-  // Br=1.3 T, gap=120 mm. Only c, tau_ext and initial omega are chosen.
+  // Br=1.3 T, gap=28 mm. Only c, tau_ext and initial omega are chosen.
   // At this exact mirror+anti-phase symmetry, U(theta)=constant and Q(theta)=0.
   const PLAN_SPECS = {
     ideal: {
       id: 'ideal', title: '① 无耗散 · 标准拨动', damping: 0, drive: 0, initialRpm: 22,
       statusClass: 'is-good',
       statusText: '方案①已应用：8/8枚 · 8对对望180° · c=0、τ=0、ω₀=22 rpm。对称反相 U≡常数 ⇒ 净磁力矩≈0；理想无耗散下恒速22 rpm一直转（不是永动机）。',
-      detail: '锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx120mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。'
+    detail: '锁定结构：外圈每层8枚、中间转子8枚、交替径向、对望8对全部180°、Br1.30T、Δx28mm、θ0=22.5°。仅设置 c=0、τext=0、initialRpm=22。转子以22rpm匀速惯性转动。'
     },
     minimum: {
       id: 'minimum', title: '② 极小扰动 · 恒速', damping: 0, drive: 0, initialRpm: 0.5,
@@ -1392,7 +1729,7 @@
     // hard lock to the structure in the reference video
     params.statorCount = 8; params.rotorCount = 8; params.pattern = 'alt-radial';
     params.globalPhaseDeg = 180; params.pairPhasesDeg = new Array(8).fill(180); params.pairIndex = 0;
-    params.phaseDeg = 22.5; params.br = 1.3; params.gapMm = 120; params.simSpeed = 1;
+    params.phaseDeg = 22.5; params.br = 1.3; params.gapMm = 28; params.simSpeed = 1;
     // tuned dynamics for the selected scheme
     params.damping = p.damping; params.drive = p.drive; params.initialRpm = p.initialRpm;
     params.hypothesisMode = false; // all four standard-physics schemes stay unassisted
@@ -1401,7 +1738,7 @@
     planState.current = id; planState.applied = true;
     planState.last = {
       id, title: p.title, damping: p.damping, drive: p.drive, initialRpm: p.initialRpm,
-      lockedStructure: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, facingPairs: 8, pairPhasesDeg: new Array(8).fill(180), br: 1.3, gapMm: 120, phaseDeg: 22.5 }
+    lockedStructure: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, facingPairs: 8, pairPhasesDeg: new Array(8).fill(180), br: 1.3, gapMm: 28, phaseDeg: 22.5 }
     };
     planState.history.push(planState.last);
     ui.planBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.plan === id));
@@ -1434,6 +1771,7 @@
 
     rotorVisual.pivot.rotation.x = sim.theta;
     if (now - lastFieldFrame >= 190) updateFieldVisuals(false);
+    updateFieldParticles(now);
     renderer.render(scene, camera);
     updateHud(now);
   }
@@ -1472,9 +1810,9 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '2.6.0',
+      version: '2.7.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
-      fieldViz: { drawFieldMap, updateFieldVectors, updateFieldVisuals, fieldStats, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
+      fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       threeRevision: THREE.REVISION,
       resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
@@ -1485,7 +1823,8 @@
           theta: sim.theta, w: sim.w, t: sim.t, playing: sim.playing, guard: sim.guard,
           rpm: sim.w / RPM, K_mJ: e.K * 1000, U_mJ: e.U * 1000, E_mJ: e.total * 1000,
           heat_mJ: sim.heat * 1000, work_mJ: sim.work * 1000, hypWork_mJ: sim.hypWork * 1000, initialE_mJ: sim.initialE * 1000,
-          hypothesisMode: params.hypothesisMode, hypTorque_mNm: params.hypTorque * 1000,
+          hypothesisMode: params.hypothesisMode, hypPowerBase_mW: params.hypPower * 1000,
+          hypPower_mW: sim.hypPowerW * 1000, hypG: sim.hypG, hypRms_T: sim.hypRmsT, hypIdleRpm: sim.hypIdleRpm,
           residual_uJ: residual * 1e6,
           statorMagnets: statorLayers.reduce((s, l) => s + l.magnets.children.length, 0),
           rotorMagnets: rotorVisual.magnets.children.length,

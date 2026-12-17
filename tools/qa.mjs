@@ -87,7 +87,7 @@ try {
   await setViewport(1440, 1000, false, 1);
   await send('Page.navigate', { url });
   await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000).catch(async (e) => { report.bootError = String(e); });
-  await sleep(1400);
+  await sleep(2300);
   report.desktop = await evalJS(`(() => {
     const L = window.__rotorLab, r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return {x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1),bottom:+b.bottom.toFixed(1),right:+b.right.toFixed(1)}; };
     const de = document.documentElement;
@@ -97,12 +97,20 @@ try {
       htmlScrollbars: document.body.scrollWidth > innerWidth + 1,
       webgl: !!L && document.body.dataset.webgl, revision: window.__rotorLab?.threeRevision,
       renderer: (()=>{ try { const gl=canvas.getContext('webgl2')||canvas.getContext('webgl'); const ext=gl.getExtension('WEBGL_debug_renderer_info'); return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER); } catch(e){ return String(e); } })(),
-      rects: {brand:r('.brand'), hud:r('.hud'), panel:r('#panel'), toggle:r('#panelToggle')},
+      rects: {brand:r('.brand'), hud:r('.hud'), panel:r('#panel'), toggle:r('#panelToggle'), fieldDock:r('#fieldDock')},
       panel: {clientHeight: document.querySelector('.panel-body').clientHeight, scrollHeight: document.querySelector('.panel-body').scrollHeight, canScroll: document.querySelector('.panel-body').scrollHeight > document.querySelector('.panel-body').clientHeight + 2},
+      panelState: {open:document.getElementById('panel').classList.contains('open'), inert:document.getElementById('panel').inert, toggleText:document.getElementById('panelToggleText').textContent, dockDisplay:getComputedStyle(document.getElementById('fieldDock')).display, dockInsideBrandRight:r('#fieldDock').x > r('.brand').right},
       hudText: document.querySelector('.hud').innerText.replace(/\\s+/g,' ').slice(0,600),
       telemetry: L?.getTelemetry(), params: L?JSON.parse(JSON.stringify(L.params)):null,
       field: L?JSON.parse(JSON.stringify(L.fieldViz.fieldStats)):null,
+      fieldLines: L?JSON.parse(JSON.stringify(L.fieldViz.fieldLineStats)):null,
+      lineMeshes: L?L.fieldViz.fieldLineGroup.children.length:null,
+      lineVisible: L?L.fieldViz.fieldLineGroup.visible:null,
+      fieldShells: L?JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats)):null,
+      shellMeshes: L?L.fieldViz.fieldShellGroup.children.length:null,
+      shellVisible: L?L.fieldViz.fieldShellGroup.visible:null,
       fieldCanvas: (()=>{ const c=document.getElementById('fieldCanvas'), b=c.getBoundingClientRect(); return {w:+b.width.toFixed(1),h:+b.height.toFixed(1),pxW:c.width,pxH:c.height}; })(),
+      gapControl: (()=>{const g=document.getElementById('gap');return{value:g.value,min:g.min,max:g.max,step:g.step,output:document.getElementById('gapOut').textContent};})(),
       objects: L?{
         statorLayers:L.statorLayers.length,
         statorMagnets:L.statorLayers.map(l=>l.magnets.children.length),
@@ -125,23 +133,62 @@ try {
     for(let y=0;y<h;y+=4) for(let x=0;x<w;x+=4){const i=(y*w+x)*4; set.add(((d[i]>>3)<<10)|((d[i+1]>>3)<<5)|(d[i+2]>>3)); if(d[i]+d[i+1]+d[i+2]>60)bright++; n++;}
     return {w,h,uniqueQuantized:set.size,nonDarkRatio:+(bright/n).toFixed(3)};
   })()`);
+  await sleep(1100);
+  report.shellVisual = await evalJS(`(()=>{const L=window.__rotorLab; return {param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats)),triangles:L.getTelemetry().triangles,fps:L.getTelemetry().fps};})()`);
+  report.screenshots.desktopEnvelopes = await shot('desktop-1440-envelopes.png');
+  const realClick = async (pt) => {
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
+  };
+  // parameter console must be a separate, default-collapsed drawer; open it with a real click
+  const tg = await evalJS(`(()=>{const b=document.getElementById('panelToggle').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
+  await realClick(tg);
+  await sleep(420);
+  report.panelOpen = await evalJS(`(()=>{const p=document.getElementById('panel'),b=p.getBoundingClientRect(),d=document.getElementById('fieldDock').getBoundingClientRect();return{open:p.classList.contains('open'),inert:p.inert,x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,toggleText:document.getElementById('panelToggleText').textContent,aria:document.getElementById('panelToggle').getAttribute('aria-expanded'),dock:{x:d.x,w:d.width},scrim:getComputedStyle(document.getElementById('scrim')).opacity};})()`);
+  report.screenshots.desktopPanelOpen = await shot('desktop-1440-panel-open.png');
   await evalJS("(()=>{const pb=document.querySelector('.panel-body'),hc=document.getElementById('hypControl');pb.scrollTop=Math.max(0,pb.scrollTop+hc.getBoundingClientRect().top-pb.getBoundingClientRect().top-8);})()");
   await sleep(220);
   report.screenshots.desktopHypControl = await shot('desktop-1440-hypothesis-control.png');
+  await evalJS("(()=>{const pb=document.querySelector('.panel-body'),lab=document.getElementById('showArrows').closest('label');pb.scrollTop+=lab.getBoundingClientRect().top-pb.getBoundingClientRect().top-130;})()");
+  await sleep(220);
+  const arrowPt = await evalJS(`(()=>{const b=document.getElementById('showArrows').closest('label').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
+  await realClick(arrowPt);
+  await sleep(320);
+  report.arrowSwitchClick = await evalJS(`(()=>{const L=window.__rotorLab,p=document.getElementById('panel').getBoundingClientRect(),pb=document.querySelector('.panel-body').getBoundingClientRect();return{checked:document.getElementById('showArrows').checked,param:L.params.showArrows,arrowsVisible:L.rotorVisual.arrows.visible,panelOpen:document.getElementById('panel').classList.contains('open'),panelRect:{x:p.x,y:p.y,w:p.width,h:p.height},panelBody:{x:+pb.x.toFixed(1),y:+pb.y.toFixed(1),w:+pb.width.toFixed(1),h:+pb.height.toFixed(1)},panelScrollTop:document.querySelector('.panel-body').scrollTop,panelTextLen:document.getElementById('panel').innerText.length,panelVisible:document.getElementById('panel').checkVisibility()};})()`);
+  const arrowPt2 = await evalJS(`(()=>{const b=document.getElementById('showArrows').closest('label').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
+  await realClick(arrowPt2);
+  await sleep(180);
+  report.arrowSwitchClick.checkedAfterSecondClick = await evalJS("document.getElementById('showArrows').checked");
   await evalJS("document.querySelector('.panel-body').scrollTop=0");
+  // return to the default collapsed layout before deterministic physics checks
+  await evalJS("document.getElementById('closePanel').click()");
+  await sleep(360);
+  report.panelClosedAgain = await evalJS(`(()=>{const p=document.getElementById('panel');return{open:p.classList.contains('open'),inert:p.inert,toggleText:document.getElementById('panelToggleText').textContent,aria:document.getElementById('panelToggle').getAttribute('aria-expanded')};})()`);
+  // open panel for programmatic control tests (a real user opens it to access the controls)
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(360);
 
   /* ── desktop interactions / physics ── */
   report.interactions = await evalJS(`(() => {
     const L = window.__rotorLab; const out = {};
     // pause the live loop so deterministic stepping is controlled by the test
     L.sim.playing = false;
-    // v2.6 default-on hypothesis mode: artificial torque, energy must be booked as W_hyp
+    // v2.7 default-on hypothesis engine: structure-coupled regularised constant-power source
     out.hypothesisInitial = {uiOn:document.getElementById('hypothesisMode').checked, params:JSON.parse(JSON.stringify(L.params)), telemetry:L.getTelemetry(), hypWorkText:document.getElementById('hypWorkVal').textContent, status:document.getElementById('statusBadge').textContent};
     L.resetSim();
     let hPrev=L.sim.theta,hTotal=0,hMinW=Infinity,hMaxW=-Infinity;
     for(let i=0;i<60000;i++){L.stepPhysics(0.0005);const w=L.sim.w;if(w<hMinW)hMinW=w;if(w>hMaxW)hMaxW=w;hTotal+=L.sim.theta-hPrev;hPrev=L.sim.theta;}
     const hEnd=L.getTelemetry();
-    out.hypothesisRun30s={steps:60000,time_s:30,guard:hEnd.guard,minRpm:hMinW/(Math.PI*2/60),maxRpm:hMaxW/(Math.PI*2/60),finalRpm:hEnd.rpm,revolutions:hTotal/(Math.PI*2),E_mJ:hEnd.E_mJ,heat_mJ:hEnd.heat_mJ,hypWork_mJ:hEnd.hypWork_mJ,work_mJ:hEnd.work_mJ,initialE_mJ:hEnd.initialE_mJ,residual_uJ:hEnd.residual_uJ,expectedSteadyRpm:L.params.hypTorque/L.params.damping/(Math.PI*2/60)};
+    out.hypothesisRun30s={steps:60000,time_s:30,guard:hEnd.guard,minRpm:hMinW/(Math.PI*2/60),maxRpm:hMaxW/(Math.PI*2/60),finalRpm:hEnd.rpm,hypIdleRpm:hEnd.hypIdleRpm,hypG:hEnd.hypG,hypRms_T:hEnd.hypRms_T,hypPowerBase_mW:hEnd.hypPowerBase_mW,hypPower_mW:hEnd.hypPower_mW,revolutions:hTotal/(Math.PI*2),E_mJ:hEnd.E_mJ,heat_mJ:hEnd.heat_mJ,hypWork_mJ:hEnd.hypWork_mJ,work_mJ:hEnd.work_mJ,initialE_mJ:hEnd.initialE_mJ,residual_uJ:hEnd.residual_uJ,readout:document.getElementById('hypReadout').textContent};
+    // nudge (+22 rpm) then 60 s: it must decelerate back to the geometry-defined idle, not run away
+    L.kick(); L.sim.playing=false; const kickStartRpm=L.getTelemetry().rpm;
+    for(let i=0;i<120000;i++)L.stepPhysics(0.0005);
+    const hKick=L.getTelemetry();
+    out.hypothesisKickReturn={nudgedToRpm:kickStartRpm,finalRpm:hKick.rpm,idleRpm:hKick.hypIdleRpm,guard:hKick.guard,residual_uJ:hKick.residual_uJ,work_mJ:hKick.work_mJ};
+    // Δx must change the 3D magnetic energy metric → P implicit → idle speed
+    const gapTune=document.getElementById('gap'); const couplingByGap={};
+    for(const gmm of [10,28,60,90,120,160]){gapTune.value=String(gmm);gapTune.dispatchEvent(new Event('input',{bubbles:true}));const gt=L.getTelemetry();couplingByGap[gmm]={G:+gt.hypG.toFixed(5),P_mW:+gt.hypPower_mW.toFixed(3),idleRpm:+gt.hypIdleRpm.toFixed(3)};}
+    out.hypothesisCouplingByGap=couplingByGap;
+    gapTune.value='28';gapTune.dispatchEvent(new Event('input',{bubbles:true}));
     const hc=document.getElementById('hypothesisMode'); hc.checked=false; hc.dispatchEvent(new Event('change',{bubbles:true}));
     out.hypothesisOff={param:L.params.hypothesisMode,uiOn:document.getElementById('hypothesisMode').checked};
     L.resetSim(); L.sim.playing=false;
@@ -160,10 +207,22 @@ try {
     const fs=document.getElementById('fieldSlice'); fs.value='mid'; fs.dispatchEvent(new Event('change',{bubbles:true}));
     out.fieldMid = {slice:L.params.fieldSlice, sliceXWorld:L.fieldViz.fieldStats.sliceXWorld, maxSlice_mT:+L.fieldViz.fieldStats.maxSlice_mT.toFixed(3), badge:document.getElementById('fieldBadge').textContent};
     fs.value='right'; fs.dispatchEvent(new Event('change',{bubbles:true}));
-    const sw3=document.getElementById('showField3D'); sw3.checked=false; sw3.dispatchEvent(new Event('change',{bubbles:true}));
-    out.field3dOff = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
+    const sw3=document.getElementById('showField3D');
+    out.field3dDefault = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
     sw3.checked=true; sw3.dispatchEvent(new Event('change',{bubbles:true}));
     out.field3dOn = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows, samples:L.fieldViz.fieldStats.arrowSamples, arrowMax_mT:+L.fieldViz.fieldStats.arrowMax_mT.toFixed(3)};
+    sw3.checked=false; sw3.dispatchEvent(new Event('change',{bubbles:true}));
+    out.field3dOff = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
+    out.fieldLinesDefault = {param:L.params.showFieldLines, visible:L.fieldViz.fieldLineGroup.visible, meshes:L.fieldViz.fieldLineGroup.children.length, stats:JSON.parse(JSON.stringify(L.fieldViz.fieldLineStats))};
+    const swl=document.getElementById('showFieldLines'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    out.fieldLinesOff={param:L.params.showFieldLines,visible:L.fieldViz.fieldLineGroup.visible};
+    swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    out.fieldLinesOn={param:L.params.showFieldLines,visible:L.fieldViz.fieldLineGroup.visible,meshes:L.fieldViz.fieldLineGroup.children.length};
+    out.fieldShellsDefault={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,children:L.fieldViz.fieldShellGroup.children.length,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats))};
+    const swsh=document.getElementById('showFieldShells'); swsh.checked=false; swsh.dispatchEvent(new Event('change',{bubbles:true}));
+    out.fieldShellsOff={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible};
+    swsh.checked=true; swsh.dispatchEvent(new Event('change',{bubbles:true}));
+    out.fieldShellsOn={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,children:L.fieldViz.fieldShellGroup.children.length,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats))};
     // adjustable one-time initial speed: kinetic energy must be part of E(0), not external work
     const ir=document.getElementById('initialRpm'); ir.value='22'; ir.dispatchEvent(new Event('input',{bubbles:true}));
     const it=L.getTelemetry();
@@ -267,10 +326,12 @@ try {
       ringX:+(new THREE.Box3().setFromObject(L.statorShell).getSize(new THREE.Vector3()).x).toFixed(4),
       rotorX:+L.rotorVisual.pivot.position.x.toFixed(4), initialE_mJ:L.getTelemetry().initialE_mJ
     };
-    gapEl.value = '120'; gapEl.dispatchEvent(new Event('input',{bubbles:true}));
+    gapEl.value = '28'; gapEl.dispatchEvent(new Event('input',{bubbles:true}));
     out.gapRestored = {param:L.params.gapMm, layerX:L.statorLayers.map(l=>+l.position.x.toFixed(3))};
     return out;
   })()`);
+  await evalJS("document.getElementById('closePanel').click()");
+  await sleep(420);
   await sleep(500);
   report.screenshots.desktopArrows = await shot('desktop-1440-arrows.png');
   await evalJS("(()=>{const a=document.getElementById('showArrows');a.checked=false;a.dispatchEvent(new Event('change',{bubbles:true}));})()");
@@ -278,11 +339,13 @@ try {
   await evalJS("(()=>{const g=document.getElementById('gap');g.value='10';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
   await sleep(650);
   report.screenshots.desktopGap10 = await shot('desktop-1440-gap10.png');
-  await evalJS("(()=>{const g=document.getElementById('gap');g.value='120';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await evalJS("(()=>{const g=document.getElementById('gap');g.value='28';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
   await evalJS("(()=>{const pi=document.getElementById('pairIndex');pi.value='2';pi.dispatchEvent(new Event('change',{bubbles:true}));const pp=document.getElementById('pairPhase');pp.value='0';pp.dispatchEvent(new Event('input',{bubbles:true}));})()");
   await sleep(500);
   report.screenshots.desktopPhaseMixed = await shot('desktop-1440-phase-mixed.png');
   await evalJS("document.getElementById('syncPhaseBtn').click()");
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(380);
   /* ── v2.5: four one-click plans, all locked to 8+8 magnets and eight facing 180° pairs ── */
   await evalJS(`window.__planQA=function(id,steps){
     const L=window.__rotorLab; const btn=document.querySelector('.plan-btn[data-plan="'+id+'"]'); btn.click();
@@ -300,11 +363,17 @@ try {
   }`);
   report.plans = {};
   report.plans.ideal = await evalJS(`window.__planQA('ideal',120000)`);
-  await sleep(500);
+  await evalJS("document.getElementById('closePanel').click()");
+  await sleep(450);
   report.screenshots.desktopTuned = await shot('desktop-1440-tuned.png');
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(360);
   report.plans.driven = await evalJS(`window.__planQA('driven',120000)`);
-  await sleep(500);
+  await evalJS("document.getElementById('closePanel').click()");
+  await sleep(450);
   report.screenshots.desktopDriven = await shot('desktop-1440-driven.png');
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(360);
   report.plans.minimum = await evalJS(`window.__planQA('minimum',60000)`);
   report.plans.glide = await evalJS(`window.__planQA('glide',240000)`);
   // reload to baseline for the short/mobile screenshots
@@ -336,8 +405,12 @@ try {
   /* ── mobile: wheel drag via chrome pointer events not required; check layout after panel close ── */
   report.console = { pageErrors, consoleErrors, logErrors };
   report.finishedAt = new Date().toISOString();
-  fs.writeFileSync(path.join(SHOTS, 'qa-report.json'), JSON.stringify(report, null, 2));
-  console.log(JSON.stringify(report, null, 2));
+  // publishable report: never embed the local checkout path or absolute screenshot paths
+  report.url = 'index.html';
+  for (const key of Object.keys(report.screenshots)) report.screenshots[key] = path.basename(report.screenshots[key]);
+  const safeReport = JSON.stringify(report, null, 2).split(ROOT).join('.').split(ROOT.replace(/\\/g, '/')).join('.');
+  fs.writeFileSync(path.join(SHOTS, 'qa-report.json'), safeReport);
+  console.log(safeReport);
 } finally {
   try { ws?.close(); } catch (_) {}
   try { if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' }); else chrome.kill('SIGKILL'); } catch (_) {}

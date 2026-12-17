@@ -130,8 +130,11 @@ body.ready #scene { animation: canvasIn 1s ease both; }
   color: var(--panel-ink);
   box-shadow: 0 32px 90px rgba(13, 30, 66, 0.31), 0 3px 10px rgba(7, 20, 46, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(22px) saturate(130%); backdrop-filter: blur(22px) saturate(130%);
-  overflow: hidden; animation: panelIn .7s .08s ease both;
+  overflow: hidden;
+  transform: translateX(calc(100% + var(--edge) + 14px)); visibility: hidden; pointer-events: none;
+  transition: transform .30s cubic-bezier(.2,.75,.2,1), visibility .30s;
 }
+.panel.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
 .panel::before {
   content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--cyan), #9f8fff, transparent); opacity: .85;
@@ -152,6 +155,19 @@ body.ready #scene { animation: canvasIn 1s ease both; }
   margin: 5px 0 0; font-family: var(--font-serif); font-weight: 800; font-size: 27px; line-height: 1.2; letter-spacing: -.025em; color: #f2f7ff;
 }
 .panel-head-meta { margin: 4px 0 0; color: var(--panel-muted); font-size: 10.5px; line-height: 1.6; }
+/* Right-hand column = 2D field map only. The parameter console is a separate slide-in drawer. */
+.field-dock {
+  position: fixed; top: var(--edge); right: var(--edge); z-index: 18; width: var(--panel-w);
+  animation: panelIn .7s .08s ease both;
+}
+.field-dock .field-card {
+  margin: 0; padding: 16px 16px 14px; border-radius: 24px;
+  border: 1px solid rgba(168, 203, 255, .18);
+  background: linear-gradient(168deg, rgba(12, 23, 46, 0.965), rgba(8, 17, 34, 0.955));
+  box-shadow: 0 32px 90px rgba(13, 30, 66, 0.31), 0 3px 10px rgba(7, 20, 46, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(22px) saturate(130%); backdrop-filter: blur(22px) saturate(130%);
+}
+.field-dock .field-canvas-wrap { height: clamp(270px, 42vh, 438px); }
 /* ───── 2D field map sits at the top of the right column, above the controls ───── */
 .field-card {
   flex: none; margin: 14px 16px 2px; padding: 12px 14px 10px; border: 1px solid rgba(111, 159, 255, .2);
@@ -191,6 +207,9 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .field-switch .track::after { width: 12px; height: 12px; }
 .field-switch input:checked + .track::after { transform: translateX(14px); }
 .field-note { margin: 7px 0 0; color: var(--panel-faint); font-size: 8.8px; line-height: 1.6; }
+.field-note b { color: #d7e9ff; font-weight: 600; }
+.field-3d-row { display: flex; flex-wrap: wrap; gap: 5px 15px; margin: 7px 0 1px; }
+.field-3d-row .field-switch { margin-bottom: 0; }
 /* one-click tuning plans — visible at the top of the scrollable control body */
 .tuner-box {
   margin: 3px 0 8px; padding: 11px 11px 10px; border: 1px solid rgba(255, 190, 112, .23); border-radius: 14px;
@@ -227,6 +246,11 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .hyp-switch { flex: none; margin-top: 3px; gap: 6px; font-size: 9.5px; }
 .hyp-warning { margin: 7px 0 9px; color: #f0bfdb; font-size: 9px; line-height: 1.68; }
 .hyp-warning b { color: #fff0fa; font-weight: 600; }
+.hyp-readout {
+  margin: 5px 0 1px; padding: 5px 7px; border: 1px solid rgba(255, 154, 222, .2); border-radius: 6px;
+  background: rgba(8, 14, 31, .42); color: #ffd8f4; font: 600 8.7px/1.5 var(--font-num); letter-spacing: .01em;
+  white-space: normal; font-variant-numeric: tabular-nums;
+}
 .hyp-control .field { margin-bottom: 0; }
 .hyp-control .field.warm input[type="range"] { --fill: #ff8fd8; }
 .hyp-control .field.warm .field-head output { color: #ffaddf; }
@@ -237,7 +261,7 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 }
 .icon-btn:hover { color: #fff; border-color: var(--panel-line-strong); background: rgba(136, 171, 240, .14); }
 .icon-btn svg { width: 14px; height: 14px; }
-#closePanel { display: none; }
+#closePanel { display: inline-grid; }
 .panel-body {
   min-height: 0; flex: 1 1 auto; overflow-y: auto; overflow-x: hidden;
   padding: 2px 20px 8px; scrollbar-width: thin; scrollbar-color: rgba(143, 182, 255, .3) transparent;
@@ -308,7 +332,7 @@ input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius
 .drive-note b { color: var(--panel-ink); font-weight: 600; }
 .drive-note.is-warn { border-color: rgba(255, 189, 95, .35); color: #ffd593; background: rgba(255, 176, 71, .075); }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 3px; }
-.switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; color: #d3e1f7; font-size: 11px; line-height: 1.5; user-select: none; }
+.switch { display: inline-flex; position: relative; align-items: center; gap: 9px; cursor: pointer; color: #d3e1f7; font-size: 11px; line-height: 1.5; user-select: none; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .switch .track { width: 36px; height: 20px; flex: none; border-radius: 99px; background: rgba(150, 187, 255, 0.18); position: relative; transition: background .18s; }
 .switch .track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #dbe9ff; transition: transform .18s, background .18s; }
@@ -351,7 +375,7 @@ details.model-notes summary:hover { color: #edf5ff; }
 .btn.tune:disabled { opacity: .55; cursor: progress; filter: saturate(.65); }
 .panel-foot .btn.primary.is-paused { background: linear-gradient(135deg, #ffd589, #ffab66); box-shadow: 0 5px 18px rgba(255, 175, 92, .18); }
 .panel-toggle {
-  display: none; position: fixed; top: 14px; right: 14px; z-index: 32;
+  display: inline-flex; position: fixed; top: 24px; right: calc(var(--edge) + var(--panel-w) + 10px); z-index: 32;
   align-items: center; gap: 7px; padding: 9px 12px; border-radius: 999px;
   color: #eaf2ff; background: rgba(10, 20, 40, 0.92); border: 1px solid rgba(168, 203, 255, .25);
   box-shadow: 0 9px 26px rgba(17, 38, 80, .24); backdrop-filter: blur(14px);
@@ -445,7 +469,8 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 
 @media (max-width: 1180px) {
   :root { --reserve-right: 0px; }
-  .panel-toggle { display: inline-flex; }
+  .field-dock { display: none; }
+  .panel-toggle { display: inline-flex; top: 14px; right: 14px; }
   .panel {
     width: min(466px, calc(100vw - 24px)); top: 12px; right: 12px; bottom: 12px; z-index: 40;
     transform: translateX(calc(100% + 24px)); transition: transform .28s cubic-bezier(.2,.75,.2,1); animation: none;

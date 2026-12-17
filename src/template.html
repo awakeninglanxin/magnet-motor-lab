@@ -22,11 +22,11 @@
 
 <button class="panel-toggle" id="panelToggle" type="button" aria-controls="panel" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2.2"></circle><circle cx="8" cy="17" r="2.2"></circle></svg>
-  <span>调参</span>
+  <span id="panelToggleText">参数面板</span>
 </button>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
-<aside class="panel" id="panel" aria-label="仿真参数控制台">
+<aside class="field-dock" id="fieldDock" aria-label="二维磁场云图与3D场显示">
   <section class="field-card" id="fieldCard" aria-label="二维磁感应强度云图">
     <div class="field-card-head">
       <div>
@@ -55,15 +55,22 @@
           </select>
         </div>
       </div>
-      <label class="switch field-switch"><input id="showField3D" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 场矢量</span></label>
+      <label class="switch field-switch"><input id="showField3D" type="checkbox"><span class="track" aria-hidden="true"></span><span>3D 场矢量</span></label>
     </div>
-    <p class="field-note" id="fieldNote">同一套偶极场：右图 = |B| 云图 + 等值线 + 磁体投影；左图叠加 3D 场矢量（蓝→红 = 弱→强）。仅作显示，不改变力矩。</p>
+    <div class="field-3d-row">
+      <label class="switch field-switch"><input id="showFieldLines" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 磁力线</span></label>
+      <label class="switch field-switch"><input id="showFieldShells" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 等磁密包络面</span></label>
+    </div>
+    <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。磁力线是 B 的积分曲线（磁探针轨迹），不是转子受力轨迹；都只作显示，不改变力矩。</p>
   </section>
+</aside>
+
+<aside class="panel" id="panel" aria-label="仿真参数控制台">
   <div class="panel-top">
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v2.6：单圆环定子 · 夹心转子 · 2D/3D 场图 · 锁定 8/8 枚与对望 180° 的 4 套方案 · 「假说模式」默认开启（人为隐源，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v2.7：单圆环定子 · 夹心转子 · 3D磁力线/包络面 + 独立右列2D场图 · 可收起参数面板 · 4套8/8全180°方案 · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -79,7 +86,7 @@
         </div>
         <span class="tuner-lock">锁定 8 / 8<br>对望 180°</span>
       </div>
-      <p class="tuner-desc">固定原视频结构：外圈每层 <b>8</b> 枚、两层对望 <b>8 对均 180° 反相</b>、中间转子 <b>8</b> 枚、交替径向、Br 1.30 T、Δx 120 mm、θ₀ 22.5°。以下只调动力学；点击即应用、重置初态并开始。</p>
+      <p class="tuner-desc">固定原视频结构：外圈每层 <b>8</b> 枚、两层对望 <b>8 对均 180° 反相</b>、中间转子 <b>8</b> 枚、交替径向、Br 1.30 T、Δx <b>28 mm</b>、θ₀ 22.5°。以下只调动力学；点击即应用、重置初态并开始。</p>
       <div class="tuner-grid">
         <button class="plan-btn" type="button" data-plan="ideal"><span class="plan-name">① 无耗散 · 标准拨动</span><span class="plan-param">c=0 · τ=0 · ω₀=22 rpm</span><span class="plan-note">理想恒速 22 rpm，一直转</span></button>
         <button class="plan-btn" type="button" data-plan="minimum"><span class="plan-name">② 极小扰动 · 恒速</span><span class="plan-param">c=0 · τ=0 · ω₀=0.5 rpm</span><span class="plan-note">最小非零档，一直转</span></button>
@@ -144,9 +151,9 @@
         <p class="hint">N42 钕磁约 1.25–1.35 T；偶极矩 <b>m = Br·V/μ0</b>，磁势能 ∝ Br²。</p>
       </div>
       <div class="field purple">
-        <div class="field-head"><label for="gap">外层两层间距 Δx</label><output id="gapOut" for="gap">120 mm</output></div>
-        <input id="gap" type="range" min="10" max="160" step="2" value="120" aria-label="两层外圈磁体的轴向间距，毫米">
-        <p class="hint">两层中心面的轴向距离 Δx，已放开到 <b>10–160 mm</b>。外圈磁体厚 9.5 mm，最小 10 mm 仍留 0.5 mm 净间隙；这个值同时决定定子环宽度。</p>
+        <div class="field-head"><label for="gap">外层两层间距 Δx</label><output id="gapOut" for="gap">28 mm</output></div>
+        <input id="gap" type="range" min="10" max="160" step="1" value="28" aria-label="两层外圈磁体的轴向间距，毫米，步进1毫米">
+        <p class="hint">两层中心面的轴向距离 Δx：默认 <b>28 mm</b>，范围 <b>10–160 mm，step 1 mm</b>。外圈磁体厚 9.5 mm，最小 10 mm 仍留 0.5 mm 净间隙；这个值同时决定定子环宽度与结构耦合 G。</p>
       </div>
     </section>
 
@@ -170,14 +177,15 @@
       <div class="drive-note" id="driveNote"></div>
       <div class="hyp-control" id="hypControl">
         <div class="hyp-head">
-          <div><div class="hyp-tag">HYPOTHESIS · NON-STANDARD PHYSICS</div><h4>假说模式 · 隐源扭矩 τ隐</h4></div>
+          <div><div class="hyp-tag">HYPOTHESIS · NON-STANDARD PHYSICS</div><h4>假说模式 · 结构耦合自激引擎</h4></div>
           <label class="switch hyp-switch"><input id="hypothesisMode" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>开启</span></label>
         </div>
-        <p class="hyp-warning"><b>不是已验证的多维取能，也不是从 Kryon 文件推出的真实漏洞。</b>现有资料没有给出可计算的耦合；这里只把未知隐源抽象为可调外部扭矩，用于 what-if。它的功单独记 <b>W隐</b>；关掉后回到标准守恒模型。</p>
+        <p class="hyp-warning"><b>不是已验证的多维取能，也不是从 Kryon 文件推出的真实漏洞。</b>现有资料没有给出可计算的耦合；这里只把未知隐源抽象为唯象自激引擎，用于 what-if。它的功单独记 <b>W隐</b>；关掉后回到标准守恒模型。</p>
         <div class="field warm">
-          <div class="field-head"><label for="hypTorque">假说隐源扭矩 τ隐</label><output id="hypTorqueOut" for="hypTorque">+28 mN·m</output></div>
-          <input id="hypTorque" type="range" min="0" max="200" step="1" value="28" aria-label="假说模式人为隐源扭矩，毫牛米">
-          <p class="hint">近似稳态 ω≈τ隐/c（无磁势垒）。默认 c=12 mN·m·s/rad、τ隐=28 mN·m → 约22.3 rpm；若 c=0 会加速到限速停机。</p>
+          <div class="field-head"><label for="hypPower">假说隐源基准功率 P₀</label><output id="hypPowerOut" for="hypPower">68 mW</output></div>
+          <input id="hypPower" type="range" min="0" max="250" step="1" value="68" aria-label="假说模式隐源基准功率，毫瓦">
+          <div class="hyp-readout" id="hypReadout">G结构=1.000 · P隐=68.0 mW · 预估怠速≈22.3 rpm</div>
+          <p class="hint">实际注入功率 <b>P隐 = P₀ × G结构</b>；G结构由当前3D磁场能量积分相对默认8/8+全180°、Δx28mm标定。模型用<b>正则化恒功率自激</b> τ隐=P隐(ω+0.1)/((ω+0.1)²+0.1²)，所以有稳定怠速：拨一下只改变瞬态，会回到由磁路结构×阻尼决定的巡航速度。Δx/数量/Br/相位/θ₀ 改动会重算 G结构。c=0 时无稳态、会加速至限速停机。</p>
         </div>
       </div>
     </section>
@@ -196,7 +204,7 @@
     <details class="model-notes">
       <summary>物理模型与假设 · 点开看公式 <span class="chev" aria-hidden="true"></span></summary>
       <div class="notes-body">
-        <p>v2.3 几何来自对视频<b>侧视图</b>的判读：<b>一只固定的透明圆环定子</b>，两层外圈磁体同角位嵌在环的两侧（每层 8 枚、轨道半径 117 mm、层间距 120 mm）；<b>中心夹一枚透明盘转子</b>（8 枚磁体、轨道半径 68 mm）。每对对望磁体的电相位差默认 180°，可<b>统一调全部 N 对</b>，也可选第 k 对<b>单独调</b>，改动会同步旋转右层该枚磁体的磁矩并重建 U(θ)。磁体按点磁偶极子处理，不求解有限元场。</p>
+        <p>v2.3 几何来自对视频<b>侧视图</b>的判读：<b>一只固定的透明圆环定子</b>，两层外圈磁体同角位嵌在环的两侧（每层 8 枚、轨道半径 117 mm、层间距默认 28 mm、范围10–160mm step1）；<b>中心夹一枚透明盘转子</b>（8 枚磁体、轨道半径 68 mm）。每对对望磁体的电相位差默认 180°，可<b>统一调全部 N 对</b>，也可选第 k 对<b>单独调</b>，改动会同步旋转右层该枚磁体的磁矩并重建 U(θ)。磁体按点磁偶极子处理，不求解有限元场。</p>
         <span class="formula">U<sub>ij</sub> = (μ₀ / 4πr³) · [ mᵢ·mⱼ − 3(mᵢ·r̂)(mⱼ·r̂) ]</span>
         <span class="formula">U(θ) = Σ转子i Σ外环j(上层 + 下层) U_ij　　Q = −dU/dθ</span>
         <span class="formula">I_r·θ̈ = Q − c·θ̇ + τext + τ隐(假说开关)　　(mᵢ = Br·Vᵢ/μ₀)</span>
@@ -205,8 +213,9 @@
         <p><b>反相的推论：</b>在严格对称的点偶极模型里，左层 (+a, m) 与右层 (−a, −m) 成对反向，中面 x=0 上的磁场逐项相消 ⇒ 净磁力矩 ≈ 0。若关闭假说模式、全部 180°，页面初态静止；点「拨一下」只演示粘滞阻尼衰减。把全部相位调到 0° 会回到有齿槽的 0° 同相；把某一对单独调离 180° 会打破该对称性，净力矩与势能面随设置改变。若真实装置仍有转矩，必须有某种对称性破缺（轴向偏置、层间角错位、两层数量/极性不同等）。</p>
         <p><b>v2.3 磁场显示（和左列 3D 同源）：</b>每枚磁体的场 <code>B_i = (μ₀/4πr³)[3(m_i·r̂)r̂ − m_i]</code>，对当前全部定子+转子磁矩求和。右侧在 YZ 平面取 160×160 网格，按 |B| 画对数色标热图（约 3.2 个数量级）并用 marching squares 画 5 条等值线；可切换左/中/右轴向切面。左侧 3D 场箭头在 x=−90/0/+90 mm 三层空间格点采样，只绘出最强的一批矢量，长度/颜色随 |B| 变化。为保证偶极中心有限，显示计算加了 14 mm（3D 为18 mm）软化半径；它只影响图，不进入 U(θ)/力矩。该云图是点偶极场的解析叠加后处理，<b>不是有限元网格解</b>。</p>
         <p><b>v2.4 初始拨动与能量边界：</b>重置初态时中心转子取 <code>ω₀ = initialRpm·2π/60</code>，且 <code>E(0)=U(θ₀)+½Iᵣω₀²</code>（初动能是初始条件，不是外功）。在 <b>c=0、τext=0</b> 的理想保守情形中，若 <code>E(0) &gt; Umax</code>，每个势垒顶仍有余动能，转子会一直同向转动；这是无摩擦+一次初动能的惯性转动，<b>不对外做功，不是永动机</b>。若 c&gt;0 且 τext=0，dE/dt=−cω²&lt;0，任何非零转动最终都会停；若 c&gt;0 且 τext≠0，可存在受迫稳态，但必须有持续外功。</p>
-        <p><b>v2.5 四套一键调优方案（全部锁定原视频结构）：</b>每次应用都强制 <b>外圈每层8枚、两层对望8对全部180°反相、中间转子8枚、交替径向、Br1.30T、Δx120mm、θ₀22.5°</b>。在这个严格镜像反相模型中，每对磁矩反向、轴面镜像，偶极势能 <code>U(θ)=常数</code>（实测数值≈1e-15 J量级）、<code>Q(θ)≈0</code>；因此无论再调 Br/Δx/θ₀，都不会出现净磁力矩。四套方案只改动力学：①c=0、τ=0、ω₀=22rpm → 理想恒速22rpm；②c=0、τ=0、ω₀=0.5rpm → 最小非零档恒速；③c=0.5mN·m·s/rad、τ=0、ω₀=80rpm → ω(t)=80e^(−t/64s)、半速44.36s、有限滑行；④c=5mN·m·s/rad、τext=+10mN·m、ω₀=0 → 稳态ω=τ/c=2rad/s≈19.10rpm，靠持续外功W外维持。前两套是理想无耗散恒速（非永动机）；第三套不是永久解；第四套不是单次拨动解。</p>
-        <p><b>v2.6 假说模式（默认开启）：</b>运动方程人为加入 <code>τ隐 = hypothesisMode ? hypTorque : 0</code>，能量账本把它做的功单独记 <code>W隐 += τ隐ω dt</code>，校验式变为 <code>E−E0 = W外 + W隐 − Q热 + 残差</code>。默认 c=12 mN·m·s/rad、τ隐=+28 mN·m；无磁力矩时解析解 <code>ω(t)=τ隐/c·(1−e^(−ct/Iᵣ))</code>，稳态约2.333rad/s≈22.28rpm；一旦关闭假说模式或τ隐=0，这个“永续”立即消失。这是对未知隐源的唯象占位，不是从 Kryon/Bashar 原文或任何已有实验推导出的真实物理漏洞；没有给出拉氏量耦合、膜/体空间能流、可证伪预言。界面与HUD始终把它单列为假说和外能，不把W隐隐藏起来。四套固定结构方案会自动关闭假说模式，以保持它们各自的边界。</p>
+        <p><b>v2.5 四套一键调优方案（全部锁定原视频结构）：</b>每次应用都强制 <b>外圈每层8枚、两层对望8对全部180°反相、中间转子8枚、交替径向、Br1.30T、Δx28mm、θ₀22.5°</b>。在这个严格镜像反相模型中，每对磁矩反向、轴面镜像，偶极势能 <code>U(θ)=常数</code>（实测数值≈1e-15 J量级）、<code>Q(θ)≈0</code>；因此无论再调 Br/Δx/θ₀，都不会出现净磁力矩。四套方案只改动力学：①c=0、τ=0、ω₀=22rpm → 理想恒速22rpm；②c=0、τ=0、ω₀=0.5rpm → 最小非零档恒速；③c=0.5mN·m·s/rad、τ=0、ω₀=80rpm → ω(t)=80e^(−t/64s)、半速44.36s、有限滑行；④c=5mN·m·s/rad、τext=+10mN·m、ω₀=0 → 稳态ω=τ/c=2rad/s≈19.10rpm，靠持续外功W外维持。前两套是理想无耗散恒速（非永动机）；第三套不是永久解；第四套不是单次拨动解。</p>
+        <p><b>v2.7 假说自激（默认开启，仍是人为唯象模型）：</b>先把固定3D磁场在12×16×16网格上求 RMS：<code>B_rms=sqrt(mean|B|²)</code>（30mm软化，压掉单点自场尖峰以突出外层↔转子的集体耦合）；相对页面默认8/8+全180°、Δx28mm、Br1.30T、θ₀22.5°的初值定义 <code>G结构=(B_rms/B_rms,ref)²</code>。假说隐源实际功率 <code>P隐=P₀×G结构</code>（P₀默认68mW，可调0–250mW），人为扭矩曲线为 <code>τ隐=P隐(ω+ω_b)/((ω+ω_b)²+ω_k²)</code>，ω_b=ω_k=0.1rad/s：它是正则化恒功率自激曲线，能从静止起转，低速供能、高速限扭；与粘滞阻尼 c 平衡给唯一稳定怠速。Δx、Br、数量、相位、θ₀改变会重算G结构（改结构/重置会更新），拨一下只改变瞬态并回到该怠速；c=0时无粘滞稳态，会加速到保护限速。能量账本把其功单独记<code>W隐+=τ隐ωdt</code>，校验式<code>E−E0=W外+W隐−Q热+残差</code>。四套固定结构方案仍自动关闭假说。</p>
+        <p><b>关于Kryon/元宝“六条公式”：</b>老师给的两段元宝回答本身注明那是教学编译、不是Kryon亲给的工程方程。其中②③⑥是<code>ψ̄=CPT·ψ(−z,t+δt)</code>、<code>⟨Ô⟩ε=χε+O(ε³), ΔF=−½χε²</code>、<code>W_N=Nw₀+(J/2)N(N−1)⟨σ⟩², ⟨σ⟩=tanh(μB_g/k_BT_g)</code>、<code>Δ_unseen=(J/2)N(N−1)⟨σ⟩²</code>；但同一回答的④明确写<code>W_out=½χε², W_reset≥½χε², ∮W≤0</code>，并且Δ_unseen只是自旋/极化交叉作用能，不是可对外净输出的自由能。这些公式没有给出与转子运动方程耦合的额外正功率项；相反，它们含守恒/还账条款。所以本页的G结构、P隐、τ隐曲线是<b>为演示“稳定怠速”而人为选的唯象假设，不是从上述公式推导出来的真实物理漏洞</b>，也没有可证伪的新物理预言。若要寻找真实新物理，只能靠独立实验检验额外场/异常功率，而不是调一个能凭空持续转的项。</p>
       </div>
     </details>
   </div>

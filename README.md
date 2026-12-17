@@ -1,86 +1,120 @@
-# 夹心磁转子 · 3D/2D 磁场交互仿真台（v2.6 · 假说模式默认开启）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v2.7）
 
-**打开 [`index.html`](./index.html)**（单文件 811,957 B；three.js r160 / CSS / JS 全内嵌；离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **836,551 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
 
-![v2.6 默认界面：假说模式开启，隐源做功 W隐 单独入账](screenshots/desktop-1440.png)
+![v2.7 默认界面：左列 3D 全局场线/局部场线/等磁密包络面，右列为独立 2D |B| 云图，参数面板默认收起](screenshots/desktop-1440.png)
 
-v2.6 按老师要求新增 **「假说模式」** 并**默认开启**，默认阻尼保持 **c=12 mN·m·s/rad > 0**。页面默认因此会从静止加速并稳定转动；但这不是永磁体或「多维取能」被验证——它是**人为假设的隐源扭矩 τ隐**在供能，界面、HUD、图例与能量账本都把它单独标出并记账。下文第五节说明为何不能把它叫作真实物理漏洞。
+v2.7 把界面改为 **3D 动图左列 + 独立的 2D `|B|` 云图右列**；参数控制移入默认收起的 `参数面板` 抽屉（点击打开，`Esc`/`×`/再次点击收起）。点击「显示磁矩箭头」曾导致面板黑屏的根因（隐藏 checkbox 的绝对定位参照了 `overflow:hidden` 的面板，聚焦时把整面板滚动出视口）已修：`.switch` 现在是 `position:relative` 的定位容器。QA 用真实 CDP 鼠标点击该开关验证面板保持打开、`checkVisibility()===true`、正文不位移。
 
-## 一、先说诚实结论：没有找到可当作“真实物理漏洞”的耦合
+## 一、v2.7 的 3D 场：完整场线，不再只是 2D 切片
 
-我读了老师给的三个研究参考文件，以及审计页直接引用的归档对话（这些第三方参考材料**不随本仓库分发**，仅列结论出处）：
+左列同一套点偶极解析场现在同时叠加：
 
-- 《Kryon_Bashar磁动机_诚实审计.html》§02：静态磁势闭路净功 `∮τdθ=−∮dU=0`；不可定向双覆盖只把结算周期 2π→4π，`W4π=0`；Earnshaw 禁止被动翻极门；翻转能垒要付磁晶各向异性能；结论是“**拓扑能改相位，不能改账本**”。
-- 《双缝干涉、涡旋穿缝与磁场耦合.pdf》第4页式(11)–(13)：单值势能下磁功 `Wm=U(θi)−U(θf)`，闭合循环为0；周期稳态 `Pout≤Pin`。第5页双四面体八个径向偶极子在中心逐项抵消，`Bc=0`，改转速/相位不增强。PDF也明确：额外维/零点能等主张需要可测外能流或内部储能消耗。
-- 《Kryon磁动机原理原版传导版本汇总.md》：原版传导从未给出图纸、尺寸、气隙、角间距、磁极朝向、相位或功率；文本自身还互相矛盾（先说需巨大启动能量，后说零燃料永转）。
-- 同目录归档对话《元宝对话全文_Kryon_Bashar磁动机.md》第385–532行：唯一较正式的尝试是把磁当额外维标量场的探针 `ℒ ⊃ −¼ B_F(φ)FμνFμν`，属宇宙学尺度的可证伪安萨兹；归档自己明确写“**本模型不预言任何桌面磁机能输出净功，基态被动性 no-go 依然成立**”。这条通道也没有给出可接到转子上的耦合项或能量数值。
-
-**所以：现有可靠物理 + 这些资料没有提供“从多维宇宙取多余能量”的可计算机制。** 我不能声称找到了真实漏洞，也不把下面的人为扭矩叫物理成果。若要让它成为物理，至少需要：一个明确拉氏量耦合、额外自由度的边界/初态条件、能量通量守恒式、独立可复现的异常功率测量。当前一个都没有。
-
-## 二、v2.6「假说模式」：人为隐源、默认开启、透明记账
-
-「03 动力学」底部新增粉色 **HYPOTHESIS · NON-STANDARD PHYSICS** 卡片（默认开）：
-
-```
-τ隐 = hypothesisMode ? hypTorque : 0
-Iᵣ θ̈ = Q(θ) − c θ̇ + τext + τ隐
-E − E0 = W外 + W隐 − Q热 + 数值残差
-W隐 += τ隐·ω·dt
-```
-
-- 默认：`hypothesisMode=true`，`hypTorque=+28 mN·m`，`c=12 mN·m·s/rad`，`τext=0`，`ω0=0`，结构8/8、对望180°。无磁力矩时解析解 `ω(t)=τ隐/c·(1−e^(−ct/Iᵣ))`；`Iᵣ/c=2.667s`，稳态 `τ隐/c=2.333 rad/s≈22.2817 rpm`。**若关掉假说开关或把 τ隐 调0，这个转动立即消失**（默认对称下变回静止）。
-- 可调 τ隐 0–200 mN·m（step1）；开关可关；c、τext、ω0仍可独立调。颜色：图例粉色曲线 `假说隐源 W隐`；HUD脚注 `假说隐源 W隐 … mJ`；HUD状态橙色「假说模式 · 隐源 τ隐供能中」；品牌先验提示改为“默认假说隐源是人为假设项，不是永磁免费能”；粉色卡片明写“不是已验证的多维取能，也不是从 Kryon 文件推出的真实漏洞”。
-- **四套固定结构方案会自动关闭假说模式**（`applyTunePlan` 硬设 `hypothesisMode=false`），以保持它们各自的理想/有阻尼/外驱边界：方案①/② c=0 恒速；③微阻尼有限滑行；④c=5、τext=10mN·m外驱稳速19.1rpm。
-- 默认 QA（点击假说关闭前的后台手动复算，30s/60k步）：ω从0→**22.28140 rpm**（理论稳态22.28169），10.15075圈；`W隐=1785.7964 mJ`，`Q热=1698.6957 mJ`，最终机械能`87.1088 mJ`，`W外=0`，初始势能≈1.6e-15 mJ，残差+8.17µJ。`W隐=Q热+ΔE`，说明能量确实来自这条人为源项，并非额外产生。
-- 默认页面加载约1s时 HUD 实测：sim t≈0.95s、rpm≈6.68、`W隐≈9.84 mJ`（正在从静止加速）。默认截图 `desktop-1440.png` 与假说卡片截图 `desktop-1440-hypothesis-control.png`。
-
-## 三、四套一键方案（v2.5；全部锁定8/8与全180°，不使用假说模式）
-
-| 方案 | 设置 | 实测（手动步进） |
+| 层 | 做法 | 默认 |
 |---|---|---|
-| ① 无耗散·标准拨动 | c=0、τext=0、ω₀=22 rpm | 60s：始终22.000rpm，22圈，E84.922mJ |
-| ② 极小扰动·恒速 | c=0、τext=0、ω₀=0.5 rpm | 30s：始终0.500rpm，0.25圈 |
-| ③ 微阻尼·长滑行 | c=0.5mN·m·s/rad、τext=0、ω₀=80 rpm | 120s：80→12.268rpm，72.25圈；热耗1096.53mJ，**有限时长** |
-| ④ 外驱稳速·19.1rpm | c=5mN·m·s/rad、τext=+10mN·m、ω₀=0 | 60s→19.09697rpm；热耗1008.03mJ、W外1072.02mJ，**持续外驱供能** |
+| **全局返场磁力线** | 在外缘 `r=1.70`（world）的中面环上取 16 个种子，**沿 B 正、反两个方向 RK4 积分**，得到跨整个定子/转子的青绿大环（如页面中跨上下两端的大圈）。 | 开 |
+| **近极局部磁力线** | 每枚磁体北极附近 ±52° 锥面 3 个种子，沿 B 正向积分至南极点；橙红小环。 | 开 |
+| **流动磁探针** | 沿场线移动的粉色小球（80 条线中 40 个探针）：全局线每线2个、局部线抽样；随 `simSpeed`、暂停状态变化。方向就是 +B，不是转子受力方向。 | 随场线 |
+| **3D `|B|` 等磁密包络面** | 24×36×36 全3D标量网格（16mm显示软化），marching tetrahedra；每帧段两档 `|B|` 等值面（默认约7.4mT与24.3mT）半透明显示。是等磁密面，不是机械等效力面/有限元结果。 | 开 |
+| **3D 场矢量** | 原132个采样中的64个方向箭头（蓝→红）。 | 关（可在右列打开） |
 
-所有四套：`statorCount=8, rotorCount=8, alt-radial, globalPhaseDeg=180, pairPhasesDeg=[180×8], phaseDeg=22.5°, br=1.3T, gapMm=120`；实测势能峰谷ΔU≈2.124e-14 mJ、最大|Q|≈4.126e-10 mN·m，即磁力矩≈0。面板体上方暖金卡「一键调优·4套方案」一点应用/重置/开始；底部金色「✦ 理想匀速」是方案①快捷键。全180°反相对称下磁力矩≈0，因此方案①/②恒速只是惯性，方案④才是持续外驱。
+- 场线用 `physics.fieldAt(x,y,z,theta,soft)` 的**同一个解析点偶极场**，`r⁻³` 软化只用于显示（局部线13mm、包络面16mm、2D切面14mm），**不进** `U(θ)/Q(θ)` 动力学。颜色按沿线 `|B|` 对数同色标；全局线点数/时长受显示盒与极区截断限制，是积分曲线，不保证每条闭合。
+- 2D `|B|` 云图保留为独立右列（160×160，对数色标3.2数量级，5条等值线，磁体投影；切面右外层/中面/左外层）。默认 `Δx=28mm` 时右外层切面 `x=+14.0mm`；默认 QA `maxSlice≈242.0mT`。解析点偶极叠加，不是有限元。
+- 默认场显示：`showFieldLines=true, showFieldShells=true, showField3D=false`；`showFieldLines` 关闭时探针随组隐藏。
 
-## 四、保留的场图与结构（v2.2–v2.4）
+### 中间“花纹”是什么
 
-- 两列：左列3D夹心磁转子+3D场矢量（132采样取64箭头，可关）；右列顶部2D`|B|`云图（160×160，mT对数色标3.2数量级，5条等值线，磁体投影；切面右外层/中面/左外层，默认右外层+60mm最大265.710mT；中面119.458mT）。解析点偶极叠加、非有限元；14/18mm软化只用于显示，不进U/Q。
-- 可调：外圈每层/转子各4–16（含奇数step1）、统一与逐对/单对相位0–360°、θ₀0–90°、Br0.3–1.8T、Δx10–160mm、阻尼0–40（默认12）、外驱±400mN·m、初始拨动0–80rpm、仿真速度、磁矩箭头。
-- 默认几何8/8，τ0，damping12，ω0=0。关闭假说模式后默认静止；开假说后默认以τ隐28加速到约22.28rpm（未计入任何磁力矩，Q≈0）。
-- 场图求值 `B=Σ μ0/4πr³[3(m·r̂)r̂−m]` 与能量模型独立于假说扭矩；假说只进运动方程外力项与W隐账本，不伪造磁场。
+右图中间的花纹**不是手画的图标，也不是“涌现的磁粒子”**。默认切片 `x=+14.0mm` 正好是右外层磁体所在面，也是距中面转子偶极子 14mm 的平面；中心区 0.18–14mT 的 `|B|` 由 8 枚交替径向转子偶极场主导，`fieldAt` 直接求值后，`marching squares` 在 5 个归一化对数阈值上画等值线，叠加转子/定子磁体的透明投影轮廓，就自然出现 8 瓣玫瑰花形。`Δx=28` 时这个尺度尤其明显；改变 `Δx`、转子角 θ 或切面，花纹会移动/变形。它是**模型的几何-场分布可视化**，不是实验现象，也不是新物理。
 
-## 五、QA（2026-12-16，Chrome159 headless / WARP）
+## 二、假说自激：唯象“引擎”，不是 Kryon 公式的推导
+
+### 先说边界（必读）
+
+老师给的两段元宝回答本身标注为 **“教学编译，不是 Kryon 给的工程方程”**。其中相关式子是：
+
+- `|ψ⟩=(|q,+⟩+e^{iφ}|q̄,−⟩)/√2`；`ψ̄=CPT·ψ(−z,t+δt)`；`⟨Ô⟩ε=χε+O(ε³)`，`ΔF=−½χε²`；
+- `W_out=½χε²`，**`W_reset≥½χε²`，`∮W≤0`**；
+- `W_N=Nw₀+(J/2)N(N−1)⟨σ⟩²`，`⟨σ⟩=tanh(μB_g/k_BT_g)`，`Δ_unseen=(J/2)N(N−1)⟨σ⟩²`。
+
+这些式子里的 `Δ_unseen` 是极化/自旋交叉**相互作用能**，不是可对外净输出的自由能；守恒条款自己写明还账 ≥ 输出、闭合循环净功 ≤0。**没有一条给出可与转子运动方程 `Iθ̈=Q(θ)−cθ̇+…` 耦合、持续注入正功率的额外项。** 所以不能把本页的“自激”说成从 Kryon/元宝材料推导出的物理漏洞；那只会是再编一个项。本页把未知项公开标成 **人为唯象假设**，单列 W隐，不声称真实永动。
+
+### v2.7 实际采用的唯象公式（全部在页面“模型与假设”中列出）
+
+结构耦合因子（`12×16×16=3072` 点全3D网格，30mm软化压掉单点自场尖峰）：
+
+```
+B_rms(θ₀) = sqrt( mean_grid( Bx²+By²+Bz² ) )
+G结构 = ( B_rms(θ₀) / B_rms,ref )²
+```
+
+`ref` 是页面首次 reset 的默认结构（8/8、全180°、Br1.30T、Δx28mm、θ₀22.5°）→ 默认 `G结构=1`。Δx、数量、Br、相位、θ₀ 改变并 reset 时重算；转动过程中 G 固定为该次初值，所以不会随 θ 抖动。默认实测 `B_rms≈2.80mT`。
+
+假说隐源功率与正则化恒功率扭矩曲线：
+
+```
+P隐 = P₀ × G结构
+τ隐 = P隐 · (ω+ω_b) / [ (ω+ω_b)² + ω_k² ]，  ω_b=ω_k=0.10 rad/s
+Iᵣ θ̈ = Q(θ) − cθ̇ + τext + τ隐
+W隐 += τ隐·ω·dt
+E − E0 = W外 + W隐 − Q热 + 数值残差
+```
+
+- `P₀` 默认 **68mW**（可调0–250mW），`c=12mN·m·s/rad`；τ曲线低速段供能、高速段限扭（类似恒功率源），静止时 τ隐>0 能自启动，**与阻尼 c 平衡给唯一稳定怠速**。它不是从 Kryon 文本推导，也没有可证伪的新物理预言。
+- 改结构会重算 `G`：默认 `Δx=28mm → G=1, P隐68mW, 预估怠速22.24rpm`。QA 实测：`Δx=10mm → G0.294, P隐20.00mW, 怠速11.83rpm`；`60mm → G2.067, P隐140.59mW, 怠速32.20rpm`；`90mm → G2.424, 怠速34.90rpm`；`120mm → G2.513, 怠速35.55rpm`；`160mm → G2.519, 怠速35.59rpm`。**Δx、Br、数量、相位、θ₀ 一起通过实测三维场能量指标决定怠速**（不是固定τ/c）。
+- 拨一下（+22rpm）再跑60s：从44.2402rpm回到22.2402rpm（与稳态一致）；默认30s从0自启动到22.240186rpm，无保护停机，`minRpm` 第一步0.05rpm，`W隐=1946.758mJ`、`Q热=1859.980mJ`、E=86.787mJ、残差+8.14µJ。`c=0` 时无粘滞稳态，会到保护限速。`hypPower=0` 或关闭假说即回到标准守恒模型（默认对称结构下 Q≈0、静止）。
+- 四套一键方案仍强制 `hypothesisMode=false` 并锁定8/8全180°、Br1.30T、**Δx28mm**。
+
+## 三、默认参数与交互
+
+- 打开默认：8/8、`alt-radial`、对望8对全180°、θ₀=22.5°、Br1.30T、**Δx=28mm**（滑块 `min10 max160 step1`）、`damping=12mN·m·s/rad`、`drive=0`、`initialRpm=0`、`simSpeed=1`、`hypothesisMode=true`、`hypPower=68mW`、`showField3D=false, showFieldLines=true, showFieldShells=true`。
+- 左列：3D场景；相机为右列让位固定预留约498px（`updateProjection` 用 `#fieldDock` 真实矩形）；HUD在左下。
+- 右列：独立 `.field-dock`（466px）只放磁感应云图卡片；参数抽屉 `#panel` 同一位置滑入并覆盖，收起后恢复云图。`.field-dock` 在≤1180px隐藏；参数抽屉在桌面/手机都由 `#panelToggle` 开合，`aria-expanded`/`inert`同步，手机有 scrim。
+- 四套一键方案点击后仍然各跑：①c0 τ0 rpm22 → 60s恒22rpm；②c0 τ0 rpm0.5 → 30s恒0.5rpm；③c0.5mN·m·s/rad rpm80 → 120s从80降到12.2683rpm；④c5、τext10mN·m → 60s稳态19.097rpm、W外1072.02mJ。前两套是理想无耗散条件，不是永动机。
+
+## 四、QA（2026-12-17，Chrome159 headless / WARP；全部从构建产物复跑）
 
 | 检查 | 结果 |
 |---|---|
-| `static_check.py` | **6/6 PASS**（811,957 B 单文件） |
-| `browser_probe.js` 桌面 | **6/6 PASS**：0错误/WebGL2/3canvas/画面非空/无溢出/截图 |
-| `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**：含手机视口生效；默认假说模式在手机截图同样开启 |
-| `tools/qa.mjs` | **0** page/console/log error；假说默认值/30s能量账本 + 四方案回归 + 旧回归全部通过 |
-| `tools/pixel_check.py` | **11张全 PASS**：lumStd 74.95–99.89，独特色9,594–21,488，非背景39.87–97.35% |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；默认 FPS **20**、三角面 **152,206**、sim t=0.70s；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`、正文高度742.5px；默认抽屉 `open=false,inert=true`；手机抽屉同样可开合 |
+| 3D场断言 | 默认场线 **80** 条（局部64 + 全局16）、采样点1,544、探针 **40**；等磁密面 **2** 层、三角面 **36,240**、iso≈7.44/24.34mT、3D网格24×36×36；关闭/打开开关时 mesh count/visible 正确 |
+| 假说30s账本 | finalRpm **22.240186**（hypIdleRpm同值）、W隐**1946.7583mJ**、Q热**1859.9796mJ**、残差**+8.14µJ**；键后44.24→22.24rpm；耦合因子表见上 |
+| `static_check.py` | **6/6 PASS**；836,551 B 单文件，无外部资源 |
+| `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
+| `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
+| `tools/pixel_check.py` | **13张全 PASS**；lumStd 48.66–99.18，非背景38.64–97.34%，独特色7,530–26,909 |
 
-**v2.6 新断言**：初始 `hypothesisMode=true, hypTorque_mNm=28, damping=0.012`；30s结果见上；关闭 checkbox→`hypothesisMode=false`；四套方案 params `hypothesisMode=false`，且各自长跑结果与v2.5一致。旧回测（初始拨动22rpm、反相初始E≈0、全0°同相32.4451mJ/126.673mN·m、单对相位、奇数8→9→26粒子/144对、Δx10、场图默认265.710mT、11张截图等）均通过。默认3D三角面72,670，WARP FPS≈20。
-
-**屏幕可读**：`window.__rotorLab.params.hypothesisMode/hypTorque/damping`、`sim.hypWork`、`hist.hyp`、`getTelemetry().hypWork_mJ`、`window.__rotorLab.getTelemetry()`。`hist` 与 `getTelemetry` 都包含W隐；任何时刻 `E−E0−(W外+W隐−Q热)` 即数值残差。
+复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
 ## 文件 / 重跑
 
 ```
 magnet-motor-lab/
-├─ index.html           交付单文件（811,957 B；SHA-256 6b44c17f…f7c58fef）
+├─ index.html                交付单文件（836,551 B；SHA-256 8f9fd9cf…7ccd636）
 ├─ index.sha256
-├─ build.mjs            src/ + vendor/three.min.js → index.html
-├─ src/template.html    v2.6：粉色假说卡、默认checkbox checked、W隐图例/脚注、v2.6说明
-├─ src/styles.css       hyp-control/hyp-switch、粉色W隐线
-├─ src/app.js           hypTorque进physicsStep与W隐账本；statusInfo/updateDriveNote/plans关闭hyp
-├─ vendor/three.min.js
-├─ tools/qa.mjs         假说30s账本+四方案回归+旧回归
+├─ build.mjs                 src/ + vendor/three.min.js → index.html
+├─ src/template.html         v2.7：独立 field-dock、参数抽屉、Δx28 step1、假说自激/边界说明
+├─ src/styles.css            收起式 panel、field-dock、.switch position:relative 修复、hyp-readout
+├─ src/app.js                3D全局/局部场线+探针+等磁密面；结构耦合G；正则化恒功率τ隐/W隐
+├─ vendor/three.min.js       r160
+├─ tools/qa.mjs              真实点击/抽屉/场线/包络面/假说G与键后回归/四方案/手机
 ├─ tools/pixel_check.py
-├─ screenshots/         默认(假说开)、desktop-1440-hypothesis-control、desktop-1440-tuned(方案①)、desktop-1440-driven(方案④)、arrows、gap10、phase-mixed、reset、short、mobile×2 + JSON
-└─ _check/              static_report + desktop/mobile browser_probe
+├─ screenshots/              13张v2.7截图（默认、包络面、参数面板、假说控制、四方案、gap10、mixed等）+qa/pixel报告
+└─ _check/                  static_report + desktop/mobile browser_probe（已去除本地绝对路径）
 ```
 
-`node build.mjs` → `node tools/qa.mjs` → `python tools/pixel_check.py` → 官方 static/browser probe（桌面、手机390×844 DPR3）。单文件无外部网络依赖；无WebGL显示错误层。研究参考材料仅本地存档，未纳入仓库。
+```powershell
+node build.mjs
+node tools/qa.mjs
+python tools/pixel_check.py
+python <web3d-validate>/static_check.py --page index.html --json
+node <web3d-validate>/browser_probe.js --page index.html --out _check/desktop --settle 5000
+node <web3d-validate>/browser_probe.js --page index.html --out _check/mobile --mobile 390x844 --mobile-dsf 3 --settle 5000
+```
+
+研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与 Chrome 配置目录都只留在本地且被 `.gitignore` 排除。单文件无外部网络依赖。
+
+## 下一步能给老师的增量（预判）
+
+1. 把右列场图中心的“转子偶极等值线 / 转子磁体投影 / 定子磁体投影”做成三个可勾选图例，避免把花纹误当新现象。
+2. 将 Δx=28mm 与10/60/160mm做成 2×2 并排截图，在右上角图卡直接写 G、P隐、预估怠速，用一屏看清结构→怠速关系。
+3. 给全局场线加“同时显示 N/S 种子/双向箭头”和场线密度滑杆（8/16/24种子），避免高场时视觉拥挤。
