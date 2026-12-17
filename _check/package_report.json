@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 11948,
+  "size": 11946,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -18,7 +18,7 @@
     "manifest.json": {
       "bytes": 1571,
       "bom": false,
-      "appVersion": "3.5.0",
+      "appVersion": "3.6.0",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
@@ -41,12 +41,12 @@
       ],
       "sample": [
         "app_version",
-        "3.5.0",
+        "3.6.0",
         ""
       ],
       "values": {
-        "app_version": "3.5.0",
-        "generated_at": "2026-12-17T05:34:17.523Z",
+        "app_version": "3.6.0",
+        "generated_at": "2026-12-17T05:43:25.774Z",
         "snapshot_note": "current state; not a saved simulation file",
         "theta_deg": "22.500000",
         "rpm": "0.000000",
@@ -122,98 +122,6 @@
         "1.5184015e-3",
         "0.294082",
         "9.9988"
-      ],
-      "allrows": [
-        [
-          "delta_x_mm",
-          "raw_rms_T",
-          "G_structure",
-          "P_hyp_at_rest_mW",
-          "idle_rpm",
-          "power_ref_mW",
-          "damping_Nm_s_per_rad",
-          "theta0_deg",
-          "statorCount",
-          "rotorCount",
-          "Br_T",
-          "pattern",
-          "phase_rule",
-          "P_at_ref_speed_mW",
-          "speed_factor_at_rest",
-          "speed_ref_rpm"
-        ],
-        [
-          "10",
-          "1.5184015e-3",
-          "0.294082",
-          "9.9988",
-          "9.4543",
-          "68.00",
-          "0.012000",
-          "22.5",
-          "8",
-          "8",
-          "1.30",
-          "alt-radial",
-          "8 pairs x180deg",
-          "19.9976",
-          "0.500000",
-          "22.240186"
-        ],
-        [
-          "28",
-          "2.7999646e-3",
-          "1.000000",
-          "34.0000",
-          "22.2402",
-          "68.00",
-          "0.012000",
-          "22.5",
-          "8",
-          "8",
-          "1.30",
-          "alt-radial",
-          "8 pairs x180deg",
-          "68.0000",
-          "0.500000",
-          "22.240186"
-        ],
-        [
-          "60",
-          "4.0259896e-3",
-          "2.067475",
-          "70.2941",
-          "35.6061",
-          "68.00",
-          "0.012000",
-          "22.5",
-          "8",
-          "8",
-          "1.30",
-          "alt-radial",
-          "8 pairs x180deg",
-          "140.5883",
-          "0.500000",
-          "22.240186"
-        ],
-        [
-          "160",
-          "4.4439904e-3",
-          "2.519075",
-          "85.6486",
-          "40.0877",
-          "68.00",
-          "0.012000",
-          "22.5",
-          "8",
-          "8",
-          "1.30",
-          "alt-radial",
-          "8 pairs x180deg",
-          "171.2971",
-          "0.500000",
-          "22.240186"
-        ]
       ]
     },
     "golden-egg-phases.csv": {
@@ -315,7 +223,7 @@
       ]
     },
     "fourier-auto-history.csv": {
-      "bytes": 661,
+      "bytes": 659,
       "bom": true,
       "rows": 3,
       "columns": [
@@ -339,8 +247,8 @@
       ],
       "sample": [
         "1",
-        "2026-12-17T05:34:17.466Z",
-        "49.5",
+        "2026-12-17T05:43:25.719Z",
+        "56",
         "0"
       ]
     },

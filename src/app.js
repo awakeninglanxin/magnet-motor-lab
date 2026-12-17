@@ -1126,50 +1126,62 @@
     if (!window.GIFGen) throw new Error('GIF 编码器未载入');
     gifExportBusy = true;
     const btn = ui.btnExportGif, originalHtml = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = '正在生成 GIF…'; if (s) s.textContent = '360×360 · 16帧 · 请稍候'; }
+    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = '正在生成同步 GIF…'; if (s) s.textContent = '360×360 · 18帧 · 请稍候'; }
     await new Promise((r) => setTimeout(r, 35));
-    const t0 = performance.now(), W = 360, H = 360, TOP = 240, N = 16, DELAY = 110, TILE = 120;
+    const cruiseRpm = sim.hypIdleRpm > 0 ? sim.hypIdleRpm : (Math.abs(sim.w / RPM) > 0.01 ? Math.abs(sim.w / RPM) : 22.240186);
+    const N = 18, periodMs = 60000 / cruiseRpm, DELAY = Math.max(20, Math.round(periodMs / N / 10) * 10), TILE = 120;
+    const t0 = performance.now(), W = 360, H = 360, TOP = 240;
     const comp = document.createElement('canvas'); comp.width = W; comp.height = H;
     const ctx = comp.getContext('2d', { willReadFrequently: true });
     const strip = document.createElement('canvas'); strip.width = W; strip.height = H - TOP;
     const sctx = strip.getContext('2d', { willReadFrequently: true });
-    const saved = { playing: sim.playing, slice: params.fieldSlice, yaw: orbit.yaw, pitch: orbit.pitch, zoom: orbit.zoom };
+    const saved = { playing: sim.playing, slice: params.fieldSlice, yaw: orbit.yaw, pitch: orbit.pitch, zoom: orbit.zoom, theta: sim.theta, w: sim.w };
     const frames = [];
+    const frameInfo = [], sliceCases = [['left', '−a 左外层'], ['mid', 'x = 0 中面'], ['right', '+a 右外层']];
     try {
       sim.playing = false;
-      sctx.fillStyle = '#071426'; sctx.fillRect(0, 0, W, H - TOP);
-      const sliceCases = [['left', '−a 左外层'], ['mid', 'x = 0 中面'], ['right', '+a 右外层']];
-      for (let i = 0; i < sliceCases.length; i++) {
-        const [key, label] = sliceCases[i]; params.fieldSlice = key; ui.fieldSlice.value = key; drawFieldMap(true);
-        const src = ui.fieldCanvas;
-        sctx.drawImage(src, 0, 0, src.width, src.height, i * TILE, 0, TILE, TILE);
-        sctx.fillStyle = 'rgba(5, 15, 31, .82)'; sctx.fillRect(i * TILE + 4, 5, 77, 17);
-        sctx.fillStyle = '#c8efff'; sctx.font = '600 10px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'left'; sctx.fillText(label, i * TILE + 8, 17);
-      }
-      params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; drawFieldMap(true);
-      sctx.strokeStyle = 'rgba(188, 225, 255, .36)'; sctx.lineWidth = 1;
-      for (const xx of [TILE, TILE * 2]) { sctx.beginPath(); sctx.moveTo(xx + .5, 0); sctx.lineTo(xx + .5, H - TOP); sctx.stroke(); }
       const dprX = renderer.domElement.width / view.W, dprY = renderer.domElement.height / view.H;
       const visW = view.W - view.P, visH = view.H - view.B;
       const cropH = Math.min(visH * 0.94, visW / 1.5 * 0.95), cropW = cropH * 1.5;
       const cropX = Math.max(0, Math.min(view.W - cropW, visW / 2 - cropW / 2)), cropY = Math.max(0, Math.min(view.H - cropH, visH / 2 - cropH / 2));
+      // v3.6: animate one rotor revolution at the predicted cruise speed, with camera fixed.
+      // Every frame rotates the rotor, recomputes 3D field lines/shells and redraws all three slices.
       for (let f = 0; f < N; f++) {
-        orbit.yaw = saved.yaw + TAU * f / N; updateCamera(); renderer.render(scene, camera);
+        const theta = saved.theta + TAU * f / N;
+        sim.theta = theta; rotorVisual.pivot.rotation.x = theta;
+        updateFieldVisuals(true);
+        sctx.fillStyle = '#071426'; sctx.fillRect(0, 0, W, H - TOP);
+        for (let i = 0; i < sliceCases.length; i++) {
+          const [key, label] = sliceCases[i]; params.fieldSlice = key; ui.fieldSlice.value = key; drawFieldMap(true);
+          const src = ui.fieldCanvas;
+          sctx.drawImage(src, 0, 0, src.width, src.height, i * TILE, 0, TILE, TILE);
+          sctx.fillStyle = 'rgba(5, 15, 31, .82)'; sctx.fillRect(i * TILE + 4, 5, 77, 17);
+          sctx.fillStyle = '#c8efff'; sctx.font = '600 10px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'left'; sctx.fillText(label, i * TILE + 8, 17);
+        }
+        params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; drawFieldMap(true);
+        sctx.strokeStyle = 'rgba(188, 225, 255, .36)'; sctx.lineWidth = 1;
+        for (const xx of [TILE, TILE * 2]) { sctx.beginPath(); sctx.moveTo(xx + .5, 0); sctx.lineTo(xx + .5, H - TOP); sctx.stroke(); }
+        renderer.render(scene, camera);
         ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, W, TOP);
         ctx.drawImage(renderer.domElement, cropX * dprX, cropY * dprY, cropW * dprX, cropH * dprY, 0, 0, W, TOP);
         const gr = ctx.createLinearGradient(0, 0, 0, 49); gr.addColorStop(0, 'rgba(7,19,38,.76)'); gr.addColorStop(1, 'rgba(7,19,38,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 49);
-        ctx.textAlign = 'left'; ctx.fillStyle = '#f7fbff'; ctx.font = '700 14px "Microsoft YaHei", sans-serif'; ctx.fillText('夹心磁转子 · 360° 转台', 12, 21);
-        ctx.fillStyle = '#bfe7ff'; ctx.font = '600 9px "Microsoft YaHei", sans-serif'; ctx.fillText('θ=' + (sim.theta * DEG).toFixed(1) + '° · 3D 场线 / 包络面', 12, 36);
+        const angleDeg = ((theta * DEG + 180) % 360 + 360) % 360 - 180;
+        ctx.textAlign = 'left'; ctx.fillStyle = '#f7fbff'; ctx.font = '700 14px "Microsoft YaHei", sans-serif'; ctx.fillText('夹心磁转子 · 巡航转子一圈', 12, 21);
+        ctx.fillStyle = '#bfe7ff'; ctx.font = '600 9px "Microsoft YaHei", sans-serif'; ctx.fillText('θ=' + angleDeg.toFixed(1) + '° · ' + cruiseRpm.toFixed(2) + 'rpm · 帧 ' + (f + 1) + '/' + N + ' · 三云图同步', 12, 36);
         ctx.fillStyle = '#ffd78a'; ctx.textAlign = 'right'; ctx.font = '700 9px "Microsoft YaHei", sans-serif'; ctx.fillText('LAB 03 / REF MOTOR', W - 11, 19);
         ctx.drawImage(strip, 0, TOP);
         frames.push(new Uint8Array(ctx.getImageData(0, 0, W, H).data));
+        const bottom = new Uint8Array(sctx.getImageData(0, 0, W, H - TOP).data); let digest = 2166136261 >>> 0;
+        for (let bi = 0; bi < bottom.length; bi++) { digest ^= bottom[bi]; digest = Math.imul(digest, 16777619) >>> 0; }
+        frameInfo.push({ frame: f, thetaDeg: +angleDeg.toFixed(4), bottomDigest: digest >>> 0 });
       }
     } catch (e) {
       gifExportBusy = false; lastGifResult = { error: e.message }; if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
       throw e;
     } finally {
       orbit.yaw = saved.yaw; orbit.pitch = saved.pitch; orbit.zoom = saved.zoom; updateCamera(); renderer.render(scene, camera);
-      params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; drawFieldMap(true); sim.playing = saved.playing;
+      sim.theta = saved.theta; sim.w = saved.w; rotorVisual.pivot.rotation.x = saved.theta;
+      params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; sim.playing = saved.playing; updateFieldVisuals(true); renderer.render(scene, camera); lastHudDraw = -1e9;
     }
     let blob, bytes, palette;
     try {
@@ -1183,7 +1195,7 @@
       }
       gif.finish(); bytes = gif.bytes(); blob = new Blob([bytes], { type: 'image/gif' });
       if (blob.size > 5 * 1024 * 1024) throw new Error('GIF 超过5MB：' + (blob.size / 1048576).toFixed(2) + 'MB');
-      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: 'magnet-motor-lab-sticker.gif' };
+      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, periodMs: +periodMs.toFixed(2), cruiseRpm: +cruiseRpm.toFixed(6), angularStepDeg: 360 / N, frameInfo, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: 'magnet-motor-lab-sticker.gif' };
       if (download) {
         const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = lastGifResult.fileName;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
@@ -2773,7 +2785,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.5.0',
+      version: '3.6.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
