@@ -442,7 +442,7 @@
     hypothesisMode: true, hypPower: 0.068,
     fieldSlice: 'right', showField3D: false, showFieldShells: true,
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
-    showLocalLines: true, showGlobalLines: true, showFieldProbes: true, fieldLineFar: false,
+    showLocalLines: true, showGlobalLines: true, showFieldProbes: true, fieldLineFar: true,
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
@@ -2031,7 +2031,8 @@
   // by local |B| (same rainbow lookup as the 2D map).
   const FIELD_LINE_STEP = 0.026, FIELD_LINE_MAX_STEPS = 150, FIELD_LINE_SOFT = 0.013;
   const FIELD_LINE_EXTENT = { x: 1.72, y: 1.88, z: 1.88 };
-  // v3.9: optional far-field closure mode. Default keeps the original compact/performant display box.
+  // v3.9: far-field closure mode. v3.12: default ON so outer return lines close on a pole where possible.
+  // The compact ±1.72/±1.88, 150-step mode remains available by unchecking the fieldLineFar control.
   // The far mode extends the integration domain to ±12 world and permits up to 3000 RK4 steps.
   const FIELD_LINE_FAR_MAX_STEPS = 3000, FIELD_LINE_FAR_EXTENT = { x: 12.0, y: 12.0, z: 12.0 };
   const FIELD_LINE_DA = 3.0;
@@ -3496,7 +3497,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.11.0',
+      version: '3.12.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },

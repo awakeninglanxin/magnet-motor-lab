@@ -74,7 +74,7 @@
       <label class="layer-toggle"><input id="showLocalLines" type="checkbox" checked><span>局部环</span></label>
                 <label class="layer-toggle"><input id="showGlobalLines" type="checkbox" checked><span>全局环</span></label>
                 <label class="layer-toggle"><input id="showFieldProbes" type="checkbox" checked><span>磁探针</span></label>
-                <label class="layer-toggle" title="默认关闭：显示域±1.72/±1.88world，部分外沿回线在边界被数值截断（不是磁漏）。开启后把追踪域扩到±12world、最多3000步，可见更多闭合回线；仍可能有少量极长回线出远场边界，界面会如实显示计数。较耗性能。"><input id="fieldLineFar" type="checkbox"><span>远场延拓</span></label>
+                <label class="layer-toggle" title="v3.12默认开启：追踪域±12world、最多3000步，让外沿回线尽量闭合到极区；仍可能少量极长回线出远场边界，界面如实计数。取消勾选回紧凑域±1.72/±1.88world、150步（更快、更多半空截断）。不是磁漏。"><input id="fieldLineFar" type="checkbox" checked><span>远场延拓</span></label>
     </div>
     <div class="field-line-sliders">
       <div class="field field-inline">
@@ -187,7 +187,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.11：当前结构自适应蛋形相位反演 · 双镜像Möbius黄带（左右各一绕轴圆环带/带宽·左右距可调，非B场） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.12：远场延拓默认开启（±12world/最多3000步，可关回紧凑域150步） · 当前结构自适应蛋形相位反演 · 双镜像Möbius黄带（左右各一绕轴圆环带/半宽·左右距可调，非B场） · 单圆环定子 · 夹心转子 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

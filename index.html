@@ -719,7 +719,7 @@ body.ready #loader { opacity: 0; visibility: hidden; }
       <label class="layer-toggle"><input id="showLocalLines" type="checkbox" checked><span>局部环</span></label>
                 <label class="layer-toggle"><input id="showGlobalLines" type="checkbox" checked><span>全局环</span></label>
                 <label class="layer-toggle"><input id="showFieldProbes" type="checkbox" checked><span>磁探针</span></label>
-                <label class="layer-toggle" title="默认关闭：显示域±1.72/±1.88world，部分外沿回线在边界被数值截断（不是磁漏）。开启后把追踪域扩到±12world、最多3000步，可见更多闭合回线；仍可能有少量极长回线出远场边界，界面会如实显示计数。较耗性能。"><input id="fieldLineFar" type="checkbox"><span>远场延拓</span></label>
+                <label class="layer-toggle" title="v3.12默认开启：追踪域±12world、最多3000步，让外沿回线尽量闭合到极区；仍可能少量极长回线出远场边界，界面如实计数。取消勾选回紧凑域±1.72/±1.88world、150步（更快、更多半空截断）。不是磁漏。"><input id="fieldLineFar" type="checkbox" checked><span>远场延拓</span></label>
     </div>
     <div class="field-line-sliders">
       <div class="field field-inline">
@@ -832,7 +832,7 @@ body.ready #loader { opacity: 0; visibility: hidden; }
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.11：当前结构自适应蛋形相位反演 · 双镜像Möbius黄带（左右各一绕轴圆环带/带宽·左右距可调，非B场） · 单圆环定子 · 夹心转子 · 远场延拓场线及终止计数 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.12：远场延拓默认开启（±12world/最多3000步，可关回紧凑域150步） · 当前结构自适应蛋形相位反演 · 双镜像Möbius黄带（左右各一绕轴圆环带/半宽·左右距可调，非B场） · 单圆环定子 · 夹心转子 · 蛋螺旋 · 环面纽结 · FFT/m=0 ψ转数/F编号/历史 · 627格θ×Δx + 1125格Br×相位tι扫描 · 154边界事件+T追踪 · ZIP · GIF双旋转律/四帧数/三叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -1544,7 +1544,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     hypothesisMode: true, hypPower: 0.068,
     fieldSlice: 'right', showField3D: false, showFieldShells: true,
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
-    showLocalLines: true, showGlobalLines: true, showFieldProbes: true, fieldLineFar: false,
+    showLocalLines: true, showGlobalLines: true, showFieldProbes: true, fieldLineFar: true,
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
@@ -3133,7 +3133,8 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
   // by local |B| (same rainbow lookup as the 2D map).
   const FIELD_LINE_STEP = 0.026, FIELD_LINE_MAX_STEPS = 150, FIELD_LINE_SOFT = 0.013;
   const FIELD_LINE_EXTENT = { x: 1.72, y: 1.88, z: 1.88 };
-  // v3.9: optional far-field closure mode. Default keeps the original compact/performant display box.
+  // v3.9: far-field closure mode. v3.12: default ON so outer return lines close on a pole where possible.
+  // The compact ±1.72/±1.88, 150-step mode remains available by unchecking the fieldLineFar control.
   // The far mode extends the integration domain to ±12 world and permits up to 3000 RK4 steps.
   const FIELD_LINE_FAR_MAX_STEPS = 3000, FIELD_LINE_FAR_EXTENT = { x: 12.0, y: 12.0, z: 12.0 };
   const FIELD_LINE_DA = 3.0;
@@ -4598,7 +4599,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.11.0',
+      version: '3.12.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
