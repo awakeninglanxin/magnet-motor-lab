@@ -95,9 +95,11 @@
       <label title="Fibonacci逐层：每层用参考页真实 k_n=F(n+1)/F(n+2)、b_n=F(n+3)/F(n+2)、amp=√n；固定母型：同形黄金轮廓√(n/N)缩放旋转；手动k/b：所有层共用手动滑杆k、b。"><span>蛋螺旋模型</span><select id="eggSpiralMode"><option value="fibonacci">Fibonacci逐层</option><option value="fixed">固定母型</option><option value="manual">手动 k / b</option></select></label>
       <label title="蛋螺旋层数 N；外轮廓仍用当前模型的最外层"><span>N</span><input id="eggSpiralN" type="range" min="3" max="32" step="1" value="14"><output id="eggSpiralNOut" for="eggSpiralN">14</output></label>
       <label title="蛋螺旋总旋转角（逐层从最外层0相对转到此角度）"><span>总转角</span><input id="eggSpiralTotal" type="range" min="0" max="2520" step="90" value="540"><output id="eggSpiralTotalOut" for="eggSpiralTotal">540°</output></label>
+      <label title="均匀总转角：把总转角均分到N−1个层间步长；Fibonacci黄金角数列：每圈步长 d_n=360°·F_n/F_{n+2}，自动振荡收敛到360°/φ²=137.507764°。"><span>转角律</span><select id="eggAngleLaw"><option value="uniform">均匀总转角</option><option value="golden">Fibonacci黄金角数列 →137.508°</option></select></label>
       <label title="手动蛋公式的 k=tan α（横向斜率/轮廓类型）。有效上限 k≤0.96·b²/4，超出会自动夹紧。"><span>k</span><input id="eggK" type="range" min="0.05" max="1.5" step="0.001" value="0.618"><output id="eggKOut" for="eggK">0.618</output></label>
       <label title="手动蛋公式的 b=z0（截距；b²&gt;4k 才有实解）。滑动k或b会自动切到「手动 k/b」模式。"><span>b</span><input id="eggB" type="range" min="1.05" max="2.6" step="0.001" value="1.618"><output id="eggBOut" for="eggB">1.618</output></label>
     </div>
+    <div class="torus-verify" id="eggAngleLawOut">转角律：均匀总转角，每层步长 41.538°</div>
     <div class="density-hint is-high" id="fieldDensityHint" aria-live="polite">高密度模式：场线密度 2.50×（默认）>1.5×，探针自动封顶64；低性能设备可直接关闭“磁探针”。</div>
     <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。金色多层螺旋是以黄金极限蛋为母型、以蛋中心为旋转中心的蛋螺旋参照（设计对照，非 B 场附加项；最外层是 B0=1.0mT 的拟合边界）。</p>
     <div class="gap-export-row">
@@ -153,7 +155,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.3.1：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（默认2.5×，上限8×，高密度探针封顶64；合并网格遥测） · 黄金极限蛋相位反演与蛋螺旋（真Fibonacci逐层 / 固定母型 / 手动k·b滑动可调；N/总转角可调） · 可选环面纽结多扭转与粒子 · 自动环向FFT/m=0 ψ等值线+转数扫描 · Δx四联缩略图/10文件ZIP · 一键360°转台+三切片GIF（≤5MB） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v3.4：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（默认2.5×，上限8×，高密度探针封顶64；合并网格遥测） · 黄金极限蛋相位反演与蛋螺旋（真Fibonacci逐层 / 固定母型 / 手动k·b；N、总转角、均匀总转角/Fibonacci黄金角数列→137.508°） · 可选环面纽结多扭转与粒子 · 自动环向FFT/m=0 ψ等值线+转数扫描 · Δx四联缩略图/10文件ZIP · 一键360°转台+三切片GIF（≤5MB） · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

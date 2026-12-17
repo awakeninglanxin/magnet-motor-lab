@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 10804,
+  "size": 11317,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -18,7 +18,7 @@
     "manifest.json": {
       "bytes": 1291,
       "bom": false,
-      "appVersion": "3.3.1",
+      "appVersion": "3.4.0",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
@@ -31,9 +31,9 @@
       ]
     },
     "current-parameters.csv": {
-      "bytes": 1078,
+      "bytes": 1114,
       "bom": true,
-      "rows": 42,
+      "rows": 43,
       "columns": [
         "key",
         "value",
@@ -41,7 +41,7 @@
       ],
       "sample": [
         "app_version",
-        "3.3.1",
+        "3.4.0",
         ""
       ]
     },
@@ -142,13 +142,15 @@
       ]
     },
     "egg-spiral-layers.csv": {
-      "bytes": 1497,
+      "bytes": 1974,
       "bom": true,
       "rows": 14,
       "columns": [
         "mode",
         "N",
-        "total_deg",
+        "total_slider_deg",
+        "angle_law",
+        "total_used_deg",
         "n",
         "k_n",
         "b_n",
@@ -156,6 +158,7 @@
         "scale_rel_outer",
         "rotation_rel_deg",
         "rotation_world_deg",
+        "spiral_deg",
         "max_radius_world",
         "vertices"
       ],
@@ -163,7 +166,41 @@
         "fibonacci",
         "14",
         "540",
-        "1"
+        "uniform"
+      ],
+      "last": [
+        "fibonacci",
+        "14",
+        "540",
+        "uniform",
+        "540.000000",
+        "14",
+        "0.618034448",
+        "1.618034448",
+        "3.741657",
+        "1.00000000",
+        "0.0000",
+        "22.0012",
+        "41.53846154",
+        "0.19441031",
+        "180"
+      ],
+      "first": [
+        "fibonacci",
+        "14",
+        "540",
+        "uniform",
+        "540.000000",
+        "1",
+        "0.500000000",
+        "1.500000000",
+        "1.000000",
+        "0.25933474",
+        "-540.0000",
+        "-517.9988",
+        "41.53846154",
+        "0.05041735",
+        "180"
       ]
     },
     "fourier-auto-history.csv": {
@@ -191,8 +228,8 @@
       ],
       "sample": [
         "1",
-        "2026-12-17T05:14:45.165Z",
-        "63.5",
+        "2026-12-17T05:23:14.369Z",
+        "55.5",
         "0"
       ]
     },
