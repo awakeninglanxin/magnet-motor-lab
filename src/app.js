@@ -445,6 +445,7 @@
     showLocalLines: true, showGlobalLines: true, showFieldProbes: true,
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540,
+    eggK: 0.6180339887498948, eggB: 1.618033988749895,
     showTorusRef: false, torusKnotNK: '2,3', torusTwist: 1
   };
   // Golden-limit egg (kE*=1.9370872, alpha=31.7174744°, z0=phi) fitted to the midplane
@@ -501,8 +502,7 @@
     return { cx, cy, signedArea: A, area: Math.abs(A), maxR, maxAngle };
   }
   const EGG_PHI = (1 + Math.sqrt(5)) / 2, EGG_FIXED_K = 1 / EGG_PHI;
-  function fibonacciEggRaw(n, segs = 180) {
-    const k = fibNumber(n + 1) / fibNumber(n + 2), b = fibNumber(n + 3) / fibNumber(n + 2), amp = Math.sqrt(n);
+  function eggCurveRaw(k, b, amp, segs = 180) {
     const alpha = Math.atan(k), sa = Math.sin(alpha), ca = Math.cos(alpha), tip = amp / b, out = [];
     for (let i = 0; i < segs; i++) {
       const ph = TAU * i / segs, sp = Math.sin(ph), cp = Math.cos(ph), di = Math.sqrt(sp * sp + cp * cp * ca * ca);
@@ -513,10 +513,20 @@
     }
     return { points: out, k, b, amp };
   }
+  function fibonacciEggRaw(n, segs = 180) {
+    const k = fibNumber(n + 1) / fibNumber(n + 2), b = fibNumber(n + 3) / fibNumber(n + 2), amp = Math.sqrt(n);
+    return eggCurveRaw(k, b, amp, segs);
+  }
+  function manualEggParameters(k, b) {
+    b = Math.max(1.05, Math.min(2.6, +b || EGG_PHI)); const kRequested = Math.max(0.05, Math.min(1.5, +k || EGG_FIXED_K)), kMax = Math.min(1.5, 0.96 * b * b / 4), kEff = Math.min(kRequested, kMax);
+    return { k: kEff, b, kRequested, kMax, clamped: kRequested > kMax + 1e-12 };
+  }
+  function eggSpiralModeLabel(mode) { return mode === 'fibonacci' ? 'Fibonacci逐层' : (mode === 'manual' ? '手动k/b' : '固定母型'); }
   let eggOutlineMetrics = null, eggSpiralCache = { key: '', layers: [], meta: [] };
-  function buildEggSpiralLayers(mode, N, totalDeg) {
-    mode = mode === 'fixed' ? 'fixed' : 'fibonacci'; N = Math.max(3, Math.min(32, Math.round(+N || 14))); totalDeg = Math.max(0, Math.min(2520, Math.round((+totalDeg || 0) / 90) * 90));
-    const key = mode + '|' + N + '|' + totalDeg; if (eggSpiralCache.key === key) return eggSpiralCache;
+  function buildEggSpiralLayers(mode, N, totalDeg, manualK = params.eggK, manualB = params.eggB) {
+    mode = mode === 'fixed' ? 'fixed' : (mode === 'manual' ? 'manual' : 'fibonacci'); N = Math.max(3, Math.min(32, Math.round(+N || 14))); totalDeg = Math.max(0, Math.min(2520, Math.round((+totalDeg || 0) / 90) * 90));
+    const mInfo = mode === 'manual' ? manualEggParameters(manualK, manualB) : null;
+    const key = mode + '|' + N + '|' + totalDeg + (mInfo ? '|' + mInfo.k.toFixed(6) + '|' + mInfo.b.toFixed(6) : ''); if (eggSpiralCache.key === key) return eggSpiralCache;
     const base = EGG_GOLDEN.outlineZY; if (!eggOutlineMetrics) eggOutlineMetrics = polygonMetrics(base);
     const om = eggOutlineMetrics, layers = [], meta = [];
     if (mode === 'fixed') {
@@ -528,7 +538,7 @@
       }
     } else {
       const raw = [];
-      for (let n = 1; n <= N; n++) { const q = fibonacciEggRaw(n, 180), mt = polygonMetrics(q.points); raw.push({ n, ...q, mt }); }
+      for (let n = 1; n <= N; n++) { const q = mInfo ? eggCurveRaw(mInfo.k, mInfo.b, Math.sqrt(n), 180) : fibonacciEggRaw(n, 180), mt = polygonMetrics(q.points); raw.push({ n, ...q, mt }); }
       const outer = raw[N - 1], align = om.maxAngle - outer.mt.maxAngle, worldScale = om.maxR / outer.mt.maxR;
       for (let idx = 0; idx < N; idx++) {
         const q = raw[idx], relative = -totalDeg * (N - q.n) / (N - 1), ang = align + relative * RAD, ca = Math.cos(ang), sa = Math.sin(ang), pts = [];
@@ -537,10 +547,10 @@
         meta.push({ n: q.n, k: q.k, b: q.b, amp: q.amp, scale: q.mt.maxR / outer.mt.maxR, rotationDeg: relative, worldRotationDeg: relative + align * DEG, maxRadius: q.mt.maxR * worldScale, vertices: pts.length });
       }
     }
-    eggSpiralCache = { key, mode, N, totalDeg, layers, meta };
+    eggSpiralCache = { key, mode, N, totalDeg, manual: mInfo, layers, meta };
     return eggSpiralCache;
   }
-  function getEggSpiral(mode = params.eggSpiralMode, N = params.eggSpiralN, totalDeg = params.eggSpiralTotalDeg) { return buildEggSpiralLayers(mode, N, totalDeg); }
+  function getEggSpiral(mode = params.eggSpiralMode, N = params.eggSpiralN, totalDeg = params.eggSpiralTotalDeg, manualK = params.eggK, manualB = params.eggB) { return buildEggSpiralLayers(mode, N, totalDeg, manualK, manualB); }
 
   const sim = {
     theta: 22.5 * RAD, w: 0,
@@ -800,7 +810,7 @@
     showFieldContours: $('#showFieldContours'), showFieldRotorProjection: $('#showFieldRotorProjection'), showFieldStatorProjection: $('#showFieldStatorProjection'),
     showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'),
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldDensityHint: $('#fieldDensityHint'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
-    fieldLineMeshTelemetry: $('#fieldLineMeshTelemetry'), eggSpiralMode: $('#eggSpiralMode'), eggSpiralN: $('#eggSpiralN'), eggSpiralNOut: $('#eggSpiralNOut'), eggSpiralTotal: $('#eggSpiralTotal'), eggSpiralTotalOut: $('#eggSpiralTotalOut'),
+    fieldLineMeshTelemetry: $('#fieldLineMeshTelemetry'), eggSpiralMode: $('#eggSpiralMode'), eggSpiralN: $('#eggSpiralN'), eggSpiralNOut: $('#eggSpiralNOut'), eggSpiralTotal: $('#eggSpiralTotal'), eggSpiralTotalOut: $('#eggSpiralTotalOut'), eggK: $('#eggK'), eggKOut: $('#eggKOut'), eggB: $('#eggB'), eggBOut: $('#eggBOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
     showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusVerifyReadout: $('#torusVerifyReadout'),
@@ -890,7 +900,10 @@
     ui.eggSpiralMode.value = params.eggSpiralMode;
     ui.eggSpiralN.value = params.eggSpiralN; ui.eggSpiralNOut.textContent = String(params.eggSpiralN);
     ui.eggSpiralTotal.value = params.eggSpiralTotalDeg; ui.eggSpiralTotalOut.textContent = String(params.eggSpiralTotalDeg) + '°';
-    ui.eggFitReadout.textContent = 'θ0 22.5° · B₀1.0mT · RMS 0.54% · ' + (params.eggSpiralMode === 'fibonacci' ? 'Fibonacci逐层' : '固定母型') + ' ' + params.eggSpiralN + '层/' + params.eggSpiralTotalDeg + '°';
+    ui.eggK.value = params.eggK; ui.eggKOut.textContent = Number(params.eggK).toFixed(3);
+    ui.eggB.value = params.eggB; ui.eggBOut.textContent = Number(params.eggB).toFixed(3);
+    const esNow = getEggSpiral();
+    ui.eggFitReadout.textContent = 'θ0 22.5° · B₀1.0mT · RMS 0.54% · ' + eggSpiralModeLabel(params.eggSpiralMode) + (esNow.manual ? ' k=' + esNow.manual.k.toFixed(3) + ' b=' + esNow.manual.b.toFixed(3) : '') + ' ' + params.eggSpiralN + '层/' + params.eggSpiralTotalDeg + '°' + (esNow.manual && esNow.manual.clamped ? ' · k已夹到' + esNow.manual.k.toFixed(3) : '');
     ui.showTorusRef.checked = params.showTorusRef;
     ui.torusKnotNK.value = params.torusKnotNK;
     ui.torusTwist.value = params.torusTwist; ui.torusTwistOut.textContent = String(params.torusTwist);
@@ -953,7 +966,7 @@
     sim.playing = false; syncPlayButton();
     updateFieldVisuals(true); lastHudDraw = -1e9;
     setTuneStatus('黄金极限蛋调相已应用：8对相位 ' + EGG_GOLDEN.phasesDeg.map((v) => v.toFixed(1) + '°').join(' / ') +
-      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色蛋螺旋' + params.eggSpiralN + '层/' + params.eggSpiralTotalDeg + '°（' + (params.eggSpiralMode === 'fibonacci' ? 'Fibonacci逐层' : '固定母型') + '；RMS径向残差0.535%）。', 'is-good');
+      '；θ0=22.5°、Δx28mm、中面切面，已暂停。金色蛋螺旋' + params.eggSpiralN + '层/' + params.eggSpiralTotalDeg + '°（' + eggSpiralModeLabel(params.eggSpiralMode) + '；RMS径向残差0.535%）。', 'is-good');
   }
 
   function csvCell(v) { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
@@ -1021,7 +1034,7 @@
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
     add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns');
-    add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg');
+    add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
     const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_mW', 'idle_rpm', 'power_base_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule']];
     for (const g of gapSweep) gapRows.push([g.gapMm, g.rawRmsT.toExponential(7), g.G.toFixed(6), g.P_mW.toFixed(4), g.idleRpm.toFixed(4), (params.hypPower * 1000).toFixed(2), params.damping.toFixed(6), '22.5', '8', '8', '1.30', 'alt-radial', '8 pairs x180deg']);
@@ -1242,6 +1255,8 @@
     ui.eggSpiralMode.addEventListener('change', () => { params.eggSpiralMode = ui.eggSpiralMode.value; syncControlUI(); drawFieldMap(true); });
     ui.eggSpiralN.addEventListener('input', () => { params.eggSpiralN = +ui.eggSpiralN.value; syncControlUI(); drawFieldMap(true); });
     ui.eggSpiralTotal.addEventListener('input', () => { params.eggSpiralTotalDeg = +ui.eggSpiralTotal.value; syncControlUI(); drawFieldMap(true); });
+    ui.eggK.addEventListener('input', () => { params.eggSpiralMode = 'manual'; params.eggK = +ui.eggK.value; const km = Math.min(1.5, 0.96 * params.eggB * params.eggB / 4); if (params.eggK > km) params.eggK = km; syncControlUI(); drawFieldMap(true); });
+    ui.eggB.addEventListener('input', () => { params.eggSpiralMode = 'manual'; params.eggB = +ui.eggB.value; const km = Math.min(1.5, 0.96 * params.eggB * params.eggB / 4); if (params.eggK > km) params.eggK = km; syncControlUI(); drawFieldMap(true); });
     ui.btnEggPhase.addEventListener('click', applyEggPhasePreset);
     ui.showTorusRef.addEventListener('change', () => { params.showTorusRef = ui.showTorusRef.checked; updateTorusReference(); });
     ui.torusKnotNK.addEventListener('change', () => { params.torusKnotNK = ui.torusKnotNK.value; updateTorusReference(); });
@@ -2724,7 +2739,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.3.0',
+      version: '3.3.1',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },

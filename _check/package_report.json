@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 10725,
+  "size": 10804,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -18,7 +18,7 @@
     "manifest.json": {
       "bytes": 1291,
       "bom": false,
-      "appVersion": "3.3.0",
+      "appVersion": "3.3.1",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
@@ -31,9 +31,9 @@
       ]
     },
     "current-parameters.csv": {
-      "bytes": 999,
+      "bytes": 1078,
       "bom": true,
-      "rows": 40,
+      "rows": 42,
       "columns": [
         "key",
         "value",
@@ -41,7 +41,7 @@
       ],
       "sample": [
         "app_version",
-        "3.3.0",
+        "3.3.1",
         ""
       ]
     },
@@ -191,14 +191,9 @@
       ],
       "sample": [
         "1",
-        "2026-12-17T05:08:07.038Z",
-        "50.3",
+        "2026-12-17T05:14:45.165Z",
+        "63.5",
         "0"
-      ],
-      "perfMs_values": [
-        50.3,
-        16.8,
-        22.6
       ]
     },
     "README.txt": {
