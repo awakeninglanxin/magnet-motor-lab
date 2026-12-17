@@ -237,7 +237,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形；奇数边交替切向有一处同号接缝 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
+      <p class="panel-head-meta">结构版本 v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg；OC模式隐藏lab箭头开关/夹心模型说明/调优状态和按钮，只保留通用播放/拨动/重置与OC自有模型公式；默认外驱0、无假说。 · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形；奇数边交替切向有一处同号接缝 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -277,8 +277,29 @@
           <div class="field-head"><label for="ocStatorDamping">定子环间隙滑动/转动阻尼</label><output id="ocStatorDampingOut">0.040 mN·m·s/rad</output></div>
           <input id="ocStatorDamping" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC三个套在螺杆间隙中的径向充磁定子环的转动黏性阻尼；无轴承；径向滑动/倾斜尚未积分">
         </div>
+        <p class="hint"><b>OC独立动力学参数</b>：以下只作用于OC点偶极模型，不读写夹心lab的initialRpm/damping/drive/phaseDeg；改后重置OC初态。默认：转子80rpm、转子粘滞.00060N·m·s/rad、外驱0、初相位0°；无隐功率源。</p>
+        <div class="field-row">
+          <div class="field"><div class="field-head"><label for="ocRotorInitialRpm">OC转子初始转速 ω₀</label><output id="ocRotorInitialRpmOut">80 rpm</output></div><input id="ocRotorInitialRpm" type="range" min="0" max="300" step="5" value="80" aria-label="OC转子初始转速rpm，仅OC点偶极模型使用"></div>
+          <div class="field"><div class="field-head"><label for="ocRotorDamping">OC转子粘滞阻尼 c_r</label><output id="ocRotorDampingOut">0.60 mN·m·s/rad</output></div><input id="ocRotorDamping" type="range" min="0" max="20" step="0.1" value="0.6" aria-label="OC转子独立粘滞阻尼，显示单位mN·m·s/rad，仅OC模型使用"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><div class="field-head"><label for="ocRotorDrive">OC转子外驱 τ_ext</label><output id="ocRotorDriveOut">0.0 mN·m</output></div><input id="ocRotorDrive" type="range" min="-20" max="20" step="0.5" value="0" aria-label="OC转子独立外驱扭矩，显示单位mN·m，默认0；正值持续注入外功"></div>
+          <div class="field"><div class="field-head"><label for="ocRotorPhaseDeg">OC转子初始角 θ₀</label><output id="ocRotorPhaseDegOut">0.0°</output></div><input id="ocRotorPhaseDeg" type="range" min="0" max="90" step="1.5" value="0" aria-label="OC转子初始相位角，度，相对OC定子槽位"></div>
+        </div>
         <pre class="torus-verify" id="ocReadout">OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。</pre>
-        <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，不注入外部驱动或假说功率（切换时自动关闭原假说自激）。不是原视频转速/永续输出实测；当前参数与原始仿真的差异见README §16。</p>
+        <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，无假说功率；OC外驱默认0，若滑块调为正τext则计入外部功（不是无源）。不是原视频转速/永续输出实测；参数与原始仿真的差异见README §16。</p>
+        <details class="model-notes oc-model-notes">
+          <summary>OC物理模型与参数边界 · 点开看公式 <span class="chev" aria-hidden="true"></span></summary>
+          <div class="notes-body">
+            <p><b>本面板是OC专用模型，不沿用夹心lab的磁路、层间距、相位配或数量。</b>转子是正N边形边的D48轴向横卧圆柱（N=<code>ocRotorSides</code>，默认8）；外圈是固定3枚带孔R834DIA径向环，中心取13均分槽位中的A/B/C，相互独立转动。</p>
+            <span class="formula">m_r,l = m_r R_x(θ)(0, −s_l sin b_l, s_l cos b_l), b_l=2πl/N, s_l=(−1)^l</span>
+            <span class="formula">m_s,j = m_s(0, cos α_j, sin α_j), j=A,B,C; β_j=360°·slot_j/13</span>
+            <span class="formula">U = (μ₀/4π) Σ_l Σ_j [ m_r,l·m_s,j / r³ − 3(m_r,l·r̂)(m_s,j·r̂)/r³ ]</span>
+            <span class="formula">I_r ω̇ = −∂U/∂θ − c_r ω + τ_ext;　I_s ω̇_j = −∂U/∂α_j − c_s ω_j</span>
+            <p>参数默认：OC转子初始转速 <code>ocRotorInitialRpm=80</code>、OC转子粘滞 <code>ocRotorDamping=.0006</code>N·m·s/rad、外驱<code>ocRotorDrive=0</code>、初相位<code>ocRotorPhaseDeg=0</code>；三环初速0、<code>ocStatorDamping=.00004</code>。这些状态与夹心lab的<code>initialRpm/damping/drive/phaseDeg</code>完全分开，切换不改写lab值。正外驱τext会通过W外=∫τextωdt单独入账，是外部能量输入，不是无源输出或永动机。</p>
+            <p>环孔半径.0238125world、杆半径.014world，径向间隙.0098125world≈.981mm，无轴承；目前只积分α_j，未积分径向平移/倾斜/碰撞，也未建模螺杆材料磁性、磁滞/涡流、有限尺寸场。默认无外驱/无假说仍是耗散衰减的点偶极类比，不是原机性能实测。</p>
+          </div>
+        </details>
       </div>
     </section>
     <section class="tuner-box lab-only-section" id="tunerBox" aria-label="一键调优方案">
@@ -399,12 +420,12 @@
         <div class="field-head"><label for="simSpeed">仿真速度</label><output id="simSpeedOut" for="simSpeed">×1.00</output></div>
         <input id="simSpeed" type="range" min="0.25" max="2" step="0.05" value="1" aria-label="仿真速度倍率">
       </div>
-      <div class="switch-row">
+      <div class="switch-row lab-only-section">
         <label class="switch"><input id="showArrows" type="checkbox"><span class="track" aria-hidden="true"></span><span>显示磁矩箭头（红半 = N 向）</span></label>
       </div>
     </section>
 
-    <details class="model-notes">
+    <details class="model-notes lab-only-section">
       <summary>物理模型与假设 · 点开看公式 <span class="chev" aria-hidden="true"></span></summary>
       <div class="notes-body">
         <p>v2.3 几何来自对视频<b>侧视图</b>的判读：<b>一只固定的透明圆环定子</b>，两层外圈磁体同角位嵌在环的两侧（每层 8 枚、轨道半径 117 mm、层间距默认 28 mm、范围10–160mm step1）；<b>中心夹一枚透明盘转子</b>（8 枚磁体、轨道半径 68 mm）。每对对望磁体的电相位差默认 180°，可<b>统一调全部 N 对</b>，也可选第 k 对<b>单独调</b>，改动会同步旋转右层该枚磁体的磁矩并重建 U(θ)。磁体按点磁偶极子处理，不求解有限元场。</p>
@@ -424,8 +445,8 @@
   </div>
 
   <div class="panel-foot">
-    <div class="tune-line" id="tuneStatus" aria-live="polite">4套方案均锁定 8/8 枚、对望 180°；点上方任一方案即可一键应用。</div>
-    <button class="btn tune" id="btnTune" type="button" title="快捷应用方案①：无耗散、ω₀=22 rpm 的理想恒速转动">✦ 理想匀速</button>
+    <div class="tune-line lab-only-section" id="tuneStatus" aria-live="polite">4套方案均锁定 8/8 枚、对望 180°；点上方任一方案即可一键应用。</div>
+    <button class="btn tune lab-only-section" id="btnTune" type="button" title="快捷应用方案①：无耗散、ω₀=22 rpm 的理想恒速转动">✦ 理想匀速</button>
     <button class="btn primary" id="btnPlay" type="button"><span class="ico" aria-hidden="true">Ⅱ</span><span id="btnPlayText">暂停</span></button>
     <button class="btn" id="btnKick" type="button" title="给中心转子 +22 rpm 的机械冲量"><span class="ico" aria-hidden="true">↻</span>拨一下</button>
     <button class="btn" id="btnReset" type="button"><span class="ico" aria-hidden="true">⟲</span>重置初态</button>

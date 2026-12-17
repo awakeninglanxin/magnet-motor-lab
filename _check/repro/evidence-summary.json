@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.20.0",
-  "zipBytes": 15134,
+  "appVersion": "3.21.0",
+  "zipBytes": 15490,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-17T14:25:32.234Z"
+    "finishedAt": "2026-12-17T14:40:41.320Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 36.1,
+    "ms": 29.2,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -48,7 +48,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 159.7
+    "elapsedMs": 227.5
   },
   "oc": {
     "slots": [
@@ -251,6 +251,73 @@
       ]
     },
     "rotorSides": 8,
+    "nativeDynamics": {
+      "before": {
+        "wRpm": 135,
+        "thetaDeg": 18,
+        "ocOmega": [
+          0,
+          0,
+          0
+        ],
+        "E0_mJ": 116.50209366298958
+      },
+      "after": {
+        "t": 0.2399999999999899,
+        "wRpm": 52.156757236311385,
+        "thetaDeg": 142.54711508762466,
+        "ocRpm": [
+          86.05517829302104,
+          -312.9561821415263,
+          -145.44834687908352
+        ],
+        "work_mJ": 26.090291980129603,
+        "hypWork_mJ": 0,
+        "heat_mJ": 120.83378673713865,
+        "E_mJ": 21.721338967773182,
+        "res_uJ": -37.259938207349904,
+        "guard": false
+      },
+      "lab": {
+        "initialRpm": 0,
+        "damping": 0.012,
+        "drive": 0,
+        "phaseDeg": 22.5,
+        "hypothesisMode": true
+      },
+      "ui": {
+        "rpm": "135 rpm",
+        "damp": "5.50 mN·m·s/rad",
+        "drive": "12.0 mN·m",
+        "phase": "18.0°"
+      }
+    },
+    "nativeParams": {
+      "initialRpm": 0,
+      "damping": 0.012,
+      "hypothesisMode": true,
+      "drive": 0,
+      "phaseDeg": 22.5,
+      "br": 1.3,
+      "ocSlotA": 0,
+      "ocSlotB": 4,
+      "ocSlotC": 8,
+      "ocHeightA": -12,
+      "ocHeightB": 0,
+      "ocHeightC": 12,
+      "ocStatorDamping": 4e-05,
+      "ocRotorSides": 8,
+      "ocStatorCountFixed": 3,
+      "ocRotorInitialRpm": 135,
+      "ocRotorDamping": 0.0055,
+      "ocRotorDrive": 0.012,
+      "ocRotorPhaseDeg": 18,
+      "labInitialRpm": 0,
+      "labDamping": 0.012,
+      "labDrive": 0,
+      "labPhaseDeg": 22.5,
+      "labHypothesisMode": true
+    },
     "controlUi": {
       "ocControls": "block",
       "tuner": "none",
@@ -262,7 +329,20 @@
       "rotorSidesDisabled": false,
       "statorFixedValue": "3",
       "statorFixedOut": "3 枚 · 13点位",
-      "statorFixedDisabled": true
+      "statorFixedDisabled": true,
+      "ocRotorInitialRpm": "80",
+      "ocRotorInitialRpmOut": "80 rpm",
+      "ocRotorDamping": "0.6",
+      "ocRotorDampingOut": "0.60 mN·m·s/rad",
+      "ocRotorDrive": "0",
+      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorPhaseDeg": "0",
+      "ocRotorPhaseDegOut": "0.0°",
+      "labArrowDisplay": "none",
+      "labNotesDisplay": "none",
+      "tuneStatusDisplay": "none",
+      "tuneBtnDisplay": "none",
+      "ocNotesDisplay": "block"
     },
     "countTests": {
       "8": {
@@ -419,10 +499,10 @@
     }
   },
   "gifBytes": {
-    "cruiseAssumedIdle": 767295,
-    "actualCurrentRpm": 778933,
-    "signedBx24frames": 924175,
-    "vector12frames": 520942
+    "cruiseAssumedIdle": 770470,
+    "actualCurrentRpm": 782022,
+    "signedBx24frames": 917759,
+    "vector12frames": 522399
   },
   "csv": {
     "fieldLineCsv": {

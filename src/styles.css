@@ -652,3 +652,4 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 /* v3.20: OC owns its own count controls; lab-only geometry/coupling/dynamics/tuner are not shown in OC. */
 body:not([data-layout="oc"]) #ocControls { display: none; }
 body[data-layout="oc"] .lab-only-section { display: none !important; }
+body[data-layout="oc"] #tuneStatus { display: none !important; }

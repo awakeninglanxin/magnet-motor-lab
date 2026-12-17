@@ -1,17 +1,17 @@
 {
   "kind": "local rebuild + QA evidence (not GitHub Pages deployment)",
-  "generatedAt": "2026-12-17T22:25:59.2691830+08:00",
+  "generatedAt": "2026-12-17T22:41:08.6024019+08:00",
   "checkout": "current working tree (portable; no absolute path recorded)",
-  "appVersion": "v3.20.0",
-  "indexBytes": 2502625,
-  "indexSha256": "166c13e0131116a22f4f8b62c1f8a294750a2aa4aa69ecfa57eaa4965f8e61f6",
+  "appVersion": "v3.21.0",
+  "indexBytes": 2509205,
+  "indexSha256": "7fd62800cf68ff8a4937d867e60d3f9e09ad10af0d3d3d51e4ad5821175f8092",
   "indexMatchesShaFile": true,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
     "fps": 20,
-    "triangles": 168182
+    "triangles": 168454
   },
   "pixel": {
     "ok": true,
@@ -20,7 +20,7 @@
   "static": {
     "passed": 6,
     "total": 6,
-    "bytes": 2502625
+    "bytes": 2509205
   },
   "browserProbe": {
     "desktop": "6/6",

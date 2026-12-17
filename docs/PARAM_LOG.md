@@ -48,3 +48,6 @@ PARAM|OC dynamics transient (axial)|旧.96s13.215rpm/全负环→7.4185rpm/环�
 PARAM|ocRotorSides|新增8（默认，3–16整数）|v3.20|OC转子D48磁体数=正多边形边数，默认8枚/8边八卦盘；改9/10实际重建physics.Nr、rotorBase、磁矩与图形并复位
 PARAM|OC外圈定子环数/槽位|固定每层3枚，13均分点位0..12|v3.20|`ocStatorCountFixed`只读3枚·13点位；不再显示lab statorCount/rotorCount/pattern控件
 PARAM|OC参数面板显隐|lab三区+tuner仅opacity→真正display:none|v3.20|body[data-layout=oc]隐藏labGeometry/labCoupling/labDynamics/tuner；非oc隐藏#ocControls；OC摘要/HUD用physics.Nr动态显示N枚/N边
+PARAM|ocRotorInitialRpm/ocRotorDamping/ocRotorDrive/ocRotorPhaseDeg|新增OC专属默认80rpm/.0006N·m·s/rad/0/0°|v3.21|OC面板独立滑条；resetSim/physicsStep走OC分支；不再把lab initialRpm/damping/drive/phaseDeg/hypothesisMode改成OC值
+PARAM|lab dynamics on OC enter|旧：临时改写为80/.0006/0/0°/false→不改写|v3.21|切OC保留lab 0/.012/0/22.5°/true；OC外驱τext通过∫τωdt单独记外功，OC无假说τHyp=0
+PARAM|OC可见UI|仍显示lab磁矩箭头/夹心公式/调优状态→隐藏|v3.21|仅保留OC自有公式、OC动力学控件与通用播放/拨动/重置；tuneStatus由JS重写class，CSS另用#tuneStatus在OC强制隐藏
