@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T06:07:52.574Z",
+  "startedAt": "2026-12-17T07:53:05.139Z",
   "desktop": {
     "inner": [
       1440,
@@ -59,7 +59,7 @@
       }
     },
     "panel": {
-      "clientHeight": 709,
+      "clientHeight": 692,
       "scrollHeight": 1745,
       "canScroll": true
     },
@@ -70,39 +70,39 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +13.2rpm 转角 θ +81.9° 动能 K 30.5mJ 机械能 E 30.5mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,440顶点 · 建立 35.9ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 23.6ms 能量账本误差 +2.9 µJ 假说隐源 W隐 43.40 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 167,886",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +10.7rpm 转角 θ +53.1° 动能 K 19.9mJ 机械能 E 19.9mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,488顶点 · 建立 48.5ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 27.2ms 能量账本误差 +1.9 µJ 假说隐源 W隐 25.24 mJ 仿真时钟 0.7 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 166,750",
     "telemetry": {
-      "theta": 1.4289782980510408,
-      "w": 1.3807766762835951,
-      "t": 1.149499999999929,
+      "theta": 0.9268455553950092,
+      "w": 1.1159651139624704,
+      "t": 0.7494999999999729,
       "playing": true,
       "guard": false,
-      "rpm": 13.18544600019192,
-      "K_mJ": 30.504707676300352,
-      "U_mJ": 6.085579978063471e-14,
-      "E_mJ": 30.504707676300413,
-      "heat_mJ": 12.901912783156606,
+      "rpm": 10.65668185231425,
+      "K_mJ": 19.926050169300318,
+      "U_mJ": 4.650301681350388e-14,
+      "E_mJ": 19.926050169300364,
+      "heat_mJ": 5.311843091756913,
       "work_mJ": 0,
-      "hypWork_mJ": 43.40375882770951,
+      "hypWork_mJ": 25.23602351099696,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 51.685157600399194,
-      "hypP0Effective_mW": 51.685157600399194,
+      "hypPower_mW": 46.697350498108456,
+      "hypP0Effective_mW": 46.697350498108456,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.7600758470646939,
+      "hypSpeedFactor": 0.6867257426192419,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 2.8616317474146333,
+      "residual_uJ": 1.8697500602272987,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167886,
+      "triangles": 166750,
       "fps": 20
     },
     "params": {
@@ -155,8 +155,8 @@
     },
     "field": {
       "grid": 160,
-      "maxSlice_mT": 245.722998108951,
-      "minColor_mT": 0.15504073036453522,
+      "maxSlice_mT": 240.4338834913403,
+      "minColor_mT": 0.1517035246507562,
       "sliceXWorld": 0.14,
       "contours": 5,
       "arrows": 0,
@@ -169,11 +169,11 @@
     "fieldLines": {
       "lines": 216,
       "seeds": 232,
-      "points": 4276,
-      "maxMag_mT": 103.6136011820333,
-      "ms": 35.900000002235174,
-      "mergedVertices": 17440,
-      "mergedTriangles": 24864,
+      "points": 4280,
+      "maxMag_mT": 102.54203430938236,
+      "ms": 48.5,
+      "mergedVertices": 17488,
+      "mergedTriangles": 24936,
       "drawMeshes": 2,
       "highDensityMode": true,
       "probeBudget": 64,
@@ -192,18 +192,18 @@
     "lineMeshes": 2,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35848,
+      "tris": 35244,
       "levels_mT": [
-        7.390495563578686,
-        24.187076389893882
+        7.563872581742441,
+        24.754492085702534
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 134.37264661052157,
-      "ms": 29.5
+      "max_mT": 137.52495603168074,
+      "ms": 54.400000002235174
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -222,7 +222,7 @@
       "step": "1",
       "output": "28 mm"
     },
-    "engineCardText": "G结构 1.000 · S速度 0.76 · P隐 51.7 mW · 怠速 22.2 rpm",
+    "engineCardText": "G结构 1.000 · S速度 0.69 · P隐 46.7 mW · 怠速 22.2 rpm",
     "layerControls": [
       {
         "id": "showFieldContours",
@@ -354,38 +354,38 @@
       "panelOpen": false,
       "toggleDisplay": "flex",
       "telemetry": {
-        "theta": 0.7200687689490223,
-        "w": 0.9459554378395427,
-        "t": 0.5494999999999949,
+        "theta": 0.5511055804433995,
+        "w": 0.7342345972897679,
+        "t": 0.34950000000000025,
         "playing": true,
         "guard": false,
-        "rpm": 9.033209032609282,
-        "K_mJ": 14.317307046051216,
-        "U_mJ": 6.573574598945919e-14,
-        "E_mJ": 14.317307046051281,
-        "heat_mJ": 2.7417296645854194,
+        "rpm": 7.011423932865223,
+        "K_mJ": 8.625607101716284,
+        "U_mJ": 9.817303549517486e-14,
+        "E_mJ": 8.625607101716382,
+        "heat_mJ": 1.0209607597352577,
         "work_mJ": 0,
-        "hypWork_mJ": 17.05769288896356,
+        "hypWork_mJ": 9.645757805649735,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 43.62944223450215,
-        "hypP0Effective_mW": 43.62944223450215,
+        "hypPower_mW": 40.14742716030983,
+        "hypP0Effective_mW": 40.14742716030983,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.6416094446250316,
+        "hypSpeedFactor": 0.5904033405927916,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 1.3438216730499164,
+        "residual_uJ": 0.8100558018114823,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 167198,
-        "fps": 20
+        "triangles": 168606,
+        "fps": 0
       },
       "params": {
         "statorCount": 8,
@@ -437,11 +437,11 @@
       }
     },
     "open": {
-      "x": 12,
+      "x": 15.311492919921875,
       "y": 12,
       "w": 366,
       "h": 820,
-      "right": 378,
+      "right": 381.3114929199219,
       "bottom": 832,
       "inert": false,
       "open": true,
@@ -503,40 +503,40 @@
         "torusTwist": 1
       },
       "telemetry": {
-        "theta": 8.148762560226924,
-        "w": 2.1966834944308897,
-        "t": 4.6500000000001425,
+        "theta": 6.312530941209639,
+        "w": 2.1175953716595313,
+        "t": 3.8000000000004364,
         "playing": false,
         "guard": false,
-        "rpm": 20.976782192823244,
-        "K_mJ": 77.20669399528168,
-        "U_mJ": 8.65472812917989e-14,
-        "E_mJ": 77.20669399528177,
-        "heat_mJ": 169.84352510457035,
+        "rpm": 20.22154625208802,
+        "K_mJ": 71.74736252918188,
+        "U_mJ": 5.2531185659698834e-14,
+        "E_mJ": 71.74736252918194,
+        "heat_mJ": 122.23812628441578,
         "work_mJ": 0,
-        "hypWork_mJ": 247.0429789666671,
+        "hypWork_mJ": 193.97876049832595,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 66.01378705877895,
-        "hypP0Effective_mW": 66.01378705877895,
+        "hypPower_mW": 64.7745552819915,
+        "hypP0Effective_mW": 64.7745552819915,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.9707909861585138,
+        "hypSpeedFactor": 0.9525669894410513,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 7.240133184927,
+        "residual_uJ": 6.728315271681273,
         "statorMagnets": 16,
         "rotorMagnets": 8,
         "particles": 24,
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 168726,
+        "triangles": 166534,
         "fps": 20
       },
-      "hypWorkText": "247.04",
+      "hypWorkText": "193.98",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisSpeedLaw": {
@@ -673,8 +673,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 244.71109593974896,
-        "minColor_mT": 0.15440226325898174,
+        "maxSlice_mT": 247.01387101275378,
+        "minColor_mT": 0.15585521610398007,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -831,7 +831,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 44.600000001490116,
+        "ms": 52.899999998509884,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -852,7 +852,7 @@
       "hint": "高密度模式：2.50×（>1.5×），探针自动封顶64；低性能设备可直接关闭“磁探针”。",
       "hintHigh": true,
       "sliderMax": "8",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 16,596顶点 · 建立 44.6ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 23.6ms",
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 16,596顶点 · 建立 52.9ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 27.2ms",
       "baseline": {
         "density": 1,
         "lines": 80,
@@ -860,7 +860,7 @@
         "globalLines": 16,
         "vertices": 6256,
         "triangles": 8904,
-        "ms": 23.599999997764826
+        "ms": 27.199999999254942
       }
     },
     "localLinesOff": {
@@ -880,7 +880,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 36.69999999925494,
+        "ms": 48.100000001490116,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -916,7 +916,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 40,
+        "ms": 53.19999999925494,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -953,7 +953,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 29.199999999254942,
+        "ms": 47.400000002235174,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -994,7 +994,7 @@
         "seeds": 144,
         "points": 2329,
         "maxMag_mT": 95.2495441369052,
-        "ms": 22.899999998509884,
+        "ms": 30.899999998509884,
         "mergedVertices": 9412,
         "mergedTriangles": 13398,
         "drawMeshes": 2,
@@ -1035,7 +1035,7 @@
         "seeds": 352,
         "points": 6280,
         "maxMag_mT": 98.15503530652252,
-        "ms": 59.30000000074506,
+        "ms": 75.19999999925494,
         "mergedVertices": 25312,
         "mergedTriangles": 36144,
         "drawMeshes": 2,
@@ -1076,7 +1076,7 @@
         "seeds": 704,
         "points": 12632,
         "maxMag_mT": 103.23574757310492,
-        "ms": 117.20000000298023,
+        "ms": 135.10000000149012,
         "mergedVertices": 51200,
         "mergedTriangles": 73056,
         "drawMeshes": 2,
@@ -1115,7 +1115,7 @@
         "seeds": 56,
         "points": 788,
         "maxMag_mT": 75.54747641297172,
-        "ms": 8.599999997764826,
+        "ms": 9.400000002235174,
         "mergedVertices": 3184,
         "mergedTriangles": 4536,
         "drawMeshes": 2,
@@ -1142,7 +1142,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 30.300000000745058,
+        "ms": 46.600000001490116,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -1186,7 +1186,7 @@
         "seeds": 232,
         "points": 4053,
         "maxMag_mT": 103.23574757310492,
-        "ms": 30.300000000745058,
+        "ms": 46.600000001490116,
         "mergedVertices": 16596,
         "mergedTriangles": 23598,
         "drawMeshes": 2,
@@ -1221,7 +1221,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 41.80000000074506
+        "ms": 58.79999999701977
       }
     },
     "fieldShellsOff": {
@@ -1244,7 +1244,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 31.900000002235174
+        "ms": 60.80000000074506
       }
     },
     "torusDefault": {
@@ -1574,7 +1574,7 @@
       "particleCount": 24
     },
     "fourierDefault": {
-      "elapsed_ms": 46.8,
+      "elapsed_ms": 62.3,
       "result": {
         "thetaDeg": 22.5,
         "meanAngleDeg": 22.5,
@@ -1644,9 +1644,9 @@
       ],
       "manifest": {
         "package": "magnet-motor-lab data package",
-        "generatedAt": "2026-12-17T06:08:23.571Z",
-        "appVersion": "3.7.0",
-        "description": "Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. A separate 627-state θ×Δx×phase iota grid CSV and PNG heatmap are downloadable from the m=0 analysis panel.",
+        "generatedAt": "2026-12-17T07:53:43.828Z",
+        "appVersion": "3.8.0",
+        "description": "Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.",
         "gapSweepReference": {
           "statorCount": 8,
           "rotorCount": 8,
@@ -1682,8 +1682,8 @@
       },
       "currentLines": [
         "key,value,unit",
-        "app_version,3.7.0,",
-        "generated_at,2026-12-17T06:08:23.571Z,ISO-8601",
+        "app_version,3.8.0,",
+        "generated_at,2026-12-17T07:53:43.828Z,ISO-8601",
         "snapshot_note,current state; not a saved simulation file,",
         "theta_deg,22.500000,deg",
         "rpm,0.000000,rpm",
@@ -1816,13 +1816,13 @@
       ],
       "historyLines": [
         "seq,time_iso,perf_ms,sim_time_s,theta_deg,trigger,Etor_Epol,toroidalFraction,pol_m0,tor_m0,pol_m8_pair,tor_m8_pair,dominantPolMode,dominantTorMode,m0_significant,m0_closedLoops,nearRationalGlobalStreamlines,gap_mm,phase_signature,m0_fluxExtrema,m0_fluxIds,m0_iota_first,m0_iotaMedian,m0_iotaMin,m0_iotaMax,m0_bestRational,m0_bestRationalDistance,m0_rangeContains1_12,m0_rangeContains1_8,m0_near1_12,m0_near1_8",
-        "1,2026-12-17T06:08:23.545Z,46.3,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
-        "2,2026-12-17T06:08:23.563Z,16.8,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
+        "1,2026-12-17T07:53:43.789Z,61.7,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
+        "2,2026-12-17T07:53:43.815Z,25.1,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
       ],
       "zip": {
         "name": "magnet-motor-lab-data-package.zip",
         "type": "application/zip",
-        "size": 13297
+        "size": 14002
       }
     },
     "initialRpm22": {
@@ -2052,27 +2052,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 722,
+    "uniqueQuantized": 690,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35848,
+      "tris": 36260,
       "levels_mT": [
-        7.379937521749768,
-        24.152522798453784
+        7.423348021920639,
+        24.294593526285727
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 134.18068221363214,
-      "ms": 27.300000000745058
+      "max_mT": 134.9699640349207,
+      "ms": 45
     },
-    "triangles": 168006,
+    "triangles": 168446,
     "fps": 20
   },
   "gapCompare": {
@@ -2230,29 +2230,29 @@
     "before": {
       "count": 24,
       "p": [
-        0.18838319182395935,
-        -0.1952487975358963,
-        0.6881605386734009
+        0.36769554018974304,
+        2.3577267965941857e-16,
+        0.8323044776916504
       ]
     },
     "after": {
       "count": 24,
       "p": [
-        -0.2302342802286148,
-        -0.541147768497467,
-        0.4955231845378876
+        0.08457132428884506,
+        -0.2767658233642578,
+        0.6287004947662354
       ]
     },
-    "moved": 0.5761907984585423
+    "moved": 0.44521143794278994
   },
   "panelOpen": {
     "open": true,
     "inert": false,
-    "x": 958,
+    "x": 958.2115478515625,
     "y": 16,
     "w": 466,
     "h": 968,
-    "right": 1424,
+    "right": 1424.2115478515625,
     "toggleText": "收起参数",
     "aria": "true",
     "dock": {
@@ -2274,12 +2274,12 @@
     },
     "panelBody": {
       "x": 959,
-      "y": 189.9,
+      "y": 206.7,
       "w": 464,
-      "h": 708.9
+      "h": 692.1
     },
-    "panelScrollTop": 1036,
-    "panelTextLen": 2366,
+    "panelScrollTop": 1053,
+    "panelTextLen": 2388,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -2290,7 +2290,7 @@
     "aria": "false"
   },
   "dataPackageZip": {
-    "size": 13297,
+    "size": 14002,
     "type": "application/zip",
     "first4": [
       80,
@@ -2301,9 +2301,9 @@
     "file": "_check/qa-package-test.zip"
   },
   "densityDefaultPerf": {
-    "frames": 18,
-    "ms": 1431.6,
-    "fps": 12.57,
+    "frames": 16,
+    "ms": 1485.2,
+    "fps": 10.77,
     "telemetryFps": 20,
     "triangles": 167172,
     "lines": 216,
@@ -2315,9 +2315,9 @@
     "drawMeshes": 2
   },
   "density1Perf": {
-    "frames": 19,
-    "ms": 1414.5,
-    "fps": 13.43,
+    "frames": 16,
+    "ms": 1441.8,
+    "fps": 11.1,
     "telemetryFps": 20,
     "triangles": 151998,
     "lines": 80,
@@ -2329,9 +2329,9 @@
     "drawMeshes": 2
   },
   "density4Perf": {
-    "frames": 19,
-    "ms": 1468.3,
-    "fps": 12.94,
+    "frames": 15,
+    "ms": 1400,
+    "fps": 10.71,
     "telemetryFps": 20,
     "triangles": 179718,
     "lines": 304,
@@ -2343,9 +2343,9 @@
     "drawMeshes": 2
   },
   "density8Perf": {
-    "frames": 18,
-    "ms": 1429.8,
-    "fps": 12.59,
+    "frames": 15,
+    "ms": 1442.2,
+    "fps": 10.4,
     "telemetryFps": 20,
     "triangles": 216630,
     "lines": 624,
@@ -2357,7 +2357,7 @@
     "drawMeshes": 2
   },
   "gifExport": {
-    "size": 775811,
+    "size": 762335,
     "width": 360,
     "height": 360,
     "frames": 18,
@@ -2366,6 +2366,51 @@
     "periodMs": 2697.82,
     "mode": "cruise",
     "modeLabel": "假说巡航（预估怠速）",
+    "overlayMode": "abs",
+    "overlayLabel": "|B|幅值",
+    "phaseMarker": false,
+    "fieldDigests": [
+      1201949517,
+      1174704025,
+      1468159165,
+      1989808237,
+      2696165717,
+      2600628973,
+      2792702969,
+      3923780929,
+      2698419385,
+      1201949517,
+      1174704025,
+      1468159165,
+      1989808237,
+      2696165717,
+      2600628973,
+      2792702969,
+      3923780929,
+      2698419385
+    ],
+    "fieldDigestUnique": 9,
+    "rawMapDigests": [
+      1876941988,
+      1402459360,
+      2656918313,
+      772325498,
+      3628044584,
+      1311920775,
+      1366784839,
+      3724838719,
+      3146917168,
+      1876941988,
+      1402459360,
+      2656918313,
+      772325498,
+      3628044584,
+      1311920775,
+      1366784839,
+      3724838719,
+      3146917168
+    ],
+    "rawMapDigestUnique": 9,
     "rpmUsed": 22.240186,
     "rpmSigned": 22.240186,
     "direction": 1,
@@ -2375,91 +2420,127 @@
       {
         "frame": 0,
         "thetaDeg": 22.5,
+        "fieldDigest": 1201949517,
+        "rawMapDigest": 1876941988,
         "bottomDigest": 1876941988
       },
       {
         "frame": 1,
         "thetaDeg": 42.5,
+        "fieldDigest": 1174704025,
+        "rawMapDigest": 1402459360,
         "bottomDigest": 1402459360
       },
       {
         "frame": 2,
         "thetaDeg": 62.5,
+        "fieldDigest": 1468159165,
+        "rawMapDigest": 2656918313,
         "bottomDigest": 2656918313
       },
       {
         "frame": 3,
         "thetaDeg": 82.5,
+        "fieldDigest": 1989808237,
+        "rawMapDigest": 772325498,
         "bottomDigest": 772325498
       },
       {
         "frame": 4,
         "thetaDeg": 102.5,
+        "fieldDigest": 2696165717,
+        "rawMapDigest": 3628044584,
         "bottomDigest": 3628044584
       },
       {
         "frame": 5,
         "thetaDeg": 122.5,
+        "fieldDigest": 2600628973,
+        "rawMapDigest": 1311920775,
         "bottomDigest": 1311920775
       },
       {
         "frame": 6,
         "thetaDeg": 142.5,
+        "fieldDigest": 2792702969,
+        "rawMapDigest": 1366784839,
         "bottomDigest": 1366784839
       },
       {
         "frame": 7,
         "thetaDeg": 162.5,
+        "fieldDigest": 3923780929,
+        "rawMapDigest": 3724838719,
         "bottomDigest": 3724838719
       },
       {
         "frame": 8,
         "thetaDeg": -177.5,
+        "fieldDigest": 2698419385,
+        "rawMapDigest": 3146917168,
         "bottomDigest": 3146917168
       },
       {
         "frame": 9,
         "thetaDeg": -157.5,
+        "fieldDigest": 1201949517,
+        "rawMapDigest": 1876941988,
         "bottomDigest": 1876941988
       },
       {
         "frame": 10,
         "thetaDeg": -137.5,
+        "fieldDigest": 1174704025,
+        "rawMapDigest": 1402459360,
         "bottomDigest": 1402459360
       },
       {
         "frame": 11,
         "thetaDeg": -117.5,
+        "fieldDigest": 1468159165,
+        "rawMapDigest": 2656918313,
         "bottomDigest": 2656918313
       },
       {
         "frame": 12,
         "thetaDeg": -97.5,
+        "fieldDigest": 1989808237,
+        "rawMapDigest": 772325498,
         "bottomDigest": 772325498
       },
       {
         "frame": 13,
         "thetaDeg": -77.5,
+        "fieldDigest": 2696165717,
+        "rawMapDigest": 3628044584,
         "bottomDigest": 3628044584
       },
       {
         "frame": 14,
         "thetaDeg": -57.5,
+        "fieldDigest": 2600628973,
+        "rawMapDigest": 1311920775,
         "bottomDigest": 1311920775
       },
       {
         "frame": 15,
         "thetaDeg": -37.5,
+        "fieldDigest": 2792702969,
+        "rawMapDigest": 1366784839,
         "bottomDigest": 1366784839
       },
       {
         "frame": 16,
         "thetaDeg": -17.5,
+        "fieldDigest": 3923780929,
+        "rawMapDigest": 3724838719,
         "bottomDigest": 3724838719
       },
       {
         "frame": 17,
         "thetaDeg": 2.5,
+        "fieldDigest": 2698419385,
+        "rawMapDigest": 3146917168,
         "bottomDigest": 3146917168
       }
     ],
@@ -2505,9 +2586,9 @@
     ],
     "bottomUnique": 9,
     "paletteBytes": 256,
-    "encodeMs": 4696.8,
+    "encodeMs": 6467.4,
     "name": "magnet-motor-lab-sticker.gif",
-    "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm",
+    "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 18帧 · |B|",
     "buttonDisabled": false,
     "downloadBlobSame": true,
     "first6": [
@@ -2534,6 +2615,51 @@
     "periodMs": 4000,
     "mode": "actual",
     "modeLabel": "真机转周期（当前rpm）",
+    "overlayMode": "abs",
+    "overlayLabel": "|B|幅值",
+    "phaseMarker": false,
+    "fieldDigests": [
+      1519131293,
+      3870768525,
+      441012881,
+      2127484697,
+      464671153,
+      3745763177,
+      1453976189,
+      1673321117,
+      610172213,
+      1519131293,
+      3870768525,
+      441012881,
+      2127484697,
+      464671153,
+      3745763177,
+      1453976189,
+      1673321117,
+      610172213
+    ],
+    "fieldDigestUnique": 9,
+    "rawMapDigests": [
+      2207262643,
+      2455956541,
+      1446256259,
+      233880545,
+      4260459930,
+      146337276,
+      1725112039,
+      414443375,
+      2446388030,
+      2207262643,
+      2455956541,
+      1446256259,
+      233880545,
+      4260459930,
+      146337276,
+      1725112039,
+      414443375,
+      2446388030
+    ],
+    "rawMapDigestUnique": 9,
     "rpmUsed": 15,
     "rpmSigned": -15,
     "direction": -1,
@@ -2543,91 +2669,127 @@
       {
         "frame": 0,
         "thetaDeg": 30,
+        "fieldDigest": 1519131293,
+        "rawMapDigest": 2207262643,
         "bottomDigest": 2207262643
       },
       {
         "frame": 1,
         "thetaDeg": 10,
+        "fieldDigest": 3870768525,
+        "rawMapDigest": 2455956541,
         "bottomDigest": 2455956541
       },
       {
         "frame": 2,
         "thetaDeg": -10,
+        "fieldDigest": 441012881,
+        "rawMapDigest": 1446256259,
         "bottomDigest": 1446256259
       },
       {
         "frame": 3,
         "thetaDeg": -30,
+        "fieldDigest": 2127484697,
+        "rawMapDigest": 233880545,
         "bottomDigest": 233880545
       },
       {
         "frame": 4,
         "thetaDeg": -50,
+        "fieldDigest": 464671153,
+        "rawMapDigest": 4260459930,
         "bottomDigest": 4260459930
       },
       {
         "frame": 5,
         "thetaDeg": -70,
+        "fieldDigest": 3745763177,
+        "rawMapDigest": 146337276,
         "bottomDigest": 146337276
       },
       {
         "frame": 6,
         "thetaDeg": -90,
+        "fieldDigest": 1453976189,
+        "rawMapDigest": 1725112039,
         "bottomDigest": 1725112039
       },
       {
         "frame": 7,
         "thetaDeg": -110,
+        "fieldDigest": 1673321117,
+        "rawMapDigest": 414443375,
         "bottomDigest": 414443375
       },
       {
         "frame": 8,
         "thetaDeg": -130,
+        "fieldDigest": 610172213,
+        "rawMapDigest": 2446388030,
         "bottomDigest": 2446388030
       },
       {
         "frame": 9,
         "thetaDeg": -150,
+        "fieldDigest": 1519131293,
+        "rawMapDigest": 2207262643,
         "bottomDigest": 2207262643
       },
       {
         "frame": 10,
         "thetaDeg": -170,
+        "fieldDigest": 3870768525,
+        "rawMapDigest": 2455956541,
         "bottomDigest": 2455956541
       },
       {
         "frame": 11,
         "thetaDeg": 170,
+        "fieldDigest": 441012881,
+        "rawMapDigest": 1446256259,
         "bottomDigest": 1446256259
       },
       {
         "frame": 12,
         "thetaDeg": 150,
+        "fieldDigest": 2127484697,
+        "rawMapDigest": 233880545,
         "bottomDigest": 233880545
       },
       {
         "frame": 13,
         "thetaDeg": 130,
+        "fieldDigest": 464671153,
+        "rawMapDigest": 4260459930,
         "bottomDigest": 4260459930
       },
       {
         "frame": 14,
         "thetaDeg": 110,
+        "fieldDigest": 3745763177,
+        "rawMapDigest": 146337276,
         "bottomDigest": 146337276
       },
       {
         "frame": 15,
         "thetaDeg": 90,
+        "fieldDigest": 1453976189,
+        "rawMapDigest": 1725112039,
         "bottomDigest": 1725112039
       },
       {
         "frame": 16,
         "thetaDeg": 70,
+        "fieldDigest": 1673321117,
+        "rawMapDigest": 414443375,
         "bottomDigest": 414443375
       },
       {
         "frame": 17,
         "thetaDeg": 50,
+        "fieldDigest": 610172213,
+        "rawMapDigest": 2446388030,
         "bottomDigest": 2446388030
       }
     ],
@@ -2672,9 +2834,9 @@
       2446388030
     ],
     "bottomUnique": 9,
-    "encodeMs": 4466.7,
+    "encodeMs": 6902.8,
     "name": "magnet-motor-lab-sticker-actual-rpm.gif",
-    "buttonText": "GIF 导出微信动图 真机当前 · 15.00 rpm 反转",
+    "buttonText": "GIF 导出微信动图 真机当前 · 15.00 rpm 反转 · 18帧 · |B|",
     "buttonDisabled": false,
     "downloadBlobSame": true,
     "first6": [
@@ -2685,6 +2847,236 @@
       57,
       97
     ]
+  },
+  "gifExportVariants": {
+    "signed": {
+      "size": 885051,
+      "width": 360,
+      "height": 360,
+      "frames": 24,
+      "delayMs": 110,
+      "loopMs": 2640,
+      "periodMs": 2697.82,
+      "mode": "cruise",
+      "modeLabel": "假说巡航（预估怠速）",
+      "overlayMode": "signed",
+      "overlayLabel": "带符号 Bx（法向）",
+      "phaseMarker": true,
+      "rpmUsed": 22.240186,
+      "rpmSigned": 22.240186,
+      "direction": 1,
+      "angularStepDeg": 15,
+      "fieldDigests": [
+        1201949517,
+        1181473813,
+        2792702969,
+        2616818813,
+        1989808237,
+        97935689,
+        1201949517,
+        1181473813,
+        2792702969,
+        2616818813,
+        1989808237,
+        97935689,
+        1201949517,
+        1181473813,
+        2792702969,
+        2616818813,
+        1989808237,
+        97935689,
+        1201949517,
+        1181473813,
+        2792702969,
+        2616818813,
+        1989808237,
+        97935689
+      ],
+      "fieldDigestUnique": 6,
+      "rawMapDigests": [
+        4282780072,
+        3715783505,
+        3161092009,
+        4184341082,
+        1360522205,
+        3852100241,
+        4282780072,
+        3715783505,
+        3161092009,
+        4184341082,
+        1360522205,
+        3852100241,
+        4282780072,
+        3715783505,
+        3161092009,
+        4184341082,
+        1360522205,
+        3852100241,
+        4282780072,
+        3715783505,
+        3161092009,
+        4184341082,
+        1360522205,
+        3852100241
+      ],
+      "rawMapDigestUnique": 6,
+      "thetaSequence": [
+        22.5,
+        37.5,
+        52.5,
+        67.5,
+        82.5,
+        97.5,
+        112.5,
+        127.5,
+        142.5,
+        157.5,
+        172.5,
+        -172.5,
+        -157.5,
+        -142.5,
+        -127.5,
+        -112.5,
+        -97.5,
+        -82.5,
+        -67.5,
+        -52.5,
+        -37.5,
+        -22.5,
+        -7.5,
+        7.5
+      ],
+      "bottomDigests": [
+        1186535207,
+        3445458539,
+        4026590163,
+        2291538332,
+        42445437,
+        3296694915,
+        610808003,
+        78563874,
+        346561251,
+        2030926665,
+        3856033692,
+        1992101063,
+        2107014567,
+        3717068246,
+        3187635636,
+        4018287230,
+        2160728068,
+        3455776913,
+        3813676145,
+        1309066208,
+        3100222553,
+        3607820793,
+        3879908955,
+        2567031561
+      ],
+      "bottomUnique": 24,
+      "encodeMs": 6135.1,
+      "name": "magnet-motor-lab-sticker-signed-24f.gif",
+      "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 24帧 · Bx±",
+      "buttonDisabled": false,
+      "downloadBlobSame": true,
+      "first6": [
+        71,
+        73,
+        70,
+        56,
+        57,
+        97
+      ]
+    },
+    "vector": {
+      "size": 518277,
+      "width": 360,
+      "height": 360,
+      "frames": 12,
+      "delayMs": 220,
+      "loopMs": 2640,
+      "periodMs": 2697.82,
+      "mode": "cruise",
+      "modeLabel": "假说巡航（预估怠速）",
+      "overlayMode": "vector",
+      "overlayLabel": "|B| + B矢量",
+      "phaseMarker": true,
+      "rpmUsed": 22.240186,
+      "rpmSigned": 22.240186,
+      "direction": 1,
+      "angularStepDeg": 30,
+      "fieldDigests": [
+        1201949517,
+        2792702969,
+        1989808237,
+        1201949517,
+        2792702969,
+        1989808237,
+        1201949517,
+        2792702969,
+        1989808237,
+        1201949517,
+        2792702969,
+        1989808237
+      ],
+      "fieldDigestUnique": 3,
+      "rawMapDigests": [
+        629392332,
+        663198913,
+        2526184516,
+        629392332,
+        663198913,
+        2526184516,
+        629392332,
+        663198913,
+        2526184516,
+        629392332,
+        663198913,
+        2526184516
+      ],
+      "rawMapDigestUnique": 3,
+      "thetaSequence": [
+        22.5,
+        52.5,
+        82.5,
+        112.5,
+        142.5,
+        172.5,
+        -157.5,
+        -127.5,
+        -97.5,
+        -67.5,
+        -37.5,
+        -7.5
+      ],
+      "bottomDigests": [
+        3547568924,
+        4003448796,
+        1734793313,
+        2675308014,
+        2501861751,
+        4124787774,
+        1480265416,
+        510040033,
+        2069376768,
+        1108031385,
+        2896324096,
+        1491966101
+      ],
+      "bottomUnique": 12,
+      "encodeMs": 5058,
+      "name": "magnet-motor-lab-sticker-vector-12f.gif",
+      "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 12帧 · B矢量",
+      "buttonDisabled": false,
+      "downloadBlobSame": true,
+      "first6": [
+        71,
+        73,
+        70,
+        56,
+        57,
+        97
+      ]
+    }
   },
   "plans": {
     "ideal": {
@@ -3969,7 +4361,7 @@
     }
   },
   "eggFourier": {
-    "elapsed_ms": 60.3,
+    "elapsed_ms": 83,
     "result": {
       "thetaDeg": 22.5,
       "meanAngleDeg": 22.5,
@@ -4263,10 +4655,10 @@
     "initialReadout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
     "open": true,
     "after": {
-      "thetaDeg": 33.83519310401448,
-      "readout": "θ=5.6° · 16×24×64 · soft30mm\nE环/E极 = 0.70243 → 环向占 |B|² 能 41.2605%\nm=0：极向 0.0814%，环向 ≈0\nm=±8：极向 1.3783%，环向 4.6941%\n主极向 m=±4：58.4081%；主环向 m=±4：30.0518%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
-      "firstLine": "θ=5.6° · 16×24×64 · soft30mm",
-      "lastResultTheta": 5.641696894694578,
+      "thetaDeg": 20.08141442133781,
+      "readout": "θ=-11.3° · 16×24×64 · soft30mm\nE环/E极 = 0.69677 → 环向占 |B|² 能 41.0646%\nm=0：极向 0.0800%，环向 ≈0\nm=±8：极向 1.3544%，环向 4.6503%\n主极向 m=±4：59.1131%；主环向 m=±4：30.6176%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
+      "firstLine": "θ=-11.3° · 16×24×64 · soft30mm",
+      "lastResultTheta": -11.260991367666186,
       "closedLoops": 8
     },
     "changed": true,
@@ -4279,17 +4671,17 @@
       },
       "last": {
         "seq": 4,
-        "timeIso": "2026-12-17T06:09:09.838Z",
-        "perfMs": 45.2,
-        "simTime_s": 1,
-        "thetaDeg": 5.641696894694578,
+        "timeIso": "2026-12-17T07:54:54.164Z",
+        "perfMs": 29.6,
+        "simTime_s": 0.9,
+        "thetaDeg": -11.260991367666186,
         "trigger": "auto",
-        "Etor_Epol": 0.7024310805339854,
-        "toroidalFraction": 0.412604708975156,
-        "pol_m0": 0.0008138312329762458,
-        "tor_m0": 2.9759078138200057e-12,
-        "pol_m8_pair": 0.013782532746979532,
-        "tor_m8_pair": 0.04694077242399176,
+        "Etor_Epol": 0.6967716768172864,
+        "toroidalFraction": 0.4106455136758609,
+        "pol_m0": 0.0007997403504364077,
+        "tor_m0": 2.9481349561923596e-12,
+        "pol_m8_pair": 0.013543898442753026,
+        "tor_m8_pair": 0.04650269454213702,
         "dominantPolMode": 4,
         "dominantTorMode": 4,
         "m0_significant": true,
@@ -4299,12 +4691,12 @@
         "phaseSignature": "106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628",
         "m0_fluxExtrema": 2,
         "m0_fluxIds": "1;2;3;4;5;6;7;8",
-        "m0_iota_first": 1.0225665161983035e-7,
-        "m0_iotaMedian": 0.0000011860126144066457,
-        "m0_iotaMin": 1.0225665161983035e-7,
-        "m0_iotaMax": 0.000002635749214784927,
+        "m0_iota_first": 1.0225665162489533e-7,
+        "m0_iotaMedian": 0.0000011860126144902336,
+        "m0_iotaMin": 1.0225665162489533e-7,
+        "m0_iotaMax": 0.0000026357492152289872,
         "m0_bestRational": "1/12",
-        "m0_bestRationalDistance": 0.08333069758411854,
+        "m0_bestRationalDistance": 0.0833306975841181,
         "m0_rangeContains1_12": false,
         "m0_rangeContains1_8": false,
         "m0_near1_12": false,
@@ -4358,7 +4750,7 @@
         "auto": 1,
         "export": 1
       },
-      "last": "5,2026-12-17T06:09:10.438Z,34.1,1.5,33.4904,export,0.66821763,0.40055783,7.16416241e-4,2.75382495e-12,1.21327738e-2,4.34377267e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574921e-6,1/12,8.33306976e-2,false,false,false,false"
+      "last": "5,2026-12-17T07:54:54.648Z,110.4,1.1,20.0814,export,0.68622258,0.40695848,7.64918414e-4,2.86311604e-12,1.29541761e-2,4.51616403e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574921e-6,1/12,8.33306976e-2,false,false,false,false"
     }
   },
   "m0Scan": {
@@ -4540,6 +4932,64 @@
           0.0000018218936700274244,
           0.000002417197719369235
         ],
+        "contours": [
+          {
+            "fluxId": 1,
+            "area": 0.019006212066658798,
+            "cx": -0.24897785830022226,
+            "cr": 1.2115823935212802,
+            "iota": 1.530610135410538e-7
+          },
+          {
+            "fluxId": 2,
+            "area": 0.08152361851180873,
+            "cx": -0.2807714806773256,
+            "cr": 1.2210107558993288,
+            "iota": 6.731470601754215e-7
+          },
+          {
+            "fluxId": 3,
+            "area": 0.0869914596429536,
+            "cx": 0.38414481966434083,
+            "cr": 1.2245081966416562,
+            "iota": 7.165982833422624e-7
+          },
+          {
+            "fluxId": 4,
+            "area": 0.1645309338632055,
+            "cx": -0.31242511708965537,
+            "cr": 1.2328865978373742,
+            "iota": 0.0000012902793053969679
+          },
+          {
+            "fluxId": 5,
+            "area": 0.17267264618688316,
+            "cx": 0.41417993152243304,
+            "cr": 1.236215892605389,
+            "iota": 0.0000012790540094216112
+          },
+          {
+            "fluxId": 6,
+            "area": 0.27946884461805355,
+            "cx": -0.34788912163070385,
+            "cr": 1.2490550998691252,
+            "iota": 0.0000018878620390354075
+          },
+          {
+            "fluxId": 7,
+            "area": 0.29011061572403607,
+            "cx": 0.4504645640006886,
+            "cr": 1.252125553143712,
+            "iota": 0.0000018218936700274244
+          },
+          {
+            "fluxId": 8,
+            "area": 0.43823373972282403,
+            "cx": -0.39281519987733726,
+            "cr": 1.2715935758947718,
+            "iota": 0.000002417197719369235
+          }
+        ],
         "fluxIds": "1;2;3;4;5;6;7;8",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4547,7 +4997,18 @@
         "near1_8": false,
         "distance1_12": 0.08333091613561396,
         "distance1_8": 0.12499758280228063,
-        "rationalHits": ""
+        "rationalHits": "",
+        "fluxTrackIds": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "fluxTrackMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8"
       },
       {
         "phase": "egg",
@@ -4575,6 +5036,64 @@
           0.0000018218936700405312,
           0.0000024171977193228007
         ],
+        "contours": [
+          {
+            "fluxId": 1,
+            "area": 0.019006212066658798,
+            "cx": -0.24897785830022226,
+            "cr": 1.2115823935212802,
+            "iota": 1.5306101354261345e-7
+          },
+          {
+            "fluxId": 2,
+            "area": 0.08152361851180873,
+            "cx": -0.2807714806773256,
+            "cr": 1.2210107558993288,
+            "iota": 6.731470601188945e-7
+          },
+          {
+            "fluxId": 3,
+            "area": 0.0869914596429536,
+            "cx": 0.38414481966434083,
+            "cr": 1.2245081966416562,
+            "iota": 7.16598283358117e-7
+          },
+          {
+            "fluxId": 4,
+            "area": 0.1645309338632055,
+            "cx": -0.31242511708965537,
+            "cr": 1.2328865978373742,
+            "iota": 0.0000012902793052787335
+          },
+          {
+            "fluxId": 5,
+            "area": 0.17267264618688316,
+            "cx": 0.41417993152243304,
+            "cr": 1.236215892605389,
+            "iota": 0.0000012790540093660028
+          },
+          {
+            "fluxId": 6,
+            "area": 0.27946884461805355,
+            "cx": -0.34788912163070385,
+            "cr": 1.2490550998691252,
+            "iota": 0.0000018878620389515531
+          },
+          {
+            "fluxId": 7,
+            "area": 0.29011061572403607,
+            "cx": 0.4504645640006886,
+            "cr": 1.252125553143712,
+            "iota": 0.0000018218936700405312
+          },
+          {
+            "fluxId": 8,
+            "area": 0.43823373972282403,
+            "cx": -0.39281519987733726,
+            "cr": 1.2715935758947718,
+            "iota": 0.0000024171977193228007
+          }
+        ],
         "fluxIds": "1;2;3;4;5;6;7;8",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4582,7 +5101,18 @@
         "near1_8": false,
         "distance1_12": 0.08333091613561401,
         "distance1_8": 0.12499758280228068,
-        "rationalHits": ""
+        "rationalHits": "",
+        "fluxTrackIds": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "fluxTrackMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8"
       },
       {
         "phase": "egg",
@@ -4610,6 +5140,64 @@
           0.0000018218936699505455,
           0.0000024171977186036743
         ],
+        "contours": [
+          {
+            "fluxId": 1,
+            "area": 0.019006212066658798,
+            "cx": -0.24897785830022226,
+            "cr": 1.2115823935212802,
+            "iota": 1.530610135373969e-7
+          },
+          {
+            "fluxId": 2,
+            "area": 0.08152361851180873,
+            "cx": -0.2807714806773256,
+            "cr": 1.2210107558993288,
+            "iota": 6.731470600546102e-7
+          },
+          {
+            "fluxId": 3,
+            "area": 0.0869914596429536,
+            "cx": 0.38414481966434083,
+            "cr": 1.2245081966416562,
+            "iota": 7.16598283319668e-7
+          },
+          {
+            "fluxId": 4,
+            "area": 0.1645309338632055,
+            "cx": -0.31242511708965537,
+            "cr": 1.2328865978373742,
+            "iota": 0.0000012902793052588625
+          },
+          {
+            "fluxId": 5,
+            "area": 0.17267264618688316,
+            "cx": 0.41417993152243304,
+            "cr": 1.236215892605389,
+            "iota": 0.0000012790540093267598
+          },
+          {
+            "fluxId": 6,
+            "area": 0.27946884461805355,
+            "cx": -0.34788912163070385,
+            "cr": 1.2490550998691252,
+            "iota": 0.000001887862038712228
+          },
+          {
+            "fluxId": 7,
+            "area": 0.29011061572403607,
+            "cx": 0.4504645640006886,
+            "cr": 1.252125553143712,
+            "iota": 0.0000018218936699505455
+          },
+          {
+            "fluxId": 8,
+            "area": 0.43823373972282403,
+            "cx": -0.39281519987733726,
+            "cr": 1.2715935758947718,
+            "iota": 0.0000024171977186036743
+          }
+        ],
         "fluxIds": "1;2;3;4;5;6;7;8",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4617,7 +5205,18 @@
         "near1_8": false,
         "distance1_12": 0.08333091613561472,
         "distance1_8": 0.12499758280228139,
-        "rationalHits": ""
+        "rationalHits": "",
+        "fluxTrackIds": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "fluxTrackMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8"
       }
     ],
     "near": [],
@@ -4639,6 +5238,7 @@
         "iotaMin": null,
         "iotaMax": null,
         "iotaValues": [],
+        "contours": [],
         "fluxIds": "",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4674,6 +5274,64 @@
           0.0000018218936700274244,
           0.000002417197719369235
         ],
+        "contours": [
+          {
+            "fluxId": 1,
+            "area": 0.019006212066658798,
+            "cx": -0.24897785830022226,
+            "cr": 1.2115823935212802,
+            "iota": 1.530610135410538e-7
+          },
+          {
+            "fluxId": 2,
+            "area": 0.08152361851180873,
+            "cx": -0.2807714806773256,
+            "cr": 1.2210107558993288,
+            "iota": 6.731470601754215e-7
+          },
+          {
+            "fluxId": 3,
+            "area": 0.0869914596429536,
+            "cx": 0.38414481966434083,
+            "cr": 1.2245081966416562,
+            "iota": 7.165982833422624e-7
+          },
+          {
+            "fluxId": 4,
+            "area": 0.1645309338632055,
+            "cx": -0.31242511708965537,
+            "cr": 1.2328865978373742,
+            "iota": 0.0000012902793053969679
+          },
+          {
+            "fluxId": 5,
+            "area": 0.17267264618688316,
+            "cx": 0.41417993152243304,
+            "cr": 1.236215892605389,
+            "iota": 0.0000012790540094216112
+          },
+          {
+            "fluxId": 6,
+            "area": 0.27946884461805355,
+            "cx": -0.34788912163070385,
+            "cr": 1.2490550998691252,
+            "iota": 0.0000018878620390354075
+          },
+          {
+            "fluxId": 7,
+            "area": 0.29011061572403607,
+            "cx": 0.4504645640006886,
+            "cr": 1.252125553143712,
+            "iota": 0.0000018218936700274244
+          },
+          {
+            "fluxId": 8,
+            "area": 0.43823373972282403,
+            "cx": -0.39281519987733726,
+            "cr": 1.2715935758947718,
+            "iota": 0.000002417197719369235
+          }
+        ],
         "fluxIds": "1;2;3;4;5;6;7;8",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4681,7 +5339,18 @@
         "near1_8": false,
         "distance1_12": 0.08333091613561396,
         "distance1_8": 0.12499758280228063,
-        "rationalHits": ""
+        "rationalHits": "",
+        "fluxTrackIds": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "fluxTrackMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8"
       },
       {
         "phase": "half-egg",
@@ -4709,6 +5378,64 @@
           0.000004340166467488823,
           0.0000057583161218285455
         ],
+        "contours": [
+          {
+            "fluxId": 1,
+            "area": 0.01900621520073767,
+            "cx": -0.24897785666077907,
+            "cr": 1.211582393685623,
+            "iota": 3.6462633239264814e-7
+          },
+          {
+            "fluxId": 2,
+            "area": 0.08152362565972432,
+            "cx": -0.2807714862553231,
+            "cr": 1.221010757010318,
+            "iota": 0.000001603589927908702
+          },
+          {
+            "fluxId": 3,
+            "area": 0.08699145655967272,
+            "cx": 0.38414481252803223,
+            "cr": 1.2245081934787836,
+            "iota": 0.0000017071006483369933
+          },
+          {
+            "fluxId": 4,
+            "area": 0.16453094036592272,
+            "cx": -0.3124251191149359,
+            "cr": 1.2328865994209746,
+            "iota": 0.000003073739610922565
+          },
+          {
+            "fluxId": 5,
+            "area": 0.17267264476539346,
+            "cx": 0.41417992896732214,
+            "cr": 1.2362158909094805,
+            "iota": 0.000003046998541063745
+          },
+          {
+            "fluxId": 6,
+            "area": 0.27946885196934235,
+            "cx": -0.3478891227990497,
+            "cr": 1.2490551023535696,
+            "iota": 0.0000044973178694189514
+          },
+          {
+            "fluxId": 7,
+            "area": 0.290110611575968,
+            "cx": 0.4504645603382489,
+            "cr": 1.2521255518988952,
+            "iota": 0.000004340166467488823
+          },
+          {
+            "fluxId": 8,
+            "area": 0.438233748524095,
+            "cx": -0.3928152006045738,
+            "cr": 1.2715935786562915,
+            "iota": 0.0000057583161218285455
+          }
+        ],
         "fluxIds": "1;2;3;4;5;6;7;8",
         "rangeContains1_12": false,
         "rangeContains1_8": false,
@@ -4716,21 +5443,32 @@
         "near1_8": false,
         "distance1_12": 0.0833275750172115,
         "distance1_8": 0.12499424168387817,
-        "rationalHits": ""
+        "rationalHits": "",
+        "fluxTrackIds": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110",
+          "T111"
+        ],
+        "fluxTrackMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111"
       }
     ],
-    "elapsedMs": 8823.4,
-    "thetaAtEnd": 0.48010968801812376,
+    "elapsedMs": 12843.8,
+    "thetaAtEnd": 0.5070393583556139,
     "heatmapPhase": "egg",
     "heatmapDigest": 3942526747,
     "heatmapBrightSamples": 9912,
-    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 8823.4ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
+    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 12843.8ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
     "heatmapReadout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
     "thetaRestored": true
   },
   "m0GridFiles": {
     "csv": "_check/m0-iota-grid.csv",
-    "csvBytes": 101832,
+    "csvBytes": 133568,
     "heatmap": "_check/m0-iota-heatmap-egg.png",
     "pngBytes": 60572
   },
@@ -4764,8 +5502,5071 @@
     "csvName": "magnet-motor-lab-m0-iota-grid.csv",
     "pngName": "magnet-motor-lab-m0-iota-heatmap-egg.png",
     "pngPrefix": "data:image/png;base64,",
-    "csvSize": 101832,
+    "csvSize": 133568,
     "csvType": "text/csv;charset=utf-8"
+  },
+  "m0Tracking": {
+    "summary": {
+      "nextTrackId": 207,
+      "instances": 2812,
+      "matches": 2606,
+      "newTracks": 206,
+      "maxMatchedCost": 0.5494949216086548,
+      "missedOnSameCount": 0,
+      "identitySwapEdges": 0,
+      "edgesWithMatching": 416,
+      "perPhase": {
+        "egg": {
+          "instances": 1406,
+          "matches": 1303,
+          "newTracks": 103
+        },
+        "half-egg": {
+          "instances": 1406,
+          "matches": 1303,
+          "newTracks": 103
+        }
+      },
+      "threshold": "0.42; 1.2 when contour counts equal",
+      "description": "T IDs propagated row-major over θ then Δx by normalized centroid + 0.12*|log(area ratio)|; unmatched contour gets new T."
+    },
+    "allAssigned": true,
+    "closedRows": 418,
+    "instances": 2812,
+    "closedContoursTotal": 2812,
+    "uniqueTrackIds": 206,
+    "sample": [
+      {
+        "gap": 10,
+        "closed": 8,
+        "local": "1;2;3;4;5;6;7;8",
+        "tracks": "T1;T2;T3;T4;T5;T6;T7;T8",
+        "map": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8"
+      },
+      {
+        "gap": 18,
+        "closed": 7,
+        "local": "1;2;3;4;5;6;7",
+        "tracks": "T1;T3;T2;T5;T4;T7;T6",
+        "map": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6"
+      },
+      {
+        "gap": 28,
+        "closed": 8,
+        "local": "1;2;3;4;5;6;7;8",
+        "tracks": "T1;T2;T3;T4;T5;T6;T7;T24",
+        "map": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T24"
+      },
+      {
+        "gap": 40,
+        "closed": 6,
+        "local": "1;2;3;4;5;6",
+        "tracks": "T1;T3;T2;T5;T4;T6",
+        "map": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T6"
+      },
+      {
+        "gap": 70,
+        "closed": 6,
+        "local": "1;2;3;4;5;6",
+        "tracks": "T1;T2;T3;T4;T6;T5",
+        "map": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5"
+      },
+      {
+        "gap": 90,
+        "closed": 5,
+        "local": "1;2;3;4;5",
+        "tracks": "T1;T2;T4;T6;T5",
+        "map": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5"
+      },
+      {
+        "gap": 110,
+        "closed": 5,
+        "local": "1;2;3;4;5",
+        "tracks": "T1;T2;T4;T6;T5",
+        "map": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5"
+      },
+      {
+        "gap": 130,
+        "closed": 6,
+        "local": "1;2;3;4;5;6",
+        "tracks": "T1;T2;T25;T4;T6;T5",
+        "map": "F1=T1|F2=T2|F3=T25|F4=T4|F5=T6|F6=T5"
+      },
+      {
+        "gap": 145,
+        "closed": 8,
+        "local": "1;2;3;4;5;6;7;8",
+        "tracks": "T1;T26;T2;T25;T27;T4;T6;T5",
+        "map": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T27|F6=T4|F7=T6|F8=T5"
+      },
+      {
+        "gap": 160,
+        "closed": 9,
+        "local": "1;2;3;4;5;6;7;8;9",
+        "tracks": "T1;T26;T2;T25;T28;T27;T4;T6;T5",
+        "map": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T28|F6=T27|F7=T4|F8=T6|F9=T5"
+      }
+    ]
+  },
+  "m0Extended": {
+    "states": 1125,
+    "axes": {
+      "thetaDeg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        112.5,
+        135,
+        157.5,
+        180
+      ],
+      "gapMm": [
+        10,
+        28,
+        60,
+        110,
+        160
+      ],
+      "brT": [
+        0.8,
+        1,
+        1.3,
+        1.6,
+        2
+      ],
+      "phaseT": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "phaseNames": [
+        "all180",
+        "mix-0.25",
+        "half-egg",
+        "mix-0.75",
+        "egg"
+      ],
+      "thetaN": 9,
+      "gapsN": 5,
+      "brN": 5,
+      "phaseTN": 5
+    },
+    "closedCount": 900,
+    "iotaMin": 4.901506853314055e-8,
+    "iotaMax": 0.00001314296860293631,
+    "iotaMedianMin": 6.829605402854464e-7,
+    "iotaMedianMax": 0.000006405895037727098,
+    "targetAudit": [
+      {
+        "label": "1/12",
+        "value": 0.08333333333333333,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.08332019036473039,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/8",
+        "value": 0.125,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.12498685703139706,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/6",
+        "value": 0.16666666666666666,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.16665352369806372,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/5",
+        "value": 0.2,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.19998685703139707,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/4",
+        "value": 0.25,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.24998685703139706,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/3",
+        "value": 0.3333333333333333,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.3333201903647304,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "2/5",
+        "value": 0.4,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.3999868570313971,
+        "rangeHit": false,
+        "near": false
+      },
+      {
+        "label": "1/2",
+        "value": 0.5,
+        "rangeHitCells": 0,
+        "nearCells": 0,
+        "minDistance": 0.49998685703139706,
+        "rangeHit": false,
+        "near": false
+      }
+    ],
+    "brInvariance": {
+      "maxRelativeSpread": 1.6105711186759008e-7,
+      "testedSeries": 180,
+      "invariantWithin1e5": true
+    },
+    "byPhaseT": {
+      "0.00": {
+        "phase": "all180",
+        "cells": 225,
+        "closedCells": 0,
+        "iotaMin": null,
+        "iotaMax": null,
+        "iotaMedianMin": null,
+        "iotaMedianMax": null
+      },
+      "0.25": {
+        "phase": "mix-0.25",
+        "cells": 225,
+        "closedCells": 225,
+        "iotaMin": 2.444099968533097e-7,
+        "iotaMax": 0.00001314296860293631,
+        "iotaMedianMin": 0.0000034055319753839866,
+        "iotaMedianMax": 0.000006405895037727098
+      },
+      "0.50": {
+        "phase": "half-egg",
+        "cells": 225,
+        "closedCells": 225,
+        "iotaMin": 1.16765080476851e-7,
+        "iotaMax": 0.000006278955996007855,
+        "iotaMedianMin": 0.000001626967604203783,
+        "iotaMedianMax": 0.0000030603690770776275
+      },
+      "0.75": {
+        "phase": "mix-0.75",
+        "cells": 225,
+        "closedCells": 225,
+        "iotaMin": 7.227207338359577e-8,
+        "iotaMax": 0.000003886377646013281,
+        "iotaMedianMin": 0.0000010070162269586757,
+        "iotaMedianMax": 0.0000018942239874865822
+      },
+      "1.00": {
+        "phase": "egg",
+        "cells": 225,
+        "closedCells": 225,
+        "iotaMin": 4.901506853314055e-8,
+        "iotaMax": 0.000002635749481044445,
+        "iotaMedianMin": 6.829605402854464e-7,
+        "iotaMedianMax": 0.0000012846667223071354
+      }
+    },
+    "elapsedMs": 22872.5,
+    "formatted": "扩展维度扫描：1125状态 = Br 0.8/1/1.3/1.6/2T × 相位t 0/0.25/0.5/0.75/1 × θ 9档 × Δx 5档；用时 22872.5ms。\nt=0.00（all180）：闭合 0/225，ι中位 —\nt=0.25（mix-0.25）：闭合 225/225，ι中位 3.406e-6–6.406e-6\nt=0.50（half-egg）：闭合 225/225，ι中位 1.627e-6–3.060e-6\nt=0.75（mix-0.75）：闭合 225/225，ι中位 1.007e-6–1.894e-6\nt=1.00（egg）：闭合 225/225，ι中位 6.830e-7–1.285e-6\n→ 1/12、1/8等8个目标均范围命中0/近邻0；ι全闭合面范围 4.902e-8–1.314e-5。Br不变性：180组完整序列最大相对差 1.61e-7。",
+    "heatmapDigest": 2643902497,
+    "heatmapBrightSamples": 9148,
+    "heatmapReadout": "Br×相位t热图：固定Δx28mm,θ22.5°；25格。全局目标审计 1/12 范围命中0/近邻0；1/8 范围命中0/近邻0；Br不变最大相对差 1.61e-7。",
+    "thetaRestored": true
+  },
+  "m0ExtendedFiles": {
+    "csv": "_check/m0-extended-br-phase-grid.csv",
+    "csvBytes": 206195,
+    "heatmap": "_check/m0-heatmap-br-phase.png",
+    "pngBytes": 67701
+  },
+  "m0ExtendedDownloads": {
+    "csvName": "magnet-motor-lab-m0-extended-br-phase-grid.csv",
+    "pngName": "magnet-motor-lab-m0-heatmap-br-phase.png",
+    "pngPrefix": "data:image/png;base64,",
+    "csvSize": 206195,
+    "csvType": "text/csv;charset=utf-8"
+  },
+  "m0Boundary": {
+    "coarseEdges": 266,
+    "coarseIdentityEdges": 0,
+    "coarseUnionEdges": 266,
+    "coarseThetaInvariant": true,
+    "bracketsByPhase": {
+      "egg": [
+        {
+          "lo": 10,
+          "hi": 18,
+          "nLo": 8,
+          "nHi": 7,
+          "kind": "count-change"
+        },
+        {
+          "lo": 18,
+          "hi": 28,
+          "nLo": 7,
+          "nHi": 8,
+          "kind": "count-change"
+        },
+        {
+          "lo": 28,
+          "hi": 40,
+          "nLo": 8,
+          "nHi": 6,
+          "kind": "count-change"
+        },
+        {
+          "lo": 70,
+          "hi": 90,
+          "nLo": 6,
+          "nHi": 5,
+          "kind": "count-change"
+        },
+        {
+          "lo": 110,
+          "hi": 130,
+          "nLo": 5,
+          "nHi": 6,
+          "kind": "count-change"
+        },
+        {
+          "lo": 130,
+          "hi": 145,
+          "nLo": 6,
+          "nHi": 8,
+          "kind": "count-change"
+        },
+        {
+          "lo": 145,
+          "hi": 160,
+          "nLo": 8,
+          "nHi": 9,
+          "kind": "count-change"
+        }
+      ],
+      "half-egg": [
+        {
+          "lo": 10,
+          "hi": 18,
+          "nLo": 8,
+          "nHi": 7,
+          "kind": "count-change"
+        },
+        {
+          "lo": 18,
+          "hi": 28,
+          "nLo": 7,
+          "nHi": 8,
+          "kind": "count-change"
+        },
+        {
+          "lo": 28,
+          "hi": 40,
+          "nLo": 8,
+          "nHi": 6,
+          "kind": "count-change"
+        },
+        {
+          "lo": 70,
+          "hi": 90,
+          "nLo": 6,
+          "nHi": 5,
+          "kind": "count-change"
+        },
+        {
+          "lo": 110,
+          "hi": 130,
+          "nLo": 5,
+          "nHi": 6,
+          "kind": "count-change"
+        },
+        {
+          "lo": 130,
+          "hi": 145,
+          "nLo": 6,
+          "nHi": 8,
+          "kind": "count-change"
+        },
+        {
+          "lo": 145,
+          "hi": 160,
+          "nLo": 8,
+          "nHi": 9,
+          "kind": "count-change"
+        }
+      ]
+    },
+    "fineThetaRefs": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180
+    ],
+    "fineEvaluations": 1442,
+    "bisectionEvaluations": 1386,
+    "nextTrackId": 291,
+    "boundaries": [
+      {
+        "boundaryId": "B1",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B2",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T9"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T9",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B3",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T9"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T9",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T9",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B4",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T9"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T9",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B5",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B6",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B7",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B8",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T10",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T10|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T10|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B9",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T11",
+          "T2",
+          "T10",
+          "T12",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T12|F6=T4",
+        "toMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T12|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B10",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T11",
+          "T2",
+          "T10",
+          "T12",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T12|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T12|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B11",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T11",
+          "T2",
+          "T10",
+          "T13",
+          "T12",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T13|F6=T12|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T11|F3=T2|F4=T10|F5=T13|F6=T12|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B12",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B13",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T24"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T24",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B14",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T24"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T24",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T24",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B15",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T24"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T24",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B16",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B17",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B18",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B19",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T25",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T25|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T25|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B20",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T26",
+          "T2",
+          "T25",
+          "T27",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T27|F6=T4",
+        "toMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T27|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B21",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T26",
+          "T2",
+          "T25",
+          "T27",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T27|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T27|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B22",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T26",
+          "T2",
+          "T25",
+          "T28",
+          "T27",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T28|F6=T27|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T26|F3=T2|F4=T25|F5=T28|F6=T27|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B23",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B24",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T39"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T39",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B25",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T39"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T39",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T39",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B26",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T39"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T39",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B27",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B28",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B29",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B30",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T40",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T40|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T40|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B31",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T41",
+          "T2",
+          "T40",
+          "T42",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T42|F6=T4",
+        "toMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T42|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B32",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T41",
+          "T2",
+          "T40",
+          "T42",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T42|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T42|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B33",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T41",
+          "T2",
+          "T40",
+          "T43",
+          "T42",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T43|F6=T42|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T41|F3=T2|F4=T40|F5=T43|F6=T42|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B34",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B35",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T54"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T54",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B36",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T54"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T54",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T54",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B37",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T54"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T54",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B38",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B39",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B40",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B41",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T55",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T55|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T55|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B42",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T56",
+          "T2",
+          "T55",
+          "T57",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T57|F6=T4",
+        "toMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T57|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B43",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T56",
+          "T2",
+          "T55",
+          "T57",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T57|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T57|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B44",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T56",
+          "T2",
+          "T55",
+          "T58",
+          "T57",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T58|F6=T57|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T56|F3=T2|F4=T55|F5=T58|F6=T57|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B45",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B46",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T69"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T69",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B47",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T69"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T69",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T69",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B48",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T69"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T69",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B49",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B50",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B51",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B52",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T70",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T70|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T70|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B53",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T71",
+          "T2",
+          "T70",
+          "T72",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T72|F6=T4",
+        "toMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T72|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B54",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T71",
+          "T2",
+          "T70",
+          "T72",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T72|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T72|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B55",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T71",
+          "T2",
+          "T70",
+          "T73",
+          "T72",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T73|F6=T72|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T71|F3=T2|F4=T70|F5=T73|F6=T72|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B56",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B57",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T84"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T84",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B58",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T84"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T84",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T84",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B59",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T84"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T84",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B60",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B61",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B62",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B63",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T85",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T85|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T85|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B64",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T86",
+          "T2",
+          "T85",
+          "T87",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T87|F6=T4",
+        "toMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T87|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B65",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T86",
+          "T2",
+          "T85",
+          "T87",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T87|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T87|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B66",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T86",
+          "T2",
+          "T85",
+          "T88",
+          "T87",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T88|F6=T87|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T86|F3=T2|F4=T85|F5=T88|F6=T87|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B67",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T8"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T8",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B68",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T99"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T5",
+          "T4",
+          "T7",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T3|F3=T2|F4=T5|F5=T4|F6=T7|F7=T6",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T5|F5=T4|F6=T7|F7=T6|F8=T99",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B69",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T7"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T99"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T7|F8=T99",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T99",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B70",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T99"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6|F7=T99",
+        "toMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T5|F6=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B71",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T3"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6",
+          "T5"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T3|F4=T4|F5=T6|F6=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B72",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T5"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B73",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T4|F4=T6",
+        "toMap": "F1=T1|F2=T2|F3=T4|F4=T6|F5=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B74",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T2",
+          "T100",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T2|F3=T100|F4=T4|F5=T6",
+        "toMap": "F1=T1|F2=T2|F3=T100|F4=T4|F5=T6|F6=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B75",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T6"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T101",
+          "T2",
+          "T100",
+          "T102",
+          "T4"
+        ],
+        "fromMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T102|F6=T4",
+        "toMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T102|F6=T4|F7=T6",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B76",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T101",
+          "T2",
+          "T100",
+          "T102",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T102|F6=T4|F7=T6",
+        "toMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T102|F6=T4|F7=T6|F8=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B77",
+        "eventType": "count-change",
+        "phase": "egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T5"
+        ],
+        "survivingTracks": [
+          "T1",
+          "T101",
+          "T2",
+          "T100",
+          "T103",
+          "T102",
+          "T4",
+          "T6"
+        ],
+        "fromMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T103|F6=T102|F7=T4|F8=T6",
+        "toMap": "F1=T1|F2=T101|F3=T2|F4=T100|F5=T103|F6=T102|F7=T4|F8=T6|F9=T5",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B78",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B79",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T112"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T112",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B80",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T112"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T112",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T112",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B81",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T112"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T112",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B82",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B83",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B84",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B85",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T113",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T113|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T113|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B86",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T114",
+          "T105",
+          "T113",
+          "T115",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T115|F6=T107",
+        "toMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T115|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B87",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T114",
+          "T105",
+          "T113",
+          "T115",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T115|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T115|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B88",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 0,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T114",
+          "T105",
+          "T113",
+          "T116",
+          "T115",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T116|F6=T115|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T114|F3=T105|F4=T113|F5=T116|F6=T115|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B89",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B90",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T127"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T127",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B91",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T127"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T127",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T127",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B92",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T127"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T127",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B93",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B94",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B95",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B96",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T128",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T128|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T128|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B97",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T129",
+          "T105",
+          "T128",
+          "T130",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T130|F6=T107",
+        "toMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T130|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B98",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T129",
+          "T105",
+          "T128",
+          "T130",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T130|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T130|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B99",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 30,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T129",
+          "T105",
+          "T128",
+          "T131",
+          "T130",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T131|F6=T130|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T129|F3=T105|F4=T128|F5=T131|F6=T130|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B100",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B101",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T142"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T142",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B102",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T142"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T142",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T142",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B103",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T142"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T142",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B104",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B105",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B106",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B107",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T143",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T143|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T143|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B108",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T144",
+          "T105",
+          "T143",
+          "T145",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T145|F6=T107",
+        "toMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T145|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B109",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T144",
+          "T105",
+          "T143",
+          "T145",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T145|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T145|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B110",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 60,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T144",
+          "T105",
+          "T143",
+          "T146",
+          "T145",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T146|F6=T145|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T144|F3=T105|F4=T143|F5=T146|F6=T145|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B111",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B112",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T157"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T157",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B113",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T157"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T157",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T157",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B114",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T157"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T157",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B115",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B116",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B117",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B118",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T158",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T158|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T158|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B119",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T159",
+          "T105",
+          "T158",
+          "T160",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T160|F6=T107",
+        "toMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T160|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B120",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T159",
+          "T105",
+          "T158",
+          "T160",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T160|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T160|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B121",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 90,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T159",
+          "T105",
+          "T158",
+          "T161",
+          "T160",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T161|F6=T160|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T159|F3=T105|F4=T158|F5=T161|F6=T160|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B122",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B123",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T172"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T172",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B124",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T172"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T172",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T172",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B125",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T172"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T172",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B126",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B127",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B128",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B129",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T173",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T173|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T173|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B130",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T174",
+          "T105",
+          "T173",
+          "T175",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T175|F6=T107",
+        "toMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T175|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B131",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T174",
+          "T105",
+          "T173",
+          "T175",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T175|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T175|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B132",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 120,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T174",
+          "T105",
+          "T173",
+          "T176",
+          "T175",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T176|F6=T175|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T174|F3=T105|F4=T173|F5=T176|F6=T175|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B133",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B134",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T187"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T187",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B135",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T187"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T187",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T187",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B136",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T187"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T187",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B137",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B138",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B139",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B140",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T188",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T188|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T188|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B141",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T189",
+          "T105",
+          "T188",
+          "T190",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T190|F6=T107",
+        "toMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T190|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B142",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T189",
+          "T105",
+          "T188",
+          "T190",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T190|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T190|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B143",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 150,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T189",
+          "T105",
+          "T188",
+          "T191",
+          "T190",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T191|F6=T190|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T189|F3=T105|F4=T188|F5=T191|F6=T190|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B144",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 10,
+        "coarseGapHi": 18,
+        "fineGapLo": 10,
+        "fineGapHi": 11,
+        "gapEstimateMm": 10.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T111"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T110"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B145",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 18,
+        "coarseGapHi": 28,
+        "fineGapLo": 18,
+        "fineGapHi": 19,
+        "gapEstimateMm": 18.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T202"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T108",
+          "T107",
+          "T110",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T106|F3=T105|F4=T108|F5=T107|F6=T110|F7=T109",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T108|F5=T107|F6=T110|F7=T109|F8=T202",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B146",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 31,
+        "fineGapHi": 32,
+        "gapEstimateMm": 31.70605,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 7,
+        "delta": -1,
+        "terminatedTracks": [
+          "T110"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109",
+          "T202"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T202",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T202",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B147",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 28,
+        "coarseGapHi": 40,
+        "fineGapLo": 33,
+        "fineGapHi": 34,
+        "gapEstimateMm": 33.44824,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 6,
+        "delta": -1,
+        "terminatedTracks": [
+          "T202"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T106",
+          "T107",
+          "T108",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T202",
+        "toMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B148",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 72,
+        "fineGapHi": 73,
+        "gapEstimateMm": 72.94238,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 5,
+        "delta": -1,
+        "terminatedTracks": [
+          "T106"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109",
+          "T108"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T109|F6=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B149",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 78,
+        "fineGapHi": 79,
+        "gapEstimateMm": 78.78223,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 4,
+        "delta": -1,
+        "terminatedTracks": [
+          "T108"
+        ],
+        "bornTracks": [],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B150",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 70,
+        "coarseGapHi": 90,
+        "fineGapLo": 86,
+        "fineGapHi": 87,
+        "gapEstimateMm": 86.75098,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 4,
+        "closedAfter": 5,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T107|F4=T109",
+        "toMap": "F1=T104|F2=T105|F3=T107|F4=T109|F5=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B151",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 110,
+        "coarseGapHi": 130,
+        "fineGapLo": 127,
+        "fineGapHi": 128,
+        "gapEstimateMm": 127.8916,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 5,
+        "closedAfter": 6,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T105",
+          "T203",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T105|F3=T203|F4=T107|F5=T109",
+        "toMap": "F1=T104|F2=T105|F3=T203|F4=T107|F5=T109|F6=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B152",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 135,
+        "fineGapHi": 136,
+        "gapEstimateMm": 135.74902,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 6,
+        "closedAfter": 7,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T109"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T204",
+          "T105",
+          "T203",
+          "T205",
+          "T107"
+        ],
+        "fromMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T205|F6=T107",
+        "toMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T205|F6=T107|F7=T109",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B153",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 130,
+        "coarseGapHi": 145,
+        "fineGapLo": 141,
+        "fineGapHi": 142,
+        "gapEstimateMm": 141.58301,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 7,
+        "closedAfter": 8,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T204",
+          "T105",
+          "T203",
+          "T205",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T205|F6=T107|F7=T109",
+        "toMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T205|F6=T107|F7=T109|F8=T108",
+        "unresolvedMultipleTransition": false
+      },
+      {
+        "boundaryId": "B154",
+        "eventType": "count-change",
+        "phase": "half-egg",
+        "thetaDeg": 180,
+        "coarseGapLo": 145,
+        "coarseGapHi": 160,
+        "fineGapLo": 145,
+        "fineGapHi": 146,
+        "gapEstimateMm": 145.97363,
+        "bracketWidthMm": 0.001953,
+        "closedBefore": 8,
+        "closedAfter": 9,
+        "delta": 1,
+        "terminatedTracks": [],
+        "bornTracks": [
+          "T108"
+        ],
+        "survivingTracks": [
+          "T104",
+          "T204",
+          "T105",
+          "T203",
+          "T206",
+          "T205",
+          "T107",
+          "T109"
+        ],
+        "fromMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T206|F6=T205|F7=T107|F8=T109",
+        "toMap": "F1=T104|F2=T204|F3=T105|F4=T203|F5=T206|F6=T205|F7=T107|F8=T109|F9=T108",
+        "unresolvedMultipleTransition": false
+      }
+    ],
+    "eventTypes": {
+      "count-change": 154
+    },
+    "elapsedMs": 58101.3,
+    "formatted": "分岔边界局部加密：粗网格闭合数跳变边 266条，保持闭合数但T身份替换边 0条；粗网格θ不变=true；细扫 1442状态 + 二分 1386次，用时 58101.3ms。\n得到 154条边界事件（含0条同闭合数身份替换；7个θ代表，二分宽度≤0.002mm），闭面数范围 4–9。\nB1 egg/θ0°：8→7 @Δx≈10.782mm，消失[T8] 新生[]\nB2 egg/θ0°：7→8 @Δx≈18.751mm，消失[] 新生[T9]\nB3 egg/θ0°：8→7 @Δx≈31.706mm，消失[T7] 新生[]\nB4 egg/θ0°：7→6 @Δx≈33.448mm，消失[T9] 新生[]\n…全部见CSV",
+    "allBracketWidthsAtMost002": true,
+    "allMapsMatchCounts": true,
+    "unresolvedCount": 0,
+    "thetaRestored": true
+  },
+  "m0BoundaryFile": {
+    "file": "_check/m0-bifurcation-boundary.csv",
+    "bytes": 30213,
+    "rows": 154
+  },
+  "m0BoundaryDownloads": {
+    "name": "magnet-motor-lab-m0-bifurcation-boundary.csv",
+    "size": 30213
   },
   "m0Synthetic": {
     "significant": true,
@@ -4882,42 +10683,42 @@
       "bottom": 700
     },
     "panelBody": {
-      "client": 442,
+      "client": 425,
       "scroll": 1709
     },
     "telemetry": {
-      "theta": 0.9268455553950092,
-      "w": 1.1159651139624704,
-      "t": 0.7494999999999729,
+      "theta": 0.6739520563473804,
+      "w": 0.8977862806665582,
+      "t": 0.4995000000000004,
       "playing": true,
       "guard": false,
-      "rpm": 10.65668185231425,
-      "K_mJ": 19.926050169300318,
-      "U_mJ": 4.650301681350388e-14,
-      "E_mJ": 19.926050169300364,
-      "heat_mJ": 5.311843091756913,
+      "rpm": 8.573227464490227,
+      "K_mJ": 12.896323292049471,
+      "U_mJ": 7.327095704720288e-14,
+      "E_mJ": 12.896323292049544,
+      "heat_mJ": 2.2314598993538906,
       "work_mJ": 0,
-      "hypWork_mJ": 25.23602351099696,
+      "hypWork_mJ": 15.126572621768085,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 46.697350498108456,
-      "hypP0Effective_mW": 46.697350498108456,
+      "hypPower_mW": 42.79737007137282,
+      "hypP0Effective_mW": 42.79737007137282,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.6867257426192419,
+      "hypSpeedFactor": 0.6293730892848943,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 1.8697500602272987,
+      "residual_uJ": 1.210569635258854,
       "statorMagnets": 16,
       "rotorMagnets": 8,
       "particles": 24,
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167238,
-      "fps": 20
+      "triangles": 168398,
+      "fps": 0
     },
     "params": {
       "statorCount": 8,
@@ -5049,5 +10850,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T06:09:35.509Z"
+  "finishedAt": "2026-12-17T07:56:48.897Z"
 }

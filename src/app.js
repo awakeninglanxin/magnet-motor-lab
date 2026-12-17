@@ -837,8 +837,8 @@
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
     showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusVerifyReadout: $('#torusVerifyReadout'),
-    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'), btnScanM0: $('#btnScanM0'), m0ScanReadout: $('#m0ScanReadout'), m0HeatmapCanvas: $('#m0HeatmapCanvas'), m0HeatmapReadout: $('#m0HeatmapReadout'), m0HeatmapPhase: $('#m0HeatmapPhase'), btnExportM0GridCsv: $('#btnExportM0GridCsv'), btnExportM0HeatmapPng: $('#btnExportM0HeatmapPng'),
-    btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'), btnExportGif: $('#btnExportGif'), gifMode: $('#gifMode'),
+    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'), btnScanM0: $('#btnScanM0'), m0ScanReadout: $('#m0ScanReadout'), m0HeatmapCanvas: $('#m0HeatmapCanvas'), m0HeatmapReadout: $('#m0HeatmapReadout'), m0HeatmapPhase: $('#m0HeatmapPhase'), btnExportM0GridCsv: $('#btnExportM0GridCsv'), btnExportM0HeatmapPng: $('#btnExportM0HeatmapPng'), btnScanM0Extended: $('#btnScanM0Extended'), btnExportM0ExtendedGridCsv: $('#btnExportM0ExtendedGridCsv'), btnExportM0ExtendedHeatmapPng: $('#btnExportM0ExtendedHeatmapPng'), m0ExtHeatmapCanvas: $('#m0ExtHeatmapCanvas'), m0ExtHeatmapReadout: $('#m0ExtHeatmapReadout'), m0ExtScanReadout: $('#m0ExtScanReadout'), btnScanM0Boundary: $('#btnScanM0Boundary'), btnExportM0BoundaryCsv: $('#btnExportM0BoundaryCsv'), m0BoundaryReadout: $('#m0BoundaryReadout'),
+    btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'), btnExportGif: $('#btnExportGif'), gifMode: $('#gifMode'), gifFrames: $('#gifFrames'), gifOverlay: $('#gifOverlay'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
     driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
@@ -1106,14 +1106,14 @@
     ];
     const manifest = {
       package: 'magnet-motor-lab data package', generatedAt: stamp, appVersion: window.__rotorLab.version,
-      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. A separate 627-state θ×Δx×phase iota grid CSV and PNG heatmap are downloadable from the m=0 analysis panel.',
+      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.',
       gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBaseRef_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm', P0eff_definition: 'P0* × G_structure × S(omega); S=(1+3u²)/(2(1+u²)), u=omega/omega_ref', speedRef_rpm: 22.240186030869, gapSweepPconvention: 'P_hyp_at_rest_mW=P0*·G·S(0), S(0)=0.5; P_at_ref_speed_mW=P0*·G; idle_rpm solves S(omega) self-consistently' },
       honesty: 'The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.',
       m0HistoryFields: 'gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8. Iota is null when no closed ψ contour exists.',
       files: files.map((x) => x.name)
     };
     files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) + '\n' });
-    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600). v3.7 adds gap_mm, phase_signature, flux IDs/extrema, m0 iota first/median/min/max (closed ψ contours only; blank when no closed contour), best rational and 1/12, 1/8 range/near audits.\r\n- m=0 parameter-grid CSV and heatmap PNG are separate UI downloads (not in this ZIP): 19θ×11Δx×3phases=627 states; CSV includes per-state closed contour count, iota stats and rational audits.\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
+    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600). v3.7 adds gap_mm, phase_signature, flux IDs/extrema, m0 iota first/median/min/max (closed ψ contours only; blank when no closed contour), best rational and 1/12, 1/8 range/near audits.\r\n- m=0 parameter-grid CSV and heatmap PNG are separate UI downloads (not in this ZIP): 19θ×11Δx×3phases=627 states; v3.8 CSV adds persistent T-ID flux_track_ids/flux_track_map columns alongside local F labels.\r\n- v3.8 extended iota grid CSV + Br×phase-t heatmap: 9θ×5Δx×5Br×5 phase-interpolation t = 1125 states; checks 1/12,1/8 and six more low-order rational targets.\r\n- v3.8 bifurcation-boundary CSV: local 1 mm θ-representative refinement and bisection to <=0.002 mm around 266 coarse count-change edges; 154 fine boundary events (7θ×11 per phase ×2 phases), with F→T maps and terminated/born T IDs aligned to the base-grid tracks.\r\n- GIF overlays (signed Bx / B vector) and adjustable frame counts 12/18/24/30 are UI export options, not data-package CSVs.\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
     return files;
   }
   function downloadDataPackage() {
@@ -1127,18 +1127,21 @@
     if (gifExportBusy) return null;
     if (!window.GIFGen) throw new Error('GIF 编码器未载入');
     const mode = (modeOverride || (ui.gifMode && ui.gifMode.value) || 'cruise') === 'actual' ? 'actual' : 'cruise';
+    const N = +(ui.gifFrames && ui.gifFrames.value) || 18, overlayMode = ['abs', 'signed', 'vector'].includes(ui.gifOverlay && ui.gifOverlay.value) ? ui.gifOverlay.value : 'abs';
+    if (!Number.isInteger(N) || N < 8 || N > 36) throw new Error('GIF帧数须为8–36的整数');
+    const overlayLabel = overlayMode === 'signed' ? '带符号 Bx（法向）' : overlayMode === 'vector' ? '|B| + B矢量' : '|B|幅值';
     const signedRpm = sim.w / RPM, absActualRpm = Math.abs(signedRpm);
     const cruiseRpm = sim.hypIdleRpm > 0 ? sim.hypIdleRpm : (absActualRpm > 0.01 ? absActualRpm : 22.240186);
     if (mode === 'actual' && !(absActualRpm >= 0.01)) throw new Error('“真机转周期”需要当前转子有非零转速：先点“拨一下”运行，或切回“假说巡航”。');
     const targetRpm = mode === 'actual' ? absActualRpm : cruiseRpm;
     if (!(targetRpm > 0) || !Number.isFinite(targetRpm)) throw new Error('GIF旋转速度无效');
-    const direction = mode === 'actual' ? (signedRpm < 0 ? -1 : 1) : 1, angularStepDeg = direction * 360 / 18;
-    const periodMs = 60000 / targetRpm, N = 18, delayCs = Math.round(periodMs / N / 10);
+    const direction = mode === 'actual' ? (signedRpm < 0 ? -1 : 1) : 1, angularStepDeg = direction * 360 / N;
+    const periodMs = 60000 / targetRpm, delayCs = Math.round(periodMs / N / 10);
     if (!(delayCs >= 2 && delayCs <= 60000)) throw new Error('当前转速超出GIF延迟可编码范围（约0.0056–1667 rpm）');
     const DELAY = delayCs * 10;
     gifExportBusy = true;
     const btn = ui.btnExportGif, originalHtml = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = mode === 'actual' ? '正在生成真机周期 GIF…' : '正在生成巡航同步 GIF…'; if (s) s.textContent = '360×360 · 18帧 · ' + targetRpm.toFixed(2) + 'rpm'; }
+    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = '正在生成 ' + overlayLabel + ' GIF…'; if (s) s.textContent = '360×360 · ' + N + '帧 · ' + targetRpm.toFixed(2) + 'rpm'; }
     await new Promise((r) => setTimeout(r, 35));
     const TILE = 120;
     const t0 = performance.now(), W = 360, H = 360, TOP = 240;
@@ -1149,6 +1152,52 @@
     const saved = { playing: sim.playing, slice: params.fieldSlice, yaw: orbit.yaw, pitch: orbit.pitch, zoom: orbit.zoom, theta: sim.theta, w: sim.w };
     const frames = [];
     const frameInfo = [], sliceCases = [['left', '−a 左外层'], ['mid', 'x = 0 中面'], ['right', '+a 右外层']];
+    const gifFieldHalf = 1.66, gifSliceX = (key) => key === 'left' ? -params.gapMm / 200 : key === 'mid' ? 0 : params.gapMm / 200;
+    const fnv = (arr) => { let h = 2166136261 >>> 0; for (let i = 0; i < arr.length; i++) { h ^= arr[i]; h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
+    function gifFieldDigest(theta) {
+      let h = 2166136261 >>> 0, n = 10, count = 0;
+      for (const [key] of sliceCases) for (let iy = 0; iy < n; iy++) for (let ix = 0; ix < n; ix++) {
+        const zW = gifFieldHalf * (2 * (ix + .5) / n - 1), yW = gifFieldHalf * (1 - 2 * (iy + .5) / n);
+        const b = physics.fieldAt(gifSliceX(key) * 0.1, yW * 0.1, zW * 0.1, theta, 0.014);
+        for (let k = 0; k < 3; k++) { const q = Math.round(b[k] * 1e7) | 0; h ^= q; h = Math.imul(h, 16777619) >>> 0; count++; }
+      }
+      return h >>> 0;
+    }
+    function gifTileTag(xoff, label, extra) {
+      const text = label + (extra ? ' · ' + extra : '');
+      sctx.font = '600 10px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'left'; sctx.textBaseline = 'alphabetic';
+      const tw = sctx.measureText(text).width, bw = Math.min(TILE - 8, Math.max(77, Math.ceil(tw) + 10));
+      sctx.fillStyle = 'rgba(5, 15, 31, .82)'; sctx.fillRect(xoff + 4, 5, bw, 17);
+      sctx.fillStyle = '#c8efff'; sctx.fillText(text, xoff + 8, 17);
+    }
+    const signedGrid = document.createElement('canvas'); signedGrid.width = signedGrid.height = 48;
+    const signedCtx = signedGrid.getContext('2d');
+    function drawSignedGifTile(xoff, key, theta) {
+      const n = 48, xM = gifSliceX(key) * 0.1, vals = new Float32Array(n * n); let maxAbs = 0;
+      for (let iy = 0; iy < n; iy++) { const yW = gifFieldHalf * (1 - 2 * (iy + .5) / n); for (let ix = 0; ix < n; ix++) { const zW = gifFieldHalf * (2 * (ix + .5) / n - 1), b = physics.fieldAt(xM, yW * 0.1, zW * 0.1, theta, 0.014), v = b[0] * 1000; vals[iy * n + ix] = v; if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v); } }
+      if (!(maxAbs > 1e-12)) maxAbs = 1e-12;
+      const img = signedCtx.createImageData(n, n), d = img.data, zero = [8, 22, 42], pos = [255, 125, 75], neg = [75, 190, 255];
+      for (let i = 0; i < n * n; i++) { const t = Math.pow(Math.min(1, Math.abs(vals[i]) / maxAbs), 0.58), target = vals[i] >= 0 ? pos : neg; for (let k = 0; k < 3; k++) d[i * 4 + k] = Math.round(zero[k] + (target[k] - zero[k]) * t); d[i * 4 + 3] = 255; }
+      signedCtx.putImageData(img, 0, 0); sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high'; sctx.drawImage(signedGrid, xoff, 0, TILE, TILE);
+      gifTileTag(xoff, labelFor(key), 'signed Bx');
+      sctx.fillStyle = 'rgba(5,15,31,.66)'; sctx.fillRect(xoff + 4, TILE - 18, 57, 13); sctx.fillStyle = '#d9efff'; sctx.font = '600 8px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'left'; sctx.textBaseline = 'alphabetic'; sctx.fillText('±' + maxAbs.toFixed(1) + 'mT Bx', xoff + 7, TILE - 8);
+      return maxAbs;
+    }
+    function drawVectorGifOverlay(xoff, key, theta) {
+      const n = 9, xM = gifSliceX(key) * 0.1, vec = []; let maxMag = 1e-12;
+      for (let iy = 0; iy < n; iy++) for (let ix = 0; ix < n; ix++) { const zW = gifFieldHalf * .90 * (2 * (ix + .5) / n - 1), yW = gifFieldHalf * .90 * (1 - 2 * (iy + .5) / n), b = physics.fieldAt(xM, yW * 0.1, zW * 0.1, theta, 0.014), by = b[1] * 1000, bz = b[2] * 1000, mag = Math.hypot(by, bz); vec.push({ ix, iy, by, bz, mag }); if (mag > maxMag) maxMag = mag; }
+      sctx.save(); sctx.fillStyle = 'rgba(2,8,20,.20)'; sctx.fillRect(xoff, 0, TILE, TILE);
+      for (const v of vec) { const px = xoff + (v.ix + .5) * TILE / n, py = (v.iy + .5) * TILE / n; if (!(v.mag > maxMag * 0.015)) { sctx.fillStyle = 'rgba(225,242,255,.5)'; sctx.beginPath(); sctx.arc(px, py, .7, 0, TAU); sctx.fill(); continue; } const len = 2.4 + 7.2 * Math.sqrt(v.mag / maxMag), ux = v.bz / v.mag, uy = -v.by / v.mag, ex = px + ux * len, ey = py + uy * len; sctx.strokeStyle = 'rgba(2,8,20,.82)'; sctx.lineWidth = 2.4; sctx.beginPath(); sctx.moveTo(px, py); sctx.lineTo(ex, ey); sctx.stroke(); sctx.strokeStyle = 'rgba(255,233,152,.96)'; sctx.lineWidth = 1.05; sctx.beginPath(); sctx.moveTo(px, py); sctx.lineTo(ex, ey); sctx.stroke(); sctx.fillStyle = 'rgba(255,240,185,.98)'; sctx.beginPath(); sctx.moveTo(ex, ey); sctx.lineTo(ex - ux * 3 - uy * 1.5, ey - uy * 3 + ux * 1.5); sctx.lineTo(ex - ux * 3 + uy * 1.5, ey - uy * 3 - ux * 1.5); sctx.closePath(); sctx.fill(); }
+      sctx.restore(); gifTileTag(xoff, labelFor(key), 'B矢量');
+      return maxMag;
+    }
+    function labelFor(key) { return key === 'left' ? '−a 左外层' : key === 'mid' ? 'x = 0 中面' : '+a 右外层'; }
+    function drawGifPhaseTick(xoff, theta) {
+      const cx = xoff + TILE - 16, cy = TILE - 24, deg = ((theta / DEG % 360) + 360) % 360;
+      sctx.save(); sctx.fillStyle = 'rgba(5,15,31,.88)'; sctx.beginPath(); sctx.arc(cx, cy, 10, 0, TAU); sctx.fill(); sctx.strokeStyle = 'rgba(255,216,138,.95)'; sctx.lineWidth = 1.1; sctx.stroke();
+      sctx.translate(cx, cy); sctx.rotate(theta); sctx.strokeStyle = '#ffd88a'; sctx.lineWidth = 1.7; sctx.beginPath(); sctx.moveTo(0, 0); sctx.lineTo(0, -6.5); sctx.stroke(); sctx.fillStyle = '#fff0b4'; sctx.beginPath(); sctx.arc(0, -6.5, 1.6, 0, TAU); sctx.fill(); sctx.rotate(-theta);
+      sctx.fillStyle = '#ffe8b0'; sctx.font = '700 7px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'center'; sctx.textBaseline = 'alphabetic'; sctx.fillText(Math.round(deg) + '°', 0, TILE - 4 - cy); sctx.restore();
+    }
     try {
       sim.playing = false;
       const dprX = renderer.domElement.width / view.W, dprY = renderer.domElement.height / view.H;
@@ -1163,15 +1212,19 @@
         updateFieldVisuals(true);
         sctx.fillStyle = '#071426'; sctx.fillRect(0, 0, W, H - TOP);
         for (let i = 0; i < sliceCases.length; i++) {
-          const [key, label] = sliceCases[i]; params.fieldSlice = key; ui.fieldSlice.value = key; drawFieldMap(true);
-          const src = ui.fieldCanvas;
-          sctx.drawImage(src, 0, 0, src.width, src.height, i * TILE, 0, TILE, TILE);
-          sctx.fillStyle = 'rgba(5, 15, 31, .82)'; sctx.fillRect(i * TILE + 4, 5, 77, 17);
-          sctx.fillStyle = '#c8efff'; sctx.font = '600 10px "Microsoft YaHei", sans-serif'; sctx.textAlign = 'left'; sctx.fillText(label, i * TILE + 8, 17);
+          const [key, label] = sliceCases[i]; params.fieldSlice = key; ui.fieldSlice.value = key;
+          if (overlayMode === 'signed') drawSignedGifTile(i * TILE, key, theta);
+          else {
+            drawFieldMap(true); const src = ui.fieldCanvas;
+            sctx.drawImage(src, 0, 0, src.width, src.height, i * TILE, 0, TILE, TILE);
+            if (overlayMode === 'vector') drawVectorGifOverlay(i * TILE, key, theta); else gifTileTag(i * TILE, label, '');
+          }
         }
-        params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; drawFieldMap(true);
+        params.fieldSlice = saved.slice; ui.fieldSlice.value = saved.slice; if (overlayMode !== 'signed') drawFieldMap(true);
         sctx.strokeStyle = 'rgba(188, 225, 255, .36)'; sctx.lineWidth = 1;
         for (const xx of [TILE, TILE * 2]) { sctx.beginPath(); sctx.moveTo(xx + .5, 0); sctx.lineTo(xx + .5, H - TOP); sctx.stroke(); }
+        const rawMapDigest = fnv(new Uint8Array(sctx.getImageData(0, 0, W, H - TOP).data));
+        if (overlayMode !== 'abs') for (let i = 0; i < sliceCases.length; i++) drawGifPhaseTick(i * TILE, theta);
         renderer.render(scene, camera);
         ctx.fillStyle = '#eff6ff'; ctx.fillRect(0, 0, W, TOP);
         ctx.drawImage(renderer.domElement, cropX * dprX, cropY * dprY, cropW * dprX, cropH * dprY, 0, 0, W, TOP);
@@ -1182,9 +1235,8 @@
         ctx.fillStyle = '#ffd78a'; ctx.textAlign = 'right'; ctx.font = '700 9px "Microsoft YaHei", sans-serif'; ctx.fillText('LAB 03 / REF MOTOR', W - 11, 19);
         ctx.drawImage(strip, 0, TOP);
         frames.push(new Uint8Array(ctx.getImageData(0, 0, W, H).data));
-        const bottom = new Uint8Array(sctx.getImageData(0, 0, W, H - TOP).data); let digest = 2166136261 >>> 0;
-        for (let bi = 0; bi < bottom.length; bi++) { digest ^= bottom[bi]; digest = Math.imul(digest, 16777619) >>> 0; }
-        frameInfo.push({ frame: f, thetaDeg: +angleDeg.toFixed(4), bottomDigest: digest >>> 0 });
+        const bottomDigest = fnv(new Uint8Array(sctx.getImageData(0, 0, W, H - TOP).data)), fieldDigest = gifFieldDigest(theta);
+        frameInfo.push({ frame: f, thetaDeg: +angleDeg.toFixed(4), fieldDigest, rawMapDigest, bottomDigest });
       }
     } catch (e) {
       gifExportBusy = false; lastGifResult = { error: e.message }; if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
@@ -1206,7 +1258,8 @@
       }
       gif.finish(); bytes = gif.bytes(); blob = new Blob([bytes], { type: 'image/gif' });
       if (blob.size > 5 * 1024 * 1024) throw new Error('GIF 超过5MB：' + (blob.size / 1048576).toFixed(2) + 'MB');
-      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, periodMs: +periodMs.toFixed(2), mode, modeLabel: mode === 'actual' ? '真机转周期（当前rpm）' : '假说巡航（预估怠速）', rpmUsed: +targetRpm.toFixed(6), rpmSigned: +(direction * targetRpm).toFixed(6), direction, cruiseRpm: mode === 'cruise' ? +cruiseRpm.toFixed(6) : null, angularStepDeg, frameInfo, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: mode === 'actual' ? 'magnet-motor-lab-sticker-actual-rpm.gif' : 'magnet-motor-lab-sticker.gif' };
+      const gifFileStem = (mode === 'actual' ? 'magnet-motor-lab-sticker-actual-rpm' : 'magnet-motor-lab-sticker') + (N === 18 && overlayMode === 'abs' ? '' : '-' + (overlayMode === 'abs' ? '' : overlayMode + '-') + N + 'f') + '.gif';
+      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, periodMs: +periodMs.toFixed(2), mode, modeLabel: mode === 'actual' ? '真机转周期（当前rpm）' : '假说巡航（预估怠速）', overlayMode, overlayLabel, phaseMarker: overlayMode !== 'abs', rpmUsed: +targetRpm.toFixed(6), rpmSigned: +(direction * targetRpm).toFixed(6), direction, cruiseRpm: mode === 'cruise' ? +cruiseRpm.toFixed(6) : null, angularStepDeg, frameInfo, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: gifFileStem };
       if (download) {
         const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = lastGifResult.fileName;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
@@ -1324,13 +1377,24 @@
     ui.m0HeatmapPhase.addEventListener('change', () => { if (lastM0Grid) { lastM0Grid.heatmapPhase = ui.m0HeatmapPhase.value; drawM0Heatmap(lastM0Grid, lastM0Grid.heatmapPhase); ui.m0ScanReadout.textContent = formatM0Scan(lastM0Grid); } });
     ui.btnExportM0GridCsv.addEventListener('click', () => { try { const x = downloadM0GridCsv(); ui.m0ScanReadout.textContent = '已导出 ' + x.name + '（' + x.rows + '行数据，' + x.size + 'B）\n' + formatM0Scan(lastM0Grid); } catch (e) { ui.m0HeatmapReadout.textContent = e.message; } });
     ui.btnExportM0HeatmapPng.addEventListener('click', () => { try { const x = downloadM0HeatmapPng(); ui.m0HeatmapReadout.textContent = '已导出 ' + x.name + '（' + x.width + '×' + x.height + '）'; } catch (e) { ui.m0HeatmapReadout.textContent = e.message; } });
+    ui.btnScanM0Extended.addEventListener('click', () => {
+      ui.m0ExtScanReadout.textContent = '扩展维度扫描中：9θ × 5Δx × 5Br × 5相位t = 1125 状态…'; ui.m0ExtHeatmapReadout.textContent = '正在重算每状态的m=0场与闭合ψ转数…';
+      setTimeout(() => { try { const r = scanM0ExtendedGrid(); ui.m0ExtScanReadout.textContent = formatM0ExtendedScan(r); } catch (e) { ui.m0ExtScanReadout.textContent = '扩展维度扫描失败：' + e.message; } }, 30);
+    });
+    ui.btnExportM0ExtendedGridCsv.addEventListener('click', () => { try { const x = downloadM0ExtendedCsv(); ui.m0ExtScanReadout.textContent = '已导出 ' + x.name + '（' + x.rows + '行，' + x.size + 'B）\n' + formatM0ExtendedScan(lastM0ExtGrid); } catch (e) { ui.m0ExtScanReadout.textContent = e.message; } });
+    ui.btnExportM0ExtendedHeatmapPng.addEventListener('click', () => { try { const x = downloadM0ExtendedHeatmapPng(); ui.m0ExtHeatmapReadout.textContent = '已导出 ' + x.name + '（' + x.width + '×' + x.height + '）'; } catch (e) { ui.m0ExtHeatmapReadout.textContent = e.message; } });
+    ui.btnScanM0Boundary.addEventListener('click', () => {
+      ui.m0BoundaryReadout.textContent = '局部加密中：主网格跳变区1mm细扫 + 二分 + 跨格T编号匹配…';
+      setTimeout(() => { try { const r = scanM0BifurcationBoundary(); ui.m0BoundaryReadout.textContent = formatM0Boundary(r); } catch (e) { ui.m0BoundaryReadout.textContent = '边界局部加密失败：' + e.message; } }, 30);
+    });
+    ui.btnExportM0BoundaryCsv.addEventListener('click', () => { try { const x = downloadM0BoundaryCsv(); ui.m0BoundaryReadout.textContent = '已导出 ' + x.name + '（' + x.rows + '边界事件，' + x.size + 'B）\n' + formatM0Boundary(lastM0Boundary); } catch (e) { ui.m0BoundaryReadout.textContent = e.message; } });
     ui.analysisNotes.addEventListener('toggle', () => { if (ui.analysisNotes.open) { lastFourierAutoSig = ''; lastFourierAutoAt = -1e9; runFourierReadout('open'); } });
     ui.btnGapCompare.addEventListener('click', openGapCompareDialog);
     ui.closeGapDialog.addEventListener('click', closeGapCompareDialog);
     ui.gapCompareDialog.addEventListener('click', (e) => { if (e.target === ui.gapCompareDialog) closeGapCompareDialog(); });
     ui.btnExportGapCsv.addEventListener('click', downloadDataPackage);
     ui.btnExportGif.addEventListener('click', () => { exportGifSticker(true).catch((e) => { if (ui.btnExportGif) ui.btnExportGif.title = 'GIF导出失败：' + e.message; if (ui.gifMode) ui.gifMode.title = 'GIF导出失败：' + e.message; }); });
-    ui.gifMode.addEventListener('change', () => { lastGifModeSummary = ''; });
+    for (const el of [ui.gifMode, ui.gifFrames, ui.gifOverlay]) el.addEventListener('change', () => { lastGifModeSummary = ''; lastHudDraw = -1e9; });
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
@@ -1498,9 +1562,8 @@
     ui.simClock.textContent = sim.t.toFixed(1);
     updateHypReadout();
     if (ui.btnExportGif && ui.gifMode && !gifExportBusy) {
-      const gifModeNow = ui.gifMode.value, gifSummary = gifModeNow === 'actual'
-        ? '真机当前 · ' + Math.abs(sim.w / RPM).toFixed(2) + ' rpm' + (sim.w < 0 ? ' 反转' : '')
-        : '假说巡航 · ' + (sim.hypIdleRpm > 0 ? sim.hypIdleRpm : 22.240186).toFixed(2) + ' rpm';
+      const gifModeNow = ui.gifMode.value, frameStr = ui.gifFrames ? ui.gifFrames.value : '18', ov = ui.gifOverlay ? ui.gifOverlay.value : 'abs';
+      const gifSummary = (gifModeNow === 'actual' ? '真机当前 · ' + Math.abs(sim.w / RPM).toFixed(2) + ' rpm' + (sim.w < 0 ? ' 反转' : '') : '假说巡航 · ' + (sim.hypIdleRpm > 0 ? sim.hypIdleRpm : 22.240186).toFixed(2) + ' rpm') + ' · ' + frameStr + '帧 · ' + (ov === 'signed' ? 'Bx±' : ov === 'vector' ? 'B矢量' : '|B|');
       if (gifSummary !== lastGifModeSummary) { lastGifModeSummary = gifSummary; const gs = ui.btnExportGif.querySelector('small'); if (gs) gs.textContent = gifSummary; }
     }
     ui.fpsVal.textContent = fps ? String(fps) : '—';
@@ -2324,7 +2387,8 @@
       const level = pmin + (pmax - pmin) * (k + 0.371) / (levelCount + 0.742) + (pmax - pmin) * 1e-9 * (k - 0.37);
       for (const c of fluxContoursAt(field, psi, level)) {
         const signed = fluxContourIota(field, c.pts), iota = Math.abs(signed), near = nearestLowOrderRational(iota);
-        c.iota = iota; c.iotaSigned = signed; c.nearRational = near.near; c.rational = near.label; c.rationalDistance = near.distance; c.closed = true; c.areaR2 = polygonAbsArea(c.pts); closed.push(c);
+        const gm = polygonMetrics(c.pts);
+        c.iota = iota; c.iotaSigned = signed; c.nearRational = near.near; c.rational = near.label; c.rationalDistance = near.distance; c.closed = true; c.areaR2 = Math.abs(gm.signedArea); c.cxX = gm.cx; c.cxR = gm.cy; closed.push(c);
         if (near.distance < best.distance) best = { near: near.near, label: near.label, distance: near.distance, p: near.p, q: near.q };
       }
     }
@@ -2459,7 +2523,46 @@
     { name: 'half-egg', label: '半插值蛋相位', phases: EGG_GOLDEN.phasesDeg.map((v) => 180 + 0.5 * (v - 180)) }
   ];
   function emptyM0FluxForGrid() { return { closedContours: 0, fluxExtrema: 0, nearRational: false, bestRational: { label: '—', distance: Infinity }, iota: null, iotaMedian: null, iotaMean: null, iotaMin: null, iotaMax: null, contours: [], fluxIds: [], rationalAudit: m0RationalTargetAudit(null) }; }
-  let lastM0Grid = null;
+  // v3.8: cross-cell correspondence of closed-flux contours by normalized centroid + log-area.
+  // Local F labels are sorted by area inside each state; persistent T labels are propagated across the grid.
+  function matchFluxContours(prev, next, threshold = 0.42) {
+    const pairs = [];
+    for (let i = 0; i < prev.length; i++) for (let j = 0; j < next.length; j++) {
+      const a = prev[i], b = next[j]; if (!(a.area > 1e-14) || !(b.area > 1e-14)) continue;
+      const dpos = Math.hypot((a.cx - b.cx) / 1.70, (a.cr - b.cr) / 1.46), darea = Math.abs(Math.log(b.area / a.area));
+      pairs.push({ i, j, cost: dpos + 0.12 * darea, dpos, darea });
+    }
+    pairs.sort((a, b) => a.cost - b.cost);
+    const usedPrev = new Set(), usedNext = new Set(), fromPrev = new Array(next.length).fill(-1), toNext = new Array(prev.length).fill(-1);
+    for (const p of pairs) { if (p.cost > threshold) continue; if (usedPrev.has(p.i) || usedNext.has(p.j)) continue; usedPrev.add(p.i); usedNext.add(p.j); fromPrev[p.j] = p.i; toNext[p.i] = p.j; }
+    let maxCost = 0; for (let j = 0; j < next.length; j++) { const i = fromPrev[j]; if (i >= 0) { const a = prev[i], b = next[j]; maxCost = Math.max(maxCost, Math.hypot((a.cx - b.cx) / 1.70, (a.cr - b.cr) / 1.46) + 0.12 * Math.abs(Math.log(b.area / a.area))); } }
+    return { fromPrev, toNext, maxCost };
+  }
+  function annotateFluxTracks(rows, phaseNames) {
+    let nextTrackId = 1, instances = 0, matches = 0, newTracks = 0, maxMatchedCost = 0, missedOnSameCount = 0, edgesWithMatching = 0;
+    const perPhase = {};
+    for (const phase of phaseNames) {
+      const rr = rows.filter((r) => r.phase === phase), thetas = [...new Set(rr.map((r) => r.thetaDeg))].sort((a, b) => a - b);
+      let prevThetaGap = new Map(), phaseMatches = 0, phaseNew = 0, phaseInstances = 0;
+      for (const th of thetas) {
+        const line = rr.filter((r) => r.thetaDeg === th).sort((a, b) => a.gapMm - b.gapMm);
+        let prev = null;
+        for (const row of line) {
+          if (!row.contours) row.contours = [];
+          let primary = null;
+          if (prev && prev.closedContours > 0) primary = prev;
+          else if (prevThetaGap.has(row.gapMm) && prevThetaGap.get(row.gapMm).closedContours > 0) primary = prevThetaGap.get(row.gapMm);
+          if (primary) { const mm = matchFluxContours(primary.contours, row.contours, primary.closedContours === row.closedContours ? 1.2 : 0.42); edgesWithMatching++; maxMatchedCost = Math.max(maxMatchedCost, mm.maxCost); let hit = 0; const ids = row.contours.map((_, j) => { const pi = mm.fromPrev[j]; if (pi >= 0) { hit++; matches++; phaseMatches++; return primary.fluxTrackIds[pi]; } newTracks++; phaseNew++; return 'T' + nextTrackId++; }); row.fluxTrackIds = ids; if (row.closedContours === primary.closedContours && hit !== row.closedContours) missedOnSameCount++; } else { row.fluxTrackIds = row.contours.map(() => { newTracks++; phaseNew++; return 'T' + nextTrackId++; }); }
+          row.fluxTrackMap = row.fluxTrackIds.map((id, i) => 'F' + (i + 1) + '=' + id).join('|');
+          instances += row.fluxTrackIds.length; phaseInstances += row.fluxTrackIds.length;
+          prev = row; prevThetaGap.set(row.gapMm, row);
+        }
+      }
+      perPhase[phase] = { instances: phaseInstances, matches: phaseMatches, newTracks: phaseNew };
+    }
+    return { nextTrackId, instances, matches, newTracks, maxMatchedCost, missedOnSameCount, identitySwapEdges: missedOnSameCount, edgesWithMatching, perPhase, threshold: '0.42; 1.2 when contour counts equal', description: 'T IDs propagated row-major over θ then Δx by normalized centroid + 0.12*|log(area ratio)|; unmatched contour gets new T.' };
+  }
+  let lastM0Grid = null, lastM0Boundary = null;
   function scanM0FluxStates() {
     const savedTheta = sim.theta, savedUmin = physics.Umin, t0 = performance.now();
     const thetas = M0_GRID_THETAS, gaps = M0_GRID_GAPS, phaseCases = M0_PHASE_CASES, rows = [];
@@ -2474,7 +2577,7 @@
           const ft = maxPol > 1e-9 ? computeM0FluxTopology(f.m0Field) : emptyM0FluxForGrid();
           const audit = ft.rationalAudit || m0RationalTargetAudit(ft), ta = (label) => audit.targets.find((x) => x.label === label) || { rangeContains: false, near: false, distance: Infinity };
           const t12 = ta('1/12'), t8 = ta('1/8');
-          rows.push({ phase: pc.name, gapMm: gmm, thetaDeg: th, pol_m0: f.pol_m0, tor_m0: f.tor_m0, closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, nearRational: ft.nearRational, bestRational: ft.bestRational.label, rationalDistance: ft.bestRational.distance, iota: ft.iota, iotaMedian: ft.iotaMedian, iotaMean: ft.iotaMean, iotaMin: ft.iotaMin, iotaMax: ft.iotaMax, iotaValues: (ft.contours || []).filter((c) => c.closed).map((c) => c.iota), fluxIds: (ft.fluxIds || []).join(';'), rangeContains1_12: t12.rangeContains, rangeContains1_8: t8.rangeContains, near1_12: t12.near, near1_8: t8.near, distance1_12: t12.distance, distance1_8: t8.distance, rationalHits: audit.rangeContains.join(';') });
+          rows.push({ phase: pc.name, gapMm: gmm, thetaDeg: th, pol_m0: f.pol_m0, tor_m0: f.tor_m0, closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, nearRational: ft.nearRational, bestRational: ft.bestRational.label, rationalDistance: ft.bestRational.distance, iota: ft.iota, iotaMedian: ft.iotaMedian, iotaMean: ft.iotaMean, iotaMin: ft.iotaMin, iotaMax: ft.iotaMax, iotaValues: (ft.contours || []).filter((c) => c.closed).map((c) => c.iota), contours: (ft.contours || []).map((c) => ({ fluxId: c.fluxId, area: c.areaR2, cx: c.cxX, cr: c.cxR, iota: c.iota })), fluxIds: (ft.fluxIds || []).join(';'), rangeContains1_12: t12.rangeContains, rangeContains1_8: t8.rangeContains, near1_12: t12.near, near1_8: t8.near, distance1_12: t12.distance, distance1_8: t8.distance, rationalHits: audit.rangeContains.join(';') });
         }
       }
     } finally {
@@ -2496,13 +2599,14 @@
     });
     const minRationalDistance = closed.length ? Math.min(...closed.map((r) => r.rationalDistance).filter(Number.isFinite)) : null;
     const result = { states: rows.length, axes: { thetaDeg: thetas, gapMm: gaps, phases: phaseCases.map((p) => p.name), thetaStepDeg: 10, gapsN: gaps.length, thetaN: thetas.length }, closedCount: closed.length, nearRationalCount: near.length, closedByPhase, perPhase, targetAudit, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, iotaMedianMin: meds.length ? Math.min(...meds) : null, iotaMedianMax: meds.length ? Math.max(...meds) : null, minRationalDistance, closed, near, rows, elapsedMs: +(performance.now() - t0).toFixed(1), heatmapPhase: (ui && ui.m0HeatmapPhase && ui.m0HeatmapPhase.value) || 'egg' };
-    lastM0Grid = result;
+    result.tracking = annotateFluxTracks(result.rows, ['egg', 'half-egg']);
+    lastM0Grid = result; lastM0Boundary = null;
     if (ui && ui.m0HeatmapCanvas) drawM0Heatmap(result, result.heatmapPhase);
     return result;
   }
   function m0GridCsv(r) {
-    const rows = [['phase', 'gap_mm', 'theta_deg', 'closed_contours', 'flux_extrema', 'near_rational_1e_3', 'best_rational', 'best_rational_distance', 'iota_first', 'iota_median', 'iota_mean', 'iota_min', 'iota_max', 'range_contains_1_12', 'range_contains_1_8', 'near_1_12', 'near_1_8', 'distance_1_12', 'distance_1_8', 'rational_range_hits', 'flux_ids']];
-    for (const x of r.rows) rows.push([x.phase, x.gapMm, x.thetaDeg, x.closedContours, x.fluxExtrema, x.nearRational, x.bestRational, x.rationalDistance, x.iota == null ? '' : x.iota.toExponential(10), x.iotaMedian == null ? '' : x.iotaMedian.toExponential(10), x.iotaMean == null ? '' : x.iotaMean.toExponential(10), x.iotaMin == null ? '' : x.iotaMin.toExponential(10), x.iotaMax == null ? '' : x.iotaMax.toExponential(10), x.rangeContains1_12, x.rangeContains1_8, x.near1_12, x.near1_8, x.distance1_12 == null ? '' : x.distance1_12.toExponential(10), x.distance1_8 == null ? '' : x.distance1_8.toExponential(10), x.rationalHits, x.fluxIds]);
+    const rows = [['phase', 'gap_mm', 'theta_deg', 'closed_contours', 'flux_extrema', 'near_rational_1e_3', 'best_rational', 'best_rational_distance', 'iota_first', 'iota_median', 'iota_mean', 'iota_min', 'iota_max', 'range_contains_1_12', 'range_contains_1_8', 'near_1_12', 'near_1_8', 'distance_1_12', 'distance_1_8', 'rational_range_hits', 'flux_ids', 'flux_track_ids', 'flux_track_map']];
+    for (const x of r.rows) rows.push([x.phase, x.gapMm, x.thetaDeg, x.closedContours, x.fluxExtrema, x.nearRational, x.bestRational, x.rationalDistance, x.iota == null ? '' : x.iota.toExponential(10), x.iotaMedian == null ? '' : x.iotaMedian.toExponential(10), x.iotaMean == null ? '' : x.iotaMean.toExponential(10), x.iotaMin == null ? '' : x.iotaMin.toExponential(10), x.iotaMax == null ? '' : x.iotaMax.toExponential(10), x.rangeContains1_12, x.rangeContains1_8, x.near1_12, x.near1_8, x.distance1_12 == null ? '' : x.distance1_12.toExponential(10), x.distance1_8 == null ? '' : x.distance1_8.toExponential(10), x.rationalHits, x.fluxIds, (x.fluxTrackIds || []).join(';'), x.fluxTrackMap || '']);
     return csvTable(rows);
   }
   function drawM0Heatmap(r, phase = 'egg') {
@@ -2566,6 +2670,200 @@
     drawM0Heatmap(lastM0Grid, lastM0Grid.heatmapPhase);
     const a = document.createElement('a'); a.href = ui.m0HeatmapCanvas.toDataURL('image/png'); a.download = 'magnet-motor-lab-m0-iota-heatmap-' + lastM0Grid.heatmapPhase + '.png';
     document.body.appendChild(a); a.click(); a.remove(); return { name: a.download, width: ui.m0HeatmapCanvas.width, height: ui.m0HeatmapCanvas.height };
+  }
+
+  // v3.8: extended iota grid adds Br_T and continuous phase interpolation t.
+  // phases_i(t) = 180 + t*(egg_i-180); t=0 all180, t=.5 half-egg, t=1 egg.
+  const M0_EXT_THETAS = [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180];
+  const M0_EXT_GAPS = [10, 28, 60, 110, 160];
+  const M0_EXT_BR = [0.8, 1.0, 1.3, 1.6, 2.0];
+  const M0_EXT_T = [0, 0.25, 0.5, 0.75, 1];
+  let lastM0ExtGrid = null;
+  function m0InterpolatedPhaseName(t) { return t === 0 ? 'all180' : t === 1 ? 'egg' : t === 0.5 ? 'half-egg' : 'mix-' + t.toFixed(2); }
+  function m0InterpolatedPhases(t) { return EGG_GOLDEN.phasesDeg.map((v) => 180 + t * (v - 180)); }
+  function scanM0ExtendedGrid() {
+    const savedTheta = sim.theta, savedUmin = physics.Umin, t0 = performance.now(), rows = [];
+    try {
+      for (const t of M0_EXT_T) for (const brT of M0_EXT_BR) for (const gmm of M0_EXT_GAPS) {
+        const test = Object.assign({}, params, { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, pairPhasesDeg: m0InterpolatedPhases(t), gapMm: gmm, phaseDeg: 22.5, br: brT });
+        physics.configure(test, true);
+        for (const th of M0_EXT_THETAS) {
+          sim.theta = th * RAD;
+          const f = computeFourierDecomposition(false);
+          let maxPol = 0; for (let k = 0; k < f.m0Field.Bx.length; k++) { const p = Math.hypot(f.m0Field.Bx[k], f.m0Field.BR[k]); if (p > maxPol) maxPol = p; }
+          const ft = maxPol > 1e-9 ? computeM0FluxTopology(f.m0Field) : emptyM0FluxForGrid();
+          const audit = ft.rationalAudit || m0RationalTargetAudit(ft), ta = (label) => audit.targets.find((x) => x.label === label) || { rangeContains: false, near: false, distance: Infinity };
+          const t12 = ta('1/12'), t8 = ta('1/8');
+          rows.push({ br_T: brT, phase_t: t, phase: m0InterpolatedPhaseName(t), gapMm: gmm, thetaDeg: th, pol_m0: f.pol_m0, tor_m0: f.tor_m0, closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, nearRational: ft.nearRational, bestRational: ft.bestRational.label, rationalDistance: ft.bestRational.distance, iota: ft.iota, iotaMedian: ft.iotaMedian, iotaMean: ft.iotaMean, iotaMin: ft.iotaMin, iotaMax: ft.iotaMax, iotaValues: (ft.contours || []).filter((c) => c.closed).map((c) => c.iota), fluxIds: (ft.fluxIds || []).join(';'), rangeContains1_12: t12.rangeContains, rangeContains1_8: t8.rangeContains, near1_12: t12.near, near1_8: t8.near, distance1_12: t12.distance, distance1_8: t8.distance, rationalHits: audit.rangeContains.join(';') });
+        }
+      }
+    } finally {
+      sim.theta = savedTheta; physics.configure(params); physics.Umin = savedUmin; physics.prepareField(savedTheta);
+    }
+    const closed = rows.filter((r) => r.closedContours > 0), iotas = closed.flatMap((r) => r.iotaValues || []).filter(Number.isFinite), meds = closed.map((r) => r.iotaMedian).filter(Number.isFinite);
+    const targetAudit = M0_RATIONAL_TARGETS.map(([label, numeric]) => {
+      const rangeRows = closed.filter((r) => Number.isFinite(r.iotaMin) && Number.isFinite(r.iotaMax) && r.iotaMin <= numeric && numeric <= r.iotaMax);
+      const nearRows = closed.filter((r) => (r.iotaValues || []).some((v) => Math.abs(v - numeric) <= 1e-3));
+      const minDistance = iotas.length ? Math.min(...iotas.map((v) => Math.abs(v - numeric))) : null;
+      return { label, value: numeric, rangeHitCells: rangeRows.length, nearCells: nearRows.length, minDistance, rangeHit: rangeRows.length > 0, near: nearRows.length > 0 };
+    });
+    let maxSpread = 0, invarianceSamples = 0;
+    for (const t of M0_EXT_T) for (const th of M0_EXT_THETAS) for (const gmm of M0_EXT_GAPS) {
+      const vals = M0_EXT_BR.map((br) => rows.find((r) => r.br_T === br && r.phase_t === t && r.thetaDeg === th && r.gapMm === gmm)).map((r) => r && r.closedContours > 0 ? r.iotaMedian : null);
+      if (vals.every((v) => Number.isFinite(v))) { const mn = Math.min(...vals), mx = Math.max(...vals), mean = vals.reduce((s, v) => s + v, 0) / vals.length; maxSpread = Math.max(maxSpread, (mx - mn) / Math.max(Math.abs(mean), 1e-30)); invarianceSamples++; }
+    }
+    const byPhaseT = {};
+    for (const t of M0_EXT_T) { const rr = rows.filter((r) => r.phase_t === t), cc = rr.filter((r) => r.closedContours > 0); byPhaseT[t.toFixed(2)] = { phase: m0InterpolatedPhaseName(t), cells: rr.length, closedCells: cc.length, iotaMin: cc.length ? Math.min(...cc.flatMap((r) => r.iotaValues || [])) : null, iotaMax: cc.length ? Math.max(...cc.flatMap((r) => r.iotaValues || [])) : null, iotaMedianMin: cc.length ? Math.min(...cc.map((r) => r.iotaMedian)) : null, iotaMedianMax: cc.length ? Math.max(...cc.map((r) => r.iotaMedian)) : null }; }
+    const result = { states: rows.length, axes: { thetaDeg: M0_EXT_THETAS, gapMm: M0_EXT_GAPS, brT: M0_EXT_BR, phaseT: M0_EXT_T, phaseNames: M0_EXT_T.map(m0InterpolatedPhaseName), thetaN: M0_EXT_THETAS.length, gapsN: M0_EXT_GAPS.length, brN: M0_EXT_BR.length, phaseTN: M0_EXT_T.length }, closedCount: closed.length, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, iotaMedianMin: meds.length ? Math.min(...meds) : null, iotaMedianMax: meds.length ? Math.max(...meds) : null, targetAudit, brInvariance: { maxRelativeSpread: maxSpread, testedSeries: invarianceSamples, invariantWithin1e5: maxSpread < 1e-5 }, byPhaseT, rows, elapsedMs: +(performance.now() - t0).toFixed(1) };
+    lastM0ExtGrid = result;
+    if (ui && ui.m0ExtHeatmapCanvas) drawM0ExtendedHeatmap(result);
+    return result;
+  }
+  function m0ExtendedCsv(r) {
+    const rows = [['br_T', 'phase_t', 'phase_name', 'gap_mm', 'theta_deg', 'closed_contours', 'flux_extrema', 'near_rational_1e_3', 'best_rational', 'best_rational_distance', 'iota_first', 'iota_median', 'iota_mean', 'iota_min', 'iota_max', 'range_contains_1_12', 'range_contains_1_8', 'near_1_12', 'near_1_8', 'distance_1_12', 'distance_1_8', 'rational_range_hits', 'flux_ids']];
+    const exp = (v) => v == null ? '' : Number(v).toExponential(10);
+    for (const x of r.rows) rows.push([x.br_T, x.phase_t, x.phase, x.gapMm, x.thetaDeg, x.closedContours, x.fluxExtrema, x.nearRational, x.bestRational, exp(x.rationalDistance), exp(x.iota), exp(x.iotaMedian), exp(x.iotaMean), exp(x.iotaMin), exp(x.iotaMax), x.rangeContains1_12, x.rangeContains1_8, x.near1_12, x.near1_8, exp(x.distance1_12), exp(x.distance1_8), x.rationalHits, x.fluxIds]);
+    return csvTable(rows);
+  }
+  function drawM0ExtendedHeatmap(r) {
+    const cv = ui && ui.m0ExtHeatmapCanvas; if (!cv || !r) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, ts = r.axes.phaseT, bs = r.axes.brT, cols = ts.length, nrows = bs.length;
+    const x0 = 76, y0 = 56, pw = 590, ph = 238, cw = pw / cols, ch = ph / nrows;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#061123'; ctx.fillRect(0, 0, W, H);
+    const cells = r.rows.filter((x) => x.gapMm === 28 && x.thetaDeg === 22.5), get = (br, t) => cells.find((x) => x.br_T === br && x.phase_t === t);
+    const vals = cells.filter((x) => x.closedContours > 0 && x.iotaMedian > 0).map((x) => Math.log10(x.iotaMedian));
+    const lo = vals.length ? Math.min(...vals) : -7, hi = vals.length ? Math.max(...vals) : -5;
+    const stops = [[29,25,70], [34,83,156], [43,158,190], [102,218,155], [246,228,121]], mapColor = (u) => { u = Math.max(0, Math.min(1, u)); const f = u * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(f)), q = f - i, a = stops[i], b = stops[i + 1]; return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * q)).join(',') + ')'; };
+    for (let ri = 0; ri < nrows; ri++) for (let ci = 0; ci < cols; ci++) {
+      const br = bs[ri], t = ts[ci], c = get(br, t), x = x0 + ci * cw, y = y0 + (nrows - 1 - ri) * ch;
+      if (!c || !(c.closedContours > 0) || !(c.iotaMedian > 0)) { ctx.fillStyle = '#15263c'; ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2); ctx.strokeStyle = 'rgba(153,185,225,.22)'; ctx.beginPath(); ctx.moveTo(x + 8, y + ch - 6); ctx.lineTo(x + cw - 8, y + 6); ctx.stroke(); ctx.fillStyle = '#7794b8'; ctx.font = '12px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('无闭合面无ι', x + cw / 2, y + ch / 2 + 4); }
+      else { ctx.fillStyle = mapColor((Math.log10(c.iotaMedian) - lo) / Math.max(1e-12, hi - lo)); ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2); ctx.fillStyle = '#061123'; ctx.font = '700 15px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center'; ctx.fillText((c.iotaMedian * 1e6).toFixed(3), x + cw / 2, y + ch / 2 + 5); }
+    }
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e8f5ff'; ctx.font = '700 18px "Microsoft YaHei", sans-serif'; ctx.fillText('m=0 ι(Br, 相位插值t) @ Δx=28mm, θ=22.5°', x0, 24);
+    ctx.fillStyle = '#8bb7e8'; ctx.font = '11px "Microsoft YaHei", sans-serif'; ctx.fillText('格内数字=闭合面ι中位数×10⁻⁶；相位θ_i(t)=180+t(egg_i−180)；色=log10(ι中位)。', x0, 42);
+    ctx.font = '11px "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#bed7f4'; ctx.textAlign = 'center';
+    for (let ci = 0; ci < cols; ci++) ctx.fillText('t=' + ts[ci], x0 + (ci + .5) * cw, y0 + ph + 17);
+    ctx.fillText('相位插值 t（0=全180°,0.5=半蛋,1=蛋）', x0 + pw / 2, y0 + ph + 35);
+    ctx.textAlign = 'right'; for (let ri = 0; ri < nrows; ri++) ctx.fillText(bs[ri].toFixed(1) + ' T', x0 - 9, y0 + (nrows - 1 - ri + .62) * ch);
+    ctx.save(); ctx.translate(19, y0 + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('Br (T)', 0, 0); ctx.restore();
+    const cbarX = x0 + pw + 30, cbh = 150;
+    for (let i = 0; i < 90; i++) { ctx.fillStyle = mapColor(1 - i / 89); ctx.fillRect(cbarX, y0 + 25 + i * cbh / 90, 15, cbh / 90 + 1); }
+    ctx.textAlign = 'left'; ctx.font = '10px "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#b9d9fa'; ctx.fillText('10^' + hi.toFixed(2), cbarX + 21, y0 + 34); ctx.fillText('10^' + lo.toFixed(2), cbarX + 21, y0 + 25 + cbh); ctx.fillText('log10 ι', cbarX, y0 + 14);
+    const t12 = r.targetAudit.find((x) => x.label === '1/12'), t8 = r.targetAudit.find((x) => x.label === '1/8'), inv = r.brInvariance;
+    ctx.fillStyle = '#ffcb82'; ctx.font = '700 12px "Microsoft YaHei", sans-serif';
+    ctx.fillText('目标审计：1/12 命中 ' + t12.rangeHitCells + ' 近邻 ' + t12.nearCells + ' minΔ=' + t12.minDistance.toExponential(4) + '；1/8 命中 ' + t8.rangeHitCells + ' 近邻 ' + t8.nearCells + ' minΔ=' + t8.minDistance.toExponential(4) + '。', x0, H - 34);
+    ctx.fillStyle = '#adc9e9'; ctx.font = '11px "Microsoft YaHei", sans-serif';
+    ctx.fillText('共 ' + r.states + ' 状态；Br缩放下ι最大相对差 ' + inv.maxRelativeSpread.toExponential(2) + '（' + inv.testedSeries + '组完整序列）→ ' + (inv.invariantWithin1e5 ? 'Br全局缩放不改无量纲ι（差值为数值离散）' : 'Br存在非缩放效应'), x0, H - 14);
+    if (ui.m0ExtHeatmapReadout) ui.m0ExtHeatmapReadout.textContent = 'Br×相位t热图：固定Δx28mm,θ22.5°；' + cells.length + '格。全局目标审计 1/12 范围命中' + t12.rangeHitCells + '/近邻' + t12.nearCells + '；1/8 范围命中' + t8.rangeHitCells + '/近邻' + t8.nearCells + '；Br不变最大相对差 ' + inv.maxRelativeSpread.toExponential(2) + '。';
+  }
+  function formatM0ExtendedScan(r) {
+    const lines = Object.keys(r.byPhaseT).map((k) => { const q = r.byPhaseT[k]; return 't=' + k + '（' + q.phase + '）：闭合 ' + q.closedCells + '/' + q.cells + '，ι中位 ' + (q.closedCells ? q.iotaMedianMin.toExponential(3) + '–' + q.iotaMedianMax.toExponential(3) : '—'); });
+    const h = r.targetAudit.filter((x) => x.rangeHit || x.near).map((x) => x.label);
+    return '扩展维度扫描：' + r.states + '状态 = Br ' + r.axes.brT.join('/') + 'T × 相位t ' + r.axes.phaseT.join('/') + ' × θ ' + r.axes.thetaN + '档 × Δx ' + r.axes.gapsN + '档；用时 ' + r.elapsedMs + 'ms。\n' + lines.join('\n') + '\n→ ' + (h.length ? '⚠ 命中：' + h.join('、') : '1/12、1/8等8个目标均范围命中0/近邻0') + '；ι全闭合面范围 ' + r.iotaMin.toExponential(3) + '–' + r.iotaMax.toExponential(3) + '。Br不变性：' + r.brInvariance.testedSeries + '组完整序列最大相对差 ' + r.brInvariance.maxRelativeSpread.toExponential(2) + '。';
+  }
+  function downloadM0ExtendedCsv() {
+    if (!lastM0ExtGrid) throw new Error('请先运行扩展维度ι扫描');
+    const blob = new Blob([m0ExtendedCsv(lastM0ExtGrid)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'magnet-motor-lab-m0-extended-br-phase-grid.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastM0ExtGrid.rows.length };
+  }
+  function downloadM0ExtendedHeatmapPng() {
+    if (!lastM0ExtGrid) throw new Error('请先运行扩展维度ι扫描');
+    drawM0ExtendedHeatmap(lastM0ExtGrid);
+    const a = document.createElement('a'); a.href = ui.m0ExtHeatmapCanvas.toDataURL('image/png'); a.download = 'magnet-motor-lab-m0-heatmap-br-phase.png'; document.body.appendChild(a); a.click(); a.remove(); return { name: a.download, width: ui.m0ExtHeatmapCanvas.width, height: ui.m0ExtHeatmapCanvas.height };
+  }
+
+  // v3.8: local refinement around coarse topology-change cells (closed-contour counts 5..9),
+  // bisection to ~0.002 mm, and persistent T-ID maps for surviving/terminated/born contours.
+  const M0_BOUNDARY_THETAS = [0, 30, 60, 90, 120, 150, 180];
+  function m0TopologySnapshot(f) {
+    let maxPol = 0; for (let k = 0; k < f.m0Field.Bx.length; k++) { const p = Math.hypot(f.m0Field.Bx[k], f.m0Field.BR[k]); if (p > maxPol) maxPol = p; }
+    const ft = maxPol > 1e-9 ? computeM0FluxTopology(f.m0Field) : emptyM0FluxForGrid();
+    return { closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, iotaMedian: ft.iotaMedian, contours: (ft.contours || []).map((c) => ({ fluxId: c.fluxId, area: c.areaR2, cx: c.cxX, cr: c.cxR, iota: c.iota })) };
+  }
+  function m0BoundarySnapshot(pc, thetaDeg, brT, gapMm) {
+    const test = Object.assign({}, params, { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, pairPhasesDeg: pc.phases.slice(), gapMm, phaseDeg: 22.5, br: brT });
+    physics.configure(test, true); sim.theta = thetaDeg * RAD;
+    return m0TopologySnapshot(computeFourierDecomposition(false));
+  }
+  function scanM0BifurcationBoundary() {
+    if (!lastM0Grid) throw new Error('请先运行 θ×Δx×相位 主网格扫描，再局部加密');
+    const base = lastM0Grid, t0 = performance.now(), savedTheta = sim.theta, savedUmin = physics.Umin;
+    const phases = M0_PHASE_CASES.filter((p) => p.name === 'egg' || p.name === 'half-egg');
+    let nextTrackId = base.tracking ? base.tracking.nextTrackId : 1, fineEvaluations = 0, bisectionEvaluations = 0, coarseEdges = 0, coarseIdentityEdges = 0, coarseUnionEdges = 0, coarseThetaInvariant = true;
+    const bracketsByPhase = {}, boundaries = [];
+    const setKey = (ids) => [...new Set(ids || [])].sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10)).join(';');
+    for (const pc of phases) {
+      const map = new Map();
+      for (const row of base.rows.filter((r) => r.phase === pc.name)) { const key = row.thetaDeg + '|' + row.gapMm; map.set(key, row); }
+      const gaps = base.axes.gapMm;
+      for (const th of base.axes.thetaDeg) for (let i = 0; i < gaps.length - 1; i++) { const a = map.get(th + '|' + gaps[i]), b = map.get(th + '|' + gaps[i + 1]), cd = a.closedContours !== b.closedContours, id = setKey(a.fluxTrackIds) !== setKey(b.fluxTrackIds); if (cd) coarseEdges++; if (id) coarseUnionEdges++; if (!cd && id) coarseIdentityEdges++; }
+      for (const g of gaps) { const set = new Set(base.axes.thetaDeg.map((th) => map.get(th + '|' + g).closedContours)); if (set.size !== 1) coarseThetaInvariant = false; }
+      const refTh = 30, ref = gaps.map((g) => map.get(refTh + '|' + g)), brs = [];
+      for (let i = 0; i < gaps.length - 1; i++) { const cd = ref[i].closedContours !== ref[i + 1].closedContours, id = setKey(ref[i].fluxTrackIds) !== setKey(ref[i + 1].fluxTrackIds); if (cd || id) brs.push({ lo: gaps[i], hi: gaps[i + 1], nLo: ref[i].closedContours, nHi: ref[i + 1].closedContours, kind: cd ? 'count-change' : 'identity-swap-same-count' }); }
+      bracketsByPhase[pc.name] = brs;
+    }
+    try {
+      for (const pc of phases) {
+        const brackets = bracketsByPhase[pc.name], fineGaps = new Set();
+        for (const b of brackets) for (let g = Math.ceil(b.lo); g <= Math.floor(b.hi); g++) fineGaps.add(g);
+        const fine = new Map();
+        for (const g of [...fineGaps].sort((a, b) => a - b)) {
+          const test = Object.assign({}, params, { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, pairPhasesDeg: pc.phases.slice(), gapMm: g, phaseDeg: 22.5, br: 1.3 });
+          physics.configure(test, true);
+          for (const th of M0_BOUNDARY_THETAS) { sim.theta = th * RAD; fine.set(g + '|' + th, m0TopologySnapshot(computeFourierDecomposition(false))); fineEvaluations++; }
+        }
+        for (const th of M0_BOUNDARY_THETAS) for (const b of brackets) {
+          let prev = fine.get(Math.ceil(b.lo) + '|' + th);
+          const startRow = base.rows.find((r) => r.phase === pc.name && r.thetaDeg === th && r.gapMm === Math.ceil(b.lo));
+          let prevTracks = (startRow && startRow.fluxTrackIds || []).slice();
+          const eventStart = boundaries.length;
+          for (let g = Math.ceil(b.lo) + 1; g <= Math.floor(b.hi); g++) {
+            const cur = fine.get(g + '|' + th), mm = matchFluxContours(prev.contours, cur.contours);
+            const curTracks = cur.contours.map((_, j) => { const pi = mm.fromPrev[j]; return pi >= 0 ? prevTracks[pi] : 'T' + nextTrackId++; });
+            const countChange = prev.closedContours !== cur.closedContours, setChange = setKey(prevTracks) !== setKey(curTracks);
+            if (countChange || setChange) {
+              let blo = g - 1, bhi = g, nlo = prev.closedContours, nhi = cur.closedContours, unresolved = false;
+              while (bhi - blo > 0.002) {
+                const mid = 0.5 * (blo + bhi), sm = m0BoundarySnapshot(pc, th, 1.3, mid); bisectionEvaluations++;
+                if (countChange) { if (sm.closedContours === nlo) blo = mid; else if (sm.closedContours === nhi) bhi = mid; else { unresolved = true; break; } }
+                else { if (sm.closedContours !== nlo) { unresolved = true; break; } const mmid = matchFluxContours(prev.contours, sm.contours), matched = new Set(mmid.fromPrev.filter((x) => x >= 0)); const before = prev.contours.every((_, i) => matched.has(i)); if (before) blo = mid; else bhi = mid; }
+              }
+              const prevSet = new Set(prevTracks), curSet = new Set(curTracks);
+              boundaries.push({ boundaryId: 'B' + (boundaries.length + 1), eventType: countChange ? 'count-change' : 'identity-swap-same-count', phase: pc.name, thetaDeg: th, coarseGapLo: b.lo, coarseGapHi: b.hi, fineGapLo: g - 1, fineGapHi: g, gapEstimateMm: +((blo + bhi) / 2).toFixed(5), bracketWidthMm: +(bhi - blo).toFixed(6), closedBefore: prev.closedContours, closedAfter: cur.closedContours, delta: cur.closedContours - prev.closedContours, terminatedTracks: prevTracks.filter((id) => !curSet.has(id)), bornTracks: curTracks.filter((id) => !prevSet.has(id)), survivingTracks: curTracks.filter((id) => prevSet.has(id)), fromMap: prevTracks.map((id, i) => 'F' + (i + 1) + '=' + id).join('|'), toMap: curTracks.map((id, i) => 'F' + (i + 1) + '=' + id).join('|'), unresolvedMultipleTransition: unresolved });
+            }
+            prev = cur; prevTracks = curTracks;
+          }
+          // Align fine-born T IDs with the base-grid T IDs at the upper coarse endpoint when the contour persists there.
+          const upperBase = base.rows.find((r) => r.phase === pc.name && r.thetaDeg === th && r.gapMm === Math.floor(b.hi));
+          if (upperBase && upperBase.fluxTrackIds && upperBase.fluxTrackIds.length) {
+            const upMatch = matchFluxContours(prev.contours, upperBase.contours), rename = new Map();
+            for (let jb = 0; jb < upperBase.contours.length; jb++) { const jf = upMatch.fromPrev[jb]; if (jf >= 0) { const fineId = prevTracks[jf], baseId = upperBase.fluxTrackIds[jb]; if (fineId !== baseId) rename.set(fineId, baseId); } }
+            if (rename.size) for (let bi = eventStart; bi < boundaries.length; bi++) { const ev = boundaries[bi], rn = (id) => rename.get(id) || id; ev.terminatedTracks = ev.terminatedTracks.map(rn); ev.bornTracks = ev.bornTracks.map(rn); ev.survivingTracks = ev.survivingTracks.map(rn); ev.fromMap = ev.fromMap.split('|').map((p) => { const [f, id] = p.split('='); return f + '=' + rn(id); }).join('|'); ev.toMap = ev.toMap.split('|').map((p) => { const [f, id] = p.split('='); return f + '=' + rn(id); }).join('|'); }
+          }
+        }
+      }
+    } finally { sim.theta = savedTheta; physics.configure(params); physics.Umin = savedUmin; physics.prepareField(savedTheta); }
+    const result = { coarseEdges, coarseIdentityEdges, coarseUnionEdges, coarseThetaInvariant, bracketsByPhase, fineThetaRefs: M0_BOUNDARY_THETAS, fineEvaluations, bisectionEvaluations, nextTrackId, boundaries, elapsedMs: +(performance.now() - t0).toFixed(1) };
+    lastM0Boundary = result; return result;
+  }
+  function m0BoundaryCsv(r) {
+    const rows = [['boundary_id', 'event_type', 'phase', 'theta_deg', 'coarse_gap_lo_mm', 'coarse_gap_hi_mm', 'fine_gap_lo_mm', 'fine_gap_hi_mm', 'boundary_gap_mm', 'bracket_width_mm', 'closed_before', 'closed_after', 'delta', 'terminated_track_ids', 'born_track_ids', 'surviving_track_ids', 'from_flux_track_map', 'to_flux_track_map', 'unresolved_multiple_transition']];
+    for (const b of r.boundaries) rows.push([b.boundaryId, b.eventType, b.phase, b.thetaDeg, b.coarseGapLo, b.coarseGapHi, b.fineGapLo, b.fineGapHi, b.gapEstimateMm, b.bracketWidthMm, b.closedBefore, b.closedAfter, b.delta, b.terminatedTracks.join(';'), b.bornTracks.join(';'), b.survivingTracks.join(';'), b.fromMap, b.toMap, b.unresolvedMultipleTransition]);
+    return csvTable(rows);
+  }
+  function formatM0Boundary(r) {
+    if (!r) return '尚未局部加密。';
+    const allCounts = r.boundaries.flatMap((b) => [b.closedBefore, b.closedAfter]), min = Math.min(...allCounts), max = Math.max(...allCounts);
+    const identity = r.boundaries.filter((b) => b.eventType === 'identity-swap-same-count').length;
+    const pair = r.boundaries.slice(0, 4).concat(r.boundaries.filter((b) => b.eventType === 'identity-swap-same-count').slice(0, 2)).map((b) => b.boundaryId + ' ' + b.phase + '/θ' + b.thetaDeg + '°：' + b.closedBefore + '→' + b.closedAfter + ' @Δx≈' + b.gapEstimateMm.toFixed(3) + 'mm，消失[' + b.terminatedTracks.join(',') + '] 新生[' + b.bornTracks.join(',') + ']').join('\n');
+    return '分岔边界局部加密：粗网格闭合数跳变边 ' + r.coarseEdges + '条，保持闭合数但T身份替换边 ' + r.coarseIdentityEdges + '条；粗网格θ不变=' + r.coarseThetaInvariant + '；细扫 ' + r.fineEvaluations + '状态 + 二分 ' + r.bisectionEvaluations + '次，用时 ' + r.elapsedMs + 'ms。\n得到 ' + r.boundaries.length + '条边界事件（含' + identity + '条同闭合数身份替换；' + r.fineThetaRefs.length + '个θ代表，二分宽度≤0.002mm），闭面数范围 ' + min + '–' + max + '。\n' + pair + '\n…全部见CSV';
+  }
+  function downloadM0BoundaryCsv() {
+    if (!lastM0Boundary) throw new Error('请先运行拓扑边界局部加密');
+    const blob = new Blob([m0BoundaryCsv(lastM0Boundary)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'magnet-motor-lab-m0-bifurcation-boundary.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastM0Boundary.boundaries.length };
   }
 
   /* ───────────── 3D isosurfaces of |B|: translucent “field envelope” shells ───────────── */
@@ -2940,14 +3238,14 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.7.0',
+      version: '3.8.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset,
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },
       torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
-      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology, gridLast: () => lastM0Grid, gridCsv: () => lastM0Grid ? m0GridCsv(lastM0Grid) : '', drawGrid: drawM0Heatmap, rationalTargets: M0_RATIONAL_TARGETS, historyColumns: () => ['seq','time_iso','perf_ms','sim_time_s','theta_deg','trigger','Etor_Epol','toroidalFraction','pol_m0','tor_m0','pol_m8_pair','tor_m8_pair','dominantPolMode','dominantTorMode','m0_significant','m0_closedLoops','nearRationalGlobalStreamlines','gap_mm','phase_signature','m0_fluxExtrema','m0_fluxIds','m0_iota_first','m0_iotaMedian','m0_iotaMin','m0_iotaMax','m0_bestRational','m0_bestRationalDistance','m0_rangeContains1_12','m0_rangeContains1_8','m0_near1_12','m0_near1_8'] },
+      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology, gridLast: () => lastM0Grid, gridCsv: () => lastM0Grid ? m0GridCsv(lastM0Grid) : '', drawGrid: drawM0Heatmap, rationalTargets: M0_RATIONAL_TARGETS, scanM0Extended: scanM0ExtendedGrid, formatScanExtended: formatM0ExtendedScan, extendedLast: () => lastM0ExtGrid, extendedCsv: () => lastM0ExtGrid ? m0ExtendedCsv(lastM0ExtGrid) : '', drawExtended: drawM0ExtendedHeatmap, scanBoundary: scanM0BifurcationBoundary, boundaryLast: () => lastM0Boundary, boundaryCsv: () => lastM0Boundary ? m0BoundaryCsv(lastM0Boundary) : '', formatBoundary: formatM0Boundary, matchFluxContours, historyColumns: () => ['seq','time_iso','perf_ms','sim_time_s','theta_deg','trigger','Etor_Epol','toroidalFraction','pol_m0','tor_m0','pol_m8_pair','tor_m8_pair','dominantPolMode','dominantTorMode','m0_significant','m0_closedLoops','nearRationalGlobalStreamlines','gap_mm','phase_signature','m0_fluxExtrema','m0_fluxIds','m0_iota_first','m0_iotaMedian','m0_iotaMin','m0_iotaMax','m0_bestRational','m0_bestRationalDistance','m0_rangeContains1_12','m0_rangeContains1_8','m0_near1_12','m0_near1_8'] },
       hypModel: { speedFactor: hypSpeedFactor, idleRpm: hypotheticalIdleRpm, refreshInstantaneous: refreshHypInstantaneous, refreshReadout: updateHypReadout, speedRefRpm: HYP_SPEED_REF_RPM },
       gapCsv: { text: buildGapCsvText },
       dataPackage: { files: buildDataPackageFiles, zip: () => makeStoreZip(buildDataPackageFiles()), zipFiles: makeStoreZip, download: downloadDataPackage, gapSweep: computeGapSweepReference },

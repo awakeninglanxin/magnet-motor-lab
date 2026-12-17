@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 13297,
+  "size": 14002,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -16,9 +16,9 @@
   ],
   "files": {
     "manifest.json": {
-      "bytes": 2033,
+      "bytes": 2158,
       "bom": false,
-      "appVersion": "3.7.0",
+      "appVersion": "3.8.0",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
@@ -28,8 +28,7 @@
         "m0-poincare-summary.csv",
         "egg-spiral-layers.csv",
         "fourier-auto-history.csv"
-      ],
-      "m0HistoryFields": "gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8. Iota is null when no closed ψ contour exists."
+      ]
     },
     "current-parameters.csv": {
       "bytes": 1299,
@@ -179,11 +178,10 @@
         "m0_rangeContains1_8",
         "m0_near1_12",
         "m0_near1_8"
-      ],
-      "historyRecords": 3
+      ]
     },
     "README.txt": {
-      "bytes": 1535,
+      "bytes": 2115,
       "bom": false
     }
   }

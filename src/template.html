@@ -142,6 +142,19 @@
           <canvas class="m0-heatmap-canvas" id="m0HeatmapCanvas" width="860" height="430" aria-label="m=0极向转数iota关于delta x与转子角的参数网格热力图"></canvas>
           <div class="torus-verify" id="m0HeatmapReadout">热图尚未生成：点击“扫描…全网格”。</div>
           <pre class="fourier-out" id="m0ScanReadout" aria-live="polite">尚未扫描：点击后计算19θ×11Δx×3相位=627状态的m=0极向磁通ψ闭合等值线；只对闭合面求ι=Δφ/2π，并审计是否穿过1/12、1/8等低阶有理面。</pre>
+          <div class="m0-grid-tools">
+            <button class="egg-apply-btn" id="btnScanM0Extended" type="button" title="v3.8 扩展ι网格：9个θ × 5个Δx × 5个Br(0.8–2.0T) × 5个相位插值t(0–1，连续连接全180°→蛋相位) = 1125状态">扩展维扫描 Br × 相位t（1125状态）</button>
+            <button class="egg-apply-btn" id="btnExportM0ExtendedGridCsv" type="button" title="下载1125状态扩展网格CSV：Br、相位插值t、闭合面数、ι中位/min/max、有理目标审计">导出扩展CSV</button>
+            <button class="egg-apply-btn" id="btnExportM0ExtendedHeatmapPng" type="button" title="下载固定Δx28mm、θ22.5°处的ι(Br,相位t)热图PNG">导出Br×t热图</button>
+          </div>
+          <canvas class="m0-heatmap-canvas" id="m0ExtHeatmapCanvas" width="860" height="390" aria-label="m0极向转数iota关于Br与相位插值t的扩展网格热力图"></canvas>
+          <div class="torus-verify" id="m0ExtHeatmapReadout">扩展维度热图尚未生成：点击“扩展维扫描 Br × 相位t”。</div>
+          <pre class="fourier-out" id="m0ExtScanReadout" aria-live="polite">尚未扩展扫描：Br=0.8/1.0/1.3/1.6/2.0T，相位插值t=0/.25/.5/.75/1（0=全180°，1=蛋相位），θ9档，Δx5档，共1125状态。检查ι能否接近1/12、1/8。</pre>
+          <div class="m0-grid-tools">
+            <button class="egg-apply-btn" id="btnScanM0Boundary" type="button" title="v3.8 对主网格闭合面数跳变的Δx区间做局部加密（1mm细扫+二分到≤0.002mm），并追踪各闭合面的持久T编号跨格对应">局部加密分岔边界（追踪T编号）</button>
+            <button class="egg-apply-btn" id="btnExportM0BoundaryCsv" type="button" title="下载分岔边界CSV：精化Δx边界、前后闭合面数、消失/新生/存续T编号及两侧F→T对照">导出边界CSV</button>
+          </div>
+          <pre class="fourier-out" id="m0BoundaryReadout" aria-live="polite">尚未局部加密：先运行主网格扫描，再针对闭合面数5–9的Δx跳变区间做细扫、二分和F编号跨格对应。</pre>
         </div>
       </div>
     </details>
@@ -162,7 +175,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.7：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金蛋相位与蛋螺旋（Fibonacci/固定/手动k·b；均匀或黄金角数列） · 环面纽结粒子 · 自动FFT/m=0 ψ转数；ι已接入自动历史并按面积编号F1…Fn · 19θ×11Δx×3相位=627状态网格+ι热图/CSV · ZIP · GIF两种旋转律：假说巡航/真机当前rpm，逐帧同步三切片 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.8：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金蛋相位与蛋螺旋（Fibonacci/固定/手动k·b；均匀或黄金角数列） · 环面纽结粒子 · 自动FFT/m=0 ψ转数、闭合面F编号与自动历史 · 627格θ×Δx网格 + 1125格Br×相位t扩展ι扫描 · 分岔边界局部加密＋持久T编号追踪 · ZIP · GIF巡航/真机转速、12/18/24/30帧、|B|/带符号Bx/B矢量叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -377,7 +390,9 @@
 
 <div class="gif-export-dock" id="gifExportDock">
   <label class="gif-mode-picker"><span>GIF旋转律</span><select id="gifMode" aria-label="GIF旋转模式" title="假说巡航：按模型预估怠速匀速一圈；真机转周期：按当前转子实际|rpm|匀速一整圈，方向跟随当前ω。相机固定，三张2D切片每帧随θ重算。"><option value="cruise">假说巡航 · 预估怠速</option><option value="actual">真机转周期 · 当前rpm</option></select></label>
-  <button class="gif-export-btn" id="btnExportGif" type="button" title="一键生成360×360循环GIF（≤5MB）：相机固定，按所选旋转律让转子匀速转一整圈，上半3D转子/场线/包络面和下半−a/x=0/+a三张2D云图每帧同步重算"><span class="gif-ico">GIF</span><span><b>导出微信动图</b><small>假说巡航 · 预估怠速</small></span></button>
+  <label class="gif-mode-picker"><span>帧数</span><select id="gifFrames" aria-label="GIF总帧数" title="整圈均分的帧数；每帧角度=360°/帧数。帧数越多动画越平滑，编码与文件越大，仍受≤5MB保护。"><option value="12">12帧</option><option value="18" selected>18帧</option><option value="24">24帧</option><option value="30">30帧</option></select></label>
+  <label class="gif-mode-picker"><span>底图叠加</span><select id="gifOverlay" aria-label="GIF三张底图的场显示方式" title="|B|幅值：原对数热图，180°后场图按对称重复。带符号Bx：切面法向分量的双极色图（红/蓝正负）。B矢量叠加：|B|云图+面内(By,Bz)箭头。后两种另画随θ转动的相位刻度，保证下半图18帧可区分；带符号场本身仍受物理180°对称约束。"><option value="abs">|B| 幅值（原）</option><option value="signed">带符号 Bx（法向）</option><option value="vector">|B| + B矢量</option></select></label>
+  <button class="gif-export-btn" id="btnExportGif" type="button" title="一键生成360×360循环GIF（≤5MB）：相机固定，按所选旋转律、帧数和底图叠加让转子匀速转一整圈；每帧同步重算3D场线与−a/x=0/+a三张2D底图"><span class="gif-ico">GIF</span><span><b>导出微信动图</b><small>假说巡航 · 18帧 · |B|</small></span></button>
 </div>
 
 <div id="loader" role="status" aria-live="polite"><div class="load-inner"><div class="spin" aria-hidden="true"></div><div class="load-text">正在装配偶极场 · INITIALIZING ROTOR LAB</div></div></div>
