@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.21.0",
-  "zipBytes": 15490,
+  "appVersion": "3.22.0",
+  "zipBytes": 16080,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-17T14:40:41.320Z"
+    "finishedAt": "2026-12-17T14:49:16.119Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 29.2,
+    "ms": 34.3,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -48,7 +48,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 227.5
+    "elapsedMs": 172.8
   },
   "oc": {
     "slots": [
@@ -305,7 +305,15 @@
       "ocHeightA": -12,
       "ocHeightB": 0,
       "ocHeightC": 12,
-      "ocStatorDamping": 4e-05,
+      "ocStatorDampingA": 4e-05,
+      "ocStatorDampingB": 4e-05,
+      "ocStatorDampingC": 4e-05,
+      "ocStatorInitialRpmA": 0,
+      "ocStatorInitialRpmB": 0,
+      "ocStatorInitialRpmC": 0,
+      "ocStatorPhaseA": 0,
+      "ocStatorPhaseB": 0,
+      "ocStatorPhaseC": 0,
       "ocRotorSides": 8,
       "ocStatorCountFixed": 3,
       "ocRotorInitialRpm": 135,
@@ -317,6 +325,105 @@
       "labDrive": 0,
       "labPhaseDeg": 22.5,
       "labHypothesisMode": true
+    },
+    "statorIndependent": {
+      "initAngles": [
+        10,
+        130.76923076923077,
+        256.5384615384615
+      ],
+      "omegaRpm": [
+        45,
+        -30,
+        90
+      ],
+      "initialThetaDeg": 4.799999481510788e-05,
+      "heatRateMeasured": 0.06229352900137999,
+      "heatRateExpected": 0.06229365311154232,
+      "heatRel": 1.992340409263478e-06
+    },
+    "presets": {
+      "drive": {
+        "drive": 0.005,
+        "rotorDamp": 0.0006,
+        "rpm": 80,
+        "ringDamp": [
+          4e-05,
+          4e-05,
+          4e-05
+        ],
+        "labDrive": 0,
+        "labDamp": 0.012,
+        "labRpm": 0,
+        "labPhase": 22.5,
+        "labHyp": true,
+        "playing": true
+      },
+      "kick": {
+        "drive": 0,
+        "rotorDamp": 0,
+        "rpm": 80,
+        "ringDamp": [
+          0,
+          0,
+          0
+        ],
+        "labDrive": 0,
+        "labDamp": 0.012,
+        "labRpm": 0,
+        "labPhase": 22.5,
+        "labHyp": true,
+        "playing": true
+      },
+      "coast": {
+        "drive": 0,
+        "rotorDamp": 0.0006,
+        "rpm": 80,
+        "ringDamp": [
+          4e-05,
+          4e-05,
+          4e-05
+        ],
+        "labDrive": 0,
+        "labDamp": 0.012,
+        "labRpm": 0,
+        "labPhase": 22.5,
+        "labHyp": true,
+        "playing": true
+      }
+    },
+    "driveScanSummary": {
+      "n": 27,
+      "steps": 500,
+      "h": 0.001,
+      "maxAbsRes_uJ": 14.780150583870721,
+      "guards": 0,
+      "positiveWorkRows": 12,
+      "csvBytes": 6095,
+      "csvLines": 27,
+      "reference": {
+        "rpm": 80,
+        "drive_mNm": 0,
+        "damping_mNm": 0.6,
+        "t": 0.49999999999996125,
+        "finalRpm": 26.38128441679187,
+        "statorRpmA": -131.69779377818006,
+        "statorRpmB": -19.95890496441875,
+        "statorRpmC": -147.66991077841536,
+        "work_mJ": 0,
+        "heat_mJ": 37.72285929665682,
+        "hypWork_mJ": 0,
+        "E_mJ": 2.6461102478408325,
+        "res_uJ": 0.09736210129221087,
+        "guard": false
+      },
+      "after": {
+        "rpm": 80,
+        "damp": 0.0006,
+        "drive": 0,
+        "labDamp": 0.012,
+        "labRpm": 0
+      }
     },
     "controlUi": {
       "ocControls": "block",
@@ -499,10 +606,10 @@
     }
   },
   "gifBytes": {
-    "cruiseAssumedIdle": 770470,
+    "cruiseAssumedIdle": 766547,
     "actualCurrentRpm": 782022,
-    "signedBx24frames": 917759,
-    "vector12frames": 522399
+    "signedBx24frames": 925130,
+    "vector12frames": 520785
   },
   "csv": {
     "fieldLineCsv": {

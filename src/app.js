@@ -447,8 +447,8 @@
         this.ocSlots = [p.ocSlotA, p.ocSlotB, p.ocSlotC].map((v) => ((Math.round(+v) % OC_CONST.slots) + OC_CONST.slots) % OC_CONST.slots);
         this.ocHeightM = [p.ocHeightA, p.ocHeightB, p.ocHeightC].map((v) => (+v) / 1000);
         this.stator = this.ocSlots.map((slot, j) => { const b = slot * TAU / OC_CONST.slots; return { x: this.ocHeightM[j], y: OC_CONST.statorOrbitM * Math.cos(b), z: OC_CONST.statorOrbitM * Math.sin(b), b, slot, uy: Math.cos(b), uz: Math.sin(b), my: 0, mz: 0 }; });
-        this.ocInitialAngles = this.stator.map((st) => st.b);
-        this.ocAngles = this.ocInitialAngles.slice(); this.ocOmega = [0, 0, 0]; this._fieldKey = '';
+        this.ocInitialAngles = this.stator.map((st, j) => st.b + (+p['ocStatorPhase' + 'ABC'[j]] || 0) * RAD);
+        this.ocAngles = this.ocInitialAngles.slice(); this.ocOmega = [p.ocStatorInitialRpmA, p.ocStatorInitialRpmB, p.ocStatorInitialRpmC].map((v) => (+v || 0) * RPM); this._fieldKey = '';
         this.syncOcDipoles(this.ocAngles);
         if (!skipUmin) this.Umin = this.findUmin();
         return;
@@ -576,8 +576,9 @@
 
   /* ───────────────────────────── parameter / state model ───────────────────────────── */
   const params = {
-    layoutMode: 'lab', ocRotorSides: 8, ocSlotA: 0, ocSlotB: 4, ocSlotC: 8, ocHeightA: -12, ocHeightB: 0, ocHeightC: 12, ocStatorDamping: 0.00004,
+    layoutMode: 'lab', ocRotorSides: 8, ocSlotA: 0, ocSlotB: 4, ocSlotC: 8, ocHeightA: -12, ocHeightB: 0, ocHeightC: 12,
     ocRotorInitialRpm: 80, ocRotorDamping: 0.0006, ocRotorDrive: 0, ocRotorPhaseDeg: 0,
+    ocStatorDampingA: 0.00004, ocStatorDampingB: 0.00004, ocStatorDampingC: 0.00004, ocStatorInitialRpmA: 0, ocStatorInitialRpmB: 0, ocStatorInitialRpmC: 0, ocStatorPhaseA: 0, ocStatorPhaseB: 0, ocStatorPhaseC: 0,
     statorCount: 8, rotorCount: 8, pattern: 'alt-radial',
     globalPhaseDeg: 180, pairPhasesDeg: Array(8).fill(180), pairIndex: 0,
     phaseDeg: 22.5,
@@ -801,11 +802,11 @@
     const ocReset = physics.layout === 'oc';
     sim.theta = (ocReset ? params.ocRotorPhaseDeg : params.phaseDeg) * RAD;
     sim.w = (ocReset ? params.ocRotorInitialRpm : params.initialRpm) * RPM; sim.heat = 0; sim.work = 0; sim.hypWork = 0; sim.t = 0; sim.guard = false;
-    if (physics.layout === 'oc') { sim.ocAngles = physics.ocInitialAngles.slice(); physics.ocAngles = sim.ocAngles; sim.ocOmega = [0, 0, 0]; physics.syncOcDipoles(sim.ocAngles); }
+    if (physics.layout === 'oc') { sim.ocAngles = physics.ocInitialAngles.slice(); physics.ocAngles = sim.ocAngles; sim.ocOmega = [params.ocStatorInitialRpmA, params.ocStatorInitialRpmB, params.ocStatorInitialRpmC].map((v) => (+v || 0) * RPM); physics.ocOmega = sim.ocOmega.slice(); physics.syncOcDipoles(sim.ocAngles); }
     else { sim.ocAngles = []; sim.ocOmega = []; physics.ocAngles = []; }
     syncOcVisualPose();
     sim.initialE = physics.mechEnergy(sim.theta, sim.w).total;
-    refreshHypCoupling();
+    if (physics.layout === 'oc') { sim.hypG = 0; sim.hypPowerW = 0; sim.hypIdleRpm = 0; } else refreshHypCoupling();
     hist.t.length = 0; hist.mech.length = 0; hist.heat.length = 0; hist.work.length = 0; hist.hyp.length = 0;
     lastSampleT = -1;
     sampleHistory(true);
@@ -831,7 +832,7 @@
     if (physics.layout === 'oc') {
       ocOldOmega = sim.ocOmega.slice();
       ocTorques = physics.ocStatorTorques(sim.theta, sim.ocAngles);
-      ocNewOmega = ocOldOmega.map((om, j) => om + ((ocTorques[j] - params.ocStatorDamping * om) / OC_CONST.Isecondary) * h);
+      ocNewOmega = ocOldOmega.map((om, j) => om + ((ocTorques[j] - params['ocStatorDamping' + 'ABC'[j]] * om) / OC_CONST.Isecondary) * h);
     }
     if (Math.abs(newW) > physics.maxOmega || (ocNewOmega && ocNewOmega.some((om) => !Number.isFinite(om) || Math.abs(om) > physics.maxOmega))) {
       sim.guard = true; sim.playing = false; syncPlayButton();
@@ -842,7 +843,7 @@
     sim.heat += rotorDamping * 0.5 * (oldW * oldW + newW * newW) * h;
     if (ocNewOmega) {
       for (let j = 0; j < ocNewOmega.length; j++) {
-        sim.heat += params.ocStatorDamping * 0.5 * (ocOldOmega[j] * ocOldOmega[j] + ocNewOmega[j] * ocNewOmega[j]) * h;
+        sim.heat += params['ocStatorDamping' + 'ABC'[j]] * 0.5 * (ocOldOmega[j] * ocOldOmega[j] + ocNewOmega[j] * ocNewOmega[j]) * h;
         sim.ocAngles[j] += ocNewOmega[j] * h;
         if (Math.abs(sim.ocAngles[j]) > 1e4) sim.ocAngles[j] -= Math.floor(sim.ocAngles[j] / TAU) * TAU;
       }
@@ -1006,7 +1007,7 @@
   /* ───────────────────────────── UI bindings / panel ───────────────────────────── */
   const ui = {
     brandTitle: $('#brandTitle'), brandSubline: $('#brandSubline'), brandDesc: $('#brandDesc'),
-    layoutMode: $('#layoutMode'), ocSummary: $('#ocSummary'), ocReadout: $('#ocReadout'), ocRotorSides: $('#ocRotorSides'), ocRotorSidesOut: $('#ocRotorSidesOut'), ocRotorInitialRpm: $('#ocRotorInitialRpm'), ocRotorInitialRpmOut: $('#ocRotorInitialRpmOut'), ocRotorDamping: $('#ocRotorDamping'), ocRotorDampingOut: $('#ocRotorDampingOut'), ocRotorDrive: $('#ocRotorDrive'), ocRotorDriveOut: $('#ocRotorDriveOut'), ocRotorPhaseDeg: $('#ocRotorPhaseDeg'), ocRotorPhaseDegOut: $('#ocRotorPhaseDegOut'), ocSlotA: $('#ocSlotA'), ocSlotB: $('#ocSlotB'), ocSlotC: $('#ocSlotC'), ocHeightA: $('#ocHeightA'), ocHeightB: $('#ocHeightB'), ocHeightC: $('#ocHeightC'), ocStatorDamping: $('#ocStatorDamping'),
+    layoutMode: $('#layoutMode'), ocSummary: $('#ocSummary'), ocReadout: $('#ocReadout'), ocRotorSides: $('#ocRotorSides'), ocRotorSidesOut: $('#ocRotorSidesOut'), ocRotorInitialRpm: $('#ocRotorInitialRpm'), ocRotorInitialRpmOut: $('#ocRotorInitialRpmOut'), ocRotorDamping: $('#ocRotorDamping'), ocRotorDampingOut: $('#ocRotorDampingOut'), ocRotorDrive: $('#ocRotorDrive'), ocRotorDriveOut: $('#ocRotorDriveOut'), ocRotorPhaseDeg: $('#ocRotorPhaseDeg'), ocRotorPhaseDegOut: $('#ocRotorPhaseDegOut'), ocSlotA: $('#ocSlotA'), ocSlotB: $('#ocSlotB'), ocSlotC: $('#ocSlotC'), ocHeightA: $('#ocHeightA'), ocHeightB: $('#ocHeightB'), ocHeightC: $('#ocHeightC'), ocPresetCoast: $('#ocPresetCoast'), ocPresetDrive: $('#ocPresetDrive'), ocPresetKick: $('#ocPresetKick'), btnOcScan: $('#btnOcScan'), btnOcScanCsv: $('#btnOcScanCsv'), ocScanReadout: $('#ocScanReadout'),
     statorCount: $('#statorCount'), rotorCount: $('#rotorCount'), pattern: $('#pattern'),
     globalPhase: $('#globalPhase'), pairIndex: $('#pairIndex'), pairPhase: $('#pairPhase'), syncPhaseBtn: $('#syncPhaseBtn'), phase: $('#phase'),
     br: $('#br'), gap: $('#gap'), damping: $('#damping'), initialRpm: $('#initialRpm'), drive: $('#drive'), simSpeed: $('#simSpeed'),
@@ -1065,7 +1066,13 @@
       ui.ocRotorDrive.value = String(params.ocRotorDrive * 1000); ui.ocRotorDrive.disabled = ocDis; ui.ocRotorDriveOut.textContent = (params.ocRotorDrive * 1000).toFixed(1) + ' mN·m';
       ui.ocRotorPhaseDeg.value = String(params.ocRotorPhaseDeg); ui.ocRotorPhaseDeg.disabled = ocDis; ui.ocRotorPhaseDegOut.textContent = Number(params.ocRotorPhaseDeg).toFixed(1) + '°';
     }
-    if (ui.ocStatorDamping) { ui.ocStatorDamping.value = String(params.ocStatorDamping * 1000); const o = $('#ocStatorDampingOut'); if (o) o.textContent = (params.ocStatorDamping * 1000).toFixed(3) + ' mN·m·s/rad'; for (const k of ['ocSlotA', 'ocSlotB', 'ocSlotC', 'ocHeightA', 'ocHeightB', 'ocHeightC', 'ocStatorDamping']) { const el = ui[k]; if (el) el.disabled = params.layoutMode !== 'oc'; } }
+    for (const j of ['A', 'B', 'C']) {
+      const kd = 'ocStatorDamping' + j, kr = 'ocStatorInitialRpm' + j, kp = 'ocStatorPhase' + j, ocDis = params.layoutMode !== 'oc';
+      const ed = $('#' + kd), od = $('#' + kd + 'Out'); if (ed) { ed.value = String(params[kd] * 1000); ed.disabled = ocDis; od.textContent = (params[kd] * 1000).toFixed(3) + ' mN·m·s/rad'; }
+      const er = $('#' + kr), or = $('#' + kr + 'Out'); if (er) { er.value = String(params[kr]); er.disabled = ocDis; or.textContent = (params[kr] > 0 ? '+' : '') + Number(params[kr]).toFixed(0) + ' rpm'; }
+      const ep = $('#' + kp), op = $('#' + kp + 'Out'); if (ep) { ep.value = String(params[kp]); ep.disabled = ocDis; op.textContent = Number(params[kp]).toFixed(0) + '°'; }
+    }
+    for (const k of ['ocSlotA', 'ocSlotB', 'ocSlotC', 'ocHeightA', 'ocHeightB', 'ocHeightC']) { const el = ui[k]; if (el) el.disabled = params.layoutMode !== 'oc'; }
     if (ui.ocSummary) ui.ocSummary.textContent = params.layoutMode === 'oc' ? '当前 OC MPMM：水平转子' + physics.Nr + '枚D48轴向圆柱横卧在正' + physics.Nr + '边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=' + [params.ocHeightA, params.ocHeightB, params.ocHeightC].join('/') + ' mm。' : '当前：单圆环定子两层·中央夹心转子（v3.14原布局）。';
     const phases = params.pairPhasesDeg;
     if (ui.pairIndex.options.length !== params.statorCount) {
@@ -1459,7 +1466,7 @@
     add('hypothesisMode', params.hypothesisMode, ''); add('hypPowerBase_mW', (params.hypPower * 1000).toFixed(2), 'mW'); add('hypG', sim.hypG.toFixed(8), ''); add('hypPower_mW', (sim.hypPowerW * 1000).toFixed(3), 'mW'); add('hypIdleRpm', sim.hypIdleRpm.toFixed(4), 'rpm'); add('hypRms_T', sim.hypRmsT.toExponential(6), 'T'); add('hypRefRms_T', sim.hypRefRms.toExponential(6), 'T');
     add('hypP0Effective_mW', (sim.hypP0EffW * 1000).toFixed(4), 'mW'); add('hypSpeedFactor', sim.hypSpeedFactor.toFixed(8), ''); add('hypSpeedRefRpm', HYP_SPEED_REF_RPM, 'rpm'); add('hypPowerAtRefSpeed_mW', (params.hypPower * sim.hypG * 1000).toFixed(4), 'mW'); add('hypSpeedLaw', 'S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref', '');
     add('hypWork_mJ', tel.hypWork_mJ.toFixed(4), 'mJ'); add('heat_mJ', tel.heat_mJ.toFixed(4), 'mJ'); add('work_mJ', tel.work_mJ.toFixed(4), 'mJ'); add('E_mJ', tel.E_mJ.toFixed(4), 'mJ'); add('residual_uJ', tel.residual_uJ.toFixed(4), 'µJ');
-    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'AUTO world center-to-center d=Δx/100=gapMm/100; left/right x=±d/2; read-only'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world'); add('showKoilonFlow', params.showKoilonFlow, 'non-B kinematic hypothesis layer'); add('koilonR', params.koilonR, 'rho_e equatorial radius'); add('koilonZ', params.koilonZ, 'half-height'); add('koilonSkew', params.koilonSkew, 'egg skew'); add('koilonKnifeN', params.koilonKnifeN, 'knife harmonic order'); add('koilonKnifeEps', params.koilonKnifeEps, 'knife amplitude'); add('koilonM1', params.koilonM1, 'm=1 amplitude'); add('koilonSwirl', params.koilonSwirl, 'azimuthal swirl'); add('koilonPhase', params.koilonPhase, 'rad snapshot'); add('layoutMode', params.layoutMode, 'lab|oc'); add('ocRotorSides', params.ocRotorSides, 'OC rotor D48 count / regular polygon sides; default 8, range 3..16'); add('ocRotorInitialRpm', params.ocRotorInitialRpm, 'OC-only rotor initial speed rpm; separate from lab initialRpm'); add('ocRotorDamping', params.ocRotorDamping, 'OC-only rotor viscous damping N m s/rad; separate from lab damping'); add('ocRotorDrive', params.ocRotorDrive, 'OC-only external rotor torque N m; default 0, separate from lab drive'); add('ocRotorPhaseDeg', params.ocRotorPhaseDeg, 'OC-only rotor initial angle deg; default 0, separate from lab phaseDeg'); add('ocSlotA', params.ocSlotA, '0..12 /13'); add('ocSlotB', params.ocSlotB, '0..12 /13'); add('ocSlotC', params.ocSlotC, '0..12 /13'); add('ocHeightA', params.ocHeightA, 'mm vs rotor plane'); add('ocHeightB', params.ocHeightB, 'mm'); add('ocHeightC', params.ocHeightC, 'mm'); add('ocStatorDamping', params.ocStatorDamping, 'N m s/rad');
+    add('showEggOutline', params.showEggOutline, ''); add('showTorusRef', params.showTorusRef, ''); add('torusTopology', params.torusTopology, 'single|mirror'); add('torusKnotNK', params.torusKnotNK, ''); add('torusTwist', params.torusTwist, 'half-turns per ribbon'); add('torusWidth', params.torusWidth, 'world half-width'); add('torusSeparation', params.torusSeparation, 'AUTO world center-to-center d=Δx/100=gapMm/100; left/right x=±d/2; read-only'); add('fieldLineColorMode', params.fieldLineColorMode, 'termination|magnitude'); add('fluxTargetRadius', params.fluxTargetRadius, 'world'); add('fluxOuterRadius', params.fluxOuterRadius, 'world'); add('showKoilonFlow', params.showKoilonFlow, 'non-B kinematic hypothesis layer'); add('koilonR', params.koilonR, 'rho_e equatorial radius'); add('koilonZ', params.koilonZ, 'half-height'); add('koilonSkew', params.koilonSkew, 'egg skew'); add('koilonKnifeN', params.koilonKnifeN, 'knife harmonic order'); add('koilonKnifeEps', params.koilonKnifeEps, 'knife amplitude'); add('koilonM1', params.koilonM1, 'm=1 amplitude'); add('koilonSwirl', params.koilonSwirl, 'azimuthal swirl'); add('koilonPhase', params.koilonPhase, 'rad snapshot'); add('layoutMode', params.layoutMode, 'lab|oc'); add('ocRotorSides', params.ocRotorSides, 'OC rotor D48 count / regular polygon sides; default 8, range 3..16'); add('ocRotorInitialRpm', params.ocRotorInitialRpm, 'OC-only rotor initial speed rpm; separate from lab initialRpm'); add('ocRotorDamping', params.ocRotorDamping, 'OC-only rotor viscous damping N m s/rad; separate from lab damping'); add('ocRotorDrive', params.ocRotorDrive, 'OC-only external rotor torque N m; default 0, separate from lab drive'); add('ocRotorPhaseDeg', params.ocRotorPhaseDeg, 'OC-only rotor initial angle deg; default 0, separate from lab phaseDeg'); add('ocSlotA', params.ocSlotA, '0..12 /13'); add('ocSlotB', params.ocSlotB, '0..12 /13'); add('ocSlotC', params.ocSlotC, '0..12 /13'); add('ocHeightA', params.ocHeightA, 'mm vs rotor plane'); add('ocHeightB', params.ocHeightB, 'mm'); add('ocHeightC', params.ocHeightC, 'mm'); for (const j of ['A', 'B', 'C']) { add('ocStatorDamping' + j, params['ocStatorDamping' + j], 'OC-only ring ' + j + ' rotational damping N m s/rad'); add('ocStatorInitialRpm' + j, params['ocStatorInitialRpm' + j], 'OC-only ring ' + j + ' initial angular speed rpm'); add('ocStatorPhase' + j, params['ocStatorPhase' + j], 'OC-only ring ' + j + ' initial angle offset from slot radial deg'); }
     add('fieldLineDensity', params.fieldLineDensity, '×'); add('fieldProbeSpeed', params.fieldProbeSpeed, '×'); add('eggSpiralMode', params.eggSpiralMode, ''); add('eggSpiralN', params.eggSpiralN, 'layers'); add('eggSpiralTotalDeg', params.eggSpiralTotalDeg, 'deg'); add('eggAngleLaw', params.eggAngleLaw, 'uniform|golden'); add('eggK_manual', params.eggK, 'k=tan(alpha)'); add('eggB_manual', params.eggB, 'z0');
     const currentCsv = csvTable(rows);
     const gapRows = [['delta_x_mm', 'raw_rms_T', 'G_structure', 'P_hyp_at_rest_mW', 'idle_rpm', 'power_ref_mW', 'damping_Nm_s_per_rad', 'theta0_deg', 'statorCount', 'rotorCount', 'Br_T', 'pattern', 'phase_rule', 'P_at_ref_speed_mW', 'speed_factor_at_rest', 'speed_ref_rpm']];
@@ -1684,7 +1691,17 @@
     ui.ocRotorDamping.addEventListener('input', () => { params.ocRotorDamping = +ui.ocRotorDamping.value / 1000; syncControlUI(); resetSim(); lastHudDraw = -1e9; });
     ui.ocRotorDrive.addEventListener('input', () => { params.ocRotorDrive = +ui.ocRotorDrive.value / 1000; syncControlUI(); resetSim(); lastHudDraw = -1e9; });
     ui.ocRotorPhaseDeg.addEventListener('input', () => { params.ocRotorPhaseDeg = +ui.ocRotorPhaseDeg.value; syncControlUI(); resetSim(); lastHudDraw = -1e9; });
-    ui.ocStatorDamping.addEventListener('input', () => { params.ocStatorDamping = +ui.ocStatorDamping.value / 1000; syncControlUI(); });
+    ui.ocPresetCoast.addEventListener('click', () => applyOcPreset('coast'));
+    ui.ocPresetDrive.addEventListener('click', () => applyOcPreset('drive'));
+    ui.ocPresetKick.addEventListener('click', () => applyOcPreset('kick'));
+    ui.btnOcScan.addEventListener('click', () => { ui.ocScanReadout.textContent = 'OC扫参中：27组，每组0.50s…'; setTimeout(() => { try { const scan = runOcDriveScan(); ui.ocScanReadout.textContent = formatOcScan(scan); } catch (e) { ui.ocScanReadout.textContent = 'OC扫参失败：' + e.message; } }, 30); });
+    ui.btnOcScanCsv.addEventListener('click', () => { try { const x = downloadOcScanCsv(); ui.ocScanReadout.textContent += '\n已导出' + x.name + '（' + x.rows + '行，' + x.size + 'B）'; } catch (e) { ui.ocScanReadout.textContent = '导出失败：' + e.message; } });
+    for (const j of ['A', 'B', 'C']) {
+      for (const [prefix, scale] of [['ocStatorDamping', 1 / 1000], ['ocStatorInitialRpm', 1], ['ocStatorPhase', 1]]) {
+        const key = prefix + j, el = $('#' + key); if (!el) continue;
+        el.addEventListener('input', () => { params[key] = +el.value * scale; if (prefix === 'ocStatorPhase') physics.configure(params); syncControlUI(); resetSim(); lastHudDraw = -1e9; });
+      }
+    }
     ui.statorCount.addEventListener('input', () => {
       params.statorCount = +ui.statorCount.value;
       params.pairPhasesDeg = Array(params.statorCount).fill(params.globalPhaseDeg);
@@ -2705,6 +2722,51 @@
     if (!lastTorqueLedger) throw new Error('请先运行闭合转矩台账审计');
     const blob = new Blob([torqueLedgerCsv(lastTorqueLedger)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'magnet-motor-lab-torque-ledger-audit.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
     return { name: a.download, size: blob.size, rows: lastTorqueLedger.rows.length };
+  }
+
+  // v3.22 OC-native presets and drive scan: these write ONLY oc* state and never touch lab tuning parameters.
+  let lastOcScan = null;
+  function applyOcPreset(kind) {
+    if (params.layoutMode !== 'oc') return;
+    const allD = ['A', 'B', 'C'];
+    if (kind === 'coast') { params.ocRotorInitialRpm = 80; params.ocRotorDamping = .0006; params.ocRotorDrive = 0; params.ocRotorPhaseDeg = 0; for (const j of allD) { params['ocStatorDamping' + j] = .00004; params['ocStatorInitialRpm' + j] = 0; params['ocStatorPhase' + j] = 0; } }
+    else if (kind === 'drive') { params.ocRotorInitialRpm = 80; params.ocRotorDamping = .0006; params.ocRotorDrive = .005; params.ocRotorPhaseDeg = 0; for (const j of allD) { params['ocStatorDamping' + j] = .00004; params['ocStatorInitialRpm' + j] = 0; params['ocStatorPhase' + j] = 0; } }
+    else { params.ocRotorInitialRpm = 80; params.ocRotorDamping = 0; params.ocRotorDrive = 0; params.ocRotorPhaseDeg = 0; for (const j of allD) { params['ocStatorDamping' + j] = 0; params['ocStatorInitialRpm' + j] = 0; params['ocStatorPhase' + j] = 0; } }
+    physics.configure(params); syncControlUI(); resetSim(); sim.playing = true; syncPlayButton(); lastHudDraw = -1e9;
+  }
+  function ocScanRowsCsv(scan) {
+    const header = ['rotorInitialRpm_setting', 'rotorDrive_mNm_setting', 'rotorDamping_mNm_setting', 't_s', 'rotorFinalRpm', 'statorFinalRpmA', 'statorFinalRpmB', 'statorFinalRpmC', 'externalWork_mJ', 'viscousHeat_mJ', 'hypWork_mJ', 'Emech_mJ', 'residual_uJ', 'guard', 'rotorSides', 'statorDampingAmNm', 'statorDampingBmNm', 'statorDampingCmNm', 'statorInitialRpmA', 'statorInitialRpmB', 'statorInitialRpmC', 'statorPhaseAdeg', 'statorPhaseBdeg', 'statorPhaseCdeg'];
+    const lines = [header.join(',')];
+    for (const r of scan.rows) lines.push([r.rpm, r.drive_mNm, r.damping_mNm, r.t, r.finalRpm, r.statorRpmA, r.statorRpmB, r.statorRpmC, r.work_mJ, r.heat_mJ, r.hypWork_mJ, r.E_mJ, r.res_uJ, r.guard, scan.context.rotorSides, scan.context.statorDampingA_mNm, scan.context.statorDampingB_mNm, scan.context.statorDampingC_mNm, scan.context.statorInitialRpmA, scan.context.statorInitialRpmB, scan.context.statorInitialRpmC, scan.context.statorPhaseA, scan.context.statorPhaseB, scan.context.statorPhaseC].join(','));
+    return lines.join('\n') + '\n';
+  }
+  function runOcDriveScan() {
+    if (params.layoutMode !== 'oc') throw new Error('请先切到OC MPMM布局');
+    const keys = ['ocRotorInitialRpm', 'ocRotorDamping', 'ocRotorDrive'], backup = {}; for (const k of keys) backup[k] = params[k];
+    const wasPlaying = sim.playing; sim.playing = false;
+    const rpms = [0, 80, 160], drives = [-5, 0, 5], damps = [.2, .6, 2], steps = 500, h = .001, rows = [];
+    const context = { rotorSides: params.ocRotorSides, statorDampingA_mNm: params.ocStatorDampingA * 1000, statorDampingB_mNm: params.ocStatorDampingB * 1000, statorDampingC_mNm: params.ocStatorDampingC * 1000, statorInitialRpmA: params.ocStatorInitialRpmA, statorInitialRpmB: params.ocStatorInitialRpmB, statorInitialRpmC: params.ocStatorInitialRpmC, statorPhaseA: params.ocStatorPhaseA, statorPhaseB: params.ocStatorPhaseB, statorPhaseC: params.ocStatorPhaseC };
+    try {
+      for (const rpm of rpms) for (const drive of drives) for (const damp of damps) {
+        params.ocRotorInitialRpm = rpm; params.ocRotorDrive = drive / 1000; params.ocRotorDamping = damp / 1000; resetSim();
+        for (let i = 0; i < steps && !sim.guard; i++) physicsStep(h);
+        const e = physics.mechEnergy(sim.theta, sim.w), res = (e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat)) * 1e6, rr = sim.ocOmega.map((w) => w * 60 / Math.PI / 2);
+        rows.push({ rpm, drive_mNm: drive, damping_mNm: damp, t: sim.t, finalRpm: sim.w * 60 / Math.PI / 2, statorRpmA: rr[0], statorRpmB: rr[1], statorRpmC: rr[2], work_mJ: sim.work * 1000, heat_mJ: sim.heat * 1000, hypWork_mJ: sim.hypWork * 1000, E_mJ: e.total * 1000, res_uJ: res, guard: sim.guard });
+      }
+    } finally {
+      Object.assign(params, backup); syncControlUI(); resetSim(); sim.playing = wasPlaying; syncPlayButton(); lastHudDraw = -1e9;
+    }
+    lastOcScan = { rows, context, steps, h };
+    return lastOcScan;
+  }
+  function formatOcScan(scan) {
+    const rs = scan.rows, maxAbs = Math.max(...rs.map((r) => Math.abs(r.res_uJ))), guards = rs.filter((r) => r.guard).length, negRes = Math.min(...rs.map((r) => r.res_uJ));
+    return 'OC扫参完成：' + rs.length + '组 × ' + scan.steps + '步(h=' + scan.h + 's) → t=' + (scan.steps * scan.h).toFixed(2) + 's；初速{0,80,160}rpm × 外驱{−5,0,+5}mN·m × 转子阻尼{.2,.6,2}mN·m·s/rad。最大|数值残差|=' + maxAbs.toFixed(2) + 'µJ（最小残差' + negRes.toFixed(2) + '），guard=' + guards + '。\n正外驱行externalWork>0是外部注入，不是无源输出；默认参考行(80,0,.6)末速=' + (rs.find((r) => r.rpm === 80 && r.drive_mNm === 0 && r.damping_mNm === .6)?.finalRpm ?? NaN).toFixed(3) + 'rpm。';
+  }
+  function downloadOcScanCsv() {
+    if (!lastOcScan) throw new Error('请先运行OC扫参');
+    const blob = new Blob([ocScanRowsCsv(lastOcScan)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'magnet-motor-lab-oc-drive-scan.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastOcScan.rows.length };
   }
 
   function updateFieldParticles(now) {
@@ -4043,9 +4105,10 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.21.0',
+      version: '3.22.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
+      ocNative: { preset: applyOcPreset, runScan: runOcDriveScan, scan: () => lastOcScan ? JSON.parse(JSON.stringify(lastOcScan)) : null, csv: () => lastOcScan ? ocScanRowsCsv(lastOcScan) : '', formatScan: formatOcScan },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,

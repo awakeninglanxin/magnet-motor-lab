@@ -51,3 +51,8 @@ PARAM|OC参数面板显隐|lab三区+tuner仅opacity→真正display:none|v3.20|
 PARAM|ocRotorInitialRpm/ocRotorDamping/ocRotorDrive/ocRotorPhaseDeg|新增OC专属默认80rpm/.0006N·m·s/rad/0/0°|v3.21|OC面板独立滑条；resetSim/physicsStep走OC分支；不再把lab initialRpm/damping/drive/phaseDeg/hypothesisMode改成OC值
 PARAM|lab dynamics on OC enter|旧：临时改写为80/.0006/0/0°/false→不改写|v3.21|切OC保留lab 0/.012/0/22.5°/true；OC外驱τext通过∫τωdt单独记外功，OC无假说τHyp=0
 PARAM|OC可见UI|仍显示lab磁矩箭头/夹心公式/调优状态→隐藏|v3.21|仅保留OC自有公式、OC动力学控件与通用播放/拨动/重置；tuneStatus由JS重写class，CSS另用#tuneStatus在OC强制隐藏
+PARAM|ocStatorDamping|共用.00004一支→删除；拆成A/B/C各.00004|v3.22|三环独立阻尼实际进入每环阻尼力矩与热；QA单步耗散率与各自cω²和相对差1.99e-6
+PARAM|ocStatorInitialRpmA/B/C|新增各0rpm范围−300..300|v3.22|三环独立初角速度赋sim.ocOmega；QA 45/−30/90rpm实测一致
+PARAM|ocStatorPhaseA/B/C|新增各0°范围0..360相对槽径向|v3.22|α_j(0)=β_j+phase_j；QA10/20/35°→初角10/130.769/256.538°
+PARAM|ocPreset buttons|新增OC无外驱滑行/外驱+5mN·m注入/瞬时拨动无粘滞|v3.22|只写oc*，labDrive/Damp/Rpm/Phase/Hyp原样；外驱正功单列，瞬时初动能非无源
+PARAM|ocNative.runScan/CSV|新增27组扫参|v3.22|初速{0,80,160}×外驱{−5,0,+5}mN·m×转子阻尼{.2,.6,2}mN；.50s/组共27行，最大|残差|14.78µJ，0guard，12组work>0，CSV6095B/27行

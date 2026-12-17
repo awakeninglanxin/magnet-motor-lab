@@ -237,7 +237,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg；OC模式隐藏lab箭头开关/夹心模型说明/调优状态和按钮，只保留通用播放/拨动/重置与OC自有模型公式；默认外驱0、无假说。 · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形；奇数边交替切向有一处同号接缝 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
+      <p class="panel-head-meta">结构版本 v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg；OC模式隐藏lab箭头开关/夹心模型说明/调优状态和按钮，只保留通用播放/拨动/重置与OC自有模型公式；默认外驱0、无假说。 · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形；奇数边交替切向有一处同号接缝 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -273,9 +273,21 @@
           <div class="field"><div class="field-head"><label for="ocSlotB">B 槽位/13</label><output id="ocSlotBOut">#4</output></div><input id="ocSlotB" type="range" min="0" max="12" step="1" value="4" aria-label="OC定子B槽位索引"></div>
           <div class="field"><div class="field-head"><label for="ocSlotC">C 槽位/13</label><output id="ocSlotCOut">#8</output></div><input id="ocSlotC" type="range" min="0" max="12" step="1" value="8" aria-label="OC定子C槽位索引"></div>
         </div>
-        <div class="field">
-          <div class="field-head"><label for="ocStatorDamping">定子环间隙滑动/转动阻尼</label><output id="ocStatorDampingOut">0.040 mN·m·s/rad</output></div>
-          <input id="ocStatorDamping" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC三个套在螺杆间隙中的径向充磁定子环的转动黏性阻尼；无轴承；径向滑动/倾斜尚未积分">
+        <p class="hint"><b>三枚定子环各自独立</b>：A/B/C分别有粘滞阻尼、初速、相对槽径向的初始角偏移；不再共用一条“定子阻尼/初始条件”。改参数只重置OC，不动lab。</p>
+        <div class="field-row">
+          <div class="field"><div class="field-head"><label for="ocStatorDampingA">A环阻尼 c_sA</label><output id="ocStatorDampingAOut">0.040 mN·m·s/rad</output></div><input id="ocStatorDampingA" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC定子A环独立转动粘滞阻尼"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorDampingB">B环阻尼 c_sB</label><output id="ocStatorDampingBOut">0.040 mN·m·s/rad</output></div><input id="ocStatorDampingB" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC定子B环独立转动粘滞阻尼"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorDampingC">C环阻尼 c_sC</label><output id="ocStatorDampingCOut">0.040 mN·m·s/rad</output></div><input id="ocStatorDampingC" type="range" min="0" max="0.2" step="0.005" value="0.04" aria-label="OC定子C环独立转动粘滞阻尼"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><div class="field-head"><label for="ocStatorInitialRpmA">A环初速 ω_sA</label><output id="ocStatorInitialRpmAOut">0 rpm</output></div><input id="ocStatorInitialRpmA" type="range" min="-300" max="300" step="5" value="0" aria-label="OC定子A环独立初始角速度rpm"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorInitialRpmB">B环初速 ω_sB</label><output id="ocStatorInitialRpmBOut">0 rpm</output></div><input id="ocStatorInitialRpmB" type="range" min="-300" max="300" step="5" value="0" aria-label="OC定子B环独立初始角速度rpm"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorInitialRpmC">C环初速 ω_sC</label><output id="ocStatorInitialRpmCOut">0 rpm</output></div><input id="ocStatorInitialRpmC" type="range" min="-300" max="300" step="5" value="0" aria-label="OC定子C环独立初始角速度rpm"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><div class="field-head"><label for="ocStatorPhaseA">A环初始偏移 α₀A</label><output id="ocStatorPhaseAOut">0°</output></div><input id="ocStatorPhaseA" type="range" min="0" max="360" step="5" value="0" aria-label="OC定子A环相对槽径向的初始角偏移"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorPhaseB">B环初始偏移 α₀B</label><output id="ocStatorPhaseBOut">0°</output></div><input id="ocStatorPhaseB" type="range" min="0" max="360" step="5" value="0" aria-label="OC定子B环相对槽径向的初始角偏移"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorPhaseC">C环初始偏移 α₀C</label><output id="ocStatorPhaseCOut">0°</output></div><input id="ocStatorPhaseC" type="range" min="0" max="360" step="5" value="0" aria-label="OC定子C环相对槽径向的初始角偏移"></div>
         </div>
         <p class="hint"><b>OC独立动力学参数</b>：以下只作用于OC点偶极模型，不读写夹心lab的initialRpm/damping/drive/phaseDeg；改后重置OC初态。默认：转子80rpm、转子粘滞.00060N·m·s/rad、外驱0、初相位0°；无隐功率源。</p>
         <div class="field-row">
@@ -286,6 +298,16 @@
           <div class="field"><div class="field-head"><label for="ocRotorDrive">OC转子外驱 τ_ext</label><output id="ocRotorDriveOut">0.0 mN·m</output></div><input id="ocRotorDrive" type="range" min="-20" max="20" step="0.5" value="0" aria-label="OC转子独立外驱扭矩，显示单位mN·m，默认0；正值持续注入外功"></div>
           <div class="field"><div class="field-head"><label for="ocRotorPhaseDeg">OC转子初始角 θ₀</label><output id="ocRotorPhaseDegOut">0.0°</output></div><input id="ocRotorPhaseDeg" type="range" min="0" max="90" step="1.5" value="0" aria-label="OC转子初始相位角，度，相对OC定子槽位"></div>
         </div>
+        <div class="field-row">
+          <button class="mini-btn" id="ocPresetCoast" type="button" title="仅设OC参数：无外驱、转子80rpm、转子与三环阻尼默认">OC无外驱滑行</button>
+          <button class="mini-btn" id="ocPresetDrive" type="button" title="仅设OC参数：转子80rpm、转子粘滞默认、外驱+5mN·m，三环默认阻尼；外功单独记账">OC外驱注入 +5mN·m</button>
+          <button class="mini-btn" id="ocPresetKick" type="button" title="仅设OC参数：转子初速80rpm、转子与三环粘滞0、外驱0；一次初动能，非永动机">OC瞬时拨动·无粘滞</button>
+        </div>
+        <div class="phase-tools">
+          <button class="mini-btn" id="btnOcScan" type="button">OC扫参：初速×外驱×转子阻尼（27组）</button>
+          <button class="mini-btn" id="btnOcScanCsv" type="button">导出OC扫参CSV</button>
+        </div>
+        <pre class="torus-verify" id="ocScanReadout">OC扫参未运行：固定其他当前OC参数，每组从OC初态积分0.50s；外驱功与热单独记录。</pre>
         <pre class="torus-verify" id="ocReadout">OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。</pre>
         <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，无假说功率；OC外驱默认0，若滑块调为正τext则计入外部功（不是无源）。不是原视频转速/永续输出实测；参数与原始仿真的差异见README §16。</p>
         <details class="model-notes oc-model-notes">
