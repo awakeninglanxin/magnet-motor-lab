@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 11946,
+  "size": 13297,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -16,9 +16,9 @@
   ],
   "files": {
     "manifest.json": {
-      "bytes": 1571,
+      "bytes": 2033,
       "bom": false,
-      "appVersion": "3.6.0",
+      "appVersion": "3.7.0",
       "files": [
         "current-parameters.csv",
         "gap-sweep-4points.csv",
@@ -28,78 +28,26 @@
         "m0-poincare-summary.csv",
         "egg-spiral-layers.csv",
         "fourier-auto-history.csv"
-      ]
+      ],
+      "m0HistoryFields": "gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8. Iota is null when no closed ψ contour exists."
     },
     "current-parameters.csv": {
       "bytes": 1299,
       "bom": true,
       "rows": 48,
-      "columns": [
+      "columns": 3,
+      "header": [
         "key",
         "value",
         "unit"
-      ],
-      "sample": [
-        "app_version",
-        "3.6.0",
-        ""
-      ],
-      "values": {
-        "app_version": "3.6.0",
-        "generated_at": "2026-12-17T05:43:25.774Z",
-        "snapshot_note": "current state; not a saved simulation file",
-        "theta_deg": "22.500000",
-        "rpm": "0.000000",
-        "sim_time_s": "0.0000",
-        "sim_playing": "false",
-        "statorCount": "8",
-        "rotorCount": "8",
-        "pattern": "alt-radial",
-        "globalPhaseDeg": "180",
-        "pairPhasesDeg": "180;180;180;180;180;180;180;180",
-        "phaseDeg": "22.5",
-        "Br_T": "1.3",
-        "gapMm": "28",
-        "damping_Nm_s_per_rad": "0.012",
-        "drive_Nm": "0",
-        "initialRpm": "0",
-        "simSpeed": "1",
-        "hypothesisMode": "false",
-        "hypPowerBase_mW": "68.00",
-        "hypG": "1.00000000",
-        "hypPower_mW": "34.000",
-        "hypIdleRpm": "22.2402",
-        "hypRms_T": "2.799965e-3",
-        "hypRefRms_T": "2.799965e-3",
-        "hypP0Effective_mW": "34.0000",
-        "hypSpeedFactor": "0.50000000",
-        "hypSpeedRefRpm": "22.240186030869",
-        "hypPowerAtRefSpeed_mW": "68.0000",
-        "hypSpeedLaw": "S=(1+3u^2)/(2(1+u^2)), u=omega/omega_ref",
-        "hypWork_mJ": "0.0000",
-        "heat_mJ": "0.0000",
-        "work_mJ": "0.0000",
-        "E_mJ": "0.0000",
-        "residual_uJ": "0.0000",
-        "showEggOutline": "false",
-        "showTorusRef": "false",
-        "torusKnotNK": "2,3",
-        "torusTwist": "1",
-        "fieldLineDensity": "2.5",
-        "fieldProbeSpeed": "1",
-        "eggSpiralMode": "fibonacci",
-        "eggSpiralN": "14",
-        "eggSpiralTotalDeg": "540",
-        "eggAngleLaw": "uniform",
-        "eggK_manual": "0.6180339887498948",
-        "eggB_manual": "1.618033988749895"
-      }
+      ]
     },
     "gap-sweep-4points.csv": {
       "bytes": 709,
       "bom": true,
       "rows": 4,
-      "columns": [
+      "columns": 16,
+      "header": [
         "delta_x_mm",
         "raw_rms_T",
         "G_structure",
@@ -116,19 +64,14 @@
         "P_at_ref_speed_mW",
         "speed_factor_at_rest",
         "speed_ref_rpm"
-      ],
-      "sample": [
-        "10",
-        "1.5184015e-3",
-        "0.294082",
-        "9.9988"
       ]
     },
     "golden-egg-phases.csv": {
       "bytes": 1064,
       "bom": true,
       "rows": 8,
-      "columns": [
+      "columns": 12,
+      "header": [
         "pair_index",
         "phase_deg",
         "delta_from_180_deg",
@@ -141,64 +84,47 @@
         "rms_rel",
         "target_aspect",
         "measured_aspect"
-      ],
-      "sample": [
-        "1",
-        "106.226045",
-        "-73.773955",
-        "golden-limit egg"
       ]
     },
     "fourier-components.csv": {
       "bytes": 829,
       "bom": true,
       "rows": 22,
-      "columns": [
+      "columns": 3,
+      "header": [
         "key",
         "value",
         "unit"
-      ],
-      "sample": [
-        "theta_deg",
-        "22.5000",
-        "deg"
       ]
     },
     "fourier-mode-energies.csv": {
       "bytes": 1162,
       "bom": true,
       "rows": 33,
-      "columns": [
+      "columns": 3,
+      "header": [
         "m",
         "pol_pair_fraction_of_Epol",
         "tor_pair_fraction_of_Etor"
-      ],
-      "sample": [
-        "0",
-        "3.55834012e-32",
-        "2.93370990e-32"
       ]
     },
     "m0-poincare-summary.csv": {
       "bytes": 342,
       "bom": true,
       "rows": 11,
-      "columns": [
+      "columns": 3,
+      "header": [
         "key",
         "value",
         "unit"
-      ],
-      "sample": [
-        "theta_deg",
-        "22.5000",
-        "deg"
       ]
     },
     "egg-spiral-layers.csv": {
       "bytes": 1974,
       "bom": true,
       "rows": 14,
-      "columns": [
+      "columns": 15,
+      "header": [
         "mode",
         "N",
         "total_slider_deg",
@@ -214,19 +140,14 @@
         "spiral_deg",
         "max_radius_world",
         "vertices"
-      ],
-      "sample": [
-        "fibonacci",
-        "14",
-        "540",
-        "uniform"
       ]
     },
     "fourier-auto-history.csv": {
-      "bytes": 659,
+      "bytes": 1164,
       "bom": true,
       "rows": 3,
-      "columns": [
+      "columns": 31,
+      "header": [
         "seq",
         "time_iso",
         "perf_ms",
@@ -243,17 +164,26 @@
         "dominantTorMode",
         "m0_significant",
         "m0_closedLoops",
-        "nearRationalGlobalStreamlines"
+        "nearRationalGlobalStreamlines",
+        "gap_mm",
+        "phase_signature",
+        "m0_fluxExtrema",
+        "m0_fluxIds",
+        "m0_iota_first",
+        "m0_iotaMedian",
+        "m0_iotaMin",
+        "m0_iotaMax",
+        "m0_bestRational",
+        "m0_bestRationalDistance",
+        "m0_rangeContains1_12",
+        "m0_rangeContains1_8",
+        "m0_near1_12",
+        "m0_near1_8"
       ],
-      "sample": [
-        "1",
-        "2026-12-17T05:43:25.719Z",
-        "56",
-        "0"
-      ]
+      "historyRecords": 3
     },
     "README.txt": {
-      "bytes": 1151,
+      "bytes": 1535,
       "bom": false
     }
   }

@@ -837,8 +837,8 @@
     fieldEngineReadout: $('#fieldEngineReadout'),
     showEggOutline: $('#showEggOutline'), btnEggPhase: $('#btnEggPhase'), eggFitReadout: $('#eggFitReadout'),
     showTorusRef: $('#showTorusRef'), torusKnotNK: $('#torusKnotNK'), torusTwist: $('#torusTwist'), torusTwistOut: $('#torusTwistOut'), torusVerifyReadout: $('#torusVerifyReadout'),
-    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'), btnScanM0: $('#btnScanM0'), m0ScanReadout: $('#m0ScanReadout'),
-    btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'), btnExportGif: $('#btnExportGif'),
+    btnFourier: $('#btnFourier'), fourierReadout: $('#fourierReadout'), analysisNotes: $('#analysisNotes'), poincareCanvas: $('#poincareCanvas'), poincareReadout: $('#poincareReadout'), btnScanM0: $('#btnScanM0'), m0ScanReadout: $('#m0ScanReadout'), m0HeatmapCanvas: $('#m0HeatmapCanvas'), m0HeatmapReadout: $('#m0HeatmapReadout'), m0HeatmapPhase: $('#m0HeatmapPhase'), btnExportM0GridCsv: $('#btnExportM0GridCsv'), btnExportM0HeatmapPng: $('#btnExportM0HeatmapPng'),
+    btnGapCompare: $('#btnGapCompare'), gapCompareDialog: $('#gapCompareDialog'), gapThumbImage: $('#gapThumbImage'), gapDialogImage: $('#gapDialogImage'), closeGapDialog: $('#closeGapDialog'), btnExportGapCsv: $('#btnExportGapCsv'), btnExportGif: $('#btnExportGif'), gifMode: $('#gifMode'),
     hypothesisMode: $('#hypothesisMode'), hypPower: $('#hypPower'), hypPowerOut: $('#hypPowerOut'), hypReadout: $('#hypReadout'), hypWorkVal: $('#hypWorkVal'),
     phaseOut: $('#phaseOut'), brOut: $('#brOut'), gapOut: $('#gapOut'), dampingOut: $('#dampingOut'),
     driveOut: $('#driveOut'), initialRpmOut: $('#initialRpmOut'), simSpeedOut: $('#simSpeedOut'),
@@ -1090,8 +1090,9 @@
     for (const layer of spiralNow.meta) spiralRows.push([spiralNow.mode, spiralNow.N, spiralNow.totalDeg, spiralNow.angleLaw, spiralNow.totalUsedDeg.toFixed(6), layer.n, layer.k.toFixed(9), layer.b.toFixed(9), layer.amp !== undefined ? layer.amp.toFixed(6) : Math.sqrt(layer.n).toFixed(6), layer.scale.toFixed(8), layer.rotationDeg.toFixed(4), layer.worldRotationDeg.toFixed(4), layer.spiralDeg.toFixed(8), layer.maxRadius.toFixed(8), layer.vertices]);
     const spiralCsv = csvTable(spiralRows);
     const fHist = fourierAutoHistory.slice();
-    const histRows = [['seq', 'time_iso', 'perf_ms', 'sim_time_s', 'theta_deg', 'trigger', 'Etor_Epol', 'toroidalFraction', 'pol_m0', 'tor_m0', 'pol_m8_pair', 'tor_m8_pair', 'dominantPolMode', 'dominantTorMode', 'm0_significant', 'm0_closedLoops', 'nearRationalGlobalStreamlines']];
-    for (const h of fHist) histRows.push([h.seq, h.timeIso, h.perfMs, h.simTime_s, h.thetaDeg.toFixed(4), h.trigger, h.Etor_Epol.toFixed(8), h.toroidalFraction.toFixed(8), h.pol_m0.toExponential(8), h.tor_m0.toExponential(8), h.pol_m8_pair.toExponential(8), h.tor_m8_pair.toExponential(8), h.dominantPolMode, h.dominantTorMode, h.m0_significant, h.m0_closedLoops, h.nearRationalGlobalStreamlines]);
+    const histRows = [['seq', 'time_iso', 'perf_ms', 'sim_time_s', 'theta_deg', 'trigger', 'Etor_Epol', 'toroidalFraction', 'pol_m0', 'tor_m0', 'pol_m8_pair', 'tor_m8_pair', 'dominantPolMode', 'dominantTorMode', 'm0_significant', 'm0_closedLoops', 'nearRationalGlobalStreamlines', 'gap_mm', 'phase_signature', 'm0_fluxExtrema', 'm0_fluxIds', 'm0_iota_first', 'm0_iotaMedian', 'm0_iotaMin', 'm0_iotaMax', 'm0_bestRational', 'm0_bestRationalDistance', 'm0_rangeContains1_12', 'm0_rangeContains1_8', 'm0_near1_12', 'm0_near1_8']];
+    const histIota = (v) => v == null ? '' : Number(v).toExponential(8);
+    for (const h of fHist) histRows.push([h.seq, h.timeIso, h.perfMs, h.simTime_s, h.thetaDeg.toFixed(4), h.trigger, h.Etor_Epol.toFixed(8), h.toroidalFraction.toFixed(8), h.pol_m0.toExponential(8), h.tor_m0.toExponential(8), h.pol_m8_pair.toExponential(8), h.tor_m8_pair.toExponential(8), h.dominantPolMode, h.dominantTorMode, h.m0_significant, h.m0_closedLoops, h.nearRationalGlobalStreamlines, h.gap_mm, h.phaseSignature, h.m0_fluxExtrema ?? '', h.m0_fluxIds, histIota(h.m0_iota_first), histIota(h.m0_iotaMedian), histIota(h.m0_iotaMin), histIota(h.m0_iotaMax), h.m0_bestRational, h.m0_bestRationalDistance == null ? '' : Number(h.m0_bestRationalDistance).toExponential(8), h.m0_rangeContains1_12, h.m0_rangeContains1_8, h.m0_near1_12, h.m0_near1_8]);
     const fourierHistoryCsv = csvTable(histRows);
     const files = [
       { name: 'current-parameters.csv', data: currentCsv },
@@ -1105,13 +1106,14 @@
     ];
     const manifest = {
       package: 'magnet-motor-lab data package', generatedAt: stamp, appVersion: window.__rotorLab.version,
-      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF.',
+      description: 'Current parameter/Fourier snapshot plus reference Δx sweep, golden-egg phase design table, current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. A separate 627-state θ×Δx×phase iota grid CSV and PNG heatmap are downloadable from the m=0 analysis panel.',
       gapSweepReference: { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', phases: '8 x 180 deg (all facing pairs anti-phase)', Br_T: 1.3, theta0_deg: 22.5, gaps_mm: [10, 28, 60, 160], powerBaseRef_mW: params.hypPower * 1000, damping_SI: params.damping, G_definition: '(B_rms(theta0,gap)/B_rms_ref)^2; ref=page initial default 8/8 all180 gap28mm', P0eff_definition: 'P0* × G_structure × S(omega); S=(1+3u²)/(2(1+u²)), u=omega/omega_ref', speedRef_rpm: 22.240186030869, gapSweepPconvention: 'P_hyp_at_rest_mW=P0*·G·S(0), S(0)=0.5; P_at_ref_speed_mW=P0*·G; idle_rpm solves S(omega) self-consistently' },
       honesty: 'The structural G(idle) model is an explicit phenomenological hypothesis, not derived from Kryon/Bashar or any validated extra-dimensional coupling. Fourier/m0 data are from the same point-dipole field; they are not evidence of net energy output.',
+      m0HistoryFields: 'gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8. Iota is null when no closed ψ contour exists.',
       files: files.map((x) => x.name)
     };
     files.unshift({ name: 'manifest.json', data: JSON.stringify(manifest, null, 2) + '\n' });
-    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600)\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
+    files.push({ name: 'README.txt', data: 'Magnet motor lab data package\r\nGenerated: ' + stamp + '\r\n\r\nCSV encoding: UTF-8 BOM, CRLF, comma separated; quote rule double-quote.\r\n\r\nFiles:\r\n- manifest.json: this scope and honesty notes\r\n- current-parameters.csv: current live parameters + derived G, P_hyp, idle and energy residuals\r\n- gap-sweep-4points.csv: reference Δx 10/28/60/160 mm sweep using current base power/damping, fixed 8/8 all180° reference geometry\r\n- golden-egg-phases.csv: eight phase values, target design parameters and fit metrics\r\n- fourier-components.csv: current θ, E_tor/E_pol, m=0 and m=±8 fractions, dominant modes, verdict\r\n- fourier-mode-energies.csv: paired mode fractions for m=0..32 (FFT size 64)\r\n- m0-poincare-summary.csv: m=0 poloidal flux-surface sampling and Poincaré status\r\n- egg-spiral-layers.csv: current spiral mode/N/total angle, each layer n scale angle k_n/b_n and world radius\r\n- fourier-auto-history.csv: in-session Fourier/m0 auto + manual/export records (θ, trigger, Etor/Epol, m0, m8, closed loops; max 600). v3.7 adds gap_mm, phase_signature, flux IDs/extrema, m0 iota first/median/min/max (closed ψ contours only; blank when no closed contour), best rational and 1/12, 1/8 range/near audits.\r\n- m=0 parameter-grid CSV and heatmap PNG are separate UI downloads (not in this ZIP): 19θ×11Δx×3phases=627 states; CSV includes per-state closed contour count, iota stats and rational audits.\r\n\r\nThe G/idle relation is a hypothetical phenomenological model, not an experimentally established free-energy mechanism.\r\n' });
     return files;
   }
   function downloadDataPackage() {
@@ -1120,16 +1122,25 @@
     a.href = url; a.download = 'magnet-motor-lab-data-package.zip';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
   }
-  let lastGifResult = null, gifExportBusy = false;
-  async function exportGifSticker(download = true) {
+  let lastGifResult = null, gifExportBusy = false, lastGifModeSummary = '';
+  async function exportGifSticker(download = true, modeOverride = null) {
     if (gifExportBusy) return null;
     if (!window.GIFGen) throw new Error('GIF 编码器未载入');
+    const mode = (modeOverride || (ui.gifMode && ui.gifMode.value) || 'cruise') === 'actual' ? 'actual' : 'cruise';
+    const signedRpm = sim.w / RPM, absActualRpm = Math.abs(signedRpm);
+    const cruiseRpm = sim.hypIdleRpm > 0 ? sim.hypIdleRpm : (absActualRpm > 0.01 ? absActualRpm : 22.240186);
+    if (mode === 'actual' && !(absActualRpm >= 0.01)) throw new Error('“真机转周期”需要当前转子有非零转速：先点“拨一下”运行，或切回“假说巡航”。');
+    const targetRpm = mode === 'actual' ? absActualRpm : cruiseRpm;
+    if (!(targetRpm > 0) || !Number.isFinite(targetRpm)) throw new Error('GIF旋转速度无效');
+    const direction = mode === 'actual' ? (signedRpm < 0 ? -1 : 1) : 1, angularStepDeg = direction * 360 / 18;
+    const periodMs = 60000 / targetRpm, N = 18, delayCs = Math.round(periodMs / N / 10);
+    if (!(delayCs >= 2 && delayCs <= 60000)) throw new Error('当前转速超出GIF延迟可编码范围（约0.0056–1667 rpm）');
+    const DELAY = delayCs * 10;
     gifExportBusy = true;
     const btn = ui.btnExportGif, originalHtml = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = '正在生成同步 GIF…'; if (s) s.textContent = '360×360 · 18帧 · 请稍候'; }
+    if (btn) { btn.disabled = true; const b = btn.querySelector('b'), s = btn.querySelector('small'); if (b) b.textContent = mode === 'actual' ? '正在生成真机周期 GIF…' : '正在生成巡航同步 GIF…'; if (s) s.textContent = '360×360 · 18帧 · ' + targetRpm.toFixed(2) + 'rpm'; }
     await new Promise((r) => setTimeout(r, 35));
-    const cruiseRpm = sim.hypIdleRpm > 0 ? sim.hypIdleRpm : (Math.abs(sim.w / RPM) > 0.01 ? Math.abs(sim.w / RPM) : 22.240186);
-    const N = 18, periodMs = 60000 / cruiseRpm, DELAY = Math.max(20, Math.round(periodMs / N / 10) * 10), TILE = 120;
+    const TILE = 120;
     const t0 = performance.now(), W = 360, H = 360, TOP = 240;
     const comp = document.createElement('canvas'); comp.width = W; comp.height = H;
     const ctx = comp.getContext('2d', { willReadFrequently: true });
@@ -1144,10 +1155,10 @@
       const visW = view.W - view.P, visH = view.H - view.B;
       const cropH = Math.min(visH * 0.94, visW / 1.5 * 0.95), cropW = cropH * 1.5;
       const cropX = Math.max(0, Math.min(view.W - cropW, visW / 2 - cropW / 2)), cropY = Math.max(0, Math.min(view.H - cropH, visH / 2 - cropH / 2));
-      // v3.6: animate one rotor revolution at the predicted cruise speed, with camera fixed.
-      // Every frame rotates the rotor, recomputes 3D field lines/shells and redraws all three slices.
+      // v3.6–3.7: two rotation laws, camera fixed. cruise = predicted idle speed; actual = signed current |rpm|.
+      // Every frame rotates the rotor in the chosen direction, recomputes 3D fields and all three slices.
       for (let f = 0; f < N; f++) {
-        const theta = saved.theta + TAU * f / N;
+        const theta = saved.theta + direction * TAU * f / N;
         sim.theta = theta; rotorVisual.pivot.rotation.x = theta;
         updateFieldVisuals(true);
         sctx.fillStyle = '#071426'; sctx.fillRect(0, 0, W, H - TOP);
@@ -1166,8 +1177,8 @@
         ctx.drawImage(renderer.domElement, cropX * dprX, cropY * dprY, cropW * dprX, cropH * dprY, 0, 0, W, TOP);
         const gr = ctx.createLinearGradient(0, 0, 0, 49); gr.addColorStop(0, 'rgba(7,19,38,.76)'); gr.addColorStop(1, 'rgba(7,19,38,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 49);
         const angleDeg = ((theta * DEG + 180) % 360 + 360) % 360 - 180;
-        ctx.textAlign = 'left'; ctx.fillStyle = '#f7fbff'; ctx.font = '700 14px "Microsoft YaHei", sans-serif'; ctx.fillText('夹心磁转子 · 巡航转子一圈', 12, 21);
-        ctx.fillStyle = '#bfe7ff'; ctx.font = '600 9px "Microsoft YaHei", sans-serif'; ctx.fillText('θ=' + angleDeg.toFixed(1) + '° · ' + cruiseRpm.toFixed(2) + 'rpm · 帧 ' + (f + 1) + '/' + N + ' · 三云图同步', 12, 36);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#f7fbff'; ctx.font = '700 14px "Microsoft YaHei", sans-serif'; ctx.fillText('夹心磁转子 · ' + (mode === 'actual' ? '真机转周期一圈' : '巡航转子一圈'), 12, 21);
+        ctx.fillStyle = '#bfe7ff'; ctx.font = '600 9px "Microsoft YaHei", sans-serif'; ctx.fillText('θ=' + angleDeg.toFixed(1) + '° · ' + (direction < 0 ? '−' : '') + targetRpm.toFixed(2) + 'rpm · 帧 ' + (f + 1) + '/' + N + ' · 三云图同步', 12, 36);
         ctx.fillStyle = '#ffd78a'; ctx.textAlign = 'right'; ctx.font = '700 9px "Microsoft YaHei", sans-serif'; ctx.fillText('LAB 03 / REF MOTOR', W - 11, 19);
         ctx.drawImage(strip, 0, TOP);
         frames.push(new Uint8Array(ctx.getImageData(0, 0, W, H).data));
@@ -1195,7 +1206,7 @@
       }
       gif.finish(); bytes = gif.bytes(); blob = new Blob([bytes], { type: 'image/gif' });
       if (blob.size > 5 * 1024 * 1024) throw new Error('GIF 超过5MB：' + (blob.size / 1048576).toFixed(2) + 'MB');
-      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, periodMs: +periodMs.toFixed(2), cruiseRpm: +cruiseRpm.toFixed(6), angularStepDeg: 360 / N, frameInfo, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: 'magnet-motor-lab-sticker.gif' };
+      lastGifResult = { blob, size: blob.size, width: W, height: H, frames: N, delayMs: DELAY, loopMs: N * DELAY, periodMs: +periodMs.toFixed(2), mode, modeLabel: mode === 'actual' ? '真机转周期（当前rpm）' : '假说巡航（预估怠速）', rpmUsed: +targetRpm.toFixed(6), rpmSigned: +(direction * targetRpm).toFixed(6), direction, cruiseRpm: mode === 'cruise' ? +cruiseRpm.toFixed(6) : null, angularStepDeg, frameInfo, paletteBytes: palette.length, encodeMs: +(performance.now() - t0).toFixed(1), fileName: mode === 'actual' ? 'magnet-motor-lab-sticker-actual-rpm.gif' : 'magnet-motor-lab-sticker.gif' };
       if (download) {
         const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = lastGifResult.fileName;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
@@ -1306,13 +1317,20 @@
     ui.torusKnotNK.addEventListener('change', () => { params.torusKnotNK = ui.torusKnotNK.value; updateTorusReference(); });
     ui.torusTwist.addEventListener('input', () => { params.torusTwist = +ui.torusTwist.value; syncControlUI(); updateTorusReference(); });
     ui.btnFourier.addEventListener('click', () => { runFourierReadout('manual'); });
-    ui.btnScanM0.addEventListener('click', () => { ui.m0ScanReadout.textContent = '扫描中：48个状态…'; setTimeout(() => { ui.m0ScanReadout.textContent = formatM0Scan(scanM0FluxStates()); }, 20); });
+    ui.btnScanM0.addEventListener('click', () => {
+      ui.m0ScanReadout.textContent = '网格扫描中：19θ × 11Δx × 3相位 = 627 状态…'; ui.m0HeatmapReadout.textContent = '正在重算m=0场、闭合ψ等值线及ι…';
+      setTimeout(() => { try { const r = scanM0FluxStates(); ui.m0ScanReadout.textContent = formatM0Scan(r); } catch (e) { ui.m0ScanReadout.textContent = '网格扫描失败：' + e.message; } }, 30);
+    });
+    ui.m0HeatmapPhase.addEventListener('change', () => { if (lastM0Grid) { lastM0Grid.heatmapPhase = ui.m0HeatmapPhase.value; drawM0Heatmap(lastM0Grid, lastM0Grid.heatmapPhase); ui.m0ScanReadout.textContent = formatM0Scan(lastM0Grid); } });
+    ui.btnExportM0GridCsv.addEventListener('click', () => { try { const x = downloadM0GridCsv(); ui.m0ScanReadout.textContent = '已导出 ' + x.name + '（' + x.rows + '行数据，' + x.size + 'B）\n' + formatM0Scan(lastM0Grid); } catch (e) { ui.m0HeatmapReadout.textContent = e.message; } });
+    ui.btnExportM0HeatmapPng.addEventListener('click', () => { try { const x = downloadM0HeatmapPng(); ui.m0HeatmapReadout.textContent = '已导出 ' + x.name + '（' + x.width + '×' + x.height + '）'; } catch (e) { ui.m0HeatmapReadout.textContent = e.message; } });
     ui.analysisNotes.addEventListener('toggle', () => { if (ui.analysisNotes.open) { lastFourierAutoSig = ''; lastFourierAutoAt = -1e9; runFourierReadout('open'); } });
     ui.btnGapCompare.addEventListener('click', openGapCompareDialog);
     ui.closeGapDialog.addEventListener('click', closeGapCompareDialog);
     ui.gapCompareDialog.addEventListener('click', (e) => { if (e.target === ui.gapCompareDialog) closeGapCompareDialog(); });
     ui.btnExportGapCsv.addEventListener('click', downloadDataPackage);
-    ui.btnExportGif.addEventListener('click', () => { exportGifSticker(true).catch((e) => { if (ui.btnExportGif) ui.btnExportGif.title = 'GIF导出失败：' + e.message; }); });
+    ui.btnExportGif.addEventListener('click', () => { exportGifSticker(true).catch((e) => { if (ui.btnExportGif) ui.btnExportGif.title = 'GIF导出失败：' + e.message; if (ui.gifMode) ui.gifMode.title = 'GIF导出失败：' + e.message; }); });
+    ui.gifMode.addEventListener('change', () => { lastGifModeSummary = ''; });
     // Independent 3D line layers + probes.
     for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
@@ -1479,6 +1497,12 @@
     ui.hypWorkVal.textContent = (sim.hypWork * 1000).toFixed(2);
     ui.simClock.textContent = sim.t.toFixed(1);
     updateHypReadout();
+    if (ui.btnExportGif && ui.gifMode && !gifExportBusy) {
+      const gifModeNow = ui.gifMode.value, gifSummary = gifModeNow === 'actual'
+        ? '真机当前 · ' + Math.abs(sim.w / RPM).toFixed(2) + ' rpm' + (sim.w < 0 ? ' 反转' : '')
+        : '假说巡航 · ' + (sim.hypIdleRpm > 0 ? sim.hypIdleRpm : 22.240186).toFixed(2) + ' rpm';
+      if (gifSummary !== lastGifModeSummary) { lastGifModeSummary = gifSummary; const gs = ui.btnExportGif.querySelector('small'); if (gs) gs.textContent = gifSummary; }
+    }
     ui.fpsVal.textContent = fps ? String(fps) : '—';
     ui.triVal.textContent = renderer.info.render.triangles ? renderer.info.render.triangles.toLocaleString('en-US') : '—';
     const st = statusInfo();
@@ -2213,6 +2237,27 @@
     }
     return best;
   }
+  // Explicit low-order rational surfaces requested for the grid audit (turn / poloidal turn).
+  const M0_RATIONAL_TARGETS = [['1/12', 1 / 12], ['1/8', 1 / 8], ['1/6', 1 / 6], ['1/5', 1 / 5], ['1/4', 1 / 4], ['1/3', 1 / 3], ['2/5', 2 / 5], ['1/2', 1 / 2]];
+  function polygonAbsArea(pts) {
+    let s = 0;
+    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; s += a[0] * b[1] - b[0] * a[1]; }
+    return Math.abs(s) / 2;
+  }
+  function m0RationalTargetAudit(flux) {
+    const cs = (flux && flux.contours) || [];
+    const out = M0_RATIONAL_TARGETS.map(([label, value]) => {
+      let distance = Infinity, nearestFluxId = null, nearestIota = null;
+      for (const c of cs) {
+        if (!c.closed || !Number.isFinite(c.iota)) continue;
+        const d = Math.abs(c.iota - value);
+        if (d < distance) { distance = d; nearestFluxId = c.fluxId; nearestIota = c.iota; }
+      }
+      const rangeContains = cs.length > 0 && Number.isFinite(flux.iotaMin) && Number.isFinite(flux.iotaMax) && flux.iotaMin <= value && value <= flux.iotaMax;
+      return { label, value, distance, nearestFluxId, nearestIota, rangeContains, near: distance <= 1e-3 };
+    });
+    return { targets: out, rangeContains: out.filter((x) => x.rangeContains).map((x) => x.label), near: out.filter((x) => x.near).map((x) => x.label) };
+  }
   function fluxContoursAt(field, psi, level) {
     const nx = field.nx, nr = field.nr, xs = (i) => field.xmin + (field.xmax - field.xmin) * i / (nx - 1), rs = (j) => field.rmin + (field.rmax - field.rmin) * j / (nr - 1);
     const points = new Map(), adj = new Map();
@@ -2279,12 +2324,18 @@
       const level = pmin + (pmax - pmin) * (k + 0.371) / (levelCount + 0.742) + (pmax - pmin) * 1e-9 * (k - 0.37);
       for (const c of fluxContoursAt(field, psi, level)) {
         const signed = fluxContourIota(field, c.pts), iota = Math.abs(signed), near = nearestLowOrderRational(iota);
-        c.iota = iota; c.iotaSigned = signed; c.nearRational = near.near; c.rational = near.label; c.rationalDistance = near.distance; c.closed = true; closed.push(c);
+        c.iota = iota; c.iotaSigned = signed; c.nearRational = near.near; c.rational = near.label; c.rationalDistance = near.distance; c.closed = true; c.areaR2 = polygonAbsArea(c.pts); closed.push(c);
         if (near.distance < best.distance) best = { near: near.near, label: near.label, distance: near.distance, p: near.p, q: near.q };
       }
     }
-    const iotas = closed.map((c) => c.iota);
-    return { psi, pmin, pmax, fluxExtrema, closedContours: closed.length, contours: closed, iota: closed.length ? closed[0].iota : null, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, bestRational: best, nearRational: closed.some((c) => c.nearRational) };
+    // Stable flux-surface numbering for overlays/history: innermost (smallest enclosed R–x area) → outermost.
+    // Iota is computed only for these closed ψ contours; open field lines never receive an iota.
+    closed.sort((a, b) => a.areaR2 - b.areaR2);
+    closed.forEach((c, i) => { c.fluxId = i + 1; c.fluxLabel = 'F' + c.fluxId; });
+    const iotas = closed.map((c) => c.iota), sortedIotas = iotas.slice().sort((a, b) => a - b);
+    const iotaMedian = sortedIotas.length ? (sortedIotas[Math.floor((sortedIotas.length - 1) / 2)] + sortedIotas[Math.floor(sortedIotas.length / 2)]) / 2 : null;
+    const iotaMean = iotas.length ? iotas.reduce((s, v) => s + v, 0) / iotas.length : null;
+    return { psi, pmin, pmax, fluxExtrema, closedContours: closed.length, contours: closed, fluxIds: closed.map((c) => c.fluxId), iota: closed.length ? closed[0].iota : null, iotaMedian, iotaMean, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, bestRational: best, nearRational: closed.some((c) => c.nearRational), rationalAudit: m0RationalTargetAudit({ contours: closed, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null }) };
   }
   function computeM0Poincare(field) {
     const F = FOURIER_SAMPLE, seeds = [];
@@ -2300,7 +2351,7 @@
         if (tr.closed) closedSeedHits++; else if (tr.why === 'boundary') boundaryStops++; else maxStops++;
       }
     }
-    const flux = significant ? computeM0FluxTopology(field) : { closedContours: 0, contours: [], fluxExtrema: 0, bestRational: { near: false, label: '—', distance: Infinity }, nearRational: false, iota: null };
+    const flux = significant ? computeM0FluxTopology(field) : { closedContours: 0, contours: [], fluxExtrema: 0, fluxIds: [], bestRational: { near: false, label: '—', distance: Infinity }, nearRational: false, iota: null, iotaMedian: null, iotaMean: null, iotaMin: null, iotaMax: null, rationalAudit: m0RationalTargetAudit(null) };
     return { significant, maxPol_T: maxPol, maxTor_T: maxTor, toroidalRatio: maxPol > 0 ? maxTor / maxPol : 0, seeds: seeds.length, seedPoints: seeds, traced: lines.length, closedLoops: flux.closedContours, closedSeedHits, boundaryStops, maxStops, lines, flux };
   }
   function drawPoincare(f, p) {
@@ -2308,7 +2359,8 @@
     const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, F = FOURIER_SAMPLE;
     const x0 = 54, y0 = 18, ww = W - x0 - 18, hh = H - y0 - 38;
     const px = (r) => x0 + (r - F.rmin) / (F.rmax - F.rmin) * ww;
-    const py = (x) => y0 + (F.xmax - x) / (F.xmax - F.xmin) * hh;
+    // v3.7 bugfix: Fourier sample exposes ±xlim (it has no xmin/xmax fields); using F.xmax made every py() NaN and the old canvas blank.
+    const py = (x) => y0 + (F.xlim - x) / (2 * F.xlim) * hh;
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#061123'; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(92,137,198,.22)'; ctx.lineWidth = 1;
     for (const r of [.25, .5, .75, 1, 1.25, 1.5]) { ctx.beginPath(); ctx.moveTo(px(r), y0); ctx.lineTo(px(r), y0 + hh); ctx.stroke(); }
@@ -2339,11 +2391,22 @@
     }
     ctx.fillStyle = 'rgba(250,247,210,.82)';
     for (const [sx, sr] of p.seedPoints) { ctx.beginPath(); ctx.arc(px(sr), py(sx), 1.25, 0, TAU); ctx.fill(); }
+    // v3.7: stable flux-surface badges F1..Fn for closed ψ contours (inner → outer by enclosed area).
+    ctx.save(); ctx.font = '700 10px "Microsoft YaHei", sans-serif'; ctx.textBaseline = 'middle';
+    for (const c of (p.flux && p.flux.contours) || []) {
+      if (!c.closed || !Number.isFinite(c.fluxId) || c.pts.length < 4) continue;
+      const tip = c.pts.reduce((a, b) => b[1] > a[1] ? b : a), label = c.fluxLabel || ('F' + c.fluxId), tw = ctx.measureText(label).width;
+      let lx = Math.min(W - tw - 18, Math.max(x0 + 2, px(tip[1]) + 5)), ly = py(tip[0]);
+      ctx.fillStyle = 'rgba(5,15,31,.88)'; ctx.fillRect(lx - 3, ly - 7, tw + 6, 14);
+      ctx.strokeStyle = c.nearRational ? '#fff29a' : 'rgba(255,206,100,.8)'; ctx.lineWidth = 1; ctx.strokeRect(lx - 3.5, ly - 7.5, tw + 7, 15);
+      ctx.fillStyle = c.nearRational ? '#fff7b5' : '#ffdc99'; ctx.textAlign = 'left'; ctx.fillText(label, lx, ly + .5);
+    }
+    ctx.restore();
     ctx.textAlign = 'left'; ctx.fillStyle = '#8bb7e8'; ctx.font = '14px "Microsoft YaHei", sans-serif';
     ctx.fillText('青/橙：±B种子流线 · 金：ψ闭合等值线（实线可积分ι）', 64, H - 12);
     if (ui.poincareReadout) {
       let t = 'm=0 Poincaré：' + p.traced + '条种子流线；ψ等值线19档 → 闭合通量面 ' + p.closedLoops + '（ψ局部极值点 ' + p.flux.fluxExtrema + '）；max|Bφ0|/max|Bpol0|=' + p.toroidalRatio.toExponential(2);
-      if (p.flux.closedContours) t += '；ι范围 ' + Math.min(...p.flux.contours.map((c) => c.iota)).toExponential(4) + '–' + Math.max(...p.flux.contours.map((c) => c.iota)).toExponential(4) + '，最近有理 ' + p.flux.bestRational.label + '（Δ=' + p.flux.bestRational.distance.toExponential(2) + '，q≤12，tol1e-3）' + (p.flux.nearRational ? ' ✓近有理' : '');
+      if (p.flux.closedContours) t += '；ι范围 ' + Math.min(...p.flux.contours.map((c) => c.iota)).toExponential(4) + '–' + Math.max(...p.flux.contours.map((c) => c.iota)).toExponential(4) + '，最近有理 ' + p.flux.bestRational.label + '（Δ=' + p.flux.bestRational.distance.toExponential(2) + '，q≤12，tol1e-3）' + (p.flux.nearRational ? ' ✓近有理' : '') + '；通量面编号 ' + p.flux.contours.map((c) => c.fluxLabel).join(' ') + '（由内到外按面积）';
       else t += ' → 无闭合 m=0 通量面，Poincaré 映射退化';
       ui.poincareReadout.textContent = t;
     }
@@ -2363,10 +2426,19 @@
     if (ui.fourierReadout) ui.fourierReadout.textContent = formatFourierReadout(f);
     drawPoincare(f, lastPoincare);
     fourierRunSeq++;
+    const hflux = lastPoincare.flux || {}, haudit = hflux.rationalAudit || m0RationalTargetAudit(hflux);
+    const hTarget = (label) => haudit.targets.find((t) => t.label === label) || { distance: null, near: false, rangeContains: false, nearestFluxId: null };
     fourierAutoHistory.push({
       seq: fourierRunSeq, timeIso: new Date().toISOString(), perfMs: +(performance.now() - tStart).toFixed(1), simTime_s: +sim.t.toFixed(4), thetaDeg: f.thetaDeg, trigger,
       Etor_Epol: f.Etor_Epol, toroidalFraction: f.toroidalFraction, pol_m0: f.pol_m0, tor_m0: f.tor_m0, pol_m8_pair: f.pol_m8_pair, tor_m8_pair: f.tor_m8_pair,
-      dominantPolMode: f.dominantPolMode, dominantTorMode: f.dominantTorMode, m0_significant: lastPoincare.significant, m0_closedLoops: lastPoincare.closedLoops, nearRationalGlobalStreamlines: f.nearRationalGlobalStreamlines
+      dominantPolMode: f.dominantPolMode, dominantTorMode: f.dominantTorMode, m0_significant: lastPoincare.significant, m0_closedLoops: lastPoincare.closedLoops, nearRationalGlobalStreamlines: f.nearRationalGlobalStreamlines,
+      gap_mm: params.gapMm, phaseSignature: params.pairPhasesDeg.map((v) => Number(v).toFixed(3)).join(';'),
+      m0_fluxExtrema: hflux.fluxExtrema ?? null, m0_fluxIds: (hflux.fluxIds || []).join(';'),
+      m0_iota_first: hflux.closedContours ? hflux.iota : null, m0_iotaMedian: hflux.closedContours ? hflux.iotaMedian : null,
+      m0_iotaMin: hflux.closedContours ? hflux.iotaMin : null, m0_iotaMax: hflux.closedContours ? hflux.iotaMax : null,
+      m0_bestRational: hflux.closedContours ? hflux.bestRational.label : '', m0_bestRationalDistance: hflux.closedContours ? hflux.bestRational.distance : null,
+      m0_rangeContains1_12: hTarget('1/12').rangeContains, m0_rangeContains1_8: hTarget('1/8').rangeContains,
+      m0_near1_12: hTarget('1/12').near, m0_near1_8: hTarget('1/8').near
     });
     if (fourierAutoHistory.length > 600) fourierAutoHistory.shift();
     lastFourierAutoSig = fourierAutoSignature(); lastFourierAutoAt = performance.now();
@@ -2378,14 +2450,19 @@
     const sig = fourierAutoSignature(); if (sig === lastFourierAutoSig) return;
     runFourierReadout('auto');
   }
+  // v3.7: full θ×Δx×phase grid. The old 4×4×3=48-state shortcut is deliberately replaced.
+  const M0_GRID_THETAS = Array.from({ length: 19 }, (_, i) => i * 10); // 0..180 deg, 10 deg step
+  const M0_GRID_GAPS = [10, 18, 28, 40, 55, 70, 90, 110, 130, 145, 160];
+  const M0_PHASE_CASES = [
+    { name: 'all180', label: '全180°', phases: new Array(8).fill(180) },
+    { name: 'egg', label: '金色蛋相位', phases: EGG_GOLDEN.phasesDeg.slice() },
+    { name: 'half-egg', label: '半插值蛋相位', phases: EGG_GOLDEN.phasesDeg.map((v) => 180 + 0.5 * (v - 180)) }
+  ];
+  function emptyM0FluxForGrid() { return { closedContours: 0, fluxExtrema: 0, nearRational: false, bestRational: { label: '—', distance: Infinity }, iota: null, iotaMedian: null, iotaMean: null, iotaMin: null, iotaMax: null, contours: [], fluxIds: [], rationalAudit: m0RationalTargetAudit(null) }; }
+  let lastM0Grid = null;
   function scanM0FluxStates() {
     const savedTheta = sim.theta, savedUmin = physics.Umin, t0 = performance.now();
-    const phaseCases = [
-      { name: 'all180', phases: new Array(8).fill(180) },
-      { name: 'egg', phases: EGG_GOLDEN.phasesDeg.slice() },
-      { name: 'half-egg', phases: EGG_GOLDEN.phasesDeg.map((v) => 180 + 0.5 * (v - 180)) }
-    ];
-    const thetas = [0, 22.5, 45, 90], gaps = [10, 28, 60, 160], rows = [];
+    const thetas = M0_GRID_THETAS, gaps = M0_GRID_GAPS, phaseCases = M0_PHASE_CASES, rows = [];
     try {
       for (const pc of phaseCases) for (const gmm of gaps) {
         const test = Object.assign({}, params, { statorCount: 8, rotorCount: 8, pattern: 'alt-radial', globalPhaseDeg: 180, pairPhasesDeg: pc.phases.slice(), gapMm: gmm, phaseDeg: 22.5, br: 1.3 });
@@ -2394,8 +2471,10 @@
           sim.theta = th * RAD;
           const f = computeFourierDecomposition(false);
           let maxPol = 0; for (let k = 0; k < f.m0Field.Bx.length; k++) { const p = Math.hypot(f.m0Field.Bx[k], f.m0Field.BR[k]); if (p > maxPol) maxPol = p; }
-          const ft = maxPol > 1e-9 ? computeM0FluxTopology(f.m0Field) : { closedContours: 0, fluxExtrema: 0, nearRational: false, bestRational: { label: '—', distance: Infinity }, iota: null, contours: [] };
-          rows.push({ phase: pc.name, gapMm: gmm, thetaDeg: th, pol_m0: f.pol_m0, tor_m0: f.tor_m0, closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, nearRational: ft.nearRational, bestRational: ft.bestRational.label, rationalDistance: ft.bestRational.distance, iota: ft.iota, iotaMin: ft.iotaMin, iotaMax: ft.iotaMax });
+          const ft = maxPol > 1e-9 ? computeM0FluxTopology(f.m0Field) : emptyM0FluxForGrid();
+          const audit = ft.rationalAudit || m0RationalTargetAudit(ft), ta = (label) => audit.targets.find((x) => x.label === label) || { rangeContains: false, near: false, distance: Infinity };
+          const t12 = ta('1/12'), t8 = ta('1/8');
+          rows.push({ phase: pc.name, gapMm: gmm, thetaDeg: th, pol_m0: f.pol_m0, tor_m0: f.tor_m0, closedContours: ft.closedContours, fluxExtrema: ft.fluxExtrema, nearRational: ft.nearRational, bestRational: ft.bestRational.label, rationalDistance: ft.bestRational.distance, iota: ft.iota, iotaMedian: ft.iotaMedian, iotaMean: ft.iotaMean, iotaMin: ft.iotaMin, iotaMax: ft.iotaMax, iotaValues: (ft.contours || []).filter((c) => c.closed).map((c) => c.iota), fluxIds: (ft.fluxIds || []).join(';'), rangeContains1_12: t12.rangeContains, rangeContains1_8: t8.rangeContains, near1_12: t12.near, near1_8: t8.near, distance1_12: t12.distance, distance1_8: t8.distance, rationalHits: audit.rangeContains.join(';') });
         }
       }
     } finally {
@@ -2403,14 +2482,90 @@
     }
     const closed = rows.filter((r) => r.closedContours > 0), near = rows.filter((r) => r.nearRational);
     const iotas = closed.flatMap((r) => [r.iotaMin, r.iotaMax]).filter((v) => Number.isFinite(v));
-    const closedByPhase = {}; for (const r of closed) closedByPhase[r.phase] = (closedByPhase[r.phase] || 0) + 1;
-    return { states: rows.length, axes: { thetaDeg: thetas, gapMm: gaps, phases: phaseCases.map((p) => p.name) }, closedCount: closed.length, nearRationalCount: near.length, closedByPhase, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, minRationalDistance: closed.length ? Math.min(...closed.map((r) => r.rationalDistance).filter(Number.isFinite)) : null, closed, near, rows, elapsedMs: +(performance.now() - t0).toFixed(1) };
+    const meds = closed.map((r) => r.iotaMedian).filter(Number.isFinite);
+    const closedByPhase = {}, perPhase = {};
+    for (const pc of phaseCases) { const pr = rows.filter((r) => r.phase === pc.name), cr = pr.filter((r) => r.closedContours > 0); closedByPhase[pc.name] = cr.length; perPhase[pc.name] = { cells: pr.length, closedCells: cr.length, iotaMedianMin: cr.length ? Math.min(...cr.map((r) => r.iotaMedian)) : null, iotaMedianMax: cr.length ? Math.max(...cr.map((r) => r.iotaMedian)) : null }; }
+    const targetLabels = M0_RATIONAL_TARGETS.map((x) => x[0]);
+    const targetAudit = targetLabels.map((label) => {
+      const numeric = M0_RATIONAL_TARGETS.find((x) => x[0] === label)[1];
+      const rangeRows = closed.filter((r) => r.closedContours > 0 && Number.isFinite(r.iotaMin) && Number.isFinite(r.iotaMax) && r.iotaMin <= numeric && numeric <= r.iotaMax);
+      const nearRows = closed.filter((r) => (r.iotaValues || []).some((v) => Math.abs(v - numeric) <= 1e-3));
+      const allIotas = closed.flatMap((r) => r.iotaValues || []).filter(Number.isFinite);
+      const minDistance = allIotas.length ? Math.min(...allIotas.map((v) => Math.abs(v - numeric))) : null;
+      return { label, value: numeric, rangeHitCells: rangeRows.length, nearCells: nearRows.length, minDistance, rangeHit: rangeRows.length > 0, near: nearRows.length > 0 };
+    });
+    const minRationalDistance = closed.length ? Math.min(...closed.map((r) => r.rationalDistance).filter(Number.isFinite)) : null;
+    const result = { states: rows.length, axes: { thetaDeg: thetas, gapMm: gaps, phases: phaseCases.map((p) => p.name), thetaStepDeg: 10, gapsN: gaps.length, thetaN: thetas.length }, closedCount: closed.length, nearRationalCount: near.length, closedByPhase, perPhase, targetAudit, iotaMin: iotas.length ? Math.min(...iotas) : null, iotaMax: iotas.length ? Math.max(...iotas) : null, iotaMedianMin: meds.length ? Math.min(...meds) : null, iotaMedianMax: meds.length ? Math.max(...meds) : null, minRationalDistance, closed, near, rows, elapsedMs: +(performance.now() - t0).toFixed(1), heatmapPhase: (ui && ui.m0HeatmapPhase && ui.m0HeatmapPhase.value) || 'egg' };
+    lastM0Grid = result;
+    if (ui && ui.m0HeatmapCanvas) drawM0Heatmap(result, result.heatmapPhase);
+    return result;
+  }
+  function m0GridCsv(r) {
+    const rows = [['phase', 'gap_mm', 'theta_deg', 'closed_contours', 'flux_extrema', 'near_rational_1e_3', 'best_rational', 'best_rational_distance', 'iota_first', 'iota_median', 'iota_mean', 'iota_min', 'iota_max', 'range_contains_1_12', 'range_contains_1_8', 'near_1_12', 'near_1_8', 'distance_1_12', 'distance_1_8', 'rational_range_hits', 'flux_ids']];
+    for (const x of r.rows) rows.push([x.phase, x.gapMm, x.thetaDeg, x.closedContours, x.fluxExtrema, x.nearRational, x.bestRational, x.rationalDistance, x.iota == null ? '' : x.iota.toExponential(10), x.iotaMedian == null ? '' : x.iotaMedian.toExponential(10), x.iotaMean == null ? '' : x.iotaMean.toExponential(10), x.iotaMin == null ? '' : x.iotaMin.toExponential(10), x.iotaMax == null ? '' : x.iotaMax.toExponential(10), x.rangeContains1_12, x.rangeContains1_8, x.near1_12, x.near1_8, x.distance1_12 == null ? '' : x.distance1_12.toExponential(10), x.distance1_8 == null ? '' : x.distance1_8.toExponential(10), x.rationalHits, x.fluxIds]);
+    return csvTable(rows);
+  }
+  function drawM0Heatmap(r, phase = 'egg') {
+    const cv = ui && ui.m0HeatmapCanvas; if (!cv || !r) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, gaps = r.axes.gapMm, thetas = r.axes.thetaDeg, cols = gaps.length, nrows = thetas.length;
+    const x0 = 58, y0 = 48, pw = 610, ph = 260, cellW = pw / cols, cellH = ph / nrows, cbarX = x0 + pw + 24;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#061123'; ctx.fillRect(0, 0, W, H);
+    const rows = r.rows.filter((x) => x.phase === phase), cellAt = new Map(rows.map((x) => [x.gapMm + '|' + x.thetaDeg, x]));
+    const vals = rows.filter((x) => x.closedContours > 0 && x.iotaMedian > 0).map((x) => Math.log10(x.iotaMedian));
+    const lo = vals.length ? Math.min(...vals) : -8, hi = vals.length ? Math.max(...vals) : -5;
+    const mapColor = (t) => { const stops = [[7,20,48], [13,73,125], [24,153,181], [72,211,157], [235,221,102]]; t = Math.max(0, Math.min(1, t)); const f = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(f)), q = f - i, a = stops[i], b = stops[i + 1]; return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * q)).join(',') + ')'; };
+    for (let ri = 0; ri < nrows; ri++) for (let ci = 0; ci < cols; ci++) {
+      const th = thetas[ri], g = gaps[ci], cell = cellAt.get(g + '|' + th), x = x0 + ci * cellW, y = y0 + (nrows - 1 - ri) * cellH;
+      if (!cell || !(cell.closedContours > 0) || !(cell.iotaMedian > 0)) { ctx.fillStyle = '#14263d'; ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2); ctx.strokeStyle = 'rgba(148,184,224,.18)'; ctx.beginPath(); ctx.moveTo(x + 5, y + cellH - 4); ctx.lineTo(x + cellW - 5, y + 5); ctx.stroke(); }
+      else { ctx.fillStyle = mapColor((Math.log10(cell.iotaMedian) - lo) / Math.max(1e-12, hi - lo)); ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2); }
+    }
+    ctx.strokeStyle = 'rgba(152,198,247,.38)'; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, pw, ph);
+    // v3.7: highlight grid cell nearest current Δx/θ (no interpolation, just a locator outline).
+    let nearCi = 0; for (let i = 1; i < cols; i++) if (Math.abs(gaps[i] - params.gapMm) < Math.abs(gaps[nearCi] - params.gapMm)) nearCi = i;
+    let curTheta = ((sim.theta * DEG % 360) + 360) % 360; if (curTheta > 180) curTheta = 360 - curTheta;
+    let nearRi = 0; for (let i = 1; i < nrows; i++) if (Math.abs(thetas[i] - curTheta) < Math.abs(thetas[nearRi] - curTheta)) nearRi = i;
+    ctx.strokeStyle = 'rgba(255,255,255,.96)'; ctx.lineWidth = 2.2; ctx.strokeRect(x0 + nearCi * cellW + 2, y0 + (nrows - 1 - nearRi) * cellH + 2, cellW - 4, cellH - 4); ctx.lineWidth = 1;
+    const pc = M0_PHASE_CASES.find((x) => x.name === phase);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e8f5ff'; ctx.font = '700 18px "Microsoft YaHei", sans-serif'; ctx.fillText('m=0 极向转数 ι(Δx, θ) · ' + (pc ? pc.label : phase), x0, 25);
+    ctx.fillStyle = '#8bb7e8'; ctx.font = '11px "Microsoft YaHei", sans-serif'; ctx.fillText('色=闭合ψ等值线ι中位数（对数）；斜线=无闭合面/无ι。白色轮廓突出当前参数所在格。', x0, 41);
+    ctx.font = '10px "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#9fc4ed'; ctx.textAlign = 'center';
+    for (let ci = 0; ci < cols; ci++) ctx.fillText(String(gaps[ci]), x0 + (ci + .5) * cellW, y0 + ph + 14);
+    ctx.fillText('Δx (mm)', x0 + pw / 2, y0 + ph + 29);
+    ctx.textAlign = 'right'; for (let ri = 0; ri < nrows; ri++) if (ri % 2 === 0 || ri === nrows - 1) ctx.fillText(String(thetas[ri] + '°'), x0 - 7, y0 + (nrows - 1 - ri + .68) * cellH);
+    ctx.save(); ctx.translate(15, y0 + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('转子角 θ₀', 0, 0); ctx.restore();
+    // colour bar (log medians)
+    for (let i = 0; i < 120; i++) { ctx.fillStyle = mapColor(1 - i / 119); ctx.fillRect(cbarX, y0 + i * ph / 120, 16, ph / 120 + 1); }
+    ctx.strokeStyle = 'rgba(152,198,247,.45)'; ctx.strokeRect(cbarX, y0, 16, ph); ctx.textAlign = 'left'; ctx.fillStyle = '#b9d9fa'; ctx.font = '10px "Microsoft YaHei", sans-serif';
+    ctx.fillText('10^' + hi.toFixed(2), cbarX + 22, y0 + 8); ctx.fillText('10^' + lo.toFixed(2), cbarX + 22, y0 + ph);
+    ctx.fillText('ι中位', cbarX, y0 - 6); ctx.fillText('turn /', cbarX, y0 - 19); ctx.fillText('极向圈', cbarX, y0 + ph + 14);
+    // Explicit target audit below plot.
+    const audit=(r.targetAudit||[]), t12=audit.find(x=>x.label==='1/12')||{}, t8=audit.find(x=>x.label==='1/8')||{};
+    const closedCells=r.closedCount, total=r.states;
+    ctx.font = '700 12px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#ffcb82';
+    ctx.fillText('目标审计（全部3相位）：1/12=0.083333 → 范围命中 ' + (t12.rangeHitCells||0) + ' 格、近邻 ' + (t12.nearCells||0) + '；1/8=0.125 → 范围命中 ' + (t8.rangeHitCells||0) + ' 格、近邻 ' + (t8.nearCells||0), x0, H - 44);
+    ctx.font = '11px "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#adc9e9';
+    const hitN = (t12.rangeHitCells || 0) + (t8.rangeHitCells || 0) + (t12.nearCells || 0) + (t8.nearCells || 0);
+    ctx.fillText('网格 ' + total + ' 状态 = ' + thetas.length + 'θ × ' + gaps.length + 'Δx × ' + r.axes.phases.length + '相位；闭合胞 ' + closedCells + '；当前相位闭合 ' + (r.closedByPhase[phase] || 0) + ' 格。ι中位 ' + (vals.length ? Math.pow(10, lo).toExponential(2) + '–' + Math.pow(10, hi).toExponential(2) : '无定义（无闭合面）') + (hitN ? '；⚠ 检出目标命中' : '；未穿过1/12、1/8（范围/近邻均0）'), x0, H - 20);
+    if (ui && ui.m0HeatmapReadout) ui.m0HeatmapReadout.textContent = '热图：' + (pc ? pc.label : phase) + '；' + r.states + '状态；闭合胞 ' + (r.closedByPhase[phase] || 0) + '/' + rows.length + '；ι中位范围 ' + (vals.length ? Math.pow(10, lo).toExponential(3) + '–' + Math.pow(10, hi).toExponential(3) : '无闭合→无定义') + '。1/12/1/8范围命中 ' + (t12.rangeHitCells || 0) + '/' + (t8.rangeHitCells || 0) + '；近邻 ' + (t12.nearCells || 0) + '/' + (t8.nearCells || 0) + '。';
   }
   function formatM0Scan(r) {
-    const axes = 'θ=' + r.axes.thetaDeg.join('/') + '° · Δx=' + r.axes.gapMm.join('/') + 'mm · 相位=' + r.axes.phases.join('/');
-    if (!r.closedCount) return '扫描' + r.states + '状态（' + axes + '；每状态m=0场，ψ等值线19档）：闭合m=0通量面 **0**，近有理 **0**。' + r.elapsedMs + 'ms。没有发现闭合极向通量面→无从定义非零绕数。';
-    const lines = r.closed.slice(0, 8).map((x) => x.phase + '/Δ' + x.gapMm + 'mm/θ' + x.thetaDeg + '°：闭合ψ线' + x.closedContours + '，ι=' + (x.iota == null ? '—' : x.iota.toExponential(4)) + '，最近有理' + x.bestRational + (x.nearRational ? ' ✓' : '')).join('\n');
-    return '扫描' + r.states + '状态（' + axes + '）：闭合状态' + r.closedCount + '，近有理' + r.nearRationalCount + '；ι范围 ' + r.iotaMin.toExponential(3) + '–' + r.iotaMax.toExponential(3) + '，最近非零低阶有理Δ=' + r.minRationalDistance.toFixed(4) + '。\n' + lines + (r.closedCount > 8 ? '\n…其余' + (r.closedCount - 8) + '条见数据包' : '');
+    if (!r || !r.perPhase) return '尚未扫描。';
+    const lines = r.axes.phases.map((ph) => { const q = r.perPhase[ph]; return '· ' + ph + '：闭合 ' + q.closedCells + '/' + q.cells + '；ι中位 ' + (q.closedCells ? q.iotaMedianMin.toExponential(3) + '–' + q.iotaMedianMax.toExponential(3) : '—'); });
+    const audit = r.targetAudit || [];
+    const hits = audit.filter((x) => x.rangeHit || x.near).map((x) => x.label);
+    return '参数网格扫描：' + r.states + '状态 = ' + r.axes.thetaN + '个θ(0–180°,10°) × ' + r.axes.gapsN + '个Δx(10–160mm) × ' + r.axes.phases.length + '相位；用时 ' + r.elapsedMs + 'ms。\n' + lines.join('\n') + '\n低阶有理面审计（全网格）：' + audit.slice(0, 8).map((x) => x.label + ' 范围命中' + x.rangeHitCells + '格/近邻' + x.nearCells + '格' + (x.minDistance == null ? '' : '/minΔ=' + x.minDistance.toExponential(3))).join('；') + '。\n→ ' + (hits.length ? '⚠ 检出命中：' + hits.join('、') : '未见ι穿过1/12或1/8（范围命中/近邻均0）') + '；全部闭合面ι中位范围 ' + (r.iotaMedianMin == null ? '—' : r.iotaMedianMin.toExponential(3) + '–' + r.iotaMedianMax.toExponential(3)) + '。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。';
+  }
+  function downloadM0GridCsv() {
+    if (!lastM0Grid) throw new Error('请先运行 m=0 参数网格扫描');
+    const blob = new Blob([m0GridCsv(lastM0Grid)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'magnet-motor-lab-m0-iota-grid.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, rows: lastM0Grid.rows.length };
+  }
+  function downloadM0HeatmapPng() {
+    if (!lastM0Grid) throw new Error('请先运行 m=0 参数网格扫描');
+    drawM0Heatmap(lastM0Grid, lastM0Grid.heatmapPhase);
+    const a = document.createElement('a'); a.href = ui.m0HeatmapCanvas.toDataURL('image/png'); a.download = 'magnet-motor-lab-m0-iota-heatmap-' + lastM0Grid.heatmapPhase + '.png';
+    document.body.appendChild(a); a.click(); a.remove(); return { name: a.download, width: ui.m0HeatmapCanvas.width, height: ui.m0HeatmapCanvas.height };
   }
 
   /* ───────────── 3D isosurfaces of |B|: translucent “field envelope” shells ───────────── */
@@ -2785,14 +2940,14 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.6.0',
+      version: '3.7.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset,
       eggSpiral: { get: getEggSpiral, build: buildEggSpiralLayers, fibonacciRaw: fibonacciEggRaw, fib: fibNumber },
       torusRef: { group: torusRefGroup, stats: torusRefStats, update: updateTorusReference, countBoundary: countTorusBoundary, particles: torusParticleMesh, updateParticles: updateTorusParticles },
-      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology },
+      fieldAnalysis: { fourier: computeFourierDecomposition, last: () => lastFourier, poincare: computeM0Poincare, lastPoincare: () => lastPoincare, readout: formatFourierReadout, run: runFourierReadout, autoUpdate: autoUpdateFourier, history: () => fourierAutoHistory.slice(), scanM0: scanM0FluxStates, formatScan: formatM0Scan, fluxTopology: computeM0FluxTopology, gridLast: () => lastM0Grid, gridCsv: () => lastM0Grid ? m0GridCsv(lastM0Grid) : '', drawGrid: drawM0Heatmap, rationalTargets: M0_RATIONAL_TARGETS, historyColumns: () => ['seq','time_iso','perf_ms','sim_time_s','theta_deg','trigger','Etor_Epol','toroidalFraction','pol_m0','tor_m0','pol_m8_pair','tor_m8_pair','dominantPolMode','dominantTorMode','m0_significant','m0_closedLoops','nearRationalGlobalStreamlines','gap_mm','phase_signature','m0_fluxExtrema','m0_fluxIds','m0_iota_first','m0_iotaMedian','m0_iotaMin','m0_iotaMax','m0_bestRational','m0_bestRationalDistance','m0_rangeContains1_12','m0_rangeContains1_8','m0_near1_12','m0_near1_8'] },
       hypModel: { speedFactor: hypSpeedFactor, idleRpm: hypotheticalIdleRpm, refreshInstantaneous: refreshHypInstantaneous, refreshReadout: updateHypReadout, speedRefRpm: HYP_SPEED_REF_RPM },
       gapCsv: { text: buildGapCsvText },
       dataPackage: { files: buildDataPackageFiles, zip: () => makeStoreZip(buildDataPackageFiles()), zipFiles: makeStoreZip, download: downloadDataPackage, gapSweep: computeGapSweepReference },

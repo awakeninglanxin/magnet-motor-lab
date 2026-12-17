@@ -1,6 +1,6 @@
-# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.6.0）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.7.0）
 
-**打开 [`index.html`](./index.html)**（单文件 **2,329,113 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **2,353,789 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
 ![v2.8 宽屏默认界面（1920×1000）：左列 3D 夹心磁转子，中列独立 2D |B| 云图，右列并列的参数面板](screenshots/desktop-1920-three-column.png)
 
@@ -10,7 +10,7 @@
 
 1. 右列云图的 3 个独立图层开关：`等值线`（5条 marching-squares 阈值）、`转子投影`（转子盘+8枚转子磁体轮廓）、`定子投影`（定子内/外圆+外圈磁体轮廓）。QA 记录三种关闭后的独立 canvas 摘要值都不同，恢复后回到默认摘要。中心花纹来自**实际等值线+投影叠加**，不是单独图标。见 `screenshots/desktop-1440.png`。
 2. **Δx 四联对照图**：`screenshots/gap-compare-4panel.png`（1990×1298）。由 QA 在默认假说开启、8/8+全180°、c=12mN·m·s/rad下逐个设置 Δx=10/28/60/160mm，**暂停在ω=0**实拍；每张图卡右上角实时读数就是`G结构 / 动态P隐(ω=0) / 预估怠速`（金色描边）。v3.5动态P0后四格：10mm G0.29408、P隐9.999mW、怠速9.454rpm；28mm G1、34.000mW、22.240rpm（默认）；60mm G2.06747、70.294mW、35.606rpm；160mm G2.51908、85.649mW、40.088rpm。同一组数值在 QA `report.gapCompare` 与 `screenshots/gap-compare-{10,28,60,160}.png` 可复算。
-3. **3D 场线独立开关 + 密度/流速**：`局部环` / `全局环` / `磁探针` 三个 checkbox 独立；`场线密度` **0.50–8.00×**（step0.25，v3.3默认 **2.50×**、上限8×）、`探针流速` 0–3.0×（step0.1）。默认2.50×：场线**216**（局部176+全局40）、探针**64**；参考1×=80条/40探针（6,256顶点，建立23.1ms单次）；4×→304条/64探针；8×→624条（496+128）/64探针（51,200顶点，建立约128ms）。密度只重建种子/局部近极锥数+全局环数与探针预算，不改变场方程。流速0冻结，随 `simSpeed`、暂停状态变化。
+3. **3D 场线独立开关 + 密度/流速**：`局部环` / `全局环` / `磁探针` 三个 checkbox 独立；`场线密度` **0.50–8.00×**（step0.25，v3.3默认 **2.50×**、上限8×）、`探针流速` 0–3.0×（step0.1）。默认2.50×：场线**216**（局部176+全局40）、探针**64**；参考1×=80条/40探针（6,256顶点，建立23.6ms单次）；4×→304条/64探针；8×→624条（496+128）/64探针（51,200顶点，建立约128ms）。密度只重建种子/局部近极锥数+全局环数与探针预算，不改变场方程。流速0冻结，随 `simSpeed`、暂停状态变化。
 
 ![Δx 四联对照：10/28/60/160 mm，在每张图卡右上角直接标出 G结构 / P隐 / 预估怠速](screenshots/gap-compare-4panel.png)
 
@@ -110,11 +110,11 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 
 ### 3. ZIP 批量数据包（替代原来的单行 CSV）
 
-「导出数据包 ZIP」由 `makeStoreZip()` 在浏览器里写标准未压缩 ZIP。QA 用实际按钮点击拦截 Blob 并把字节写入 `_check/qa-package-test.zip`（**11,946 B**，文件头 `50 4B 03 04`）；Python `zipfile.testzip()=null`，**10个文件** UTF-8 可读，8个CSV全部带BOM、CRLF：
+「导出数据包 ZIP」由 `makeStoreZip()` 在浏览器里写标准未压缩 ZIP。QA 用实际按钮点击拦截 Blob 并把字节写入 `_check/qa-package-test.zip`（**13,297 B**，文件头 `50 4B 03 04`）；Python `zipfile.testzip()=null`，**10个文件** UTF-8 可读，8个CSV全部带BOM、CRLF：
 
 | 包内文件 | 内容 / 实测行数 |
 |---|---:|
-| `manifest.json` | appVersion=3.6.0、参考扫描条件、诚实声明、文件清单（含动态P0速度公式和G/P定义） |
+| `manifest.json` | appVersion=3.7.0、参考扫描条件、诚实声明、文件清单、动态P0速度公式/G-P定义、m0 history新字段说明、627格网格另由独立按钮导出 |
 | `current-parameters.csv` | 当前48行 key/value：8参数/相位/G/P隐/怠速/能量残差/显示开关/默认密度/蛋螺旋N、总转角与转角律/手动k与b/**P0eff、S速度、speedRef、G处P、能量** |
 | `gap-sweep-4points.csv` | 4行：Δx 10/28/60/160　raw_rms_T、G、**P_hyp_at_rest_mW、idle_rpm、power_ref_mW、P_at_ref_speed_mW、speed_factor_at_rest、speed_ref_rpm**（固定8/8全180°参考结构，P0*=68mW，S(0)=.5）。v3.5实测：G.294082/Prest9.9988/idle9.4543/Pref19.9976；G1/34/22.2402/68；G2.067475/70.2941/35.6061/140.5883；G2.519075/85.6486/40.0877/171.2971 |
 | `golden-egg-phases.csv` | 8行：每对相位/相对180°偏移 + kE*/α/z0/θ0/B0/RMS/aspect元数据 |
@@ -122,7 +122,7 @@ v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relat
 | `fourier-mode-energies.csv` | 33行：m=0…32 的配对极向/环向能量占比（FFT N=64） |
 | `m0-poincare-summary.csv` | 默认11行；有闭合面时追加ψ档数、极值、ι_min/max、最近低阶有理及距离（蛋相位为18行） |
 | `egg-spiral-layers.csv` | 14行当前模式每层：mode,N,total_slider_deg,**angle_law,total_used_deg**,n,k_n,b_n,amp_n,scale,rel/world angle,**spiral_deg**,max radius,vertices；QA默认uniform各层41.538°，golden14层d1=180°…d13=137.508°、累积1817.2596° |
-| `fourier-auto-history.csv` | v3.3新增：本会话的 manual/open/auto/export 记录（seq,time,θ,触发器,Etor/Epol,m0,m8,闭合面,nearRational；最多600行）；QA自动段已含 auto，包内采样行含manual/open/auto/export |
+| `fourier-auto-history.csv` | **31列**：原17列（seq,time,θ,trigger,Etor/Epol,m0,m8,闭合面,near等，最多600行）+14列m0转数/拓扑：gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8；闭面才有ι，零闭面为null/空。包内样例3行（manual+2export）；会话自动测试含open/auto并验证分岔 |
 | `README.txt` | 字段说明、生成时间、假说模型不是净能量证据的边界 |
 
 `current-parameters.csv` 是点击时的实时状态；Δx四档扫描明确用参考 8/8+全180°、Br1.30T、θ0=22.5°，而P0、阻尼取当时值，包内 manifest 和每行列都写明。现在不会再下载单独的CSV；旧 `gapCsv.text()` 只作为单行辅助留在调试接口。
@@ -148,7 +148,7 @@ v3.3 默认 `eggSpiralMode=fibonacci`：**每层真正用上述 Fibonacci k/b、
 | 4.00× | 304（240+64） | 64 | 25,312 | — | ~50 |
 | 8.00× | 624（496+128） | 64 | 51,200 | 73,056 | 127.6 |
 
-高密度模式阈值 **>1.5×**：提示条变为金色并明确显示当前倍率、探针自动封顶64；低性能设备可关闭“磁探针”。1.5×仍为常规60探针，2.5×请求100但封顶64，4×请求160→64，8×请求160→64；场线数不受封顶影响。`fieldLineStats`新增 `mergedVertices/mergedTriangles/drawMeshes/highDensityMode/probeBudget/requestedProbes`，HUD遥测新增一行：`合并场线网格：当前216条 · 2 mesh · 16,596顶点 · 建立38.7ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立23.1ms`——基准由boot用一次临时1×构建实测后恢复默认，不是写死数字（ms受CPU调度波动，多次实测约20–64ms）。场线层在v3.2.1起已合并为局部/全局各一个顶点色BufferGeometry（`children=2`），8×也只有2个draw mesh。
+高密度模式阈值 **>1.5×**：提示条变为金色并明确显示当前倍率、探针自动封顶64；低性能设备可关闭“磁探针”。1.5×仍为常规60探针，2.5×请求100但封顶64，4×请求160→64，8×请求160→64；场线数不受封顶影响。`fieldLineStats`新增 `mergedVertices/mergedTriangles/drawMeshes/highDensityMode/probeBudget/requestedProbes`，HUD遥测新增一行：`合并场线网格：当前216条 · 2 mesh · 16,596顶点 · 建立44.6ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立23.6ms`——基准由boot用一次临时1×构建实测后恢复默认，不是写死数字（ms受CPU调度波动，多次实测约20–64ms）。场线层在v3.2.1起已合并为局部/全局各一个顶点色BufferGeometry（`children=2`），8×也只有2个draw mesh。
 
 **WARP / 真GPU对照**（同一Chrome headless1440×1000，稳定后直接rAF1.8s；WARP=`--disable-gpu` Microsoft Basic Render Driver，GPU=AMD Radeon(TM) Graphics ANGLE D3D11，0运行期错误）：
 
@@ -161,31 +161,69 @@ v3.3 默认 `eggSpiralMode=fibonacci`：**每层真正用上述 Fibonacci k/b、
 
 WARP受软件光栅和本机CPU负载影响，在多次复跑中约9.7–13.1fps波动、不随密度单调下降（说明draw call/几何不是新增瓶颈）；AMD Radeon每次复跑四档56–60fps（受本机负载影响，未超过60Hz显示器上限）。最新原始数据 `_check/gpu-benchmark.json`；8×截图 `screenshots/desktop-1440-density8.png`。WARP基准不能冒充真实显卡帧率，页面telemetry的FPS读数是页面平滑显示，硬件测试以该表直接rAF为准。
 
-### 6. v3.3 48状态 m=0 通量面扫描
+### 6. v3.7 m=0 通量面参数网格：627状态、ι热图、CSV与低阶有理面审计
 
-分析区按钮「扫描 θ / Δx / 相位」临时遍历 **θ={0,22.5,45,90}° × Δx={10,28,60,160}mm × 相位={all180, egg, half-egg} =48状态**，每状态取Fourier的m0场→ψ19档等值线/转数，然后恢复当前θ与物理配置。实测约0.72s：
+原v3.3的`4θ×4Δx×3相位=48`快捷点已替换为完整网格：**θ={0,10,…,180}°（19点）× Δx={10,18,28,40,55,70,90,110,130,145,160}mm（11点）× 相位={all180, egg, half-egg}（3组）=627状态**。点实际按钮`扫描 θ×Δx×相位 全网格（627状态）`后，每个状态重新取Fourier的m0场→19档ψ等值线→只对闭合ψ等值线计算ι；完成后恢复原θ/物理配置。最终QA实测按钮+渲染总流程约 **8.82s**，`thetaRestored=true`。
 
-- **all180（16状态）：0闭合**（m0数值≈0，正确无通量面）。
-- **egg与half-egg（各16状态，4个Δx×4个θ）：全部检到8条闭合ψ等值线 → 共32/48状态闭合**。θ变化在这套m0平均里不改变闭合/转数（有限扫描），Δx改变使ι有变化。
-- 全扫描 ι 范围 **4.902×10⁻⁸–6.279×10⁻⁶**；筛查q≤12非零p/q时 **nearRationalCount=0**，离最近的低阶非零有理至少Δ0.0833。转数极小因为Bφ0极小，但不再是“无闭合面”。精确表述：在有限网格/低阶分母判据下无近有理候选；不能从数值排除任意大q的精确有理。
+| 相位 | 网格状态 | 有闭合ψ面 | 闭合面数（按状态的分布） | 该相位各面ι中位数的范围 |
+|---|---:|---:|---:|---:|
+| all180 | 209 | 0 | 0 | 无定义 |
+| egg（金色蛋相位） | 209 | 209 | **5:38格, 6:76, 7:19, 8:57, 9:19** | 8.660×10⁻⁷–1.285×10⁻⁶ |
+| half-egg（半插值蛋相位） | 209 | 209 | **5:38格, 6:76, 7:19, 8:57, 9:19** | 2.063×10⁻⁶–3.060×10⁻⁶ |
+| **合计** | **627** | **418** | — | 全闭合面ι（含极小/极大）：**4.902×10⁻⁸–6.356×10⁻⁶**；ι中位总范围8.660×10⁻⁷–3.060×10⁻⁶ |
 
-QA `report.m0Scan`、`report.m0Synthetic` 与 `screenshots/desktop-1440-golden-egg-analysis.png`（金色闭合ψ线）。通用/实际状态差另一个决定因素：**只有破180°对称的相位才使m0极向场非零**；所以“何时出现”的可复算答案是：这套48组中 egg/half-egg 相位才出现，all180永不出现。
+**低阶有理面审计（所有闭合ψ面，不通过开流线）**：对每个闭合面上的ι检查是否落在区间`[iotaMin,iotaMax]`内（“范围命中”），并检查是否有任一闭合面的ι与目标相差≤1e-3（“近邻”）。
 
-### 7. v3.3 ZIP 数据包新增两层 CSV
+| 目标 | 数值 | 范围命中格数 | 近邻格数 | 全网格最小\|ι−目标\| |
+|---|---:|---:|---:|---:|
+| **1/12** | 0.083333… | **0 / 627** | **0** | **0.083327** |
+| **1/8** | 0.125 | **0 / 627** | **0** | **0.124994** |
+| 1/6 | 0.166667 | 0 | 0 | 0.166660 |
+| 1/5 | 0.2 | 0 | 0 | 0.199994 |
+| 1/4 | 0.25 | 0 | 0 | 0.249994 |
+| 1/3 | 0.333333 | 0 | 0 | 0.333327 |
+| 2/5 | 0.4 | 0 | 0 | 0.399994 |
+| 1/2 | 0.5 | 0 | 0 | 0.499994 |
 
-除上表10文件外，`egg-spiral-layers.csv`写当前模式的所有层（14行QA默认：n,k_n,b_n,amp_n,scale_rel_outer,rotation_rel/world,max radius,vertices；供从k/b重算对照）；`fourier-auto-history.csv`写本会话Fourier自动/手动读数时间序列（seq/timeISO/实际计算ms/simTime/θ/trigger/Etor_Epol/toroidalFraction/m0/m8/dominant/closed/near，最多600行）。QA自动测试含 `manual/open/auto` 记录，再取包内历史CSV含 `manual/open/auto/export`；样例ZIP是在自动段之前从真实导出按钮截得的，故其样例历史为1条manual+2条export共3行（perfMs已核对为真实计算耗时约15–51ms，不是performance.now绝对时间）。所有新增行同UTF-8 BOM+CRLF；Python复验 `_check/package_report.json`。
+**结论：在这套627点、ψ等值线19档、q≤12的低阶目标筛查中，没有发现ι穿过1/12或1/8；nearRationalCount=0。** ι整体只有10⁻⁸–10⁻⁶量级，远低于这些目标；不能据此外推任意大q或任意参数的“永无有理面”。只有 egg / half-egg（破180°对称）才出现m0极向通量面，all180的m0数值≈0、无通量面、ι不定义（写入CSV时留空）。
 
-### 8. v3.6 一键微信GIF：巡航转速转子与三张云图逐帧同步（360×360，18帧，≤5MB）
+网格还揭示了**拓扑分岔**：闭合ψ等值线条数在两种非对称相位下都在**5–9条**之间变（分布同上），ψ局部极值数1或2；而固定Δx=28mm扫θ时 egg闭合数保持8。可见“8条闭合面”只是默认点的结果，不是全局常数；网格CSV的`closed_contours,flux_extrema,flux_ids,iota_median,iota_min,iota_max`逐格记录了这些变化。ι中位数随参数变化，但没有达到任何低阶有理目标。
 
-红色圈位置（HUD右缘与云图卡之间）的金色 `GIF 导出微信动图` 按钮现在生成**转子真实转过一整圈的同步动画**，不再转相机：
+**界面与导出**：新增相位下拉（蛋/半插值/全180），`ι(Δx,θ)`热图在860×430 canvas绘制——颜色为各格闭合面ι中位数取log10，斜线格为无闭合面无ι，白框标出当前Δx/θ最近网格点，底部显示1/12、1/8审计；切换相位立即重画（三相位canvas摘要不同，回egg恢复原摘要）。`导出 ι 网格CSV`和`导出热图PNG`是实际可点按钮；实测下载名`magnet-motor-lab-m0-iota-grid.csv`与`magnet-motor-lab-m0-iota-heatmap-egg.png`。样例文件：
 
-- **模型假设**：取当前模型的预估巡航速度`ω_ref`（默认假说模型`cruiseRpm=22.240186rpm`；若`hypIdleRpm=0`再退回当前|rpm|或默认值），假设转子达到该转速后**匀速**转一整圈。默认周期`60000/22.240186=2697.82ms`。
-- **18帧**：`θ_f=θ₀+f·360°/18`，每帧**+20°**。每帧设置`sim.theta`、同步`rotorVisual.pivot.rotation.x=θ_f`，并重新执行`updateFieldVisuals(true)`，让3D场线/等磁密壳与转子同角更新；**相机yaw/pitch/zoom固定不动**。
-- **上半360×240**：固定相机的3D转子/场线/壳截图；角落文字含当前θ、22.24rpm、帧号。18帧画面首尾为θ₀和θ₀+20°（本段22.5°→2.5°），播完跳回22.5°刚好补齐最后一格；**18帧×150ms=2700ms循环**，约等于一个2697.82ms物理周期（差2.18ms，0.08%）。
-- **下半360×120**：每帧分别设`fieldSlice∈{left,mid,right}`，用同一`drawFieldMap(true)`重算**−a左外层 / x=0中面 / +a右外层**三张120×120 |B|图并拼接；不是静态截图。源的`bottomDigest`在18帧中出现**9种**唯一值：|B|幅值场在转子转180°后按该8磁体对称场回到同一分布，所以第10-18帧的幅值图与第1-9帧成对重复；每帧相邻仍不同，3D独立体/场线和θ标注18帧均不同。这是场的对称性，不是偷懒复制静图。
-- 导出同步暂停物理、暂改`sim.theta/rotorVisual.pivot/fieldSlice`，只读渲染；最后恢复原θ、ω、播放状态与切面并重绘。`gif.last()`额外记录`cruiseRpm/periodMs/angleStepDeg/frameInfo[{frame,thetaDeg,bottomDigest}]`，可供复算。GIF89a NETSCAPE loop0，256色全局调色板（gifenc1.0.3 MIT内联，离线可用）。
+- [`_check/m0-iota-grid.csv`](_check/m0-iota-grid.csv)：**627数据行、21列、101,832B**，含 phase,gap_mm,theta_deg,closed_contours,flux_extrema,near_rational_1e_3,best_rational,best_rational_distance,iota_first,iota_median,iota_mean,iota_min,iota_max,range_contains_1_12,range_contains_1_8,near_1_12,near_1_8,distance_1_12,distance_1_8,rational_range_hits,flux_ids。
+- [`_check/m0-iota-heatmap-egg.png`](_check/m0-iota-heatmap-egg.png)：**860×430、60,572B**；半插值、全180热图由同函数重绘供切换（全180无闭环=无ι定义）。
+- QA `report.m0Scan`（含`perPhase,targetAudit`）、`report.m0HeatmapPhases`、`report.m0GridFiles`、`report.m0GridDownloads`；Python独立核对CSV 627行21列、418闭合、1/12与1/8范围命中0；Pillow核对热图860×430非空。
 
-最终v3.6实测真实按钮下载拦截：`image/gif`，360×360，**18帧**，全部文件 **775,870B≈0.740MiB <5MB**，`delayMs=150,loopMs=2700,loop=0`，`encodeMs≈4.61s`（WARP同步重算18帧）；按钮恢复可点、下载Blob与`window.__rotorLab.gif.last().blob`同一对象。QA记录θ序列`22.5,42.5,…,162.5,−177.5,…,2.5`、step20°、cruiseRpm22.240186、period2697.82ms、源bottomDigest唯一9/18、18个完整合成帧全不同。Pillow独立解码复核`n_frames=18,duration=150ms,loop=0`；逐帧RGB平均绝对差（0–255）：上半相邻3.11–3.73、下半相邻10.54–12.70，下半每一对相邻帧都不同；样例`_check/qa-sticker-test.gif`，JSON报告`_check/gif_report.json`。
+### 7. v3.7 m0转数接入自动历史，闭合通量面编号、追踪拓扑分岔
+
+`fourier-auto-history.csv`与内存`fourierAutoHistory`现在不只记闭合面数，还把**m0转数接入自动/手动/导出历史**。原始17列保持顺序不变，追加14列（共31列）：`gap_mm, phase_signature, m0_fluxExtrema, m0_fluxIds, m0_iota_first, m0_iotaMedian, m0_iotaMin, m0_iotaMax, m0_bestRational, m0_bestRationalDistance, m0_rangeContains1_12, m0_rangeContains1_8, m0_near1_12, m0_near1_8`。`fourierAutoSignature`包含所有相位、结构参数与θ，相位改变会触发自动重算并追加新行。
+
+- **只对闭合ψ等值线计算ι**：`computeM0FluxTopology`对19档ψ每一条闭合等值线调用`fluxContourIota`，同时存`iotaSigned`（方向）；开放种子流线不赋ι。若闭合数0，history的`m0_iota*`与`m0_bestRational*`全为null/空，不伪造0。
+- **稳定编号**：闭合等值线按包围面积`areaR2`从小到大排序，编号`F1..Fn`（内→外），同时写`m0_fluxIds`如`1;2;3;4;5;6;7;8`。Poincare画布在每条闭合ψ线上叠加`F1`…`F8`金色标签；readout也列`通量面编号 F1 … F8（由内到外按面积）`。样例 [`_check/m0-poincare-egg-labeled.png`](_check/m0-poincare-egg-labeled.png)（860×360，193,828B）实际显示这些标签。
+- **修复旧Poincare空图**：原来`drawPoincare`的纵向映射引用不存在的`F.xmax/F.xmin`，所有曲线坐标NaN，只画了坐标轴。v3.7改用样本实际字段`F.xlim`（±0.85world）映射，QA从canvas位图实测金色曲线像素7,342、亮色曲线像素4,548（非空）；这也是本次“画面叠加通量面编号”能真正可见的前提。
+- **QA自动历史**：4条含闭合面的history记录全部有有限`m0_iotaMedian/Min/Max`（4/4）；无闭合记录0条带ι。默认蛋相位N=8条闭合面：`m0_fluxIds="1;2;3;4;5;6;7;8"`，`iotaMedian=1.186012614e-6`、min=1.022566516e-7、max=2.635749215e-6；按面积升序areas=0.01181964,0.07723647,0.07969743,0.15893181,0.16595199,0.27104512,0.27947534,0.42895909 world²。
+- **拓扑分岔追踪**：QA把相位从egg经`同步相位`切到all180，手工刷新→history新增行`m0_closedLoops=0`且`m0_iotaMedian/Min/Max=null`（相位数与`phase_signature`变化），readout显示m0≈0、无轴对称通量面；再点“金色蛋调相”刷新→新增行`m0_closedLoops=8`、ι与`m0_fluxIds`恢复、标签F1…F8恢复。分岔后历史不变量：闭合7条均有ι，零闭合1条无ι（0条带ι）。
+
+样例ZIP是在自动段之前点击真实导出按钮截得，`fourier-auto-history.csv`3条样例数据含该新列（1 manual+2 export），manifest appVersion=3.7.0；Python复核共10文件、历史31列、UTF-8 BOM/CRLF。`egg-spiral-layers.csv`仍写当前蛋螺旋各层参数。
+
+### 8. v3.6–v3.7 一键微信GIF：两种旋转律，3D与三张云图逐帧同步（360×360，18帧，≤5MB）
+
+金色GIF按钮上方新增「GIF旋转律」下拉与动态当前转速提示。两种模式都**相机yaw/pitch/zoom固定**，每帧设置`sim.theta`、同步`rotorVisual.pivot.rotation.x=θ_f`，重新`updateFieldVisuals(true)`重算3D场线/壳；并每帧对`fieldSlice∈{left,mid,right}`调用`drawFieldMap(true)`重算**−a左外层 / x=0中面 / +a右外层**三张120×120 |B|云图。三张下半图不是静图缓存。
+
+1. **假说巡航 · 预估怠速（默认）**：`rpm=|hypIdleRpm|`，默认 **22.240186rpm**；`θ_f=θ₀+f·360°/18`，步长 **+20°**；周期`60000/22.240186=2697.82ms`；离散步进`18×150ms=2700ms`（与物理周期差2.18ms）。若`hypIdleRpm=0`则退回当前|rpm|或22.240186。
+2. **真机转周期 · 当前rpm（v3.7新增）**：点击时直接取**当前**`ω/RPM`（不是预估值）；`rpm=|ω|`，方向跟随`sign(ω)`（反转时步长−20°），完整转360°。实测把当前状态固定为**−15rpm**、θ₀=30°：`rpmUsed=15,rpmSigned=−15,direction=−1,angularStepDeg=−20`；周期 **4000ms**，取整后`18×220ms=3960ms`（误差−1%来自GIF 10ms延迟量化；断言容差≤18×5ms）。θ序列`30→10→−10→…→−170→170→…→50`再跳回30°正是−20°一步。当前rpm≈0（<0.01rpm）时明确拒绝并提示“先拨一下或切回假说巡航”，按钮不锁死；QA验证该路径rejected=true、buttonDisabled=false。
+
+**帧数与下半对称性**：两种模式都是18帧；源`bottomDigest`在18帧中各出现**9种**唯一值——|B|幅值场在转子转180°后按8磁体交替对称回到同一分布，所以第10–18帧的|B|图与第1–9帧成对重复。每对相邻帧仍不同，3D视角/场线与θ文字18帧均不同；这是场的对称性，不是复用静态截图。导出同步暂停物理、暂改θ/切面并只读渲染；完成后恢复原θ、ω、播放状态/切面/相机并重绘。`gif.last()`记录`mode,rpmUsed,rpmSigned,direction,periodMs,delayMs,loopMs,cruiseRpm(仅巡航),angularStepDeg,frameInfo[{frame,thetaDeg,bottomDigest}]`。
+
+最终v3.7真实按钮下载拦截（WARP，全流程每帧同步重算）：
+
+| 模式 | 样例文件 | 大小 | 帧×delay=循环 | rpm/步长 | 编码耗时 | Pillow/像素检查 |
+|---|---|---:|---|---|---:|---|
+| 假说巡航默认 | [`_check/qa-sticker-test.gif`](_check/qa-sticker-test.gif) | **775,811B** | 18×150=2700ms（周期2697.82） | +22.240186rpm / +20° | 4696.8ms | 18帧、loop0、fullUnique18、源bottom9；上半相邻差≥3.12、下半≥10.54 |
+| 真机转周期当前rpm | [`_check/qa-sticker-actual-rpm-test.gif`](_check/qa-sticker-actual-rpm-test.gif) | **764,767B** | 18×220=3960ms（周期4000） | −15rpm / −20° | 4466.7ms | 18帧、loop0、fullUnique18、源bottom9；上半相邻差≥3.20、下半≥10.39 |
+
+两模式都 <5MB、按钮恢复可点、下载Blob与`window.__rotorLab.gif.last().blob`同一对象、`gifMode`值保持。完整字段见 `_check/gif_report.json`（顶层为默认巡航，`modes.cruiseAssumedIdle`与`modes.actualCurrentRpm`各含独立Pillow统计）。旧v3.6“相机转台/下半静图”已废弃。
 
 ## 一、v2.7–v2.8 的 3D 场：完整场线，不再只是 2D 切片
 
@@ -266,9 +304,9 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 | 检查 | 结果 |
 |---|---|
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **167,470**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **167,886**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
 | 图层独立断言（v3.3默认2.5×） | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值。3D：默认场线 **216** 条（局部176+全局40）、探针 **64**、种子232、采样点4053、2个合并网格、16,596顶点/23,598三角面；局部关闭→显示40条，全局关闭→176条，探针关闭→0；密度0.5×→40/20，1.5×→120/60，4×→304/64，8×→624/64；1×参考=80/40、6,256顶点；流速输出1→2→1 |
-| 等磁密面 | 默认 **2** 层、三角面约 **35,652**、iso≈7.48/24.49mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
+| 等磁密面 | 默认 **2** 层、三角面约 **35,848**、iso≈7.39/24.19mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说动态P0速度律 | `S0=.5, S(ωref)=1, S(2ωref)=1.3, S(10ωref)=1.4901, S(−ωref)=1, S(1e12)=1.5`；rest: G1, P0*=68mW, S=.5, P0eff=P隐=34.000mW, hypIdleRpm22.240186；30s final22.2401848rpm,S=.99999997,P隐≈68mW；kick到44.2402rpm时S=1.298262,P0eff=88.2818mW, final回到22.240186rpm/P隐68mW；rest读数和UI文本一致 |
 | 假说30s账本（v3.5） | finalRpm **22.2401848**（hypIdleRpm22.2401860）、W隐**1893.3531mJ**、Q热**1806.5743mJ**、E86.7869mJ、残差**+8.138µJ**；键后44.24→22.24rpm；动态模型下做功/热耗比旧固定P0账本少；`c=0`同前无数值稳态 |
 | 四联对照（v3.5暂停ω=0） | `report.gapCompare`：10mm **G.29408 / P隐9.999mW / 怠速9.454rpm**；28mm **1 /34.000mW /22.240rpm**；60mm **2.06747 /70.294mW /35.606rpm**；160mm **2.51908 /85.649mW /40.088rpm**。四张卡片右上都显示S速度.50；`gap_compare.py`合成1990×1298并金框标读数。G相同时ω=0只到基准的一半，故不能再用旧固定P0的19.998/68/140.588/171.297当实际读数（那是ωref处标定值，CSV另有列） |
@@ -276,15 +314,16 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 | v3.3.1 手动k/b | 滑杆k.05–1.5/b1.05–2.6 step.001；k.3+b1.618→manual全部层k.3/b1.618，改b1.8→k.3/b1.8；b1.1后k自动夹紧到**.2904**（0.96b²/4），再拉k1.2仍是.2904且滑杆/输出同步；恢复k.618/b1.618后切回fibonacci→14层/540°默认，readout/UI一致 |
 | v3.4 转角数列 | 默认uniform14/540：每层`spiralDeg`=41.538462°、相对旋转0→−540°。切golden14：步长d1..d13=180,120,144,135,138.461538,137.142857,137.647059,137.454545,137.52809,137.5,137.51073,137.506631,137.508197°，极限137.507764°；累计1817.259647°，总转角滑杆disabled、输出Σ1817.3°。goldenN8=992.251454°，把已禁用的总转角值改1080后rotation/Σ不变；切uniform8/1080每层154.285714°并恢复滑杆；恢复默认14/540 |
 | v3.1 多扭转/粒子 | `showTorusRef`默认false；打开后(2,3)/(2,5)/(3,4)可选；h=0…5的`ribbonBoundaryLoops`依次 **2,1,2,1,2,1**，`ribbonBoundaryEdges=384`、`badBoundaryVertices=0`；粒子24个，0.36s内实例位移0.576world |
-| v3.1/3.3 环向分解/自动/Poincaré | 默认`Etor_Epol=.34383`,tor占25.5858%,m0≈0,主m±4；蛋`Etor_Epol=.68246`,tor占40.5634%,m0极向.07549%/环向≈0,m±8极向1.27853%/环向4.48185%,主m±4；自动：θ场景22.5→42.94°时读数自动更新到34.99°；默认无闭合ψ等值线；蛋相位（gap28）**8条闭合ψ等值线**、70条种子闭合0，ι范围1.0226×10⁻⁷–2.6357×10⁻⁶，最近q≤12非零有理1/12但Δ8.33×10⁻²；读数和`fourier-components` verdict同步更正 |
-| v3.3 扫描/合成验证 | 48状态扫全：closedCount **32**（egg16+half-egg16；all180=0），nearRational0；ι范围4.902×10⁻⁸–6.279×10⁻⁶，最小低阶有理距离0.0833，耗时约0.72s、θ恢复。解析合成场闭合等值线**8**、fluxExtrema=1、ι0.1411–0.3490、最近有理2/9 Δ0.000757、near=true |
-| v3.2–3.6 缩略图/ZIP | 内嵌缩略图natural **1990×1298**、dialog同源；点击open→close→open=false；按钮下载拦截`application/zip` **11,946B**、头`50 4B 03 04`；Python `testzip=null`，**10文件**：manifest、当前参数48行、Δx扫描4行、蛋相位8行、Fourier22行、模态33行、Poincaré11行（闭合态追加iota行）、**蛋螺旋层14行含angle_law/spiral_deg**、**自动历史3行样例**、README；manifest appVersion3.6.0；Gap CSV含P_at_rest/P_at_ref_speed/S因子；当前参数含P0eff/S/speedRef |
-| v3.3–3.6 高密度/遥测 | 默认2.5×：**216条/64探针**、16,596顶点、建立38.7ms（单次；随CPU调度约20–64ms），HUD基准1×80条/6,256顶点/23.1ms；8×624条（496+128）/64探针、51,200顶点、三角面73,056、建立约128–194ms；>1.5×提示金色并封顶64 |
-| **v3.6 同步GIF** | 真实按钮：**18帧×150ms=2700ms**、loop0、360×360、**775,870B**、cruiseRpm22.240186、period2697.82ms、θ步长20°；θ序列22.5→…→162.5→−177.5→…→2.5；`frameInfo`的bottomDigest源唯一**9/18**（|B|的180°场对称），全合成帧18/18不同；Pillow相邻RGB平均差上半3.11–3.73、下半10.54–12.70；encode约4.61s；按钮恢复、Blob same；`_check/gif_report.json` |
-| `static_check.py` | **6/6 PASS**；2,329,113 B 单文件，无外部资源 |
+| v3.1/3.3/3.7 环向分解/自动/Poincaré | 默认`Etor_Epol=.34383`,tor占25.5858%,m0≈0,主m±4；蛋`Etor_Epol=.68246`,tor占40.5634%,m0极向.07549%/环向≈0,m±8极向1.27853%/环向4.48185%,主m±4；自动：θ场景22.5→33.84°时读数/历史更新；默认无闭合ψ等值线；蛋相位gap28 **8条闭合ψ**、ι中位1.186012614e-6、min1.022566516e-7、max2.635749215e-6，编号F1..F8；旧Poincare空图已修，canvas位图实测金色曲线7,342像素/亮色4,548像素 |
+| **v3.7 m0历史/拓扑分岔** | 4条闭合历史记录4/4有有限ι；初始零闭合记录带ι=0。切换all180→history新增m0_closedLoops0、iotaMedian/Min/Max全null、sequence编号空；恢复蛋相位→closed8、ι/编号F1..F8恢复；分岔后闭合7条均有限ι、零闭合1条无ι（0条带ι）；`phase_signature`与`gap_mm`入历史；CSV共31列 |
+| **v3.7 627网格/合成** | 实际点击后**627状态**（19θ×11Δx×3相位）：闭合**418**（egg209+half-egg209；all180=0），nearRational0；ι全闭合面4.9015e-8–6.3558e-6，ι中位8.6602e-7–3.0604e-6；1/12范围命中0近邻0/minΔ0.083327，1/8为0/0/minΔ0.124994；8个目标全部0；闭合数分布5–9条（5:38格,6:76,7:19,8:57,9:19每非对称相位）；按钮到绘完约8.82s、θ恢复；热图egg/half/all180摘要不同且回egg复原。合成场8等值线、fluxExtrema1、ι0.1411–0.3490、2/9 Δ0.000757、near=true |
+| v3.2–3.7 缩略图/ZIP | 内嵌缩略图natural **1990×1298**、dialog同源；点击open→close→open=false；按钮下载拦截`application/zip` **13,297B**、头`50 4B 03 04`；Python `testzip=null`，**10文件**：manifest、当前参数48行、Δx扫描4行、蛋相位8行、Fourier22行、模态33行、Poincaré11行、**蛋螺旋层14行含angle_law/spiral_deg**、**自动历史3行样例(31列)**、README；manifest appVersion3.7.0；Gap CSV含P_at_rest/P_at_ref_speed/S因子；当前参数含P0eff/S/speedRef |
+| v3.3–3.7 高密度/遥测 | 默认2.5×：**216条/64探针**、16,596顶点、建立44.6ms（单次；随CPU调度约20–64ms），HUD基准1×80条/6,256顶点/23.6ms；8×624条（496+128）/64探针、51,200顶点、三角面73,056、建立约128–194ms；>1.5×提示金色并封顶64 |
+| **v3.7 双模同步GIF** | 真实按钮：巡航默认 **18帧×150ms=2700ms、775,811B、+22.240186rpm/+20°/周期2697.82ms、encode4696.8ms**；真机转周期（人为设当前−15rpm）**18×220=3960ms、764,767B、−15rpm/−20°/周期4000ms、encode4466.7ms**；两模式360×360/loop0/源bottomDigest唯一9/18/fullUnique18/相邻差都>0、按钮恢复/Blob same；零rpm实际模式被明确拒绝且按钮不锁死；详见`_check/gif_report.json` |
+| `static_check.py` | **6/6 PASS**；2,353,789 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **25张全 PASS**；lumStd 48.75–101.34，非背景42.15–99.22%，独特色7,389–37,577 |
+| `tools/pixel_check.py` | **25张全 PASS**；lumStd 48.87–101.22，非背景42.15–99.22%，独特色7,411–37,620 |
 
 复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
@@ -292,19 +331,19 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（2,329,113 B；SHA-256 2254280b…92b794dc9；含内嵌四联图data URL）
+├─ index.html                交付单文件（2,353,789 B；SHA-256 72eea398…ccb8eda6f；含内嵌四联图data URL）
 ├─ index.sha256
 ├─ build.mjs                 src/ + three + gifenc + CSS/JS + gap图 → index.html
-├─ src/template.html         v3.6.0：动态P0、密度默认2.5/max8、蛋螺旋N/均匀或黄金角数列/k·b、m0扫描、同步GIF、遥测
-├─ src/styles.css            v3.3：蛋螺旋控件、高密度提示、合并网格遥测、GIF浮动按钮
-├─ src/app.js                Fibonacci/固定母型/手动k·b蛋螺旋；ψ/转数/扫描；自动FFT；密度封顶；**巡航转子逐帧重算3D+三切片同步GIF**；ZIP
+├─ src/template.html         v3.7.0：GIF旋转律选择、627格m0扫描/热图/导出按钮；动态P0、蛋螺旋、ZIP、遥测
+├─ src/styles.css            v3.7：GIF模式选择浮层、m0热图/网格工具；蛋螺旋/高密度/遥测样式
+├─ src/app.js                双模同步GIF；627格m0扫描+CSV/热图；m0 ι自动历史、F1..Fn编号与Poincare修复；Fibonacci/k·b蛋螺旋；FFT/ZIP
 ├─ vendor/three.min.js       r160
 ├─ vendor/gifenc.global.js   gifenc1.0.3 MIT（内联GIF LZW/调色板编码器，含许可头）
-├─ tools/qa.mjs              密度1/2.5/4/8+实拍；蛋螺旋两模式；ψ转数+合成场；ZIP/GIF；真实点击/手机
+├─ tools/qa.mjs              密度1/2.5/4/8+实拍；蛋螺旋；m0 627格/热图/导出；ι自动历史+0↔8分岔；双模GIF+零rpm守卫；ZIP/手机
 ├─ tools/gap_compare.py      读QA报告+4张实拍 → screenshots/gap-compare-4panel.png
 ├─ tools/pixel_check.py
 ├─ screenshots/              25张v3.3截图（含1920三列、Δx四联及弹窗、蛋螺旋/分析、torus、4×/8×场线、四方案）+qa/pixel报告
-└─ _check/                  static_report + desktop/mobile probes + package/gif报告 + gpu-benchmark.json
+└─ _check/                  static/probes/package/gif报告 + m0-iota-grid.csv + 两张热图/带F编号Poincare PNG + 双模GIF样例 + gpu-benchmark
 ```
 
 ```powershell
@@ -317,10 +356,10 @@ node <web3d-validate>/browser_probe.js --page index.html --out _check/desktop --
 node <web3d-validate>/browser_probe.js --page index.html --out _check/mobile --mobile 390x844 --mobile-dsf 3 --settle 5000
 ```
 
-`_check/qa-package-test.zip` 是QA从真实导出按钮拦截的样例数据包，`_check/qa-sticker-test.gif` 是真实GIF按钮的样例，两者分别由`package_report.json`/`gif_report.json`（Python zipfile/Pillow）复验。`_check/gpu-benchmark.json` 保留WARP/AMD GPU原始1.8s直接rAF数据。研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与Chrome配置目录都只留在本地且被`.gitignore`排除。单文件无外部网络依赖（gifenc已内联，不加载CDN）。
+`_check/qa-package-test.zip` 是QA从真实导出按钮拦截的样例数据包；`_check/qa-sticker-test.gif`（巡航）和`_check/qa-sticker-actual-rpm-test.gif`（真机当前rpm）是双模样例；`_check/m0-iota-grid.csv`、`_check/m0-iota-heatmap-egg.png`、`_check/m0-poincare-egg-labeled.png`是网格/热图/带编号Poincare的证据，分别由`package_report.json`/`gif_report.json`（Python zipfile/Pillow）复验。`_check/gpu-benchmark.json` 保留WARP/AMD GPU原始1.8s直接rAF数据。研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与Chrome配置目录都只留在本地且被`.gitignore`排除。单文件无外部网络依赖（gifenc已内联，不加载CDN）。
 
 ## 下一步能给老师的增量（预判）
 
-1. 给同步GIF加可调帧数/转向（当前18帧、正向、巡航匀速），并可选输出带符号B分量或B矢量叠加，区分|B|在180°后的对称重复图。
-2. 把 `scanM0FluxStates` 从48点扩大成θ/Δx/相位网格并导出扫描CSV+ι(Δx,θ)热力图，找ι是否穿过1/12、1/8等低阶有理面。
-3. 将m0转数检查接到自动模式：只在闭合ψ面出现时计算ι并写history，画面加可点通量面轮廓和通量面标签，便于追踪相位改变后的拓扑分岔。
+1. 给双模GIF加可调帧数/方向及带符号B分量/B矢量选项，打破|B|在180°后的9/18对称重复，让18帧底图都成为独立图案。
+2. 针对网格里闭合ψ条数5–9的跳变格做局部加密，自动提取分岔边界并导出CSV；把默认gap28的θ扫描扩展到gap/θ二维。
+3. 把`fourierAutoHistory`画成UI小图（ι中位 vs θ、闭面数 vs 时间），支持只筛闭合记录并导出单独分岔历史CSV。

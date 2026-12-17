@@ -133,8 +133,15 @@
           <pre class="fourier-out" id="fourierReadout" aria-live="polite">展开本区后自动更新：输出 m=0 / m=±8 分量、E环/E极 与全局纽结流线判据。固定采样：x±0.85、R0.22–1.68 world、16×24×64网格、30mm显示软化。</pre>
           <canvas class="poincare-canvas" id="poincareCanvas" width="860" height="360" aria-label="m=0轴对称平均场的极向流线Poincaré截面"></canvas>
           <div class="torus-verify" id="poincareReadout">m=0 Poincaré 截面：等待自动计算…</div>
-          <button class="egg-apply-btn" id="btnScanM0" type="button" title="临时扫 4个θ × 4个Δx × 3组相位（全180°/蛋相位/半插值），完成后恢复当前状态">扫描 θ / Δx / 相位 的 m=0 通量面</button>
-          <pre class="fourier-out" id="m0ScanReadout" aria-live="polite">尚未扫描：点击后检查各状态 m=0 极向磁通 ψ 的闭合等值线与转数 ι=Δφ/2π。</pre>
+          <button class="egg-apply-btn" id="btnScanM0" type="button" title="v3.7 参数网格：19个θ(0–180°,每隔10°) × 11个Δx(10–160mm) × 3组相位(全180°/蛋相位/半插值) = 627状态；每状态重算m=0场、闭合ψ等值线及ι；完成后恢复当前状态">扫描 θ×Δx×相位 全网格（627状态）</button>
+          <div class="m0-grid-tools">
+            <label>热图相位 <select id="m0HeatmapPhase" aria-label="ι热力图显示相位"><option value="egg">金色蛋相位</option><option value="half-egg">半插值蛋相位</option><option value="all180">全180°</option></select></label>
+            <button class="egg-apply-btn" id="btnExportM0GridCsv" type="button" title="下载627状态完整网格CSV（UTF-8 BOM/CRLF）：每格闭合ψ面数、ι中位/最小/最大、最近有理及1/12、1/8命中审计">导出 ι 网格CSV</button>
+            <button class="egg-apply-btn" id="btnExportM0HeatmapPng" type="button" title="下载当前相位ι(Δx,θ)热力图PNG">导出热图PNG</button>
+          </div>
+          <canvas class="m0-heatmap-canvas" id="m0HeatmapCanvas" width="860" height="430" aria-label="m=0极向转数iota关于delta x与转子角的参数网格热力图"></canvas>
+          <div class="torus-verify" id="m0HeatmapReadout">热图尚未生成：点击“扫描…全网格”。</div>
+          <pre class="fourier-out" id="m0ScanReadout" aria-live="polite">尚未扫描：点击后计算19θ×11Δx×3相位=627状态的m=0极向磁通ψ闭合等值线；只对闭合面求ι=Δφ/2π，并审计是否穿过1/12、1/8等低阶有理面。</pre>
         </div>
       </div>
     </details>
@@ -155,7 +162,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.6：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金极限蛋/蛋螺旋（Fibonacci逐层、固定母型、手动k·b、均匀或黄金角数列） · 环面纽结粒子 · 自动FFT/m=0 ψ转数扫描 · ZIP/一键GIF（巡航转速转子一圈，3D与−a/x=0/+a三张云图逐帧同步） · 「假说自激」P₀,eff=P₀*·G结构·S速度（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.7：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金蛋相位与蛋螺旋（Fibonacci/固定/手动k·b；均匀或黄金角数列） · 环面纽结粒子 · 自动FFT/m=0 ψ转数；ι已接入自动历史并按面积编号F1…Fn · 19θ×11Δx×3相位=627状态网格+ι热图/CSV · ZIP · GIF两种旋转律：假说巡航/真机当前rpm，逐帧同步三切片 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -368,7 +375,10 @@
   </div>
 </section>
 
-<button class="gif-export-btn" id="btnExportGif" type="button" title="一键生成360×360循环GIF（≤5MB）：按当前预估巡航转速让转子匀速转一整圈（相机固定），上半3D转子/场线/包络面与下半−a/x=0/+a三张2D云图每帧同步重算"><span class="gif-ico">GIF</span><span><b>导出微信动图</b><small>360×360 · 巡航转子 + 同步三切片</small></span></button>
+<div class="gif-export-dock" id="gifExportDock">
+  <label class="gif-mode-picker"><span>GIF旋转律</span><select id="gifMode" aria-label="GIF旋转模式" title="假说巡航：按模型预估怠速匀速一圈；真机转周期：按当前转子实际|rpm|匀速一整圈，方向跟随当前ω。相机固定，三张2D切片每帧随θ重算。"><option value="cruise">假说巡航 · 预估怠速</option><option value="actual">真机转周期 · 当前rpm</option></select></label>
+  <button class="gif-export-btn" id="btnExportGif" type="button" title="一键生成360×360循环GIF（≤5MB）：相机固定，按所选旋转律让转子匀速转一整圈，上半3D转子/场线/包络面和下半−a/x=0/+a三张2D云图每帧同步重算"><span class="gif-ico">GIF</span><span><b>导出微信动图</b><small>假说巡航 · 预估怠速</small></span></button>
+</div>
 
 <div id="loader" role="status" aria-live="polite"><div class="load-inner"><div class="spin" aria-hidden="true"></div><div class="load-text">正在装配偶极场 · INITIALIZING ROTOR LAB</div></div></div>
 
