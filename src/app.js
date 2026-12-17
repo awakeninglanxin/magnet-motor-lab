@@ -442,7 +442,7 @@
     hypothesisMode: true, hypPower: 0.068,
     fieldSlice: 'right', showField3D: false, showFieldShells: true,
     showFieldContours: true, showFieldRotorProjection: true, showFieldStatorProjection: true,
-    showLocalLines: true, showGlobalLines: true, showFieldProbes: true,
+    showLocalLines: true, showGlobalLines: true, showFieldProbes: true, fieldLineFar: false,
     fieldLineDensity: 2.5, fieldProbeSpeed: 1, showEggOutline: false,
     eggSpiralMode: 'fibonacci', eggSpiralN: 14, eggSpiralTotalDeg: 540, eggAngleLaw: 'uniform',
     eggK: 0.6180339887498948, eggB: 1.618033988749895,
@@ -831,7 +831,7 @@
     fieldCanvas: $('#fieldCanvas'), fieldBadge: $('#fieldBadge'), fieldMin: $('#fieldMin'), fieldMax: $('#fieldMax'),
     fieldSlice: $('#fieldSlice'), showField3D: $('#showField3D'), showFieldShells: $('#showFieldShells'),
     showFieldContours: $('#showFieldContours'), showFieldRotorProjection: $('#showFieldRotorProjection'), showFieldStatorProjection: $('#showFieldStatorProjection'),
-    showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'),
+    showLocalLines: $('#showLocalLines'), showGlobalLines: $('#showGlobalLines'), showFieldProbes: $('#showFieldProbes'), fieldLineFar: $('#fieldLineFar'),
     fieldLineDensity: $('#fieldLineDensity'), fieldLineDensityOut: $('#fieldLineDensityOut'), fieldDensityHint: $('#fieldDensityHint'), fieldProbeSpeed: $('#fieldProbeSpeed'), fieldProbeSpeedOut: $('#fieldProbeSpeedOut'),
     fieldLineMeshTelemetry: $('#fieldLineMeshTelemetry'), eggSpiralMode: $('#eggSpiralMode'), eggSpiralN: $('#eggSpiralN'), eggSpiralNOut: $('#eggSpiralNOut'), eggSpiralTotal: $('#eggSpiralTotal'), eggSpiralTotalOut: $('#eggSpiralTotalOut'), eggAngleLaw: $('#eggAngleLaw'), eggAngleLawOut: $('#eggAngleLawOut'), eggK: $('#eggK'), eggKOut: $('#eggKOut'), eggB: $('#eggB'), eggBOut: $('#eggBOut'),
     fieldEngineReadout: $('#fieldEngineReadout'),
@@ -908,7 +908,7 @@
     ui.showFieldRotorProjection.checked = params.showFieldRotorProjection;
     ui.showFieldStatorProjection.checked = params.showFieldStatorProjection;
     ui.showLocalLines.checked = params.showLocalLines;
-    ui.showGlobalLines.checked = params.showGlobalLines;
+    ui.showGlobalLines.checked = params.showGlobalLines; ui.fieldLineFar.checked = params.fieldLineFar;
     ui.showFieldProbes.checked = params.showFieldProbes;
     ui.fieldLineDensity.value = params.fieldLineDensity;
     ui.fieldLineDensityOut.textContent = Number(params.fieldLineDensity).toFixed(2) + '×';
@@ -1396,7 +1396,7 @@
     ui.btnExportGif.addEventListener('click', () => { exportGifSticker(true).catch((e) => { if (ui.btnExportGif) ui.btnExportGif.title = 'GIF导出失败：' + e.message; if (ui.gifMode) ui.gifMode.title = 'GIF导出失败：' + e.message; }); });
     for (const el of [ui.gifMode, ui.gifFrames, ui.gifOverlay]) el.addEventListener('change', () => { lastGifModeSummary = ''; lastHudDraw = -1e9; });
     // Independent 3D line layers + probes.
-    for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes]]) {
+    for (const [key, el] of [['showLocalLines', ui.showLocalLines], ['showGlobalLines', ui.showGlobalLines], ['showFieldProbes', ui.showFieldProbes], ['fieldLineFar', ui.fieldLineFar]]) {
       el.addEventListener('change', () => { params[key] = el.checked; updateFieldLines(true); });
     }
     ui.fieldLineDensity.addEventListener('input', () => {
@@ -1611,7 +1611,7 @@
   }
   function fieldSignature() {
     return [params.fieldSlice, params.statorCount, params.rotorCount, params.pattern,
-      params.pairPhasesDeg.join(','), params.br, params.gapMm, sim.theta.toFixed(4),
+      params.pairPhasesDeg.join(','), params.br, params.gapMm, sim.theta.toFixed(4), params.fieldLineFar ? 1 : 0,
       params.showFieldContours ? 1 : 0, params.showFieldRotorProjection ? 1 : 0, params.showFieldStatorProjection ? 1 : 0,
       params.showEggOutline ? 1 : 0].join('|');
   }
@@ -1838,6 +1838,10 @@
   // the line reaches a south-pole region or leaves the display box. Tubes are coloured
   // by local |B| (same rainbow lookup as the 2D map).
   const FIELD_LINE_STEP = 0.026, FIELD_LINE_MAX_STEPS = 150, FIELD_LINE_SOFT = 0.013;
+  const FIELD_LINE_EXTENT = { x: 1.72, y: 1.88, z: 1.88 };
+  // v3.9: optional far-field closure mode. Default keeps the original compact/performant display box.
+  // The far mode extends the integration domain to ±12 world and permits up to 3000 RK4 steps.
+  const FIELD_LINE_FAR_MAX_STEPS = 3000, FIELD_LINE_FAR_EXTENT = { x: 12.0, y: 12.0, z: 12.0 };
   const FIELD_LINE_DA = 3.0;
   const FIELD_LINE_LIN = new Float32Array(256 * 3);
   (function makeFieldLineLut() {
@@ -1862,41 +1866,41 @@
   const fieldParticleState = { items: [], lastT: -1e9 };
   const _fieldParticleMatrix = new THREE.Matrix4();
 
-  function traceFieldLine(seed, sources, sign = 1) {
+  function traceFieldLine(seed, sources, sign = 1, maxSteps = FIELD_LINE_MAX_STEPS, extent = FIELD_LINE_EXTENT) {
     const h = FIELD_LINE_STEP, pts = [], mags = [];
-    let x = seed[0], y = seed[1], z = seed[2];
-    for (let step = 0; step < FIELD_LINE_MAX_STEPS; step++) {
+    let x = seed[0], y = seed[1], z = seed[2], stop = 'maxSteps';
+    for (let step = 0; step < maxSteps; step++) {
       // stop at the finite display domain
-      if (Math.abs(x) > 1.72 || Math.abs(y) > 1.88 || Math.abs(z) > 1.88) break;
+      if (Math.abs(x) > extent.x || Math.abs(y) > extent.y || Math.abs(z) > extent.z) { stop = 'boxBoundary'; break; }
       // stop when swallowed by a pole (display softening makes B finite there)
       let nearSource = false;
       for (let si = 0; si < sources.length; si++) {
         const s = sources[si], dx = x - s[0], dy = y - s[1], dz = z - s[2];
         if (dx * dx + dy * dy + dz * dz < 0.0121) { nearSource = true; break; } // 0.11 world = 11 mm
       }
-      if (nearSource) break;
+      if (nearSource) { stop = 'poleRegion'; break; }
       const b0 = physics.fieldAt(x * 0.1, y * 0.1, z * 0.1, sim.theta, FIELD_LINE_SOFT);
       const m0 = Math.hypot(b0[0], b0[1], b0[2]);
-      if (!(m0 > 1e-16) || !isFinite(m0)) break;
+      if (!(m0 > 1e-16) || !isFinite(m0)) { stop = 'zeroField'; break; }
       pts.push([x, y, z]); mags.push(m0);
-      if (step === FIELD_LINE_MAX_STEPS - 1) break;
+      if (step === maxSteps - 1) break;
       // RK4 on dx/ds = B/|B| (world coordinates; fieldAt converts to metres)
       const k1x = sign * b0[0] / m0, k1y = sign * b0[1] / m0, k1z = sign * b0[2] / m0;
       const b1 = physics.fieldAt((x + 0.5 * h * k1x) * 0.1, (y + 0.5 * h * k1y) * 0.1, (z + 0.5 * h * k1z) * 0.1, sim.theta, FIELD_LINE_SOFT);
-      const m1 = Math.hypot(b1[0], b1[1], b1[2]); if (!(m1 > 1e-16)) break;
+      const m1 = Math.hypot(b1[0], b1[1], b1[2]); if (!(m1 > 1e-16)) { stop = 'zeroField'; break; }
       const k2x = sign * b1[0] / m1, k2y = sign * b1[1] / m1, k2z = sign * b1[2] / m1;
       const b2 = physics.fieldAt((x + 0.5 * h * k2x) * 0.1, (y + 0.5 * h * k2y) * 0.1, (z + 0.5 * h * k2z) * 0.1, sim.theta, FIELD_LINE_SOFT);
-      const m2 = Math.hypot(b2[0], b2[1], b2[2]); if (!(m2 > 1e-16)) break;
+      const m2 = Math.hypot(b2[0], b2[1], b2[2]); if (!(m2 > 1e-16)) { stop = 'zeroField'; break; }
       const k3x = sign * b2[0] / m2, k3y = sign * b2[1] / m2, k3z = sign * b2[2] / m2;
       const b3 = physics.fieldAt((x + h * k3x) * 0.1, (y + h * k3y) * 0.1, (z + h * k3z) * 0.1, sim.theta, FIELD_LINE_SOFT);
-      const m3 = Math.hypot(b3[0], b3[1], b3[2]); if (!(m3 > 1e-16)) break;
+      const m3 = Math.hypot(b3[0], b3[1], b3[2]); if (!(m3 > 1e-16)) { stop = 'zeroField'; break; }
       const k4x = sign * b3[0] / m3, k4y = sign * b3[1] / m3, k4z = sign * b3[2] / m3;
       x += h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);
       y += h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y);
       z += h / 6 * (k1z + 2 * k2z + 2 * k3z + k4z);
-      if (!isFinite(x + y + z)) break;
+      if (!isFinite(x + y + z)) { stop = 'nonFinite'; break; }
     }
-    return pts.length >= 7 ? { pts, mags } : null;
+    return pts.length >= 7 ? { pts, mags, stop } : null;
   }
 
   function updateFieldLines(force) {
@@ -1937,20 +1941,27 @@
       const ang = k * TAU / globalCount + TAU / (2 * globalCount);
       globalSeeds.push([0, 1.70 * Math.cos(ang), 1.70 * Math.sin(ang)]);
     }
+    const farMode = !!params.fieldLineFar, maxSteps = farMode ? FIELD_LINE_FAR_MAX_STEPS : FIELD_LINE_MAX_STEPS, extent = farMode ? FIELD_LINE_FAR_EXTENT : FIELD_LINE_EXTENT;
     const traces = []; let maxMag = 0, totalPts = 0, globalLines = 0;
+    const termLocal = { poleRegion: 0, boxBoundary: 0, maxSteps: 0, zeroField: 0, nonFinite: 0 }, termGlobalEnds = { poleRegion: 0, boxBoundary: 0, maxSteps: 0, zeroField: 0, nonFinite: 0 }, termGlobal = { poleClosedBoth: 0, unresolvedOpen: 0 };
+    let localDiscarded = 0;
     for (const sd of seeds) {
-      const tr = traceFieldLine(sd, sources); if (!tr) continue;
+      const tr = traceFieldLine(sd, sources, 1, maxSteps, extent); if (!tr) { localDiscarded++; continue; }
+      termLocal[tr.stop] = (termLocal[tr.stop] || 0) + 1;
       traces.push(tr); totalPts += tr.pts.length;
       for (const m of tr.mags) if (m > maxMag) maxMag = m;
     }
     for (const gs of globalSeeds) {
-      const fw = traceFieldLine(gs, sources, 1), bw = traceFieldLine(gs, sources, -1);
+      const fw = traceFieldLine(gs, sources, 1, maxSteps, extent), bw = traceFieldLine(gs, sources, -1, maxSteps, extent);
       if (!fw && !bw) continue;
+      if (fw) termGlobalEnds[fw.stop] = (termGlobalEnds[fw.stop] || 0) + 1;
+      if (bw) termGlobalEnds[bw.stop] = (termGlobalEnds[bw.stop] || 0) + 1;
       const pts = [], mags = [];
       if (bw) { for (let i = bw.pts.length - 1; i >= 1; i--) { pts.push(bw.pts[i]); mags.push(bw.mags[i]); } }
       if (fw) { for (let i = 0; i < fw.pts.length; i++) { pts.push(fw.pts[i]); mags.push(fw.mags[i]); } }
       if (pts.length < 10) continue;
       traces.push({ pts, mags, global: true }); totalPts += pts.length; globalLines++;
+      if (fw && bw && fw.stop === 'poleRegion' && bw.stop === 'poleRegion') termGlobal.poleClosedBoth++; else termGlobal.unresolvedOpen++;
       for (const m of mags) if (m > maxMag) maxMag = m;
     }
     if (!(maxMag > 1e-15)) maxMag = 1e-15;
@@ -1997,6 +2008,8 @@
     fieldLineStats.builtLines = traces.length; fieldLineStats.localLines = localLines; fieldLineStats.globalLines = globalLines;
     fieldLineStats.shownLocalLines = params.showLocalLines ? localLines : 0; fieldLineStats.shownGlobalLines = params.showGlobalLines ? globalLines : 0;
     fieldLineStats.seeds = seeds.length + globalSeeds.length; fieldLineStats.points = totalPts; fieldLineStats.density = params.fieldLineDensity;
+    fieldLineStats.farMode = farMode; fieldLineStats.maxSteps = maxSteps; fieldLineStats.extentWorld = { x: extent.x, y: extent.y, z: extent.z };
+    fieldLineStats.termination = { local: termLocal, globalEnds: termGlobalEnds, globalLines: termGlobal, localDiscarded, localClosedThroughPole: termLocal.poleRegion, localUnresolved: termLocal.boxBoundary + termLocal.maxSteps + termLocal.zeroField + termLocal.nonFinite };
     fieldLineStats.maxMag_mT = maxMag * 1000; fieldLineStats.ms = performance.now() - t0;
     fieldLineStats.mergedVertices = lineBuckets.local.verts + lineBuckets.global.verts;
     fieldLineStats.mergedTriangles = (lineBuckets.local.idx.length + lineBuckets.global.idx.length) / 3;
@@ -2031,7 +2044,8 @@
     if (ui.fieldLineMeshTelemetry) {
       const fmt = (v) => Math.round(v).toLocaleString('en-US');
       const baseText = fieldLineBaseline.lines > 0 ? '基准1.0×：' + fieldLineBaseline.lines + '条 · ' + fmt(fieldLineBaseline.vertices) + '顶点 · 建立 ' + fieldLineBaseline.ms.toFixed(1) + 'ms' : '基准1.0×：等待首次标定';
-      ui.fieldLineMeshTelemetry.textContent = '合并场线网格：当前 ' + fieldLineStats.lines + '条 · ' + fieldLineStats.drawMeshes + ' mesh · ' + fmt(fieldLineStats.mergedVertices) + '顶点 · 建立 ' + fieldLineStats.ms.toFixed(1) + 'ms ｜ ' + baseText;
+      const closureText = '；极区闭合 局部 ' + termLocal.poleRegion + '/' + localLines + '，全局 ' + termGlobal.poleClosedBoth + '/' + globalLines + (termGlobal.unresolvedOpen ? '（远场出界 ' + termGlobal.unresolvedOpen + ' 条' + (farMode ? '' : '，可勾“远场延拓”') + '）' : '');
+      ui.fieldLineMeshTelemetry.textContent = '合并场线网格：当前 ' + fieldLineStats.lines + '条 · ' + fieldLineStats.drawMeshes + ' mesh · ' + fmt(fieldLineStats.mergedVertices) + '顶点 · 建立 ' + fieldLineStats.ms.toFixed(1) + 'ms ｜ ' + baseText + closureText;
     }
     fieldLineSig = sig;
   }
@@ -3238,7 +3252,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.8.0',
+      version: '3.9.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },

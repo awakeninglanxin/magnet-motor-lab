@@ -72,8 +72,9 @@
     <div class="field-layer-row field-line-row">
       <span class="field-row-label">3D 场线</span>
       <label class="layer-toggle"><input id="showLocalLines" type="checkbox" checked><span>局部环</span></label>
-      <label class="layer-toggle"><input id="showGlobalLines" type="checkbox" checked><span>全局环</span></label>
-      <label class="layer-toggle"><input id="showFieldProbes" type="checkbox" checked><span>磁探针</span></label>
+                <label class="layer-toggle"><input id="showGlobalLines" type="checkbox" checked><span>全局环</span></label>
+                <label class="layer-toggle"><input id="showFieldProbes" type="checkbox" checked><span>磁探针</span></label>
+                <label class="layer-toggle" title="默认关闭：显示域±1.72/±1.88world，部分外沿回线在边界被数值截断（不是磁漏）。开启后把追踪域扩到±12world、最多3000步，可见更多闭合回线；仍可能有少量极长回线出远场边界，界面会如实显示计数。较耗性能。"><input id="fieldLineFar" type="checkbox"><span>远场延拓</span></label>
     </div>
     <div class="field-line-sliders">
       <div class="field field-inline">
@@ -175,7 +176,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.8：单圆环定子 · 夹心转子 · 独立2D云图/3D场线 · 黄金蛋相位与蛋螺旋（Fibonacci/固定/手动k·b；均匀或黄金角数列） · 环面纽结粒子 · 自动FFT/m=0 ψ转数、闭合面F编号与自动历史 · 627格θ×Δx网格 + 1125格Br×相位t扩展ι扫描 · 分岔边界局部加密＋持久T编号追踪 · ZIP · GIF巡航/真机转速、12/18/24/30帧、|B|/带符号Bx/B矢量叠加 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
+      <p class="panel-head-meta">结构版本 v3.9：单圆环定子 · 夹心转子 · 独立2D云图/3D场线（远场延拓至±12 world并按终止原因计数：极区闭合/远场出界） · 黄金蛋相位与蛋螺旋 · 环面纽结粒子 · 自动FFT/m=0 ψ转数、F编号与历史 · 627格θ×Δx + 1125格Br×相位t扩展ι扫描 · 分岔边界局部加密＋持久T编号 · ZIP · GIF双旋转律/12·18·24·30帧/|B|·带符号Bx·B矢量 · 假说自激P₀,eff=P₀*·G·Sω（人为唯象假设）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

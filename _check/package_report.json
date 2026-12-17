@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 14002,
+  "size": 14000,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,175 +14,25 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "files": {
-    "manifest.json": {
-      "bytes": 2158,
-      "bom": false,
-      "appVersion": "3.8.0",
-      "files": [
-        "current-parameters.csv",
-        "gap-sweep-4points.csv",
-        "golden-egg-phases.csv",
-        "fourier-components.csv",
-        "fourier-mode-energies.csv",
-        "m0-poincare-summary.csv",
-        "egg-spiral-layers.csv",
-        "fourier-auto-history.csv"
-      ]
-    },
-    "current-parameters.csv": {
-      "bytes": 1299,
-      "bom": true,
-      "rows": 48,
-      "columns": 3,
-      "header": [
-        "key",
-        "value",
-        "unit"
-      ]
-    },
-    "gap-sweep-4points.csv": {
-      "bytes": 709,
-      "bom": true,
-      "rows": 4,
-      "columns": 16,
-      "header": [
-        "delta_x_mm",
-        "raw_rms_T",
-        "G_structure",
-        "P_hyp_at_rest_mW",
-        "idle_rpm",
-        "power_ref_mW",
-        "damping_Nm_s_per_rad",
-        "theta0_deg",
-        "statorCount",
-        "rotorCount",
-        "Br_T",
-        "pattern",
-        "phase_rule",
-        "P_at_ref_speed_mW",
-        "speed_factor_at_rest",
-        "speed_ref_rpm"
-      ]
-    },
-    "golden-egg-phases.csv": {
-      "bytes": 1064,
-      "bom": true,
-      "rows": 8,
-      "columns": 12,
-      "header": [
-        "pair_index",
-        "phase_deg",
-        "delta_from_180_deg",
-        "target_name",
-        "kE_star",
-        "alpha_deg",
-        "z0",
-        "theta0_deg",
-        "B0_mT",
-        "rms_rel",
-        "target_aspect",
-        "measured_aspect"
-      ]
-    },
-    "fourier-components.csv": {
-      "bytes": 829,
-      "bom": true,
-      "rows": 22,
-      "columns": 3,
-      "header": [
-        "key",
-        "value",
-        "unit"
-      ]
-    },
-    "fourier-mode-energies.csv": {
-      "bytes": 1162,
-      "bom": true,
-      "rows": 33,
-      "columns": 3,
-      "header": [
-        "m",
-        "pol_pair_fraction_of_Epol",
-        "tor_pair_fraction_of_Etor"
-      ]
-    },
-    "m0-poincare-summary.csv": {
-      "bytes": 342,
-      "bom": true,
-      "rows": 11,
-      "columns": 3,
-      "header": [
-        "key",
-        "value",
-        "unit"
-      ]
-    },
-    "egg-spiral-layers.csv": {
-      "bytes": 1974,
-      "bom": true,
-      "rows": 14,
-      "columns": 15,
-      "header": [
-        "mode",
-        "N",
-        "total_slider_deg",
-        "angle_law",
-        "total_used_deg",
-        "n",
-        "k_n",
-        "b_n",
-        "amp_n",
-        "scale_rel_outer",
-        "rotation_rel_deg",
-        "rotation_world_deg",
-        "spiral_deg",
-        "max_radius_world",
-        "vertices"
-      ]
-    },
-    "fourier-auto-history.csv": {
-      "bytes": 1164,
-      "bom": true,
-      "rows": 3,
-      "columns": 31,
-      "header": [
-        "seq",
-        "time_iso",
-        "perf_ms",
-        "sim_time_s",
-        "theta_deg",
-        "trigger",
-        "Etor_Epol",
-        "toroidalFraction",
-        "pol_m0",
-        "tor_m0",
-        "pol_m8_pair",
-        "tor_m8_pair",
-        "dominantPolMode",
-        "dominantTorMode",
-        "m0_significant",
-        "m0_closedLoops",
-        "nearRationalGlobalStreamlines",
-        "gap_mm",
-        "phase_signature",
-        "m0_fluxExtrema",
-        "m0_fluxIds",
-        "m0_iota_first",
-        "m0_iotaMedian",
-        "m0_iotaMin",
-        "m0_iotaMax",
-        "m0_bestRational",
-        "m0_bestRationalDistance",
-        "m0_rangeContains1_12",
-        "m0_rangeContains1_8",
-        "m0_near1_12",
-        "m0_near1_8"
-      ]
-    },
-    "README.txt": {
-      "bytes": 2115,
-      "bom": false
-    }
+  "appVersion": "3.9.0",
+  "files": [
+    "current-parameters.csv",
+    "gap-sweep-4points.csv",
+    "golden-egg-phases.csv",
+    "fourier-components.csv",
+    "fourier-mode-energies.csv",
+    "m0-poincare-summary.csv",
+    "egg-spiral-layers.csv",
+    "fourier-auto-history.csv"
+  ],
+  "csvRows": {
+    "current-parameters.csv": 48,
+    "gap-sweep-4points.csv": 4,
+    "golden-egg-phases.csv": 8,
+    "fourier-components.csv": 22,
+    "fourier-mode-energies.csv": 33,
+    "m0-poincare-summary.csv": 11,
+    "egg-spiral-layers.csv": 14,
+    "fourier-auto-history.csv": 3
   }
 }
