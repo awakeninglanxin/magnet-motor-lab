@@ -1,12 +1,22 @@
-# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v2.7）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v2.8）
 
-**打开 [`index.html`](./index.html)**（单文件 **836,551 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **845,466 B**；three.js r160 / CSS / JS 全内嵌；离线运行）。
 
-![v2.7 默认界面：左列 3D 全局场线/局部场线/等磁密包络面，右列为独立 2D |B| 云图，参数面板默认收起](screenshots/desktop-1440.png)
+![v2.8 宽屏默认界面（1920×1000）：左列 3D 夹心磁转子，中列独立 2D |B| 云图，右列并列的参数面板](screenshots/desktop-1920-three-column.png)
 
-v2.7 把界面改为 **3D 动图左列 + 独立的 2D `|B|` 云图右列**；参数控制移入默认收起的 `参数面板` 抽屉（点击打开，`Esc`/`×`/再次点击收起）。点击「显示磁矩箭头」曾导致面板黑屏的根因（隐藏 checkbox 的绝对定位参照了 `overflow:hidden` 的面板，聚焦时把整面板滚动出视口）已修：`.switch` 现在是 `position:relative` 的定位容器。QA 用真实 CDP 鼠标点击该开关验证面板保持打开、`checkVisibility()===true`、正文不位移。
+**v2.8 宽屏（≥1600px）默认三列并列**：3D 动图在左、`|B|` 云图卡在中、参数面板在右，三列同时可见；参数面板仍可收起（`收起参数`/`×`/`Esc`），收起后云图卡回到右侧。窄桌面（1181–1599px）继续用「云图在右、参数抽屉点开覆盖」的两列布局；≤1180px 云图卡隐藏，参数是带 scrim 的抽屉。相机与 HUD 的右侧预留由 `updateProjection` 按可见栏的真实左边界计算（1920px 三列时约占 952px，3D 视宽约968px）。
 
-## 一、v2.7 的 3D 场：完整场线，不再只是 2D 切片
+**v2.8 新增老师点名的三项**
+
+1. 右列云图的 3 个独立图层开关：`等值线`（5条 marching-squares 阈值）、`转子投影`（转子盘+8枚转子磁体轮廓）、`定子投影`（定子内/外圆+外圈磁体轮廓）。QA 记录三种关闭后的独立 canvas 摘要值都不同，恢复后回到默认摘要。中心花纹来自**实际等值线+投影叠加**，不是单独图标。见 `screenshots/desktop-1440.png`。
+2. **Δx 四联对照图**：`screenshots/gap-compare-4panel.png`（1990×1080）。由 QA 在默认假说开启、8/8+全180°、c=12mN·m·s/rad下逐个设置 Δx=10/28/60/160mm 实拍；每张图卡右上角的实时读数**就是** `G结构 / P隐 / 预估怠速`（金色描边），图上附有实测数值条。四格：10mm G0.29408、P隐19.998mW、怠速11.825rpm；28mm G1、68mW、22.24rpm（默认）；60mm G2.06747、140.588mW、32.198rpm；160mm G2.51908、171.297mW、35.592rpm。同一组数值在 QA `report.gapCompare` 与 `screenshots/gap-compare-{10,28,60,160}.png` 可复算。
+3. **3D 场线独立开关 + 密度/流速**：`局部环` / `全局环` / `磁探针` 三个 checkbox 独立；`场线密度` 0.50–1.50×（step0.25）、`探针流速` 0–3.0×（step0.1）。默认1×：场线80（局部64+全局16）、探针40；密度0.5×→40条/20探针，1.5×→120条/60探针（QA 实测）；密度只重建种子/局部近极锥数+全局环数与探针预算，不改变场方程。流速0冻结，随 `simSpeed`、暂停状态变化。
+
+![Δx 四联对照：10/28/60/160 mm，在每张图卡右上角直接标出 G结构 / P隐 / 预估怠速](screenshots/gap-compare-4panel.png)
+
+v2.7 保留：`#showArrows` 黑屏 bug 已修（`.switch` 成为 `position:relative` 的定位容器），真实鼠标点开关后 `checkVisibility()=true`、正文不位移；3D 全局/局部场线、粉色磁探针、等磁密包络面、右列云图都在。`screenshots/desktop-1440.png` 展示1440px两列布局（参数抽屉收起）。
+
+## 一、v2.7–v2.8 的 3D 场：完整场线，不再只是 2D 切片
 
 左列同一套点偶极解析场现在同时叠加：
 
@@ -20,11 +30,18 @@ v2.7 把界面改为 **3D 动图左列 + 独立的 2D `|B|` 云图右列**；参
 
 - 场线用 `physics.fieldAt(x,y,z,theta,soft)` 的**同一个解析点偶极场**，`r⁻³` 软化只用于显示（局部线13mm、包络面16mm、2D切面14mm），**不进** `U(θ)/Q(θ)` 动力学。颜色按沿线 `|B|` 对数同色标；全局线点数/时长受显示盒与极区截断限制，是积分曲线，不保证每条闭合。
 - 2D `|B|` 云图保留为独立右列（160×160，对数色标3.2数量级，5条等值线，磁体投影；切面右外层/中面/左外层）。默认 `Δx=28mm` 时右外层切面 `x=+14.0mm`；默认 QA `maxSlice≈242.0mT`。解析点偶极叠加，不是有限元。
-- 默认场显示：`showFieldLines=true, showFieldShells=true, showField3D=false`；`showFieldLines` 关闭时探针随组隐藏。
+- 默认场显示：`showLocalLines=true, showGlobalLines=true, showFieldProbes=true, fieldLineDensity=1, fieldProbeSpeed=1, showFieldShells=true, showField3D=false`；局部/全局/探针各自关闭只影响本层（`showLocalLines=false`→仅全局16；`showGlobalLines=false`→仅局部64；`showFieldProbes=false`→探针0）。密度改动需重建场线（非运动方程），流速只改探针步进因子。主云图图层默认 `showFieldContours=true, showFieldRotorProjection=true, showFieldStatorProjection=true`，关闭各自只少对应画布层。
 
 ### 中间“花纹”是什么
 
 右图中间的花纹**不是手画的图标，也不是“涌现的磁粒子”**。默认切片 `x=+14.0mm` 正好是右外层磁体所在面，也是距中面转子偶极子 14mm 的平面；中心区 0.18–14mT 的 `|B|` 由 8 枚交替径向转子偶极场主导，`fieldAt` 直接求值后，`marching squares` 在 5 个归一化对数阈值上画等值线，叠加转子/定子磁体的透明投影轮廓，就自然出现 8 瓣玫瑰花形。`Δx=28` 时这个尺度尤其明显；改变 `Δx`、转子角 θ 或切面，花纹会移动/变形。它是**模型的几何-场分布可视化**，不是实验现象，也不是新物理。
+
+### 关于环面纽结与 Möbius 环带（拓扑对照，不是本页 B 场结论）
+
+老师给的 `TorusPaths.html` 里路径是 `Torus[n·a, k·a, R]`，在标准环面上绕洞 n 圈、穿洞 k 圈；互素时闭合成 (n,k) 环面纽结/链环。物理上，**轴对称磁场的磁通面上确实会这样绕行**：若环向场与极向场同时存在，磁力线在环面上的转数比 `ι/2π` 为有理数 p/q 时闭合成 (q,p) 环面纽结，无理数时在环面上稠密覆盖。
+但本页的 8/8 离散点偶极场并不是轴对称环面场：实测积分曲线是终止于磁极的开放/近闭合弧，不能把它们直接称为标准环面纽结。若要做参考层，应当画一个**独立标注的几何对照 torus**，而不是声称它是 `physics.fieldAt` 的积分结果。
+
+Möbius 环带也不是“另一种环面纽结”：它是一条闭合中心线（可以是圆周，也可以是 (n,k) 纽结）上一个宽度的带状面，沿一周累计奇数个半扭转（最简半扭转 π）；扭转必须沿周连续累积，**不存在必须在某一点突然翻转的局域接头**。标准环面本身可定向，不能在标准环面“表面上”嵌入一个 Möbius 带；半扭带必须离开环面表面（在三维空间里），其边界是一条覆盖中心线两圈的单一闭合线。若未来加到页面，应作为 `几何对照层：非 B 场 / 非受力面`，默认关闭，不与真实场线混名。
 
 ## 二、假说自激：唯象“引擎”，不是 Kryon 公式的推导
 
@@ -38,7 +55,7 @@ v2.7 把界面改为 **3D 动图左列 + 独立的 2D `|B|` 云图右列**；参
 
 这些式子里的 `Δ_unseen` 是极化/自旋交叉**相互作用能**，不是可对外净输出的自由能；守恒条款自己写明还账 ≥ 输出、闭合循环净功 ≤0。**没有一条给出可与转子运动方程 `Iθ̈=Q(θ)−cθ̇+…` 耦合、持续注入正功率的额外项。** 所以不能把本页的“自激”说成从 Kryon/元宝材料推导出的物理漏洞；那只会是再编一个项。本页把未知项公开标成 **人为唯象假设**，单列 W隐，不声称真实永动。
 
-### v2.7 实际采用的唯象公式（全部在页面“模型与假设”中列出）
+### v2.7–v2.8 实际采用的唯象公式（全部在页面“模型与假设”中列出）
 
 结构耦合因子（`12×16×16=3072` 点全3D网格，30mm软化压掉单点自场尖峰）：
 
@@ -66,22 +83,24 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ## 三、默认参数与交互
 
-- 打开默认：8/8、`alt-radial`、对望8对全180°、θ₀=22.5°、Br1.30T、**Δx=28mm**（滑块 `min10 max160 step1`）、`damping=12mN·m·s/rad`、`drive=0`、`initialRpm=0`、`simSpeed=1`、`hypothesisMode=true`、`hypPower=68mW`、`showField3D=false, showFieldLines=true, showFieldShells=true`。
-- 左列：3D场景；相机为右列让位固定预留约498px（`updateProjection` 用 `#fieldDock` 真实矩形）；HUD在左下。
-- 右列：独立 `.field-dock`（466px）只放磁感应云图卡片；参数抽屉 `#panel` 同一位置滑入并覆盖，收起后恢复云图。`.field-dock` 在≤1180px隐藏；参数抽屉在桌面/手机都由 `#panelToggle` 开合，`aria-expanded`/`inert`同步，手机有 scrim。
+- 打开默认：8/8、`alt-radial`、对望8对全180°、θ₀=22.5°、Br1.30T、**Δx=28mm**（滑块 `min10 max160 step1`）、`damping=12mN·m·s/rad`、`drive=0`、`initialRpm=0`、`simSpeed=1`、`hypothesisMode=true`、`hypPower=68mW`、`showField3D=false`、`showLocalLines=true,showGlobalLines=true,showFieldProbes=true,fieldLineDensity=1,fieldProbeSpeed=1`、`showFieldShells=true`。
+- **≥1600px 宽屏三列**：3D场景左列；中部 `.field-dock`（宽度 `clamp(392px,24vw,466px)`）只放云图卡；右列 `.panel` 参数面板同排并列，启动时默认展开（`mqWide`→`setPanel(true)`），`收起参数`/`×`/`Esc` 收起后 `.field-dock` 回右侧。QA 1920×1000 实测：HUD右缘744 < 云图卡x966.4 < 参数面板x1443.2（各宽460.8），无重叠；`view.P=952`，3D视宽968。右上侧按钮 `收起参数/参数面板` 在宽屏打开时位于三列之间左侧。
+- **1181–1599px**：照旧两列，云图在右，参数抽屉点击后浮在云图上；≤1180px隐藏云图卡，抽屉带 scrim。参数抽屉在桌面/手机都由 `#panelToggle` 开合，`aria-expanded`/`inert` 同步。
 - 四套一键方案点击后仍然各跑：①c0 τ0 rpm22 → 60s恒22rpm；②c0 τ0 rpm0.5 → 30s恒0.5rpm；③c0.5mN·m·s/rad rpm80 → 120s从80降到12.2683rpm；④c5、τext10mN·m → 60s稳态19.097rpm、W外1072.02mJ。前两套是理想无耗散条件，不是永动机。
 
 ## 四、QA（2026-12-17，Chrome159 headless / WARP；全部从构建产物复跑）
 
 | 检查 | 结果 |
 |---|---|
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；默认 FPS **20**、三角面 **152,206**、sim t=0.70s；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`、正文高度742.5px；默认抽屉 `open=false,inert=true`；手机抽屉同样可开合 |
-| 3D场断言 | 默认场线 **80** 条（局部64 + 全局16）、采样点1,544、探针 **40**；等磁密面 **2** 层、三角面 **36,240**、iso≈7.44/24.34mT、3D网格24×36×36；关闭/打开开关时 mesh count/visible 正确 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **151,110**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| 图层独立断言 | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值；`fieldStats.contours` 5↔0、`statorProjection/rotorProjection` 跟随。3D：默认场线 **80** 条（局部64+全局16）、采样点1,540、探针 **40**；局部关闭→显示16条，全局关闭→64条，探针关闭→0；密度0.5×→**40条/20探针**，1.5×→**120条/60探针**；流速输出从1.0×→2.0×→1.0× |
+| 等磁密面 | 默认 **2** 层、三角面约 **35,704**、iso≈7.49/24.50mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说30s账本 | finalRpm **22.240186**（hypIdleRpm同值）、W隐**1946.7583mJ**、Q热**1859.9796mJ**、残差**+8.14µJ**；键后44.24→22.24rpm；耦合因子表见上 |
-| `static_check.py` | **6/6 PASS**；836,551 B 单文件，无外部资源 |
+| 四联对照 | `report.gapCompare` 四格 G/P隐/怠速与图卡实时读数一致：10mm **0.29408/19.998mW/11.825rpm**；28mm **1/68mW/22.24rpm**；60mm **2.06747/140.588mW/32.198rpm**；160mm **2.51908/171.297mW/35.592rpm**。`tools/gap_compare.py` 合成1990×1080对照图，并给实时读数框加金色描边 |
+| `static_check.py` | **6/6 PASS**；845,466 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **13张全 PASS**；lumStd 48.66–99.18，非背景38.64–97.34%，独特色7,530–26,909 |
+| `tools/pixel_check.py` | **19张全 PASS**；lumStd 48.51–99.41，非背景38.58–99.07%，独特色7,458–33,590 |
 
 复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
 
@@ -89,22 +108,24 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（836,551 B；SHA-256 8f9fd9cf…7ccd636）
+├─ index.html                交付单文件（845,466 B；SHA-256 33389240…6e16a1）
 ├─ index.sha256
 ├─ build.mjs                 src/ + vendor/three.min.js → index.html
-├─ src/template.html         v2.7：独立 field-dock、参数抽屉、Δx28 step1、假说自激/边界说明
-├─ src/styles.css            收起式 panel、field-dock、.switch position:relative 修复、hyp-readout
-├─ src/app.js                3D全局/局部场线+探针+等磁密面；结构耦合G；正则化恒功率τ隐/W隐
+├─ src/template.html         v2.8：2D图层/3D场线独立checkbox、密度/流速slider、图卡右上实时G/P隐/怠速
+├─ src/styles.css            ≥1600px三列并排（云图居中、参数右列）；窄屏抽屉；独立图层/滑杆样式
+├─ src/app.js                宽屏三列/HUD预留；独立图层绘制与种子密度；3D场线三层控制；探针流速
 ├─ vendor/three.min.js       r160
-├─ tools/qa.mjs              真实点击/抽屉/场线/包络面/假说G与键后回归/四方案/手机
+├─ tools/qa.mjs              1440+1920宽屏、独立图层摘要、密度/流速、Δx四联实拍、真实点击/手机
+├─ tools/gap_compare.py      读QA报告+4张实拍 → screenshots/gap-compare-4panel.png
 ├─ tools/pixel_check.py
-├─ screenshots/              13张v2.7截图（默认、包络面、参数面板、假说控制、四方案、gap10、mixed等）+qa/pixel报告
+├─ screenshots/              19张v2.8截图（含1920三列、Δx四联及单帧、独立图层/参数面板、假说控制、四方案）+qa/pixel报告
 └─ _check/                  static_report + desktop/mobile browser_probe（已去除本地绝对路径）
 ```
 
 ```powershell
 node build.mjs
 node tools/qa.mjs
+python tools/gap_compare.py
 python tools/pixel_check.py
 python <web3d-validate>/static_check.py --page index.html --json
 node <web3d-validate>/browser_probe.js --page index.html --out _check/desktop --settle 5000
@@ -115,6 +136,6 @@ node <web3d-validate>/browser_probe.js --page index.html --out _check/mobile --m
 
 ## 下一步能给老师的增量（预判）
 
-1. 把右列场图中心的“转子偶极等值线 / 转子磁体投影 / 定子磁体投影”做成三个可勾选图例，避免把花纹误当新现象。
-2. 将 Δx=28mm 与10/60/160mm做成 2×2 并排截图，在右上角图卡直接写 G、P隐、预估怠速，用一屏看清结构→怠速关系。
-3. 给全局场线加“同时显示 N/S 种子/双向箭头”和场线密度滑杆（8/16/24种子），避免高场时视觉拥挤。
+1. 若老师要“环面纽结/Möbius”视觉：新增默认关闭、强标注的**几何参考层**，可选 (2,3)/(2,5)/(3,4)，显示带半扭的紫色环带并验证边界单环；绝不把它当作本页偶极场的积分 B 线。
+2. 对实际 8/8 点偶极场做**环向傅里叶分解**：报告 m=0 轴对称分量与 m=8 离散分量、环向/极向能流比，判断是否存在近有理转数的闭合全局流线。
+3. 给 Δx 四联加浏览器可点缩略图/滑杆对照并把 `G结构→P隐→怠速` 的当前值导出 CSV，便于老师改参数做实验记录。

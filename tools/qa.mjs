@@ -109,8 +109,10 @@ try {
       fieldShells: L?JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats)):null,
       shellMeshes: L?L.fieldViz.fieldShellGroup.children.length:null,
       shellVisible: L?L.fieldViz.fieldShellGroup.visible:null,
-      fieldCanvas: (()=>{ const c=document.getElementById('fieldCanvas'), b=c.getBoundingClientRect(); return {w:+b.width.toFixed(1),h:+b.height.toFixed(1),pxW:c.width,pxH:c.height}; })(),
+      fieldCanvas: (()=>{ const c=document.getElementById('fieldCanvas'), b=c.getBoundingClientRect(); return {x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1),pxW:c.width,pxH:c.height}; })(),
       gapControl: (()=>{const g=document.getElementById('gap');return{value:g.value,min:g.min,max:g.max,step:g.step,output:document.getElementById('gapOut').textContent};})(),
+      engineCardText: document.getElementById('fieldEngineReadout').textContent,
+      layerControls: ['showFieldContours','showFieldRotorProjection','showFieldStatorProjection','showLocalLines','showGlobalLines','showFieldProbes','fieldLineDensity','fieldProbeSpeed'].map(id=>{const e=document.getElementById(id);return{id,value:e.value,checked:!!e.checked,visible:!!e.checkVisibility()};}),
       objects: L?{
         statorLayers:L.statorLayers.length,
         statorMagnets:L.statorLayers.map(l=>l.magnets.children.length),
@@ -136,6 +138,16 @@ try {
   await sleep(1100);
   report.shellVisual = await evalJS(`(()=>{const L=window.__rotorLab; return {param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats)),triangles:L.getTelemetry().triangles,fps:L.getTelemetry().fps};})()`);
   report.screenshots.desktopEnvelopes = await shot('desktop-1440-envelopes.png');
+  // v2.8 four-panel Δx comparison source frames; the right field-card readout is live.
+  report.gapCompare = {};
+  for (const gmm of [10, 28, 60, 160]) {
+    await evalJS(`(()=>{const g=document.getElementById('gap');g.value='${gmm}';g.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    await sleep(650);
+    report.gapCompare[gmm] = await evalJS(`(()=>{const L=window.__rotorLab,t=L.getTelemetry(),d=document.getElementById('fieldDock').getBoundingClientRect(),rr=document.getElementById('fieldEngineReadout').getBoundingClientRect();return{gap:L.params.gapMm,G:+t.hypG.toFixed(5),P_mW:+t.hypPower_mW.toFixed(3),idleRpm:+t.hypIdleRpm.toFixed(3),cardReadout:document.getElementById('fieldEngineReadout').textContent,cardVisible:document.getElementById('fieldCard').checkVisibility(),dock:d.toJSON(),readoutBox:{x:+(rr.x-d.x).toFixed(1),y:+(rr.y-d.y).toFixed(1),w:+rr.width.toFixed(1),h:+rr.height.toFixed(1)}};})()`);
+    report.screenshots['gapCompare' + gmm] = await shot(`gap-compare-${gmm}.png`);
+  }
+  await evalJS("(()=>{const g=document.getElementById('gap');g.value='28';g.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await sleep(500);
   const realClick = async (pt) => {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
   };
@@ -207,17 +219,39 @@ try {
     const fs=document.getElementById('fieldSlice'); fs.value='mid'; fs.dispatchEvent(new Event('change',{bubbles:true}));
     out.fieldMid = {slice:L.params.fieldSlice, sliceXWorld:L.fieldViz.fieldStats.sliceXWorld, maxSlice_mT:+L.fieldViz.fieldStats.maxSlice_mT.toFixed(3), badge:document.getElementById('fieldBadge').textContent};
     fs.value='right'; fs.dispatchEvent(new Event('change',{bubbles:true}));
+    // v2.8 independent 2D map layers: contours / rotor projection / stator projection
+    const mapDigest=()=>{const c=document.getElementById('fieldCanvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<d.length;i+=173)s=(Math.imul(s,33)+d[i])>>>0;return s;};
+    out.mapLayers={default:{contours:L.params.showFieldContours,rotor:L.params.showFieldRotorProjection,stator:L.params.showFieldStatorProjection,stats:fStats(),digest:mapDigest()}};
+    for(const [id,key] of [['showFieldContours','showFieldContours'],['showFieldRotorProjection','showFieldRotorProjection'],['showFieldStatorProjection','showFieldStatorProjection']]){
+      const el=document.getElementById(id); el.checked=false; el.dispatchEvent(new Event('change',{bubbles:true}));
+      out.mapLayers[key+'Off']={param:L.params[key],legendChecked:el.checked,digest:mapDigest(),stats:fStats(),contours:L.fieldViz.fieldStats.contours};
+      el.checked=true; el.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    out.mapLayers.restored={digest:mapDigest(),stats:fStats()};
     const sw3=document.getElementById('showField3D');
     out.field3dDefault = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
     sw3.checked=true; sw3.dispatchEvent(new Event('change',{bubbles:true}));
     out.field3dOn = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows, samples:L.fieldViz.fieldStats.arrowSamples, arrowMax_mT:+L.fieldViz.fieldStats.arrowMax_mT.toFixed(3)};
     sw3.checked=false; sw3.dispatchEvent(new Event('change',{bubbles:true}));
     out.field3dOff = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
-    out.fieldLinesDefault = {param:L.params.showFieldLines, visible:L.fieldViz.fieldLineGroup.visible, meshes:L.fieldViz.fieldLineGroup.children.length, stats:JSON.parse(JSON.stringify(L.fieldViz.fieldLineStats))};
-    const swl=document.getElementById('showFieldLines'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
-    out.fieldLinesOff={param:L.params.showFieldLines,visible:L.fieldViz.fieldLineGroup.visible};
-    swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
-    out.fieldLinesOn={param:L.params.showFieldLines,visible:L.fieldViz.fieldLineGroup.visible,meshes:L.fieldViz.fieldLineGroup.children.length};
+    // v2.8 independent 3D line layers + probes + density / probe speed
+    const lineSnap=()=>{const f=L.fieldViz, ch=f.fieldLineGroup.children.filter(m=>m.visible);return{group:f.fieldLineGroup.visible,shown:ch.length,local:ch.filter(m=>m.name.indexOf('local-')===0).length,global:ch.filter(m=>m.name.indexOf('global-')===0).length,children:f.fieldLineGroup.children.length,probesVisible:f.fieldParticleMesh.visible,particles:f.fieldParticleMesh.count,stats:JSON.parse(JSON.stringify(f.fieldLineStats))};};
+    out.fieldLinesDefault=lineSnap();
+    let swl=document.getElementById('showLocalLines'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    out.localLinesOff=lineSnap(); swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    swl=document.getElementById('showGlobalLines'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    out.globalLinesOff=lineSnap(); swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    swl=document.getElementById('showFieldProbes'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    out.probesOff=lineSnap(); swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
+    const den=document.getElementById('fieldLineDensity'); den.value='1.5'; den.dispatchEvent(new Event('input',{bubbles:true}));
+    out.density15={param:L.params.fieldLineDensity,out:document.getElementById('fieldLineDensityOut').textContent,...lineSnap()};
+    den.value='0.5'; den.dispatchEvent(new Event('input',{bubbles:true}));
+    out.density05={param:L.params.fieldLineDensity,out:document.getElementById('fieldLineDensityOut').textContent,...lineSnap()};
+    den.value='1'; den.dispatchEvent(new Event('input',{bubbles:true}));
+    const psp=document.getElementById('fieldProbeSpeed'); psp.value='2'; psp.dispatchEvent(new Event('input',{bubbles:true}));
+    out.probeSpeed2={param:L.params.fieldProbeSpeed,out:document.getElementById('fieldProbeSpeedOut').textContent,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldLineStats))};
+    psp.value='1'; psp.dispatchEvent(new Event('input',{bubbles:true}));
+    out.fieldLinesRestored={param:{local:L.params.showLocalLines,global:L.params.showGlobalLines,probes:L.params.showFieldProbes,density:L.params.fieldLineDensity,speed:L.params.fieldProbeSpeed},...lineSnap()};
     out.fieldShellsDefault={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible,children:L.fieldViz.fieldShellGroup.children.length,stats:JSON.parse(JSON.stringify(L.fieldViz.fieldShellStats))};
     const swsh=document.getElementById('showFieldShells'); swsh.checked=false; swsh.dispatchEvent(new Event('change',{bubbles:true}));
     out.fieldShellsOff={param:L.params.showFieldShells,visible:L.fieldViz.fieldShellGroup.visible};
@@ -403,6 +437,20 @@ try {
   await sleep(250);
 
   /* ── mobile: wheel drag via chrome pointer events not required; check layout after panel close ── */
+  /* ── wide desktop 1920×1000: 3D | field map | parameter console side by side ── */
+  await setViewport(1920, 1000, false, 1);
+  await send('Page.navigate', { url });
+  await waitFor("!!window.__rotorLab && document.body.classList.contains('ready')", 30000);
+  await sleep(2300);
+  report.wide = await evalJS(`(()=>{const L=window.__rotorLab; const r=(s)=>{const b=document.querySelector(s).getBoundingClientRect();return{x:+b.x.toFixed(1),y:+b.y.toFixed(1),w:+b.width.toFixed(1),h:+b.height.toFixed(1),right:+b.right.toFixed(1),bottom:+b.bottom.toFixed(1)}}; const d=document.documentElement; const dock=r('#fieldDock'),panel=r('#panel'),hud=r('.hud'),brand=r('.brand');return{inner:[innerWidth,innerHeight],overflowX:d.scrollWidth>innerWidth+1,rects:{brand,hud,toggle:r('#panelToggle'),fieldDock:dock,panel},panelOpen:document.getElementById('panel').classList.contains('open'),panelInert:document.getElementById('panel').inert,toggleText:document.getElementById('panelToggleText').textContent,fieldCardVisible:document.getElementById('fieldCard').checkVisibility(),parametersVisible:document.getElementById('hypothesisMode').closest('.hyp-control').checkVisibility(),hudClearOfDock:hud.right<dock.x,dockClearOfPanel:dock.right<panel.x,brandClearOfDock:brand.right<dock.x,cameraReserve:L.view.P,visibleThreeDSpan:innerWidth-L.view.P,panelWidth:panel.w};})()`);
+  report.screenshots.wideThreeColumn = await shot('desktop-1920-three-column.png');
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(400);
+  report.wideCollapsed = await evalJS(`(()=>{const r=(s)=>{const b=document.querySelector(s).getBoundingClientRect();return{x:+b.x.toFixed(1),w:+b.width.toFixed(1),right:+b.right.toFixed(1)}};return{panelOpen:document.getElementById('panel').classList.contains('open'),panelInert:document.getElementById('panel').inert,fieldDock:r('#fieldDock'),toggleText:document.getElementById('panelToggleText').textContent,cameraReserve:window.__rotorLab.view.P};})()`);
+  await evalJS("document.getElementById('panelToggle').click()");
+  await sleep(350);
+  report.wideReopened = await evalJS("({panelOpen:document.getElementById('panel').classList.contains('open'),toggleText:document.getElementById('panelToggleText').textContent,panelInert:document.getElementById('panel').inert})");
+
   report.console = { pageErrors, consoleErrors, logErrors };
   report.finishedAt = new Date().toISOString();
   // publishable report: never embed the local checkout path or absolute screenshot paths

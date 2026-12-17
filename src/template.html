@@ -33,11 +33,14 @@
         <div class="field-card-kicker"><span class="live-dot"></span>2D MAGNETOSTATIC MAP</div>
         <div class="field-card-title">磁感应云图 <em>|B|</em><span>YZ 截面</span></div>
       </div>
-      <span class="field-unit">对数色标 · mT</span>
+      <div class="field-head-side">
+        <span class="field-unit">对数色标 · mT</span>
+        <span class="field-engine-readout" id="fieldEngineReadout">G结构 1.000 · P隐 68.0 mW · 怠速≈22.2 rpm</span>
+      </div>
     </div>
     <div class="field-canvas-wrap" id="fieldWrap">
       <canvas id="fieldCanvas" aria-label="当前切面上的磁感应强度大小二维热图、等值线与磁体投影"></canvas>
-      <div class="field-badge" id="fieldBadge">YZ 截面 · x = +60.0 mm</div>
+      <div class="field-badge" id="fieldBadge">YZ 截面 · x = +14.0 mm</div>
     </div>
     <div class="field-legend" aria-hidden="true">
       <span id="fieldMin">0.01</span>
@@ -58,8 +61,29 @@
       <label class="switch field-switch"><input id="showField3D" type="checkbox"><span class="track" aria-hidden="true"></span><span>3D 场矢量</span></label>
     </div>
     <div class="field-3d-row">
-      <label class="switch field-switch"><input id="showFieldLines" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 磁力线</span></label>
       <label class="switch field-switch"><input id="showFieldShells" type="checkbox" checked><span class="track" aria-hidden="true"></span><span>3D 等磁密包络面</span></label>
+    </div>
+    <div class="field-layer-row">
+      <span class="field-row-label">2D 图层</span>
+      <label class="layer-toggle"><input id="showFieldContours" type="checkbox" checked><span>等值线</span></label>
+      <label class="layer-toggle"><input id="showFieldRotorProjection" type="checkbox" checked><span>转子投影</span></label>
+      <label class="layer-toggle"><input id="showFieldStatorProjection" type="checkbox" checked><span>定子投影</span></label>
+    </div>
+    <div class="field-layer-row field-line-row">
+      <span class="field-row-label">3D 场线</span>
+      <label class="layer-toggle"><input id="showLocalLines" type="checkbox" checked><span>局部环</span></label>
+      <label class="layer-toggle"><input id="showGlobalLines" type="checkbox" checked><span>全局环</span></label>
+      <label class="layer-toggle"><input id="showFieldProbes" type="checkbox" checked><span>磁探针</span></label>
+    </div>
+    <div class="field-line-sliders">
+      <div class="field field-inline">
+        <div class="field-head"><label for="fieldLineDensity">场线密度</label><output id="fieldLineDensityOut" for="fieldLineDensity">1.00×</output></div>
+        <input id="fieldLineDensity" type="range" min="0.5" max="1.5" step="0.25" value="1" aria-label="3D磁力线种子密度倍率">
+      </div>
+      <div class="field field-inline">
+        <div class="field-head"><label for="fieldProbeSpeed">探针流速</label><output id="fieldProbeSpeedOut" for="fieldProbeSpeed">1.0×</output></div>
+        <input id="fieldProbeSpeed" type="range" min="0" max="3" step="0.1" value="1" aria-label="磁探针沿场线流速倍率">
+      </div>
     </div>
     <p class="field-note" id="fieldNote">同一套点偶极场：右图 = YZ 切片 |B| 云图；左图 = <b>全局返场磁力线</b>（外圈种子、B 正反双向积分，青绿大环）+ <b>近极局部磁力线</b>（橙红小环）+ 沿线流动的粉色磁探针 + 3D 等磁密包络面。磁力线是 B 的积分曲线（磁探针轨迹），不是转子受力轨迹；都只作显示，不改变力矩。</p>
   </section>
@@ -70,7 +94,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v2.7：单圆环定子 · 夹心转子 · 3D磁力线/包络面 + 独立右列2D场图 · 可收起参数面板 · 4套8/8全180°方案 · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
+      <p class="panel-head-meta">结构版本 v2.8：单圆环定子 · 夹心转子 · 3D局部/全局场线与磁探针独立控制 · 2D云图图层与投影独立开关 · 独立右列2D场图 · 可收起参数面板 · 「假说自激」默认开启（人为假设，不是已验证物理）。</p>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>

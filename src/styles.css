@@ -210,6 +210,22 @@ body.ready #scene { animation: canvasIn 1s ease both; }
 .field-note b { color: #d7e9ff; font-weight: 600; }
 .field-3d-row { display: flex; flex-wrap: wrap; gap: 5px 15px; margin: 7px 0 1px; }
 .field-3d-row .field-switch { margin-bottom: 0; }
+.field-head-side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 0; }
+.field-engine-readout { color: #ffd8a3; font: 700 9.8px/1.35 var(--font-num); letter-spacing: .01em; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 2px 6px; border: 1px solid rgba(255, 196, 122, .24); border-radius: 6px; background: rgba(57, 37, 18, .38); }
+.field-engine-readout.is-off { color: var(--panel-faint); }
+.field-layer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 11px; margin: 6px 0 0; }
+.field-row-label { color: #91afd9; font: 600 8.2px/1.5 var(--font-num); letter-spacing: .08em; white-space: nowrap; }
+.layer-toggle { display: inline-flex; position: relative; align-items: center; gap: 4px; color: #d7e5f9; font-size: 9.3px; line-height: 1.5; white-space: nowrap; cursor: pointer; user-select: none; }
+.layer-toggle input { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin: 0; display: inline-grid; place-content: center; cursor: pointer; border: 1px solid rgba(152, 194, 255, .42); border-radius: 3px; background: rgba(5, 12, 26, .6); }
+.layer-toggle input::before { content: ""; width: 7px; height: 7px; border-radius: 1px; transform: scale(0); transition: transform .12s; background: linear-gradient(135deg, #8dfcff, #67a5ff); }
+.layer-toggle input:checked::before { transform: scale(1); }
+.layer-toggle input:focus-visible { outline: 1px solid var(--cyan); outline-offset: 2px; }
+.field-line-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
+.field-line-sliders .field { margin-bottom: 0; gap: 3px; }
+.field-line-sliders .field-head { margin-bottom: 0; }
+.field-line-sliders .field-head label { font-size: 9.5px; }
+.field-line-sliders .field-head output { font-size: 9.5px; }
+.field-line-sliders input[type=range] { width: 100%; }
 /* one-click tuning plans — visible at the top of the scrollable control body */
 .tuner-box {
   margin: 3px 0 8px; padding: 11px 11px 10px; border: 1px solid rgba(255, 190, 112, .23); border-radius: 14px;
@@ -467,6 +483,13 @@ details.model-notes summary:hover { color: #edf5ff; }
 @keyframes spin { to { transform: rotate(360deg); } }
 body.ready #loader { opacity: 0; visibility: hidden; }
 
+/* Wide desktop: 3 columns — 3D left, field map middle, docked parameter console right.
+   The console still collapses; closing it returns the field map to the right edge. */
+@media (min-width: 1600px) {
+  :root { --panel-w: clamp(392px, 24vw, 466px); }
+  body.panel-open .field-dock { right: calc(var(--edge) + var(--panel-w) + 16px); }
+  body.panel-open .panel-toggle { right: calc(var(--edge) + var(--panel-w) + var(--panel-w) + 26px); }
+}
 @media (max-width: 1180px) {
   :root { --reserve-right: 0px; }
   .field-dock { display: none; }
