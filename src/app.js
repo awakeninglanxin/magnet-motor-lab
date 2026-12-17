@@ -1551,7 +1551,7 @@
   let fieldLineSig = '', fieldLineLastUpdate = -1e9;
   // Moving “tracer magnetic probes” along the lines make the B-direction visible.
   // They are visual test particles following the streamlines, not Coulomb/Lorentz-force outputs.
-  const FIELD_PARTICLE_MAX = 64;
+  const FIELD_PARTICLE_MAX = 160;
   const fieldParticleMesh = new THREE.InstancedMesh(
     new THREE.IcosahedronGeometry(0.024, 0), new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0.96, depthWrite: false, toneMapped: false }), FIELD_PARTICLE_MAX
   );
@@ -1651,6 +1651,10 @@
       for (const m of mags) if (m > maxMag) maxMag = m;
     }
     if (!(maxMag > 1e-15)) maxMag = 1e-15;
+    const lineBuckets = {
+      local: { pos: [], col: [], idx: [], verts: 0 },
+      global: { pos: [], col: [], idx: [], verts: 0 }
+    };
     for (const tr of traces) {
       const curve = new THREE.CatmullRomCurve3(tr.pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal', 0.5);
       const segs = Math.max(8, tr.pts.length - 1);
@@ -1668,9 +1672,22 @@
         }
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const mesh = new THREE.Mesh(geo, fieldLineMat); mesh.renderOrder = 11; mesh.frustumCulled = false;
-      mesh.visible = tr.global ? params.showGlobalLines : params.showLocalLines;
-      mesh.name = (tr.global ? 'global-' : 'local-') + 'field-line-' + fieldLineGroup.children.length; fieldLineGroup.add(mesh);
+      // Merge all tube segments per layer (local/global) into one draw call.  At 4×
+      // density this is ~304 separate tubes → 2 meshes; vertex colours/mesh count unchanged.
+      const bucket = lineBuckets[tr.global ? 'global' : 'local'], base = bucket.verts, pos = geo.attributes.position, col = geo.attributes.color, ind = geo.index;
+      for (let i = 0; i < pos.count; i++) { bucket.pos.push(pos.getX(i), pos.getY(i), pos.getZ(i)); bucket.col.push(col.getX(i), col.getY(i), col.getZ(i)); }
+      if (ind) for (let i = 0; i < ind.count; i++) bucket.idx.push(base + ind.getX(i));
+      else for (let i = 0; i < pos.count; i++) bucket.idx.push(base + i);
+      bucket.verts += pos.count; geo.dispose();
+    }
+    for (const key of ['local', 'global']) {
+      const b = lineBuckets[key]; if (!(b.verts > 0)) continue;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
+      geo.setIndex(b.idx);
+      const mesh = new THREE.Mesh(geo, fieldLineMat); mesh.name = key + '-field-lines-merged'; mesh.renderOrder = 11; mesh.frustumCulled = false;
+      mesh.visible = key === 'global' ? params.showGlobalLines : params.showLocalLines; fieldLineGroup.add(mesh);
     }
     const localLines = traces.length - globalLines;
     fieldLineStats.lines = (params.showLocalLines ? localLines : 0) + (params.showGlobalLines ? globalLines : 0);
@@ -2391,7 +2408,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.2.0',
+      version: '3.2.1',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },

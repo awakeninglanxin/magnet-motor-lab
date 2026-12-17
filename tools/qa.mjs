@@ -254,7 +254,7 @@ try {
     sw3.checked=false; sw3.dispatchEvent(new Event('change',{bubbles:true}));
     out.field3dOff = {param:L.params.showField3D, visible:L.fieldViz.fieldArrowMesh.visible, arrows:L.fieldViz.fieldStats.arrows};
     // v2.8 independent 3D line layers + probes + density / probe speed
-    const lineSnap=()=>{const f=L.fieldViz, ch=f.fieldLineGroup.children.filter(m=>m.visible);return{group:f.fieldLineGroup.visible,shown:ch.length,local:ch.filter(m=>m.name.indexOf('local-')===0).length,global:ch.filter(m=>m.name.indexOf('global-')===0).length,children:f.fieldLineGroup.children.length,probesVisible:f.fieldParticleMesh.visible,particles:f.fieldParticleMesh.count,stats:JSON.parse(JSON.stringify(f.fieldLineStats))};};
+    const lineSnap=()=>{const f=L.fieldViz,s=f.fieldLineStats, ch=f.fieldLineGroup.children.filter(m=>m.visible);return{group:f.fieldLineGroup.visible,shown:s.lines,local:s.shownLocalLines,global:s.shownGlobalLines,drawMeshes:ch.length,children:f.fieldLineGroup.children.length,names:ch.map(m=>m.name),probesVisible:f.fieldParticleMesh.visible,particles:f.fieldParticleMesh.count,stats:JSON.parse(JSON.stringify(s))};};
     out.fieldLinesDefault=lineSnap();
     let swl=document.getElementById('showLocalLines'); swl.checked=false; swl.dispatchEvent(new Event('change',{bubbles:true}));
     out.localLinesOff=lineSnap(); swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
@@ -264,6 +264,8 @@ try {
     out.probesOff=lineSnap(); swl.checked=true; swl.dispatchEvent(new Event('change',{bubbles:true}));
     const den=document.getElementById('fieldLineDensity'); den.value='1.5'; den.dispatchEvent(new Event('input',{bubbles:true}));
     out.density15={param:L.params.fieldLineDensity,out:document.getElementById('fieldLineDensityOut').textContent,...lineSnap()};
+    den.value='4'; den.dispatchEvent(new Event('input',{bubbles:true}));
+    out.density4={param:L.params.fieldLineDensity,out:document.getElementById('fieldLineDensityOut').textContent,sliderMax:den.max,...lineSnap()};
     den.value='0.5'; den.dispatchEvent(new Event('input',{bubbles:true}));
     out.density05={param:L.params.fieldLineDensity,out:document.getElementById('fieldLineDensityOut').textContent,...lineSnap()};
     den.value='1'; den.dispatchEvent(new Event('input',{bubbles:true}));
@@ -423,6 +425,14 @@ try {
   await evalJS("document.getElementById('closePanel').click()");
   await sleep(420);
   await sleep(500);
+  // v3.2.1: actual 4× density render check (304 field lines, 160 probes at the tested page state)
+  report.density1Perf = await evalJS(`new Promise((resolve)=>{let n=0;const t0=performance.now();function tick(t){n++;if(t-t0>=1400){const L=window.__rotorLab,tel=L.getTelemetry();resolve({frames:n,ms:+(t-t0).toFixed(1),fps:+(n*1000/(t-t0)).toFixed(2),telemetryFps:tel.fps,triangles:tel.triangles,lines:L.fieldViz.fieldLineStats.lines,probes:L.fieldViz.fieldLineStats.particles,density:L.params.fieldLineDensity});}else requestAnimationFrame(tick);}requestAnimationFrame(tick);})`);
+  await evalJS(`(()=>{const d=document.getElementById('fieldLineDensity');d.value='4';d.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await sleep(500);
+  report.density4Perf = await evalJS(`new Promise((resolve)=>{let n=0;const t0=performance.now();function tick(t){n++;if(t-t0>=1400){const L=window.__rotorLab,tel=L.getTelemetry();resolve({frames:n,ms:+(t-t0).toFixed(1),fps:+(n*1000/(t-t0)).toFixed(2),telemetryFps:tel.fps,triangles:tel.triangles,lines:L.fieldViz.fieldLineStats.lines,local:L.fieldViz.fieldLineStats.localLines,global:L.fieldViz.fieldLineStats.globalLines,probes:L.fieldViz.fieldLineStats.particles,density:L.params.fieldLineDensity});}else requestAnimationFrame(tick);}requestAnimationFrame(tick);})`);
+  report.screenshots.desktopDensity4 = await shot('desktop-1440-density4.png');
+  await evalJS(`(()=>{const d=document.getElementById('fieldLineDensity');d.value='1';d.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await sleep(350);
   report.screenshots.desktopArrows = await shot('desktop-1440-arrows.png');
   await evalJS("(()=>{const a=document.getElementById('showArrows');a.checked=false;a.dispatchEvent(new Event('change',{bubbles:true}));})()");
   report.screenshots.desktopReset = await shot('desktop-1440-reset.png');
