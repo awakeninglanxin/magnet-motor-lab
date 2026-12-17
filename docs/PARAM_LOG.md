@@ -44,3 +44,7 @@ PARAM|statorBoreRWorld/screw/clearance|新增孔.0238125 / 杆.014 / 间隙.0098
 PARAM|OC stator torus tube|.55壁厚近似.021828→精确半壁厚.01984375world|v3.19|孔半径=.0238125吻合图纸；A环底距台改.02015625world≈2.0156mm
 PARAM|ocStatorDamping label|自由定子环轴承阻尼→定子环间隙滑动/转动阻尼|v3.19|无轴承；滑杆仅作用于转动黏滞c_s，不声称已建模径向间隙滑动/倾斜
 PARAM|OC dynamics transient (axial)|旧.96s13.215rpm/全负环→7.4185rpm/环−40.374/−18.981/−31.728|v3.19|轴向切向修正导致瞬态变化；6s≈.0254rpm三环<.12rpm，长时最大残差1.418µJ；仍未持续自转
+
+PARAM|ocRotorSides|新增8（默认，3–16整数）|v3.20|OC转子D48磁体数=正多边形边数，默认8枚/8边八卦盘；改9/10实际重建physics.Nr、rotorBase、磁矩与图形并复位
+PARAM|OC外圈定子环数/槽位|固定每层3枚，13均分点位0..12|v3.20|`ocStatorCountFixed`只读3枚·13点位；不再显示lab statorCount/rotorCount/pattern控件
+PARAM|OC参数面板显隐|lab三区+tuner仅opacity→真正display:none|v3.20|body[data-layout=oc]隐藏labGeometry/labCoupling/labDynamics/tuner；非oc隐藏#ocControls；OC摘要/HUD用physics.Nr动态显示N枚/N边

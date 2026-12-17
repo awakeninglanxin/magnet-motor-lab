@@ -28,6 +28,8 @@
 
 **v3.19转子形状/取向**：每颗为两段同轴半圆柱，各长.0635world（总长.127world），半径.03175world（直径.0635world），轴水平躺在转子面内；`red`在局部+z、`blue`在−z，红=N、蓝=S。每颗磁轴/圆柱长轴沿该槽边的切向，红N端相对象限切向：偶l `u=(0,−sinb_l,cosb_l)`，奇l取负；与径向点积0、与切向点积交替+1/−1（对应PDF红箭头：顶→、右上↖、右↓、右下↗、底←、左下↘、左↑、左上↙，允许整体绕轴转角θ）。位置仍Rr2.375in圆上每45°一颗，不改变轨道。外环内孔半径.0238125world、轴杆半径.014world→径向间隙.0098125world≈.98125mm；这是套在杆上的带孔径向磁环，**不是轴承**。当前广义坐标只含θ与3个α_j，未求解孔间隙平移/倾斜。
 
+**v3.20独立OC面板/边数参数（默认8，可改9/10等）**：OC模式不再显示lab的`01夹心磁路/02磁路/03动力学`与一键调优卡；这些section加`.lab-only-section`，CSS在`body[data-layout="oc"]`下`display:none`，同时`#ocControls`显示（lab反向隐藏）。OC控件：外圈每层固定**3枚**R834DIA径向带孔环，占圆周**13均分点位**，由A/B/C槽位0..12调节（固定读数3枚·13点位）；中间转子参数`ocRotorSides`默认**8**（8枚D48↔正8边形/八卦盘），可调整数3–16。`physics.configure`取`Nr=clamp(round(params.ocRotorSides),3,16)`，`rotorBase[l]=2πl/Nr`，每颗位置Rr(cos b_l,sin b_l)、D48圆柱轴向沿切向，点偶极、力矩/能量账本、场、可见D48红蓝几何数与HUD/摘要全部随N；改边数走`reconfigureOcGeometry→physics.configure→rebuildOcVisuals→resetSim`。默认8的切向交替在环上闭合无缝；奇数N（如9）`s_l=(-1)^l`绕一圈最后l=N−1为偶，与l=0同+切向，必然有**一处同号接缝**，页面明示，不把它冒充完美交替。此参数不更改lab的`statorCount/rotorCount/pattern`；切回lab原10/12等值恢复。
+
 ## 3. 参数化磁体与自由角度
 
 坐标（物理SI，数值在`physics`内）：转子8颗

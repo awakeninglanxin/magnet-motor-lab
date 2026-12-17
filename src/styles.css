@@ -649,6 +649,6 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 .m0-grid-tools .egg-apply-btn { margin: 0; }
 .m0-heatmap-canvas { display: block; width: 100%; height: auto; aspect-ratio: 860 / 430; margin: 5px 0 3px; border-radius: 9px; border: 1px solid rgba(118, 163, 220, .34); background: #061123; }
 
-/* v3.15: OC layout controls are disabled while the sandwich-lab layout is active. */
-body:not([data-layout="oc"]) #ocControls { opacity: .42; }
-body[data-layout="oc"] #tunerBox { opacity: .5; }
+/* v3.20: OC owns its own count controls; lab-only geometry/coupling/dynamics/tuner are not shown in OC. */
+body:not([data-layout="oc"]) #ocControls { display: none; }
+body[data-layout="oc"] .lab-only-section { display: none !important; }

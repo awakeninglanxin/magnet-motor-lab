@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 15049,
+  "size": 15134,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.19.0",
+  "appVersion": "3.20.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",
@@ -26,7 +26,7 @@
     "fourier-auto-history.csv"
   ],
   "csvRows": {
-    "current-parameters.csv": 71,
+    "current-parameters.csv": 72,
     "gap-sweep-4points.csv": 4,
     "golden-egg-phases.csv": 8,
     "fourier-components.csv": 22,
