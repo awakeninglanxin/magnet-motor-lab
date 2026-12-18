@@ -250,7 +250,7 @@
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <details class="panel-head-meta-fold"><summary>结构版本 v3.23 · 更新摘要（自动收起，点击展开）</summary><p class="panel-head-meta">结构版本 v3.27：桌面（≥1181px）打开网页默认展开参数控制台，与中列|B|云图、左侧3D同时三列布局；移动端仍默认收起。 · v3.26：进入OC默认应用“OC外驱注入 +50mN·m”（ocRotorDrive=.05N·m，外驱滑块±100mN·m默认+50，外功单列）；OC定子离台面高度最终默认按用户指定A6/B12/C18mm（内部相对转子面−10/−4/+2mm）；OC的2D切面改为上/中/下=定子C/B/A磁环赤道面（离台面+18/+12/+6mm；默认中=B，相对转子面−4mm），不再是lab左右外层。 · v3.25：双镜像参考层在OC中改为上下对照，标签“左右中心距d”→**“上下中心间距d”**，中心平面精确落在OC转子磁铁水平中间面y=−.700world（两带中心y=转子面±d/2=±.140→−.840/−.560world）；lab仍左右x±d/2。 · v3.24：桌面打开控制台固定三列（3D左｜|B|云图中｜参数右），控制台不再遮挡云图；OC三槽位强制唯一（选占用槽时与占用环交换）；OC专用“边数8/9/10/12四联几何对照”替代lab Δx对照；Koilon在OC整体移至转子面，赤道面与D48转子共面；版本摘要默认折叠。 · v3.23：OC三枚定子环高度以离台面中心高度独立可调（6–120mm），初始默认按用户指定为A/B/C=12/22/32mm；内部相对转子面−4/+6/+16mm自动派生，转子仍距台面16mm、环底始终高于台面。版本摘要默认折叠，不再占用参数面板顶部大量空间。 · v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向 · v3.18 OC近地降姿 · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p></details>
+      <details class="panel-head-meta-fold"><summary>结构版本 v3.23 · 更新摘要（自动收起，点击展开）</summary><p class="panel-head-meta">结构版本 v3.28：按两段审阅视频新增 OC-EF 独立地磁模块（默认关闭；静态地磁场 (m×B) 保守势 −m·B 入账、时变扰动 W_env 单列为外部输入、拾取线圈 e=−dΨ/dt + LR 电路开路/闭路接负载、Lenz 反作用回馈转子、½LI² 入总能量）与 v3.28 审计工具（统一账本含 U_earth/E_coil、库仑/涡流损耗通道、零外驱闭环实验A、有限尺寸分段对照实验C、Casimir 数量级审计、OC-EF 三组对照 A/B/C、多目标读数、CSV 导出）；关闭 OC-EF 且新通道为 0 时与 v3.27 基线逐位一致。 · v3.27：桌面（≥1181px）打开网页默认展开参数控制台，与中列|B|云图、左侧3D同时三列布局；移动端仍默认收起。 · v3.26：进入OC默认应用“OC外驱注入 +50mN·m”（ocRotorDrive=.05N·m，外驱滑块±100mN·m默认+50，外功单列）；OC定子离台面高度最终默认按用户指定A6/B12/C18mm（内部相对转子面−10/−4/+2mm）；OC的2D切面改为上/中/下=定子C/B/A磁环赤道面（离台面+18/+12/+6mm；默认中=B，相对转子面−4mm），不再是lab左右外层。 · v3.25：双镜像参考层在OC中改为上下对照，标签“左右中心距d”→**“上下中心间距d”**，中心平面精确落在OC转子磁铁水平中间面y=−.700world（两带中心y=转子面±d/2=±.140→−.840/−.560world）；lab仍左右x±d/2。 · v3.24：桌面打开控制台固定三列（3D左｜|B|云图中｜参数右），控制台不再遮挡云图；OC三槽位强制唯一（选占用槽时与占用环交换）；OC专用“边数8/9/10/12四联几何对照”替代lab Δx对照；Koilon在OC整体移至转子面，赤道面与D48转子共面；版本摘要默认折叠。 · v3.23：OC三枚定子环高度以离台面中心高度独立可调（6–120mm），初始默认按用户指定为A/B/C=12/22/32mm；内部相对转子面−4/+6/+16mm自动派生，转子仍距台面16mm、环底始终高于台面。版本摘要默认折叠，不再占用参数面板顶部大量空间。 · v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向 · v3.18 OC近地降姿 · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p></details>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -334,6 +334,74 @@
             <span class="formula">I_r ω̇ = −∂U/∂θ − c_r ω + τ_ext;　I_s ω̇_j = −∂U/∂α_j − c_s ω_j</span>
             <p>参数默认：OC转子初始转速 <code>ocRotorInitialRpm=80</code>、OC转子粘滞 <code>ocRotorDamping=.0006</code>N·m·s/rad、<b>外驱<code>ocRotorDrive=.05</code>N·m＝+50mN·m</b>、初相位<code>ocRotorPhaseDeg=0</code>；三环初速0、<code>ocStatorDamping=.00004</code>。这些状态与夹心lab的<code>initialRpm/damping/drive/phaseDeg</code>完全分开，切换不改写lab值。正外驱τext会通过W外=∫τextωdt单独入账，是外部能量输入，不是无源输出或永动机。</p>
             <p>环孔半径.0238125world、杆半径.014world，径向间隙.0098125world≈.981mm，无轴承；目前只积分α_j，未积分径向平移/倾斜/碰撞，也未建模螺杆材料磁性、磁滞/涡流、有限尺寸场。默认无外驱/无假说仍是耗散衰减的点偶极类比，不是原机性能实测。</p>
+          </div>
+        </details>
+        <details class="model-notes oc-ef-details" id="ocEfDetails">
+          <summary>OC-EF 地磁耦合模块（v3.28 · 视频补充建议：地磁场 + 感应线圈 + 能量账本） <span class="chev" aria-hidden="true"></span></summary>
+          <div class="notes-body">
+            <p class="hint"><b>独立 Earth Field 模块，默认关闭</b>：关闭时本页动力学与账本与 v3.27 完全一致。开启后：①转子/定子磁矩受静态地磁场力矩 (m×B)（保守势 −m·B 入账）；②可设时变扰动 B_ac(t)（模拟太阳风/磁层扰动/GIC，其功单列为外部输入 W_env）；③转子旁拾取线圈按 e=−dΨ/dt 与 LR 电路（开路/闭路接负载）计算感应电流，线圈焦耳热 I²R 入热、Lenz 反作用力矩回馈转子；④½LI² 入总能量。</p>
+            <div class="field-row">
+              <label class="layer-toggle"><input id="ocEfOn" type="checkbox"><span>启用 OC-EF 地磁耦合（进动力学与账本）</span></label>
+              <label class="layer-toggle"><input id="ocEfShield" type="checkbox"><span>屏蔽/补偿地磁场（实验C，B→0）</span></label>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfBearth">地磁场强度 B_earth</label><output id="ocEfBearthOut">50 µT</output></div><input id="ocEfBearth" type="range" min="25" max="65" step="1" value="50" aria-label="地表地磁场强度25到65微特，默认50"></div>
+              <div class="field"><div class="field-head"><label for="ocEfIncl">地磁倾角 I（相对水平面）</label><output id="ocEfInclOut">60°</output></div><input id="ocEfIncl" type="range" min="-90" max="90" step="5" value="60" aria-label="地磁场倾角，相对水平面的角度"></div>
+              <div class="field"><div class="field-head"><label for="ocEfDecl">地磁偏角 D</label><output id="ocEfDeclOut">0°</output></div><input id="ocEfDecl" type="range" min="-180" max="180" step="15" value="0" aria-label="地磁场水平面内方位角"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfTurns">感应线圈匝数 N</label><output id="ocEfTurnsOut">1000 匝</output></div><input id="ocEfTurns" type="range" min="1" max="1000" step="1" value="1000" aria-label="拾取线圈匝数1到1000"></div>
+              <div class="field"><div class="field-head"><label for="ocEfArea">线圈面积 A</label><output id="ocEfAreaOut">1.00 cm²</output></div><input id="ocEfArea" type="range" min="0.1" max="50" step="0.1" value="1" aria-label="线圈有效面积，平方厘米"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfRcoil">线圈电阻 R_coil（实测）</label><output id="ocEfRcoilOut">10 Ω</output></div><input id="ocEfRcoil" type="range" min="1" max="500" step="1" value="10" aria-label="线圈电阻，欧姆"></div>
+              <div class="field"><div class="field-head"><label for="ocEfLcoil">线圈电感 L（实测）</label><output id="ocEfLcoilOut">10 mH</output></div><input id="ocEfLcoil" type="range" min="0" max="500" step="1" value="10" aria-label="线圈电感，毫亨"></div>
+              <div class="field"><div class="field-head"><label for="ocEfRload">负载电阻 R_L</label><output id="ocEfRloadOut">10 Ω</output></div><input id="ocEfRload" type="range" min="1" max="1000" step="1" value="10" aria-label="负载电阻，欧姆"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfCoilMode">线圈状态</label></div><div class="select-wrap"><select id="ocEfCoilMode" aria-label="线圈开路或闭路接负载"><option value="open">开路（无电流，无电磁反作用）</option><option value="load">闭路接负载 R_L</option></select></div></div>
+              <div class="field"><div class="field-head"><label for="ocEfDistAmp">地磁扰动幅度 B_ac</label><output id="ocEfDistAmpOut">0.0 µT</output></div><input id="ocEfDistAmp" type="range" min="0" max="5" step="0.1" value="0" aria-label="环境时变地磁扰动幅度，微特"></div>
+              <div class="field"><div class="field-head"><label for="ocEfDistHz">扰动频率 f_ac</label><output id="ocEfDistHzOut">1.0 Hz</output></div><input id="ocEfDistHz" type="range" min="0.1" max="20" step="0.1" value="1" aria-label="环境时变地磁扰动频率，赫兹"></div>
+            </div>
+            <pre class="torus-verify" id="ocEfReadout">OC-EF 未启用。</pre>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcEfRun" type="button">运行 OC-EF 三组对照 A/B/C（12次×0.6s）</button>
+              <button class="mini-btn" id="btnOcEfCsv" type="button">导出OC-EF对照CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocEfCompareReadout">尚未运行 OC-EF 三组对照。</pre>
+          </div>
+        </details>
+        <details class="model-notes oc-audit-details" id="ocAuditDetails">
+          <summary>v3.28 审计工具（视频建议）：账本分账 / 零外驱闭环实验A / 有限尺寸对照实验C / Casimir量级 <span class="chev" aria-hidden="true"></span></summary>
+          <div class="notes-body">
+            <p class="hint"><b>新增损耗通道（默认 0，不改变 v3.27 基线）</b>：库仑摩擦 τ_c·sgn(ω) 与涡流阻尼 k_e·ω 进动力学与热分项；磁滞（依赖磁化历史）与孔-杆径向滑动/倾斜仍未建模，见边界说明。</p>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocRotorCoulomb">库仑摩擦 τ_c</label><output id="ocRotorCoulombOut">0.00 mN·m</output></div><input id="ocRotorCoulomb" type="range" min="0" max="5" step="0.05" value="0" aria-label="OC转子库仑干摩擦扭矩，毫牛米，默认0"></div>
+              <div class="field"><div class="field-head"><label for="ocRotorEddy">涡流阻尼 k_e</label><output id="ocRotorEddyOut">0.00 mN·m·s/rad</output></div><input id="ocRotorEddy" type="range" min="0" max="20" step="0.1" value="0" aria-label="OC转子涡流阻尼系数，默认0"></div>
+            </div>
+            <pre class="torus-verify" id="ocLedgerReadout">账本分账未初始化。</pre>
+            <pre class="torus-verify" id="ocObjectiveReadout">多目标指标未初始化。</pre>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcZeroDriveAudit" type="button">运行零外驱闭环审计（实验A：16组×0.8s）</button>
+              <button class="mini-btn" id="btnOcZeroDriveCsv" type="button">导出实验A CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocZeroDriveReadout">尚未运行零外驱闭环审计。</pre>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocFiniteSeg">有限尺寸分段 n（每枚）</label><output id="ocFiniteSegOut">4 段/枚</output></div><input id="ocFiniteSeg" type="range" min="1" max="16" step="1" value="4" aria-label="有限尺寸模型每个磁体沿磁化轴分成的子偶极段数"></div>
+            </div>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcFiniteAudit" type="button">运行有限尺寸对照（点偶极 vs 分段，360θ）</button>
+              <button class="mini-btn" id="btnOcFiniteCsv" type="button">导出有限尺寸CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocFiniteReadout">尚未运行有限尺寸对照。</pre>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocCasimirGap">Casimir 板间距 d</label><output id="ocCasimirGapOut">100 nm</output></div><input id="ocCasimirGap" type="range" min="10" max="1000" step="10" value="100" aria-label="理想平行板间距，纳米"></div>
+              <div class="field"><div class="field-head"><label for="ocCasimirArea">板面积 A</label><output id="ocCasimirAreaOut">1.00 cm²</output></div><input id="ocCasimirArea" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="理想平行板面积，平方厘米"></div>
+            </div>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcCasimirAudit" type="button">运行候选机制数量级审计（Casimir/零点能/拓扑）</button>
+            </div>
+            <pre class="torus-verify" id="ocCasimirReadout">尚未运行候选机制数量级审计。</pre>
           </div>
         </details>
       </div>

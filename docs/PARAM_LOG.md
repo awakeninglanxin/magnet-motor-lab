@@ -66,3 +66,18 @@ PARAM|torus镜像d/中心面|左右中心距→OC上下中心间距；组偏移�
 PARAM|Koilon equator OC|world y0→−.70|v3.25|koilonFlowGroup.position.x=OC_CONST.rotorPlaneYWorld；赤道面/转子面同y实测
 PARAM|OC四联对照|lab Δx四联→OC边数8/9/10/12四联|v3.24|OC隐藏#btnGapCompare显示#ocCompareBtn；canvas非空/弹窗标题/几何对照
 PARAM|mqWide / boot panel|min-width1600且默认收起→min-width1181且桌面默认open|v3.27|桌面首次渲染参数控制台open、非inert、按钮“收起参数”；1440实测panel1020.8..1424、field634.4..1008.8三列不重叠；移动端≤1180仍默认收起
+PARAM|ocRotorCoulomb|新增→0 N·m|v3.28|OC转子库仑干摩擦τ_c·sgn(ω)入动力学；热分项heatCoulomb；默认0保持v3.27基线
+PARAM|ocRotorEddy|新增→0 N·m·s/rad|v3.28|OC转子涡流阻尼k_e·ω入动力学；热分项heatEddy；默认0保持基线
+PARAM|ocEfOn|新增→false|v3.28|OC-EF地磁耦合总开关；关闭时与v3.27逐位一致
+PARAM|ocEfBearthUT|新增→50 µT|v3.28|地表地磁强度25–65µT（视频补充默认50µT）
+PARAM|ocEfInclDeg / ocEfDeclDeg|新增→60° / 0°|v3.28|倾角(水平起)与偏角；B=(−B sinI, B cosI cosD, B cosI sinD)
+PARAM|ocEfTurns / ocEfAreaCm2|新增→1000匝 / 1.00 cm²|v3.28|拾取线圈匝数1–1000、面积0.1–50cm²
+PARAM|ocEfRcoil / ocEfLcoilMh / ocEfRload|新增→10Ω / 10mH / 10Ω|v3.28|线圈电阻、电感、负载；闭路LR电路，开路I=0
+PARAM|ocEfCoilMode|新增→open|v3.28|open开路无电流无电磁反作用；load闭路接负载R_L
+PARAM|ocEfShield|新增→false|v3.28|屏蔽/补偿地磁场(B→0)，实验C
+PARAM|ocEfDistUT / ocEfDistHz|新增→0 µT / 1 Hz|v3.28|时变扰动B_ac=A·sin(2πft)·ŷ；其功单列为外部输入W_env；0时不启用
+PARAM|ocFiniteSeg|新增→4 段/枚|v3.28|有限尺寸对照：每枚磁体沿磁化轴等分子偶极段数1–16
+PARAM|ocCasimirGapNm / ocCasimirAreaCm2|新增→100 nm / 1.00 cm²|v3.28|Casimir数量级审计：F=π²ħcA/(240d⁴)、U=π²ħcA/(720d³)
+PARAM|新增details|新增→#ocEfDetails、#ocAuditDetails|v3.28|全在OC面板ocControls内、默认收起；ocAudit API；按钮btnOcEfRun/btnOcEfCsv/btnOcZeroDriveAudit/btnOcZeroDriveCsv/btnOcFiniteAudit/btnOcFiniteCsv/btnOcCasimirAudit
+PARAM|sim.efMechWork|新增→0|v3.28|线圈从转子取走累计功∫(τ_coil·ω)dt；与负载+线圈焦耳+½LI²比值1.00003
+PARAM|sim.efEnvWork|修正符号→+∂Ue/∂t−I·dΨ_exp/dt|v3.28|原把ocEarthDipoleEnvPower取负导致扰动残差≈2|W_env|；修正后5µT/2Hz残差0.034µJ与无扰动同底

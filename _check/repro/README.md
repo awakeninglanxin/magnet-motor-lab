@@ -5,6 +5,8 @@
 | 文件 | 性质 | 重跑方式/说明 |
 |---|---|---|
 | `archive-transfer-v315.json` | 归档搬运核对记录（脱敏） | 原始逐文件清单未提交；源与归档各1,261文件/652,133,402B，SHA-256+字节+mtime全部一致；搬后移除源，Git HEAD `38aa348` |
+| `probe_oc_v328_audit.mjs` | 可移植探针：v3.28 OC 审计工具（账本/零外驱实验A/有限尺寸/ Casimir/OC-EF 三组对照/扰动残差） | 从项目根 `node _check/repro/probe_oc_v328_audit.mjs > _check/repro/oc-audit-v328.json`。只读index.html、页面API驱动；验证：baseline 6s与v3.27逐位一致、损耗通道分项、16组零外驱、360θ有限尺寸、Casimir量级、OC-EF静态推导、A/B/C×4相位、扰动±1/5µT残差标度 |
+| `oc-audit-v328.json` | **当前**v3.28.0探针输出 | 要点：baseline rpm −0.008739/heat 43.378974 mJ/res 0.0327 µJ；zeroDrive maxKeep 0.1196、maxRes 2.03 µJ；finite relRms 8.35%、闭合积分~1e−13 J；Casimir F=1.300 mN、U=43.34 pJ（/E_kick(80rpm)=1.07e−9）；efCompare：rpmA 15.37810742 / rpmB 15.37810624 / rpmC 15.46714409，线圈取走功6.6584e−10 J＝负载3.3289e−10＋线圈3.3289e−10＋½LI²3.77e−14（比值1.00003），C−B 势能对账闭合差 −3.9e−9 J（0.02%）；扰动 residual 0.034 µJ（与无扰动同噪声底） |
 | `probe_oc_long_run.mjs` | 可移植探针：OC布局无隐源长时衰减 | 从项目根 `node _check/repro/probe_oc_long_run.mjs`。脚本按自身位置定位项目根，不写旧路径；只读index.html、无第三方依赖；Chrome headless+CDP；退出时清理profile。它只读取页面API，不修改index/源码 |
 | `oc-long-run-v315.json` | v3.15历史输出（旧转子误作D48DIA径向交替） | **冻结不再代表当前物理**：12个0.5s采样至6s，旧末行`rpm=-0.01, rings=[0,0,0], res_uJ=3.3924`。保留用于对照磁化方向纠正前后差异 |
 | `oc-long-run-v319.json` | **当前**v3.19探针输出（D48轴向横卧交替切向 + R834DIA径向孔环） | 12个0.5s采样至6s：首行`.5s rpm=26.381,rings=[-131.7,-20,-147.7],res_uJ=.0974`；末行`6s rpm=.025,rings=[-.1,-.1,-.1],res_uJ=-1.4011,heat_mJ=43.0468,guard=false`。与主QA确定性读数位数略异仅来自探针步进采样方式；仍衰减，**不代表原视频性能或能量收益** |

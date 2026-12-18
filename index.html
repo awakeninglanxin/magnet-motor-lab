@@ -914,7 +914,7 @@ canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <details class="panel-head-meta-fold"><summary>结构版本 v3.23 · 更新摘要（自动收起，点击展开）</summary><p class="panel-head-meta">结构版本 v3.27：桌面（≥1181px）打开网页默认展开参数控制台，与中列|B|云图、左侧3D同时三列布局；移动端仍默认收起。 · v3.26：进入OC默认应用“OC外驱注入 +50mN·m”（ocRotorDrive=.05N·m，外驱滑块±100mN·m默认+50，外功单列）；OC定子离台面高度最终默认按用户指定A6/B12/C18mm（内部相对转子面−10/−4/+2mm）；OC的2D切面改为上/中/下=定子C/B/A磁环赤道面（离台面+18/+12/+6mm；默认中=B，相对转子面−4mm），不再是lab左右外层。 · v3.25：双镜像参考层在OC中改为上下对照，标签“左右中心距d”→**“上下中心间距d”**，中心平面精确落在OC转子磁铁水平中间面y=−.700world（两带中心y=转子面±d/2=±.140→−.840/−.560world）；lab仍左右x±d/2。 · v3.24：桌面打开控制台固定三列（3D左｜|B|云图中｜参数右），控制台不再遮挡云图；OC三槽位强制唯一（选占用槽时与占用环交换）；OC专用“边数8/9/10/12四联几何对照”替代lab Δx对照；Koilon在OC整体移至转子面，赤道面与D48转子共面；版本摘要默认折叠。 · v3.23：OC三枚定子环高度以离台面中心高度独立可调（6–120mm），初始默认按用户指定为A/B/C=12/22/32mm；内部相对转子面−4/+6/+16mm自动派生，转子仍距台面16mm、环底始终高于台面。版本摘要默认折叠，不再占用参数面板顶部大量空间。 · v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向 · v3.18 OC近地降姿 · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p></details>
+      <details class="panel-head-meta-fold"><summary>结构版本 v3.23 · 更新摘要（自动收起，点击展开）</summary><p class="panel-head-meta">结构版本 v3.28：按两段审阅视频新增 OC-EF 独立地磁模块（默认关闭；静态地磁场 (m×B) 保守势 −m·B 入账、时变扰动 W_env 单列为外部输入、拾取线圈 e=−dΨ/dt + LR 电路开路/闭路接负载、Lenz 反作用回馈转子、½LI² 入总能量）与 v3.28 审计工具（统一账本含 U_earth/E_coil、库仑/涡流损耗通道、零外驱闭环实验A、有限尺寸分段对照实验C、Casimir 数量级审计、OC-EF 三组对照 A/B/C、多目标读数、CSV 导出）；关闭 OC-EF 且新通道为 0 时与 v3.27 基线逐位一致。 · v3.27：桌面（≥1181px）打开网页默认展开参数控制台，与中列|B|云图、左侧3D同时三列布局；移动端仍默认收起。 · v3.26：进入OC默认应用“OC外驱注入 +50mN·m”（ocRotorDrive=.05N·m，外驱滑块±100mN·m默认+50，外功单列）；OC定子离台面高度最终默认按用户指定A6/B12/C18mm（内部相对转子面−10/−4/+2mm）；OC的2D切面改为上/中/下=定子C/B/A磁环赤道面（离台面+18/+12/+6mm；默认中=B，相对转子面−4mm），不再是lab左右外层。 · v3.25：双镜像参考层在OC中改为上下对照，标签“左右中心距d”→**“上下中心间距d”**，中心平面精确落在OC转子磁铁水平中间面y=−.700world（两带中心y=转子面±d/2=±.140→−.840/−.560world）；lab仍左右x±d/2。 · v3.24：桌面打开控制台固定三列（3D左｜|B|云图中｜参数右），控制台不再遮挡云图；OC三槽位强制唯一（选占用槽时与占用环交换）；OC专用“边数8/9/10/12四联几何对照”替代lab Δx对照；Koilon在OC整体移至转子面，赤道面与D48转子共面；版本摘要默认折叠。 · v3.23：OC三枚定子环高度以离台面中心高度独立可调（6–120mm），初始默认按用户指定为A/B/C=12/22/32mm；内部相对转子面−4/+6/+16mm自动派生，转子仍距台面16mm、环底始终高于台面。版本摘要默认折叠，不再占用参数面板顶部大量空间。 · v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向 · v3.18 OC近地降姿 · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p></details>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -998,6 +998,74 @@ canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
             <span class="formula">I_r ω̇ = −∂U/∂θ − c_r ω + τ_ext;　I_s ω̇_j = −∂U/∂α_j − c_s ω_j</span>
             <p>参数默认：OC转子初始转速 <code>ocRotorInitialRpm=80</code>、OC转子粘滞 <code>ocRotorDamping=.0006</code>N·m·s/rad、<b>外驱<code>ocRotorDrive=.05</code>N·m＝+50mN·m</b>、初相位<code>ocRotorPhaseDeg=0</code>；三环初速0、<code>ocStatorDamping=.00004</code>。这些状态与夹心lab的<code>initialRpm/damping/drive/phaseDeg</code>完全分开，切换不改写lab值。正外驱τext会通过W外=∫τextωdt单独入账，是外部能量输入，不是无源输出或永动机。</p>
             <p>环孔半径.0238125world、杆半径.014world，径向间隙.0098125world≈.981mm，无轴承；目前只积分α_j，未积分径向平移/倾斜/碰撞，也未建模螺杆材料磁性、磁滞/涡流、有限尺寸场。默认无外驱/无假说仍是耗散衰减的点偶极类比，不是原机性能实测。</p>
+          </div>
+        </details>
+        <details class="model-notes oc-ef-details" id="ocEfDetails">
+          <summary>OC-EF 地磁耦合模块（v3.28 · 视频补充建议：地磁场 + 感应线圈 + 能量账本） <span class="chev" aria-hidden="true"></span></summary>
+          <div class="notes-body">
+            <p class="hint"><b>独立 Earth Field 模块，默认关闭</b>：关闭时本页动力学与账本与 v3.27 完全一致。开启后：①转子/定子磁矩受静态地磁场力矩 (m×B)（保守势 −m·B 入账）；②可设时变扰动 B_ac(t)（模拟太阳风/磁层扰动/GIC，其功单列为外部输入 W_env）；③转子旁拾取线圈按 e=−dΨ/dt 与 LR 电路（开路/闭路接负载）计算感应电流，线圈焦耳热 I²R 入热、Lenz 反作用力矩回馈转子；④½LI² 入总能量。</p>
+            <div class="field-row">
+              <label class="layer-toggle"><input id="ocEfOn" type="checkbox"><span>启用 OC-EF 地磁耦合（进动力学与账本）</span></label>
+              <label class="layer-toggle"><input id="ocEfShield" type="checkbox"><span>屏蔽/补偿地磁场（实验C，B→0）</span></label>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfBearth">地磁场强度 B_earth</label><output id="ocEfBearthOut">50 µT</output></div><input id="ocEfBearth" type="range" min="25" max="65" step="1" value="50" aria-label="地表地磁场强度25到65微特，默认50"></div>
+              <div class="field"><div class="field-head"><label for="ocEfIncl">地磁倾角 I（相对水平面）</label><output id="ocEfInclOut">60°</output></div><input id="ocEfIncl" type="range" min="-90" max="90" step="5" value="60" aria-label="地磁场倾角，相对水平面的角度"></div>
+              <div class="field"><div class="field-head"><label for="ocEfDecl">地磁偏角 D</label><output id="ocEfDeclOut">0°</output></div><input id="ocEfDecl" type="range" min="-180" max="180" step="15" value="0" aria-label="地磁场水平面内方位角"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfTurns">感应线圈匝数 N</label><output id="ocEfTurnsOut">1000 匝</output></div><input id="ocEfTurns" type="range" min="1" max="1000" step="1" value="1000" aria-label="拾取线圈匝数1到1000"></div>
+              <div class="field"><div class="field-head"><label for="ocEfArea">线圈面积 A</label><output id="ocEfAreaOut">1.00 cm²</output></div><input id="ocEfArea" type="range" min="0.1" max="50" step="0.1" value="1" aria-label="线圈有效面积，平方厘米"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfRcoil">线圈电阻 R_coil（实测）</label><output id="ocEfRcoilOut">10 Ω</output></div><input id="ocEfRcoil" type="range" min="1" max="500" step="1" value="10" aria-label="线圈电阻，欧姆"></div>
+              <div class="field"><div class="field-head"><label for="ocEfLcoil">线圈电感 L（实测）</label><output id="ocEfLcoilOut">10 mH</output></div><input id="ocEfLcoil" type="range" min="0" max="500" step="1" value="10" aria-label="线圈电感，毫亨"></div>
+              <div class="field"><div class="field-head"><label for="ocEfRload">负载电阻 R_L</label><output id="ocEfRloadOut">10 Ω</output></div><input id="ocEfRload" type="range" min="1" max="1000" step="1" value="10" aria-label="负载电阻，欧姆"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocEfCoilMode">线圈状态</label></div><div class="select-wrap"><select id="ocEfCoilMode" aria-label="线圈开路或闭路接负载"><option value="open">开路（无电流，无电磁反作用）</option><option value="load">闭路接负载 R_L</option></select></div></div>
+              <div class="field"><div class="field-head"><label for="ocEfDistAmp">地磁扰动幅度 B_ac</label><output id="ocEfDistAmpOut">0.0 µT</output></div><input id="ocEfDistAmp" type="range" min="0" max="5" step="0.1" value="0" aria-label="环境时变地磁扰动幅度，微特"></div>
+              <div class="field"><div class="field-head"><label for="ocEfDistHz">扰动频率 f_ac</label><output id="ocEfDistHzOut">1.0 Hz</output></div><input id="ocEfDistHz" type="range" min="0.1" max="20" step="0.1" value="1" aria-label="环境时变地磁扰动频率，赫兹"></div>
+            </div>
+            <pre class="torus-verify" id="ocEfReadout">OC-EF 未启用。</pre>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcEfRun" type="button">运行 OC-EF 三组对照 A/B/C（12次×0.6s）</button>
+              <button class="mini-btn" id="btnOcEfCsv" type="button">导出OC-EF对照CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocEfCompareReadout">尚未运行 OC-EF 三组对照。</pre>
+          </div>
+        </details>
+        <details class="model-notes oc-audit-details" id="ocAuditDetails">
+          <summary>v3.28 审计工具（视频建议）：账本分账 / 零外驱闭环实验A / 有限尺寸对照实验C / Casimir量级 <span class="chev" aria-hidden="true"></span></summary>
+          <div class="notes-body">
+            <p class="hint"><b>新增损耗通道（默认 0，不改变 v3.27 基线）</b>：库仑摩擦 τ_c·sgn(ω) 与涡流阻尼 k_e·ω 进动力学与热分项；磁滞（依赖磁化历史）与孔-杆径向滑动/倾斜仍未建模，见边界说明。</p>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocRotorCoulomb">库仑摩擦 τ_c</label><output id="ocRotorCoulombOut">0.00 mN·m</output></div><input id="ocRotorCoulomb" type="range" min="0" max="5" step="0.05" value="0" aria-label="OC转子库仑干摩擦扭矩，毫牛米，默认0"></div>
+              <div class="field"><div class="field-head"><label for="ocRotorEddy">涡流阻尼 k_e</label><output id="ocRotorEddyOut">0.00 mN·m·s/rad</output></div><input id="ocRotorEddy" type="range" min="0" max="20" step="0.1" value="0" aria-label="OC转子涡流阻尼系数，默认0"></div>
+            </div>
+            <pre class="torus-verify" id="ocLedgerReadout">账本分账未初始化。</pre>
+            <pre class="torus-verify" id="ocObjectiveReadout">多目标指标未初始化。</pre>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcZeroDriveAudit" type="button">运行零外驱闭环审计（实验A：16组×0.8s）</button>
+              <button class="mini-btn" id="btnOcZeroDriveCsv" type="button">导出实验A CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocZeroDriveReadout">尚未运行零外驱闭环审计。</pre>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocFiniteSeg">有限尺寸分段 n（每枚）</label><output id="ocFiniteSegOut">4 段/枚</output></div><input id="ocFiniteSeg" type="range" min="1" max="16" step="1" value="4" aria-label="有限尺寸模型每个磁体沿磁化轴分成的子偶极段数"></div>
+            </div>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcFiniteAudit" type="button">运行有限尺寸对照（点偶极 vs 分段，360θ）</button>
+              <button class="mini-btn" id="btnOcFiniteCsv" type="button">导出有限尺寸CSV</button>
+            </div>
+            <pre class="torus-verify" id="ocFiniteReadout">尚未运行有限尺寸对照。</pre>
+            <div class="field-row">
+              <div class="field"><div class="field-head"><label for="ocCasimirGap">Casimir 板间距 d</label><output id="ocCasimirGapOut">100 nm</output></div><input id="ocCasimirGap" type="range" min="10" max="1000" step="10" value="100" aria-label="理想平行板间距，纳米"></div>
+              <div class="field"><div class="field-head"><label for="ocCasimirArea">板面积 A</label><output id="ocCasimirAreaOut">1.00 cm²</output></div><input id="ocCasimirArea" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="理想平行板面积，平方厘米"></div>
+            </div>
+            <div class="phase-tools">
+              <button class="mini-btn" id="btnOcCasimirAudit" type="button">运行候选机制数量级审计（Casimir/零点能/拓扑）</button>
+            </div>
+            <pre class="torus-verify" id="ocCasimirReadout">尚未运行候选机制数量级审计。</pre>
           </div>
         </details>
       </div>
@@ -1420,7 +1488,9 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     // v3.18: the whole OC rotating assembly sits just above the tabletop (rotor midplane 16.0mm above table).
     // This is a rigid display offset only; heights A/B/C remain relative to the rotor plane in physics.
     rotorPlaneYWorld: -0.70, rotorBottomGapWorld: -0.70 - 0.75 * 0.254 / 2 - (-0.86), rotorPlaneHeightAboveTableMm: 16,
-    statorHeightMinMm: 6, statorHeightMaxMm: 120
+    statorHeightMinMm: 6, statorHeightMaxMm: 120,
+    // v3.28 OC-EF (Earth Field) module: pick-up coil placed beside the rotor plane, axis radial +y.
+    efCoilCenterM: [0, 0.22, 0], efCoilNormal: [0, 1, 0]
   };
 
   const rig = new THREE.Group();
@@ -1779,6 +1849,115 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       this.syncOcDipoles(aa);
       return out;
     },
+    /* ── v3.28 OC-EF: Earth field (static + time-varying disturbance) & pick-up coil ── */
+    ocEarthField(tSec) {
+      if (this.layout !== 'oc' || !params.ocEfOn) return [0, 0, 0];
+      const sh = params.ocEfShield ? 0 : 1;
+      const B = (+params.ocEfBearthUT || 0) * 1e-6 * sh;
+      const I = (+params.ocEfInclDeg || 0) * RAD, D = (+params.ocEfDeclDeg || 0) * RAD;
+      const bh = B * Math.cos(I);
+      // physics frame: x = vertical (height), y/z = horizontal plane. Inclination I from horizontal, declination D from +y toward +z.
+      let bx = -B * Math.sin(I), by = bh * Math.cos(D), bz = bh * Math.sin(D);
+      const Ad = (+params.ocEfDistUT || 0) * 1e-6 * sh; // time-varying disturbance polarised along +y (= coil normal)
+      if (Ad > 0) by += Ad * Math.sin(TAU * (+params.ocEfDistHz || 1) * (tSec || 0));
+      return [bx, by, bz];
+    },
+    ocEarthDistDerivative(tSec) {
+      if (this.layout !== 'oc' || !params.ocEfOn || params.ocEfShield) return [0, 0, 0];
+      const Ad = (+params.ocEfDistUT || 0) * 1e-6;
+      if (!(Ad > 0)) return [0, 0, 0];
+      const w = TAU * (+params.ocEfDistHz || 1);
+      return [0, Ad * w * Math.cos(w * (tSec || 0)), 0];
+    },
+    ocEarthPotential(theta, angles, tSec) {
+      if (this.layout !== 'oc' || !params.ocEfOn) return 0;
+      const B = this.ocEarthField(tSec || 0);
+      if (!B[0] && !B[1] && !B[2]) return 0;
+      const aa = angles || this.ocAngles, cd = Math.cos(theta), sd = Math.sin(theta);
+      let u = 0;
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], d = dipoleUnit(b, l, this.pattern);
+        const uy = d[1] * cd - d[2] * sd, uz = d[1] * sd + d[2] * cd;
+        u -= this.mr * (uy * B[1] + uz * B[2] + 0);
+      }
+      for (let j = 0; j < this.stator.length; j++) { const a = aa[j]; u -= this.mo * (Math.cos(a) * B[1] + Math.sin(a) * B[2]); }
+      return u;
+    },
+    ocEarthTorques(theta, angles, tSec) {
+      const out = { rotor: 0, stator: [0, 0, 0] };
+      if (this.layout !== 'oc' || !params.ocEfOn) return out;
+      const B = this.ocEarthField(tSec || 0), By = B[1], Bz = B[2];
+      if (!By && !Bz) return out;
+      const aa = angles || this.ocAngles, cd = Math.cos(theta), sd = Math.sin(theta);
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], d = dipoleUnit(b, l, this.pattern);
+        const uy = d[1] * cd - d[2] * sd, uz = d[1] * sd + d[2] * cd;
+        out.rotor += this.mr * (uy * Bz - uz * By); // (m x B) . x̂ ; = −∂U/∂θ
+      }
+      for (let j = 0; j < this.stator.length; j++) { const a = aa[j]; out.stator[j] = this.mo * (Math.cos(a) * Bz - Math.sin(a) * By); }
+      return out;
+    },
+    ocEarthDipoleEnvPower(theta, angles, tSec) {
+      // −Σ m·(dB_ac/dt): explicit time dependence of the ambient field (W, + = energy in) — booked as external input.
+      if (this.layout !== 'oc' || !params.ocEfOn) return 0;
+      const d = this.ocEarthDistDerivative(tSec); if (!d[0] && !d[1] && !d[2]) return 0;
+      const aa = angles || this.ocAngles, cd = Math.cos(theta), sd = Math.sin(theta);
+      let p = 0;
+      for (let l = 0; l < this.Nr; l++) { const b = this.rotorBase[l], u = dipoleUnit(b, l, this.pattern); const uy = u[1] * cd - u[2] * sd, uz = u[1] * sd + u[2] * cd; p += this.mr * (uy * d[1] + uz * d[2]); }
+      for (let j = 0; j < this.stator.length; j++) { const a = aa[j]; p += this.mo * (Math.cos(a) * d[1] + Math.sin(a) * d[2]); }
+      return -p;
+    },
+    ocCoilFlux(theta, angles, tSec) {
+      // Flux linkage Ψ = N·B_n·A at the pick-up coil (point-coil approximation, centre at OC_CONST.efCoilCenterM).
+      if (this.layout !== 'oc' || !params.ocEfOn) return 0;
+      const cc = OC_CONST.efCoilCenterM, nn = OC_CONST.efCoilNormal;
+      const cx = cc[0], cy = cc[1], cz = cc[2];
+      let bx = 0, by = 0, bz = 0;
+      const add = (px, py, pz, mx, my, mz) => {
+        const rx = cx - px, ry = cy - py, rz = cz - pz, r2 = rx * rx + ry * ry + rz * rz, invr = 1 / Math.sqrt(r2), invr3 = invr / r2, mr = mx * rx + my * ry + mz * rz, f = K_DIPOLE * invr3;
+        bx += f * (3 * mr * rx / r2 - mx); by += f * (3 * mr * ry / r2 - my); bz += f * (3 * mr * rz / r2 - mz);
+      };
+      const aa = angles || this.ocAngles, cd = Math.cos(theta), sd = Math.sin(theta), Rr = OC_CONST.rotorOrbitM, Rs = OC_CONST.statorOrbitM;
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], a = b + theta, d = dipoleUnit(b, l, this.pattern), uy = d[1] * cd - d[2] * sd, uz = d[1] * sd + d[2] * cd;
+        add(0, Rr * Math.cos(a), Rr * Math.sin(a), 0, uy * this.mr, uz * this.mr);
+      }
+      for (let j = 0; j < this.stator.length; j++) {
+        const st = this.stator[j], a = aa[j];
+        add(st.x, Rs * Math.cos(a), Rs * Math.sin(a), 0, Math.cos(a) * this.mo, Math.sin(a) * this.mo);
+      }
+      const Be = this.ocEarthField(tSec || 0);
+      const Bn = (bx + Be[0]) * nn[0] + (by + Be[1]) * nn[1] + (bz + Be[2]) * nn[2];
+      return (+params.ocEfTurns || 0) * (+params.ocEfAreaCm2 || 0) * 1e-4 * Bn;
+    },
+    ocFinitePotential(theta, nseg) {
+      // First-order finite-size model: each OC magnet is split along its magnetization axis into n equal sub-dipoles.
+      // Rotor D48 axial cylinder → stack along cylinder axis; R834DIA diametric ring → stack along its moment axis. Not FEM/BEM.
+      if (this.layout !== 'oc') return this.potential(theta);
+      const n = Math.max(1, Math.min(16, Math.round(nseg || 4)));
+      const Rr = OC_CONST.rotorOrbitM, Rs = OC_CONST.statorOrbitM;
+      const Lr = OC_CONST.rotorMagThickWorld * 0.1, Ls = 2 * OC_CONST.statorOuterRWorld * 0.1;
+      const mrs = this.mr / n, mos = this.mo / n, cd = Math.cos(theta), sd = Math.sin(theta), aa = this.ocAngles;
+      let sum = 0;
+      for (let l = 0; l < this.Nr; l++) {
+        const b = this.rotorBase[l], a = b + theta, d = dipoleUnit(b, l, this.pattern);
+        const dy = d[1] * cd - d[2] * sd, dz = d[1] * sd + d[2] * cd, py0 = Rr * Math.cos(a), pz0 = Rr * Math.sin(a);
+        for (let k = 0; k < n; k++) {
+          const off = ((k + 0.5) / n - 0.5) * Lr, py = py0 + off * dy, pz = pz0 + off * dz;
+          for (let j = 0; j < this.stator.length; j++) {
+            const st = this.stator[j], aj = aa[j], sy = Math.cos(aj), sz = Math.sin(aj);
+            for (let q = 0; q < n; q++) {
+              const off2 = ((q + 0.5) / n - 0.5) * Ls, qy = st.y + off2 * sy, qz = st.z + off2 * sz;
+              const rx = -st.x, ry = py - qy, rz = pz - qz, r2 = rx * rx + ry * ry + rz * rz, invr = 1 / Math.sqrt(r2), invr3 = invr / r2;
+              const uu = dy * sy + dz * sz, ur1 = (dy * ry + dz * rz) * invr, ur2 = (sy * ry + sz * rz) * invr;
+              sum += (uu - 3 * ur1 * ur2) * invr3;
+            }
+          }
+        }
+      }
+      return K_DIPOLE * mrs * mos * sum;
+    },
+    ocFiniteTorque(theta, nseg) { const h = 1e-5; return -(this.ocFinitePotential(theta + h, nseg) - this.ocFinitePotential(theta - h, nseg)) / (2 * h); },
     findUmin() {
       let best = Infinity;
       const N = 1440;
@@ -1843,6 +2022,9 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
   const params = {
     layoutMode: 'lab', ocRotorSides: 8, ocSlotA: 0, ocSlotB: 4, ocSlotC: 8, ocStatorHeightA: 6, ocStatorHeightB: 12, ocStatorHeightC: 18, ocHeightA: -10, ocHeightB: -4, ocHeightC: 2,
     ocRotorInitialRpm: 80, ocRotorDamping: 0.0006, ocRotorDrive: 0.05, ocRotorPhaseDeg: 0,
+    ocRotorCoulomb: 0, ocRotorEddy: 0,
+    ocEfOn: false, ocEfBearthUT: 50, ocEfInclDeg: 60, ocEfDeclDeg: 0, ocEfTurns: 1000, ocEfAreaCm2: 1, ocEfRcoil: 10, ocEfLcoilMh: 10, ocEfRload: 10, ocEfCoilMode: 'open', ocEfShield: false, ocEfDistUT: 0, ocEfDistHz: 1,
+    ocFiniteSeg: 4, ocCasimirGapNm: 100, ocCasimirAreaCm2: 1,
     ocStatorDampingA: 0.00004, ocStatorDampingB: 0.00004, ocStatorDampingC: 0.00004, ocStatorInitialRpmA: 0, ocStatorInitialRpmB: 0, ocStatorInitialRpmC: 0, ocStatorPhaseA: 0, ocStatorPhaseB: 0, ocStatorPhaseC: 0,
     statorCount: 8, rotorCount: 8, pattern: 'alt-radial',
     globalPhaseDeg: 180, pairPhasesDeg: Array(8).fill(180), pairIndex: 0,
@@ -1976,8 +2158,21 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     theta: 22.5 * RAD, w: 0,
     heat: 0, work: 0, hypWork: 0, t: 0, initialE: 0, playing: true, guard: false,
     ocAngles: [], ocOmega: [],
+    // v3.28 audit channels (all 0 unless the new loss channels / OC-EF are enabled)
+    heatVisc: 0, heatCoulomb: 0, heatEddy: 0, heatCoil: 0, efLoadJoule: 0, efCoilJoule: 0, efEnvWork: 0, efCurrent: 0, efEmf: 0, efFluxPrev: 0, efMechWork: 0,
     hypRefRms: 0, hypRmsT: 0, hypG: 1, hypPowerW: 0.034, hypP0EffW: 0.034, hypSpeedFactor: 0.5, hypIdleRpm: 0
   };
+  function coilInductanceH() { return Math.max(0, (+params.ocEfLcoilMh || 0)) * 1e-3; }
+  // v3.28 unified OC ledger: mechanical(+earth potential) + coil inductor energy ; envWork = explicit time-varying field input (external!)
+  function ledgerEnergy() {
+    const e = physics.mechEnergy(sim.theta, sim.w);
+    const ocOn = physics.layout === 'oc' && !!params.ocEfOn;
+    const Ue = ocOn ? physics.ocEarthPotential(sim.theta, sim.ocAngles, sim.t) : 0;
+    const E_coil = ocOn ? 0.5 * coilInductanceH() * sim.efCurrent * sim.efCurrent : 0;
+    const total = e.total + Ue + E_coil;
+    const residual = total - (sim.initialE + sim.work + sim.hypWork + sim.efEnvWork - sim.heat);
+    return { e, Ue, E_coil, total, residual };
+  }
   const hist = { t: [], mech: [], heat: [], work: [], hyp: [] };
   const H_STEP = 0.0005;
   // v2.7 hypothetical self-excited source: regularised constant-power torque curve.
@@ -2067,10 +2262,14 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     const ocReset = physics.layout === 'oc';
     sim.theta = (ocReset ? params.ocRotorPhaseDeg : params.phaseDeg) * RAD;
     sim.w = (ocReset ? params.ocRotorInitialRpm : params.initialRpm) * RPM; sim.heat = 0; sim.work = 0; sim.hypWork = 0; sim.t = 0; sim.guard = false;
+    sim.heatVisc = 0; sim.heatCoulomb = 0; sim.heatEddy = 0; sim.heatCoil = 0; sim.efLoadJoule = 0; sim.efCoilJoule = 0; sim.efEnvWork = 0; sim.efCurrent = 0; sim.efEmf = 0; sim.efFluxPrev = 0; sim.efMechWork = 0;
     if (physics.layout === 'oc') { sim.ocAngles = physics.ocInitialAngles.slice(); physics.ocAngles = sim.ocAngles; sim.ocOmega = [params.ocStatorInitialRpmA, params.ocStatorInitialRpmB, params.ocStatorInitialRpmC].map((v) => (+v || 0) * RPM); physics.ocOmega = sim.ocOmega.slice(); physics.syncOcDipoles(sim.ocAngles); }
     else { sim.ocAngles = []; sim.ocOmega = []; physics.ocAngles = []; }
     syncOcVisualPose();
-    sim.initialE = physics.mechEnergy(sim.theta, sim.w).total;
+    const initMech = physics.mechEnergy(sim.theta, sim.w).total;
+    const initUe = (physics.layout === 'oc' && params.ocEfOn) ? physics.ocEarthPotential(sim.theta, sim.ocAngles, 0) : 0;
+    sim.initialE = initMech + initUe;
+    if (physics.layout === 'oc' && params.ocEfOn) sim.efFluxPrev = physics.ocCoilFlux(sim.theta, sim.ocAngles, 0);
     if (physics.layout === 'oc') { sim.hypG = 0; sim.hypPowerW = 0; sim.hypIdleRpm = 0; } else refreshHypCoupling();
     hist.t.length = 0; hist.mech.length = 0; hist.heat.length = 0; hist.work.length = 0; hist.hyp.length = 0;
     lastSampleT = -1;
@@ -2084,7 +2283,12 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     const ocStep = physics.layout === 'oc';
     const rotorDamping = ocStep ? params.ocRotorDamping : params.damping;
     const rotorDrive = ocStep ? params.ocRotorDrive : params.drive;
-    const q = physics.torque(sim.theta);
+    const tauCoulomb = ocStep ? (+params.ocRotorCoulomb || 0) : 0;   // dry friction τ_c·sgn(ω), N·m
+    const kEddy = ocStep ? (+params.ocRotorEddy || 0) : 0;           // eddy drag k_e·ω, N·m·s/rad
+    const ocEf = ocStep && !!params.ocEfOn;
+    let q = physics.torque(sim.theta);
+    const eτ = ocEf ? physics.ocEarthTorques(sim.theta, sim.ocAngles, sim.t) : null;
+    if (eτ) q += eτ.rotor;
     const oldW = sim.w;
     let tauHyp = 0;
     const pStep = params.hypPower * sim.hypG * hypSpeedFactor(oldW);
@@ -2092,11 +2296,34 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       const we = oldW + HYP_BIAS_RAD;
       tauHyp = pStep * we / (we * we + HYP_KNEE_RAD * HYP_KNEE_RAD);
     }
-    const newW = oldW + ((q - rotorDamping * oldW + rotorDrive + tauHyp) / physics.Irotor) * h;
+    // v3.28 OC-EF: pick-up coil (open → I=0; closed → LR circuit driven by e=−dΨ/dt) and its Lenz reaction torque.
+    let tauCoil = 0;
+    if (ocEf) {
+      const fluxNow = physics.ocCoilFlux(sim.theta, sim.ocAngles, sim.t);
+      const dFlux = (fluxNow - sim.efFluxPrev) / h;
+      sim.efFluxPrev = fluxNow;
+      sim.efEmf = -dFlux;
+      const dBac = physics.ocEarthDistDerivative(sim.t), nrm = OC_CONST.efCoilNormal;
+      const dFluxExp = (+params.ocEfTurns || 0) * (+params.ocEfAreaCm2 || 0) * 1e-4 * (dBac[0] * nrm[0] + dBac[1] * nrm[1] + dBac[2] * nrm[2]);
+      let I = 0;
+      if (params.ocEfCoilMode === 'load') {
+        const Rc = Math.max(0, +params.ocEfRcoil || 0), Rl = Math.max(0, +params.ocEfRload || 0), Rtot = Math.max(1e-9, Rc + Rl), L = coilInductanceH(), Iold = sim.efCurrent;
+        I = L > 1e-9 ? (Iold + (h / L) * sim.efEmf) / (1 + (h / L) * Rtot) : sim.efEmf / Rtot;
+        if (!Number.isFinite(I) || Math.abs(I) > 1e4) { sim.guard = true; sim.playing = false; syncPlayButton(); return; }
+        const eCoil = I * I * Rc * h, eLoad = I * I * Rl * h;
+        sim.efCoilJoule += eCoil; sim.efLoadJoule += eLoad; sim.heatCoil += eCoil + eLoad;
+        const dFluxMotion = dFlux - dFluxExp;
+        if (Math.abs(oldW) > 1e-9) tauCoil = (I * dFluxMotion) / oldW; // mech power lost to circuit = e·I = −I·dΨ_motion/dt → τ = +I·(dΨ_motion/dt)/ω (Lenz)
+      }
+      sim.efCurrent = I;
+      sim.efEnvWork += (physics.ocEarthDipoleEnvPower(sim.theta, sim.ocAngles, sim.t) - I * dFluxExp) * h; // + ∂Ue/∂t (dipoles) − I·dΨ_exp/dt (coil) = explicit-time-dependence power INTO the system
+    }
+    const newW = oldW + ((q - rotorDamping * oldW - tauCoulomb * Math.sign(oldW) - kEddy * oldW + rotorDrive + tauHyp + tauCoil) / physics.Irotor) * h;
     let ocNewOmega = null, ocOldOmega = null, ocTorques = null;
     if (physics.layout === 'oc') {
       ocOldOmega = sim.ocOmega.slice();
       ocTorques = physics.ocStatorTorques(sim.theta, sim.ocAngles);
+      if (eτ) for (let j = 0; j < ocTorques.length; j++) ocTorques[j] += eτ.stator[j];
       ocNewOmega = ocOldOmega.map((om, j) => om + ((ocTorques[j] - params['ocStatorDamping' + 'ABC'[j]] * om) / OC_CONST.Isecondary) * h);
     }
     if (Math.abs(newW) > physics.maxOmega || (ocNewOmega && ocNewOmega.some((om) => !Number.isFinite(om) || Math.abs(om) > physics.maxOmega))) {
@@ -2105,16 +2332,21 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     }
     sim.w = newW;
     sim.theta += newW * h;
-    sim.heat += rotorDamping * 0.5 * (oldW * oldW + newW * newW) * h;
+    const hVisc = rotorDamping * 0.5 * (oldW * oldW + newW * newW) * h;
+    sim.heat += hVisc; sim.heatVisc += hVisc;
+    if (tauCoulomb) { const hc = tauCoulomb * Math.abs(oldW) * h; sim.heat += hc; sim.heatCoulomb += hc; }
+    if (kEddy) { const he = kEddy * oldW * oldW * h; sim.heat += he; sim.heatEddy += he; }
     if (ocNewOmega) {
       for (let j = 0; j < ocNewOmega.length; j++) {
-        sim.heat += params['ocStatorDamping' + 'ABC'[j]] * 0.5 * (ocOldOmega[j] * ocOldOmega[j] + ocNewOmega[j] * ocNewOmega[j]) * h;
+        const hsj = params['ocStatorDamping' + 'ABC'[j]] * 0.5 * (ocOldOmega[j] * ocOldOmega[j] + ocNewOmega[j] * ocNewOmega[j]) * h;
+        sim.heat += hsj; sim.heatVisc += hsj;
         sim.ocAngles[j] += ocNewOmega[j] * h;
         if (Math.abs(sim.ocAngles[j]) > 1e4) sim.ocAngles[j] -= Math.floor(sim.ocAngles[j] / TAU) * TAU;
       }
       sim.ocOmega = ocNewOmega; physics.ocAngles = sim.ocAngles; physics.syncOcDipoles(sim.ocAngles);
     }
     sim.work += rotorDrive * 0.5 * (oldW + newW) * h;
+    if (tauCoil) sim.efMechWork -= tauCoil * 0.5 * (oldW + newW) * h; // energy extracted from the rotor by the pick-up coil (positive = into the circuit; tauCoil<0 for +ω ⇒ −τ·ω>0)
     sim.hypWork += tauHyp * 0.5 * (oldW + newW) * h;
     sim.t += h;
     refreshHypInstantaneous();
@@ -2439,6 +2671,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     if ($('#torusSeparationLabel')) $('#torusSeparationLabel').textContent = ocTorusLabel ? '上下中心间距 d（自动=Δx）' : '左右中心距 d（自动=Δx）';
     if ($('#torusModeNote')) $('#torusModeNote').textContent = ocTorusLabel ? 'OC双镜像：上/下各一条绕轴圆环带，关于转子磁铁水平中间面镜像；h奇数=每条Möbius。d由Δx自动计算，上中心y=转子面+d/2、下中心y=转子面−d/2。' : '双镜像：左右各一条绕轴圆环带；h奇数=每条Möbius，镜像手性相反。d不是独立滑杆：由Δx自动计算，左中心x=−d/2、右x=+d/2。';
     syncFieldSliceControl();
+    syncOcAuditUI();
     updateDriveNote();
     updateHypReadout();
   }
@@ -3330,7 +3563,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     const e = physics.mechEnergy(sim.theta, sim.w);
     ui.kineticEnergy.textContent = (e.K * 1000).toFixed(1);
     ui.mechEnergy.textContent = (e.total * 1000).toFixed(1);
-    const residual = e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat);
+    const residual = ledgerEnergy().residual;
     ui.closureErr.textContent = fmtSigned(residual * 1e6, 1);
     ui.hypWorkVal.textContent = (sim.hypWork * 1000).toFixed(2);
     ui.simClock.textContent = sim.t.toFixed(1);
@@ -3340,6 +3573,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
         ui.ocReadout.textContent = 'OC MPMM点偶极模型：转子 ' + rpm.toFixed(1) + ' rpm · 3枚间隙滑动/转动环 ' + rr.join(' / ') + ' rpm · t=' + sim.t.toFixed(2) + 's\n' + '槽位 A/B/C=#' + physics.ocSlots.join('/#') + '（13等分） · 离台面高度 ' + [params.ocStatorHeightA, params.ocStatorHeightB, params.ocStatorHeightC].join('/') + 'mm（相对转子面 ' + physics.ocHeightM.map(v => (v * 1000).toFixed(0)).join('/') + 'mm） · Br=' + params.br.toFixed(2) + 'T\n' + 'Krot=' + (e.Krotor * 1000).toFixed(3) + 'mJ · K环=' + (e.Ksecondary * 1000).toFixed(3) + 'mJ · U=' + (e.U * 1000).toFixed(3) + 'mJ · 账本残差=' + (residual * 1e6).toFixed(1) + 'µJ · 热=' + (sim.heat * 1000).toFixed(3) + 'mJ\n' + physics.Nr + '枚D48圆柱轴向充磁、横卧于正' + physics.Nr + '边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。';
       } else if (ui.ocReadout.textContent.indexOf('OC MPMM') === 0) ui.ocReadout.textContent = 'OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。';
     }
+    if (params.layoutMode === 'oc' && physics.layout === 'oc') updateOcAuditLive();
     updateHypReadout();
     if (ui.btnExportGif && ui.gifMode && !gifExportBusy) {
       const gifModeNow = ui.gifMode.value, frameStr = ui.gifFrames ? ui.gifFrames.value : '18', ov = ui.gifOverlay ? ui.gifOverlay.value : 'abs';
@@ -4075,8 +4309,8 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       for (const rpm of rpms) for (const drive of drives) for (const damp of damps) {
         params.ocRotorInitialRpm = rpm; params.ocRotorDrive = drive / 1000; params.ocRotorDamping = damp / 1000; resetSim();
         for (let i = 0; i < steps && !sim.guard; i++) physicsStep(h);
-        const e = physics.mechEnergy(sim.theta, sim.w), res = (e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat)) * 1e6, rr = sim.ocOmega.map((w) => w * 60 / Math.PI / 2);
-        rows.push({ rpm, drive_mNm: drive, damping_mNm: damp, t: sim.t, finalRpm: sim.w * 60 / Math.PI / 2, statorRpmA: rr[0], statorRpmB: rr[1], statorRpmC: rr[2], work_mJ: sim.work * 1000, heat_mJ: sim.heat * 1000, hypWork_mJ: sim.hypWork * 1000, E_mJ: e.total * 1000, res_uJ: res, guard: sim.guard });
+        const rr = sim.ocOmega.map((w) => w * 60 / Math.PI / 2), res = ledgerEnergy().residual * 1e6;
+        rows.push({ rpm, drive_mNm: drive, damping_mNm: damp, t: sim.t, finalRpm: sim.w * 60 / Math.PI / 2, statorRpmA: rr[0], statorRpmB: rr[1], statorRpmC: rr[2], work_mJ: sim.work * 1000, heat_mJ: sim.heat * 1000, hypWork_mJ: sim.hypWork * 1000, E_mJ: ledgerEnergy().total * 1000, res_uJ: res, guard: sim.guard });
       }
     } finally {
       Object.assign(params, backup); syncControlUI(); resetSim(); sim.playing = wasPlaying; syncPlayButton(); lastHudDraw = -1e9;
@@ -4092,6 +4326,287 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     if (!lastOcScan) throw new Error('请先运行OC扫参');
     const blob = new Blob([ocScanRowsCsv(lastOcScan)], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'magnet-motor-lab-oc-drive-scan.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
     return { name: a.download, size: blob.size, rows: lastOcScan.rows.length };
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     v3.28 OC AUDIT TOOLKIT — implements the two review videos' recommendations:
+       A) external-drive / full energy ledger, Coulomb + eddy loss channels
+       B) zero-drive closed-loop falsification test (Experiment A: 0 drive, ±ω0, 8 phases)
+       C) point-dipole vs finite-size sub-dipole model comparison (Experiment C)
+       D) Casimir / zero-point order-of-magnitude audit (Experiment D estimate)
+       E) OC-EF Earth-Field module: static B_earth, disturbance, pick-up coil, 3-group A/B/C test
+     All numbers are computed from the same in-page model; none of these tools is an experiment.
+     ═══════════════════════════════════════════════════════════════════════════ */
+  const HBAR = 1.054571817e-34, C_LIGHT = 299792458;
+  let lastOcZeroDrive = null, lastOcFinite = null, lastOcCasimir = null, lastOcEfCompare = null;
+  function fmtSci(v, d) { if (!Number.isFinite(v)) return '—'; if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e-3 && a < 1e4) return v.toFixed(d === undefined ? 3 : d); return v.toExponential(d === undefined ? 2 : d); }
+  function downloadTextFile(name, text) {
+    const blob = new Blob([text], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name, size: blob.size };
+  }
+  function csvLine(cells) { return cells.map((c) => { const s = c == null ? '' : String(c); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(','); }
+
+  /* ── OC-EF derived quantities (same order-of-magnitude recipe as the supplementary video) ── */
+  function ocEfDerived() {
+    const turns = Math.max(0, +params.ocEfTurns || 0), area = Math.max(0, +params.ocEfAreaCm2 || 0) * 1e-4;
+    const Rc = Math.max(0, +params.ocEfRcoil || 0), Rl = Math.max(0, +params.ocEfRload || 0), L = coilInductanceH();
+    const rpm = Math.abs(sim.w / RPM), f = rpm / 60;
+    const B = params.ocEfShield ? 0 : Math.max(0, +params.ocEfBearthUT || 0) * 1e-6;
+    const phiMax = turns * B * area, emfPeak = TAU * f * phiMax, emfRms = emfPeak / Math.SQRT2;
+    const Rtot = Rc + Rl, Z = Math.sqrt(Rtot * Rtot + Math.pow(TAU * f * L, 2));
+    const Irms = emfRms / Math.max(Z, 1e-15), Pload = Irms * Irms * Rl, Pcoil = Irms * Irms * Rc;
+    const tauBack = Math.abs(sim.w) > 1e-9 ? (Pload + Pcoil) / Math.abs(sim.w) : 0;
+    const Ia = Math.abs(sim.efCurrent), Pinst = Ia * Ia * (Rc + Rl);
+    const KE = 0.5 * OC_CONST.Irotor * sim.w * sim.w;
+    return { on: !!params.ocEfOn, turns, area, Rc, Rl, L, rpm, f, B, phiMax, emfPeak, emfRms, Irms, Pload, Pcoil, tauBack, Ia, Pinst, KE, loadE: sim.efLoadJoule, coilE: sim.efCoilJoule, emfInst: sim.efEmf, mode: params.ocEfCoilMode };
+  }
+  function formatOcEfReadout() {
+    if (physics.layout !== 'oc') return 'OC-EF 需在 OC MPMM 布局下使用（当前为 lab 布局）。';
+    const d = ocEfDerived(), Be = physics.ocEarthField(sim.t), BmagUT = Math.hypot(Be[0], Be[1], Be[2]) * 1e6;
+    const tauCeil = physics.Nr * physics.mr * (BmagUT * 1e-6); // N·m ceiling if all rotor moments aligned with B
+    const mr = physics.mr, mo = physics.mo;
+    return 'OC-EF 地磁耦合：' + (d.on ? '已启用' : '未启用（参数可预调；勾选“启用OC-EF”后进入动力学与账本）') + ' · 线圈 ' + (d.mode === 'load' ? '闭路接负载' : '开路') + (params.ocEfShield ? ' · 地磁场已屏蔽/补偿(B=0)' : '') + '\n' +
+      '地磁场：设定 ' + (+params.ocEfBearthUT).toFixed(0) + ' µT，倾角 ' + (+params.ocEfInclDeg).toFixed(0) + '°，偏角 ' + (+params.ocEfDeclDeg).toFixed(0) + '° → 当前 B=(' + Be.map((v) => (v * 1e6).toFixed(1)).join(', ') + ') µT，|B|=' + BmagUT.toFixed(1) + ' µT' + ((+params.ocEfDistUT) > 0 ? '（含扰动 ±' + (+params.ocEfDistUT).toFixed(1) + ' µT @ ' + (+params.ocEfDistHz).toFixed(1) + ' Hz）' : '') + '\n' +
+      '磁矩（Br=' + params.br.toFixed(2) + 'T × 体积 / µ0）：转子 D48 每枚 m_r=' + fmtSci(mr, 4) + ' A·m²（' + physics.Nr + ' 枚）；环 R834DIA 每枚 m_s=' + fmtSci(mo, 4) + ' A·m²（3 枚）\n' +
+      '静态地磁场对转子力矩上限 |τ|≤Σ|m×B|≈' + fmtSci(tauCeil, 3) + ' N·m（' + (tauCeil * 1000).toFixed(3) + ' mN·m）；这是保守势 −m·B，整圈净功为 0\n' +
+      '按当前转速 f=' + d.f.toFixed(2) + ' Hz、N=' + d.turns + ' 匝、A=' + (d.area * 1e4).toFixed(2) + ' cm²：Φ_max=NBA=' + fmtSci(d.phiMax, 3) + ' Wb·匝，ε_peak=2πfNBA=' + fmtSci(d.emfPeak, 3) + ' V（rms ' + fmtSci(d.emfRms, 3) + ' V）\n' +
+      '接负载 R_L=' + d.Rl.toFixed(0) + 'Ω、R_coil=' + d.Rc.toFixed(0) + 'Ω、L=' + (d.L * 1000).toFixed(0) + 'mH：Z=√((R_L+R_c)²+(2πfL)²)。I_rms=' + fmtSci(d.Irms, 3) + ' A，P_load=' + fmtSci(d.Pload, 3) + ' W，P_coil=' + fmtSci(d.Pcoil, 3) + ' W，反作用力矩估计 P/ω=' + fmtSci(d.tauBack, 3) + ' N·m\n' +
+      '耦合ODE实测（当前状态）：e=−dΨ/dt=' + fmtSci(d.emfInst, 3) + ' V，I=' + fmtSci(d.Ia, 3) + ' A，P=I²R=' + fmtSci(d.Pinst, 3) + ' W；负载累计 E_load=' + fmtSci(d.loadE, 3) + ' J，线圈热=' + fmtSci(d.coilE, 3) + ' J\n' +
+      '能量账本：U_earth=' + (physics.ocEarthPotential(sim.theta, sim.ocAngles, sim.t) * 1000).toFixed(4) + ' mJ（入势能）；0.5·L·I²=' + (0.5 * d.L * sim.efCurrent * sim.efCurrent * 1000).toExponential(2) + ' mJ；环境时变场输入 W_env=' + (sim.efEnvWork * 1000).toFixed(4) + ' mJ（单列为外部输入）\n' +
+      '判据：静态地磁场只能提供保守势 −m·B（整圈净功 0）；只要线圈输出真实电能（P_induced=I²R>0），就必须由机械能或环境时变场付出并出现电磁反作用。';
+  }
+
+  /* ── external-drive / ledger audit (live) ── */
+  function formatOcLedger() {
+    if (physics.layout !== 'oc') return '账本分账：仅 OC 布局可用。';
+    const led = ledgerEnergy(), e = led.e, Pext = (+params.ocRotorDrive) * sim.w, omega0 = (+params.ocRotorInitialRpm) * RPM, Ekick = 0.5 * OC_CONST.Irotor * omega0 * omega0;
+    const tauMagNow = physics.torque(sim.theta);
+    const lossP = (+params.ocRotorDamping) * sim.w * sim.w + Math.abs((+params.ocRotorCoulomb || 0) * sim.w) + (+params.ocRotorEddy || 0) * sim.w * sim.w + Math.abs(sim.efCurrent * sim.efCurrent * Math.max(0, (+params.ocEfRcoil || 0) + (+params.ocEfRload || 0)));
+    return 'OC 外驱与能量分账（v3.28）\n' +
+      '动力学：I ω̇ = τ_mag + τ_ext − c_r ω − τ_c·sgn(ω) − k_e ω − τ_coil + τ_hyp（OC 下 τ_hyp=0）\n' +
+      'P_ext = τ_ext·ω = ' + fmtSci(Pext, 4) + ' W（τ_ext=' + ((+params.ocRotorDrive) * 1000).toFixed(1) + ' mN·m，ω=' + (sim.w / RPM).toFixed(2) + ' rpm）；累计 W_ext=' + (sim.work * 1000).toFixed(4) + ' mJ\n' +
+      'E_mech = K_rotor(' + (e.Krotor * 1000).toFixed(4) + ') + K_环(' + (e.Ksecondary * 1000).toFixed(4) + ') + U(' + (e.U * 1000).toFixed(4) + ' mJ，已减 U_min)；当前残差 |res|=' + (Math.abs(led.residual) * 1e6).toFixed(3) + ' µJ\n' +
+      'Krot_0=' + (Ekick * 1000).toFixed(4) + ' mJ（初始拨动能 E_kick=½Iω₀²）；ΔKrot=' + ((e.Krotor - 0.5 * OC_CONST.Irotor * omega0 * omega0) * 1000).toFixed(4) + ' mJ；U_earth=' + (led.Ue * 1000).toFixed(4) + ' mJ；E_coil=' + (led.E_coil * 1000).toExponential(2) + ' mJ\n' +
+      '热分项：粘滞=' + (sim.heatVisc * 1000).toFixed(4) + ' mJ（含三环） · 库仑=' + (sim.heatCoulomb * 1000).toFixed(4) + ' mJ · 涡流=' + (sim.heatEddy * 1000).toFixed(4) + ' mJ · 线圈=' + (sim.heatCoil * 1000).toFixed(4) + ' mJ · 合计 Q=' + (sim.heat * 1000).toFixed(4) + ' mJ；W_env=' + (sim.efEnvWork * 1000).toFixed(4) + ' mJ\n' +
+      '当前瞬时损耗功率合计≈' + fmtSci(lossP, 3) + ' W；|τ_mag|=' + fmtSci(Math.abs(tauMagNow), 3) + ' N·m。\n' +
+      '任何没有扣除累计外驱功 W_ext 的转速增长曲线，都不能作为自持证据。';
+  }
+  function formatOcObjectives() {
+    if (physics.layout !== 'oc') return '多目标指标：仅 OC 布局可用。';
+    const omega0 = (+params.ocRotorInitialRpm) * RPM, Ekick = 0.5 * OC_CONST.Irotor * omega0 * omega0;
+    const ang0 = physics.ocAngles.slice(); let tmin = Infinity, tmax = -Infinity, sum2 = 0; const N = 180;
+    for (let i = 0; i < N; i++) { const t = physics.torque(TAU * i / N); tmin = Math.min(tmin, t); tmax = Math.max(tmax, t); sum2 += t * t; }
+    const ripple = tmax - tmin, rms = Math.sqrt(sum2 / N);
+    const lossInst = (+params.ocRotorDamping) * sim.w * sim.w + Math.abs((+params.ocRotorCoulomb || 0) * sim.w) + (+params.ocRotorEddy || 0) * sim.w * sim.w;
+    return 'OC 多目标指标（视频建议不再只看“最大转速”；以下 5 项均由当前模型实时派生）\n' +
+      '① 初始拨动能 E_kick=½I_r ω₀² = ' + Ekick.toFixed(4) + ' mJ（ω₀=' + (+params.ocRotorInitialRpm).toFixed(0) + ' rpm，I_r=' + OC_CONST.Irotor + ' kg·m²，估算值）\n' +
+      '② 无外功运行时间：本页不预设“自持”；以实验A（零外驱闭环）末速/初速比与衰减率衡量（点“运行零外驱闭环审计”得 16 组统计）\n' +
+      '③ 转矩脉动：一圈 ' + N + ' 点 τ_mag ∈ [' + (tmin * 1000).toFixed(3) + ', ' + (tmax * 1000).toFixed(3) + '] mN·m，峰峰值 ' + (ripple * 1000).toFixed(3) + ' mN·m，RMS ' + (rms * 1000).toFixed(3) + ' mN·m\n' +
+      '④ 损耗：当前瞬时粘滞+库仑+涡流功率 ' + fmtSci(lossInst, 3) + ' W；累计热 Q=' + (sim.heat * 1000).toFixed(4) + ' mJ（分项见账本）\n' +
+      '⑤ 温升与机械应力：本页未建热传导/应力模型（仅给累计耗散能 Q，不提供假精度温升数值）；此为已知边界。';
+  }
+
+  /* ── Experiment A: zero external drive closed loop ── */
+  function runOcZeroDriveAudit(opts) {
+    if (params.layoutMode !== 'oc') throw new Error('请先切到 OC MPMM 布局');
+    const o = Object.assign({ phases: [0, 45, 90, 135, 180, 225, 270, 315], rpm: 80, steps: 800, h: 0.001 }, opts || {});
+    const backup = { rpm: params.ocRotorInitialRpm, drive: params.ocRotorDrive, phase: params.ocRotorPhaseDeg };
+    const wasPlaying = sim.playing; sim.playing = false;
+    const rows = [];
+    try {
+      for (const dir of [1, -1]) for (const ph of o.phases) {
+        params.ocRotorInitialRpm = o.rpm * dir; params.ocRotorDrive = 0; params.ocRotorPhaseDeg = ph; resetSim();
+        let maxAbs = 0, neg = false;
+        for (let i = 0; i < o.steps && !sim.guard; i++) { physicsStep(o.h); maxAbs = Math.max(maxAbs, Math.abs(sim.w)); if (sim.w * dir < 0) neg = true; }
+        const led = ledgerEnergy(), finalRpm = sim.w / RPM;
+        rows.push({ dir, phaseDeg: ph, rpm0: o.rpm * dir, finalRpm, maxAbsRpm: maxAbs / RPM, keepRatio: Math.abs(finalRpm) / o.rpm, reversed: neg, heat_mJ: sim.heat * 1000, E0_mJ: sim.initialE * 1000, E_mJ: led.total * 1000, dE_mJ: (led.total - sim.initialE) * 1000, res_uJ: led.residual * 1e6, guard: sim.guard });
+      }
+    } finally {
+      params.ocRotorInitialRpm = backup.rpm; params.ocRotorDrive = backup.drive; params.ocRotorPhaseDeg = backup.phase;
+      syncControlUI(); resetSim(); sim.playing = wasPlaying; syncPlayButton(); lastHudDraw = -1e9;
+    }
+    const anyAccel = rows.some((r) => r.keepRatio > 1.02), maxKeep = Math.max(...rows.map((r) => r.keepRatio)), maxRes = Math.max(...rows.map((r) => Math.abs(r.res_uJ)));
+    lastOcZeroDrive = { rows, steps: o.steps, h: o.h, tSpan: o.steps * o.h, rpm: o.rpm, anyAccel, maxKeepRatio: maxKeep, maxAbsResidual_uJ: maxRes, guard: rows.some((r) => r.guard), verdict: anyAccel ? '存在末速高于初速的样本：须先排查初始势能释放/数值误差，不能直接称为自持' : '全部 16 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速' };
+    return lastOcZeroDrive;
+  }
+  function formatOcZeroDrive(r) {
+    if (!r) return '尚未运行零外驱闭环审计。';
+    return '实验A · 零外驱闭环（v3.28）\n' + r.rows.length + ' 组：θ₀∈{' + r.rows.filter((x) => x.dir === 1).map((x) => x.phaseDeg).join(',') + '}° × ω₀=±' + r.rpm + ' rpm，τ_ext 强制 0，每组积分 ' + r.tSpan.toFixed(2) + ' s（h=' + r.h + 's）\n' +
+      '末速/初速比：最大 ' + r.maxKeepRatio.toFixed(4) + '；是否有样本 |末速|>1.02×|初速|：' + (r.anyAccel ? '是' : '否') + '；最大|数值残差|=' + r.maxAbsResidual_uJ.toFixed(3) + ' µJ；guard=' + r.guard + '\n' +
+      '结论：' + r.verdict + '。\n' +
+      '（数值积分只检验本点偶极模型是否出现自持；任何正结果都需按实验B做完整能量闭合，不能替代装置实测。）';
+  }
+  function ocZeroDriveCsv(r) {
+    const rows = [['dir', 'phase_deg', 'rpm0', 'finalRpm', 'maxAbsRpm', 'keepRatio', 'reversed', 'heat_mJ', 'E0_mJ', 'E_mJ', 'dE_mJ', 'residual_uJ', 'guard']];
+    for (const x of r.rows) rows.push([x.dir, x.phaseDeg, x.rpm0, x.finalRpm.toExponential(10), x.maxAbsRpm.toExponential(10), x.keepRatio.toExponential(10), x.reversed, x.heat_mJ.toExponential(10), x.E0_mJ.toExponential(10), x.E_mJ.toExponential(10), x.dE_mJ.toExponential(10), x.res_uJ.toExponential(10), x.guard]);
+    return rows.map(csvLine).join('\n') + '\n';
+  }
+
+  /* ── Experiment C: point-dipole vs finite-size sub-dipole model ── */
+  function runOcFiniteAudit() {
+    if (physics.layout !== 'oc') throw new Error('请先切到 OC MPMM 布局');
+    const nseg = Math.max(1, Math.min(16, Math.round(+params.ocFiniteSeg || 4))), N = 360, rows = [];
+    let maxAbsP = 0, maxAbsF = 0, sum2 = 0, iP = 0, iF = 0, maxDiff = 0, t0 = performance.now();
+    for (let i = 0; i <= N; i++) {
+      const th = TAU * i / N, tp = physics.torque(th), tf = physics.ocFiniteTorque(th, nseg);
+      rows.push({ deg: i, tauPoint: tp, tauFinite: tf });
+      const d = tf - tp; sum2 += d * d; maxDiff = Math.max(maxDiff, Math.abs(d)); maxAbsP = Math.max(maxAbsP, Math.abs(tp)); maxAbsF = Math.max(maxAbsF, Math.abs(tf));
+    }
+    for (let i = 0; i < N; i++) { iP += 0.5 * (rows[i].tauPoint + rows[i + 1].tauPoint) * TAU / N; iF += 0.5 * (rows[i].tauFinite + rows[i + 1].tauFinite) * TAU / N; }
+    const rmsDiff = Math.sqrt(sum2 / (N + 1)), rmsP = Math.sqrt(rows.reduce((s, x) => s + x.tauPoint * x.tauPoint, 0) / (N + 1));
+    lastOcFinite = { nseg, samples: N + 1, maxAbsPoint_Nm: maxAbsP, maxAbsFinite_Nm: maxAbsF, maxAbsDiff_Nm: maxDiff, rmsPoint_Nm: rmsP, rmsDiff_Nm: rmsDiff, relRms: rmsP > 0 ? rmsDiff / rmsP : null, cycleWorkPoint_J: iP, cycleWorkFinite_J: iF, rotorSegLen_mm: OC_CONST.rotorMagThickWorld * 0.1 * 1000, statorSegLen_mm: 2 * OC_CONST.statorOuterRWorld * 0.1 * 1000, elapsedMs: +(performance.now() - t0).toFixed(1), rows };
+    return lastOcFinite;
+  }
+  function formatOcFinite(r) {
+    if (!r) return '尚未运行有限尺寸对照。';
+    return '实验C · 点偶极 vs 有限尺寸分段（v3.28，n=' + r.nseg + '/枚，' + r.samples + ' 个 θ）\n' +
+      '有限尺寸模型：每个磁体沿磁化轴等分为 ' + r.nseg + ' 个子偶极（D48 段长 ' + r.rotorSegLen_mm.toFixed(1) + 'mm；R834DIA 沿其磁矩轴段长 ' + r.statorSegLen_mm.toFixed(1) + 'mm），总磁矩不变；一阶分段近似，非 FEM/BEM。\n' +
+      '|τ|max：点偶极 ' + (r.maxAbsPoint_Nm * 1000).toFixed(4) + ' mN·m ｜ 有限尺寸 ' + (r.maxAbsFinite_Nm * 1000).toFixed(4) + ' mN·m；RMS(τ_point)=' + (r.rmsPoint_Nm * 1000).toFixed(4) + ' mN·m\n' +
+      '逐点差 |τ_finite−τ_point|：最大 ' + (r.maxAbsDiff_Nm * 1000).toFixed(4) + ' mN·m；RMS 差 ' + (r.rmsDiff_Nm * 1000).toFixed(4) + ' mN·m（相对 ' + (100 * (r.relRms || 0)).toFixed(2) + '%）\n' +
+      '闭合积分 ∮τ dθ：点偶极 ' + fmtSci(r.cycleWorkPoint_J, 3) + ' J ｜ 有限尺寸 ' + fmtSci(r.cycleWorkFinite_J, 3) + ' J（定子固定、保守势 ⇒ 两者都应≈0）\n' +
+      '解读：若某个“持续驱动力”随有限尺寸场修正而消失或反号，原结果属于点偶极近似问题；本表只做模型间对照，不是对真实磁体的高精度解。耗时 ' + r.elapsedMs + ' ms';
+  }
+  function ocFiniteCsv(r) {
+    const rows = [['theta_deg', 'tau_point_Nm', 'tau_finite_Nm', 'diff_Nm']];
+    for (const x of r.rows) rows.push([x.deg, x.tauPoint.toExponential(10), x.tauFinite.toExponential(10), (x.tauFinite - x.tauPoint).toExponential(10)]);
+    return rows.map(csvLine).join('\n') + '\n';
+  }
+
+  /* ── Experiment D estimate: Casimir parallel plates ── */
+  function runOcCasimirAudit() {
+    const d = Math.max(1e-10, (+params.ocCasimirGapNm || 100) * 1e-9), A = Math.max(0, (+params.ocCasimirAreaCm2 || 1)) * 1e-4;
+    const F = Math.PI * Math.PI * HBAR * C_LIGHT * A / (240 * Math.pow(d, 4));
+    const U = Math.PI * Math.PI * HBAR * C_LIGHT * A / (720 * Math.pow(d, 3));
+    const w0 = 80 * RPM, KE80 = 0.5 * OC_CONST.Irotor * w0 * w0;
+    const e = physics.mechEnergy(sim.theta, sim.w);
+    lastOcCasimir = { gapNm: d * 1e9, areaCm2: A * 1e4, F_N: F, U_J: U, rotorKE_now_J: e.Krotor, rotorKE_80rpm_J: KE80, ratio_U_to_KE80: U / KE80 };
+    return lastOcCasimir;
+  }
+  function formatOcCasimir(r) {
+    if (!r) return '尚未运行候选机制数量级审计。';
+    return '候选机制数量级审计（v3.28，公式实时计算，非实测）\n' +
+      '理想平行导体板（零温、真空）：d=' + r.gapNm.toFixed(1) + ' nm，A=' + r.areaCm2.toFixed(2) + ' cm²\n' +
+      'F_C = π²ħcA/(240 d⁴) = ' + r.F_N.toExponential(3) + ' N（' + (r.F_N * 1000).toFixed(3) + ' mN ≈ ' + (r.F_N / 9.80665 * 1000).toFixed(3) + ' gf）\n' +
+      'U_C = π²ħcA/(720 d³) = ' + r.U_J.toExponential(3) + ' J（' + (r.U_J * 1e12).toFixed(2) + ' pJ）\n' +
+      '与当前 OC 转子动能对比：E_kick(80rpm)=½I_rω²=' + (r.rotorKE_80rpm_J * 1000).toFixed(3) + ' mJ（I_r 为估算惯量） ⇒ U_C/E_kick=' + fmtSci(r.ratio_U_to_KE80, 3) + '\n' +
+      'Audit 结论：① Casimir 力已被实验验证，但“吸引释放 U_C” ≠ “循环净取能”：分离、切换边界条件、恢复表面状态与控制系统的功必须计入，准静态循环净功 ≤ 0；任何周期净收益必须超过系统误差并排除控制/温差/外部输入。② 零点能持续提取：无可靠证明。③ 拓扑缺陷：需按 Noether 审计——拓扑只能改变储能/释能路径，不能绕过封闭系统能量守恒。\n' +
+      '（本页不存在零点能/Casimir 引擎项；模型中唯一非保守输入是显式 τ_ext 与 OC-EF 的时变扰动 W_env，两者都单列入账。）';
+  }
+
+  /* ── OC-EF 3-group falsification test: A open / B closed+load / C shielded+closed+load ── */
+  function runOcEfCompare(opts) {
+    if (params.layoutMode !== 'oc') throw new Error('请先切到 OC MPMM 布局');
+    const o = Object.assign({ phases: [0, 90, 180, 270], rpm: 80, drive: 0, steps: 600, h: 0.001 }, opts || {});
+    const keys = ['ocEfOn', 'ocEfCoilMode', 'ocEfShield', 'ocRotorInitialRpm', 'ocRotorDrive', 'ocRotorPhaseDeg'], backup = {};
+    for (const k of keys) backup[k] = params[k];
+    const wasPlaying = sim.playing; sim.playing = false;
+    const groups = [{ id: 'A', label: '地磁场 + 线圈开路', earth: true, mode: 'open', shield: false }, { id: 'B', label: '地磁场 + 线圈闭路接负载', earth: true, mode: 'load', shield: false }, { id: 'C', label: '屏蔽/补偿地磁场 + 线圈闭路接负载', earth: true, mode: 'load', shield: true }];
+    const rows = [];
+    try {
+      for (const ph of o.phases) for (const g of groups) {
+        params.ocEfOn = g.earth; params.ocEfCoilMode = g.mode; params.ocEfShield = g.shield;
+        params.ocRotorInitialRpm = o.rpm; params.ocRotorDrive = o.drive; params.ocRotorPhaseDeg = ph; resetSim();
+        const Ue0 = (g.earth && !g.shield) ? physics.ocEarthPotential(sim.theta, sim.ocAngles, 0) : 0;
+        let maxI = 0;
+        for (let i = 0; i < o.steps && !sim.guard; i++) { physicsStep(o.h); maxI = Math.max(maxI, Math.abs(sim.efCurrent)); }
+        const led = ledgerEnergy(), finalRpm = sim.w / RPM;
+        rows.push({ group: g.id, label: g.label, phaseDeg: ph, rpm0: o.rpm, finalRpm, dropRpm: o.rpm - Math.abs(finalRpm), maxI, loadJoule: sim.efLoadJoule, coilJoule: sim.efCoilJoule, heatCoil: sim.heatCoil, heatVisc: sim.heatVisc, heatTotal: sim.heat, efMechWork: sim.efMechWork, eMech: led.e.total, Ue: led.Ue, Ue0, EcoilEnd: led.E_coil, dEtotal: led.total - sim.initialE, res_uJ: led.residual * 1e6, guard: sim.guard });
+      }
+    } finally {
+      for (const k of keys) params[k] = backup[k];
+      syncControlUI(); resetSim(); sim.playing = wasPlaying; syncPlayButton(); lastHudDraw = -1e9;
+    }
+    const mean = (g, f) => { const xs = rows.filter((r) => r.group === g).map(f); return xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length); };
+    const rpmA = mean('A', (r) => Math.abs(r.finalRpm)), rpmB = mean('B', (r) => Math.abs(r.finalRpm)), rpmC = mean('C', (r) => Math.abs(r.finalRpm));
+    const loadB = mean('B', (r) => r.loadJoule), loadC = mean('C', (r) => r.loadJoule), coilJouleB = mean('B', (r) => r.coilJoule), maxIB = mean('B', (r) => r.maxI), maxIC = mean('C', (r) => r.maxI);
+    // ── ① B vs A: where does the load energy come from? ──
+    //    Cumulative work extracted from the rotor by the coil  ===  load Joule + coil Joule + ½L·I²(end) (circuit budget).
+    const eCoilEndB = mean('B', (r) => r.EcoilEnd), circuitEnergyB = loadB + coilJouleB + eCoilEndB;
+    const coilWorkB = mean('B', (r) => r.efMechWork);
+    const ratioWorkB = Math.abs(circuitEnergyB) > 1e-18 ? coilWorkB / circuitEnergyB : null;
+    const workBalanced = ratioWorkB !== null && Math.abs(ratioWorkB - 1) < 0.01;
+    const dEmechBA = mean('A', (r) => r.eMech + r.Ue) - mean('B', (r) => r.eMech + r.Ue);
+    const dRpmBA = rpmA - rpmB, dRpmCB = rpmC - rpmB;
+    const bSlower = dRpmBA > 1e-9;
+    const note = bSlower
+      ? 'B 较 A 末速低 ' + fmtSci(dRpmBA, 3) + ' rpm（Lenz 反作用方向为减速）。线圈从转子取走的累计功 ' + fmtSci(coilWorkB, 3) + ' J ＝ 负载焦耳热 ' + fmtSci(loadB, 3) + ' ＋ 线圈焦耳 ' + fmtSci(coilJouleB, 3) + ' ＋ 末态 ½LI² ' + fmtSci(eCoilEndB, 3) + ' ＝ ' + fmtSci(circuitEnergyB, 3) + ' J（比值 ' + (ratioWorkB === null ? '—' : ratioWorkB.toFixed(4)) + (workBalanced ? '，闭合' : '，未达 1% 闭合') + '）；末态机械能差 ' + fmtSci(dEmechBA, 3) + ' J 小于该值，因为 B 略慢后粘滞散热随之少了一部分（耗散反馈，不是能量不守恒）。⇒ 负载电能来自转子动能，不是地磁场。'
+      : 'B 相对 A 的末速差 ' + fmtSci(dRpmBA, 3) + ' rpm（' + (Math.abs(dRpmBA) <= 1e-9 ? '双精度内为 0' : '为负：B 反而更快，须排查 tau_coil 符号/模型') + '）；线圈从转子取走功 ' + fmtSci(coilWorkB, 3) + ' J vs 电路收支 ' + fmtSci(circuitEnergyB, 3) + ' J。';
+    // ── ② C vs B (shielded vs Earth field on): split the gap into conservative −m·B exchange + dissipation feedback ──
+    const dErawCB = mean('C', (r) => r.eMech) - mean('B', (r) => r.eMech);
+    const dUeNetB = mean('B', (r) => r.Ue - r.Ue0), Ue0B = mean('B', (r) => r.Ue0), UeEndB = mean('B', (r) => r.Ue);
+    const dHeatCB = mean('B', (r) => r.heatTotal) - mean('C', (r) => r.heatTotal);
+    const dCloseCB = dErawCB - dUeNetB - dHeatCB;
+    const closePct = Math.abs(dUeNetB) > 1e-30 ? Math.abs(dCloseCB) / Math.abs(dUeNetB) * 100 : 0;
+    const cNote = 'C 较 B 末速差 ' + fmtSci(dRpmCB, 3) + ' rpm（屏蔽后' + (dRpmCB > 0 ? '更快' : '更慢') + '）。对账：B 的地球势能 −m·B 由 ' + fmtSci(Ue0B, 3) + ' J 变到 ' + fmtSci(UeEndB, 3) + ' J（可逆交换 ' + fmtSci(dUeNetB, 3) + ' J）；B 末态机械能比 C 低 ' + fmtSci(dErawCB, 3) + ' J，累计热损比 C 多 ' + fmtSci(dHeatCB, 3) + ' J；闭合差 ' + fmtSci(dCloseCB, 3) + ' J，仅占可逆势能交换的 ' + closePct.toFixed(2) + '%。⇒ 静态地磁场只做保守功（动能 ↔ −m·B 势能互换），并通过挪动衰减轨迹的相位多耗了散热，没有净能量注入：若地磁场在供能，B 应快于 C 且闭合差应与 µJ 级势能同量级。';
+    lastOcEfCompare = { rows, tSpan: o.steps * o.h, rpm: o.rpm, groups: groups.map((g) => g.label), rpmA, rpmB, rpmC, loadB_J: loadB, loadC_J: loadC, coilJouleB_J: coilJouleB, eCoilEndB_J: eCoilEndB, circuitEnergyB_J: circuitEnergyB, coilWorkB_J: coilWorkB, ratioWorkB, workBalanced, dEmechBA_J: dEmechBA, maxIB_A: maxIB, maxIC_A: maxIC, dRpmBA, dRpmCB, dErawCB_J: dErawCB, dUeNetB_J: dUeNetB, dHeatCB_J: dHeatCB, dCloseCB_J: dCloseCB, closePct, Ue0B_J: Ue0B, UeEndB_J: UeEndB, bSlower, note, cNote, guard: rows.some((r) => r.guard) };
+    return lastOcEfCompare;
+  }
+  function formatOcEfCompare(r) {
+    if (!r) return '尚未运行 OC-EF 三组对照。';
+    return 'OC-EF 三组对照（v3.28，' + r.rows.length + ' 次运行 = A/B/C × 4 初相位，每组 ' + r.tSpan.toFixed(2) + ' s，ω₀=' + r.rpm + ' rpm，τ_ext=0）\n' +
+      'A | ' + r.groups[0] + '：末速均值 ' + r.rpmA.toFixed(6) + ' rpm\n' +
+      'B | ' + r.groups[1] + '：末速均值 ' + r.rpmB.toFixed(6) + ' rpm，负载电能均值 ' + fmtSci(r.loadB_J, 3) + ' J，线圈焦耳 ' + fmtSci(r.coilJouleB_J, 3) + ' J，最大|I|均值 ' + fmtSci(r.maxIB_A, 3) + ' A\n' +
+      'C | ' + r.groups[2] + '：末速均值 ' + r.rpmC.toFixed(6) + ' rpm，负载电能均值 ' + fmtSci(r.loadC_J, 3) + ' J，最大|I|均值 ' + fmtSci(r.maxIC_A, 3) + ' A\n' +
+      'B−A（能量判据）：' + r.note + '\nC−B（势能判据）：' + r.cNote + '\nguard=' + r.guard + '。判据按视频：B 相比 A 减速且「线圈从转子取走的功＝负载焦耳热+线圈焦耳+½LI²」闭合 ⇒ 电磁耦合与能量转换成立；C 与 B 的差在计入 −m·B 势能与散热反馈后闭合、且屏蔽后并不更慢 ⇒ 能量来自磁动机自身磁场变化与转子动能，不是地磁场；若出现明显地磁场净输入，还须排除附近电器、输电线、设备与自然地磁扰动。';
+  }
+  function ocEfCompareCsv(r) {
+    const rows = [['group', 'label', 'phase_deg', 'rpm0', 'finalRpm', 'dropRpm', 'maxAbsI_A', 'loadJoule_J', 'coilJoule_J', 'heatCoil_J', 'heatVisc_J', 'heatTotal_J', 'efMechWork_J', 'eMech_J', 'Ue_J', 'Ue0_J', 'E_coil_end_J', 'dEtotal_J', 'residual_uJ', 'guard']];
+    for (const x of r.rows) rows.push([x.group, x.label, x.phaseDeg, x.rpm0, x.finalRpm.toExponential(10), x.dropRpm.toExponential(10), x.maxI.toExponential(10), x.loadJoule.toExponential(10), x.coilJoule.toExponential(10), x.heatCoil.toExponential(10), x.heatVisc.toExponential(10), x.heatTotal.toExponential(10), x.efMechWork.toExponential(10), x.eMech.toExponential(10), x.Ue.toExponential(10), x.Ue0.toExponential(10), x.EcoilEnd.toExponential(10), x.dEtotal.toExponential(10), x.res_uJ.toExponential(10), x.guard]);
+    return rows.map(csvLine).join('\n') + '\n';
+  }
+
+  // v3.28 UI sync/bind for the new OC-EF & audit controls (all optional elements guarded).
+  function updateOcAuditLive() {
+    const vis = (id) => { const el = document.getElementById(id); if (!el) return false; const d = el.closest('details'); return !d || d.open; };
+    if (vis('ocEfReadout')) document.getElementById('ocEfReadout').textContent = formatOcEfReadout();
+    if (vis('ocLedgerReadout')) document.getElementById('ocLedgerReadout').textContent = formatOcLedger();
+    if (vis('ocObjectiveReadout')) document.getElementById('ocObjectiveReadout').textContent = formatOcObjectives();
+  }
+  function syncOcAuditUI() {
+    const ocDis = params.layoutMode !== 'oc';
+    const setRange = (id, key, fmt) => { const el = document.getElementById(id), out = document.getElementById(id + 'Out'); if (!el) return; el.value = String(params[key]); if (out) out.textContent = fmt(params[key]); };
+    if (document.getElementById('ocEfOn')) document.getElementById('ocEfOn').checked = !!params.ocEfOn;
+    setRange('ocEfBearth', 'ocEfBearthUT', (v) => (+v).toFixed(0) + ' µT');
+    setRange('ocEfIncl', 'ocEfInclDeg', (v) => (+v).toFixed(0) + '°');
+    setRange('ocEfDecl', 'ocEfDeclDeg', (v) => (+v).toFixed(0) + '°');
+    setRange('ocEfTurns', 'ocEfTurns', (v) => (+v).toFixed(0) + ' 匝');
+    setRange('ocEfArea', 'ocEfAreaCm2', (v) => (+v).toFixed(2) + ' cm²');
+    setRange('ocEfRcoil', 'ocEfRcoil', (v) => (+v).toFixed(0) + ' Ω');
+    setRange('ocEfLcoil', 'ocEfLcoilMh', (v) => (+v).toFixed(0) + ' mH');
+    setRange('ocEfRload', 'ocEfRload', (v) => (+v).toFixed(0) + ' Ω');
+    setRange('ocEfDistAmp', 'ocEfDistUT', (v) => (+v).toFixed(1) + ' µT');
+    setRange('ocEfDistHz', 'ocEfDistHz', (v) => (+v).toFixed(1) + ' Hz');
+    setRange('ocRotorCoulomb', 'ocRotorCoulomb', (v) => ((+v) * 1000).toFixed(2) + ' mN·m');
+    setRange('ocRotorEddy', 'ocRotorEddy', (v) => ((+v) * 1000).toFixed(2) + ' mN·m·s/rad');
+    setRange('ocFiniteSeg', 'ocFiniteSeg', (v) => (+v).toFixed(0) + ' 段/枚');
+    setRange('ocCasimirGap', 'ocCasimirGapNm', (v) => (+v).toFixed(0) + ' nm');
+    setRange('ocCasimirArea', 'ocCasimirAreaCm2', (v) => (+v).toFixed(2) + ' cm²');
+    const cm = document.getElementById('ocEfCoilMode'); if (cm) cm.value = params.ocEfCoilMode;
+    const sh = document.getElementById('ocEfShield'); if (sh) sh.checked = !!params.ocEfShield;
+    for (const id of ['ocEfOn', 'ocEfBearth', 'ocEfIncl', 'ocEfDecl', 'ocEfTurns', 'ocEfArea', 'ocEfRcoil', 'ocEfLcoil', 'ocEfRload', 'ocEfCoilMode', 'ocEfShield', 'ocEfDistAmp', 'ocEfDistHz', 'ocRotorCoulomb', 'ocRotorEddy']) { const el = document.getElementById(id); if (el) el.disabled = ocDis; }
+    const ro = document.getElementById('ocEfReadout'); if (ro) ro.textContent = formatOcEfReadout();
+    const lo = document.getElementById('ocLedgerReadout'); if (lo) lo.textContent = formatOcLedger();
+    const oo = document.getElementById('ocObjectiveReadout'); if (oo) oo.textContent = formatOcObjectives();
+  }
+  function bindOcAuditControls() {
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    const num = (id, key, scale, integer) => on(id, 'input', () => { const el = document.getElementById(id); let v = (+el.value) * (scale === undefined ? 1 : scale); if (integer) v = Math.round(v); params[key] = v; syncOcAuditUI(); resetSim(); lastHudDraw = -1e9; });
+    on('ocEfOn', 'change', () => { params.ocEfOn = document.getElementById('ocEfOn').checked; syncOcAuditUI(); resetSim(); lastHudDraw = -1e9; });
+    num('ocEfBearth', 'ocEfBearthUT', 1, true); num('ocEfIncl', 'ocEfInclDeg', 1, true); num('ocEfDecl', 'ocEfDeclDeg', 1, true);
+    num('ocEfTurns', 'ocEfTurns', 1, true); num('ocEfArea', 'ocEfAreaCm2'); num('ocEfRcoil', 'ocEfRcoil', 1, true); num('ocEfLcoil', 'ocEfLcoilMh', 1, true); num('ocEfRload', 'ocEfRload', 1, true);
+    num('ocEfDistAmp', 'ocEfDistUT'); num('ocEfDistHz', 'ocEfDistHz');
+    on('ocEfCoilMode', 'change', () => { params.ocEfCoilMode = document.getElementById('ocEfCoilMode').value === 'load' ? 'load' : 'open'; syncOcAuditUI(); resetSim(); lastHudDraw = -1e9; });
+    on('ocEfShield', 'change', () => { params.ocEfShield = document.getElementById('ocEfShield').checked; syncOcAuditUI(); resetSim(); lastHudDraw = -1e9; });
+    num('ocRotorCoulomb', 'ocRotorCoulomb', 1 / 1000); num('ocRotorEddy', 'ocRotorEddy', 1 / 1000);
+    num('ocFiniteSeg', 'ocFiniteSeg', 1, true); num('ocCasimirGap', 'ocCasimirGapNm', 1, true); num('ocCasimirArea', 'ocCasimirAreaCm2');
+    on('btnOcZeroDriveAudit', 'click', () => { const el = document.getElementById('ocZeroDriveReadout'); if (el) el.textContent = '零外驱闭环审计中：16 组 × 0.8s…'; setTimeout(() => { try { el.textContent = formatOcZeroDrive(runOcZeroDriveAudit()); } catch (e) { el.textContent = '零外驱审计失败：' + e.message; } syncOcAuditUI(); }, 30); });
+    on('btnOcZeroDriveCsv', 'click', () => { const el = document.getElementById('ocZeroDriveReadout'); try { if (!lastOcZeroDrive) throw new Error('请先运行零外驱闭环审计'); const x = downloadTextFile('magnet-motor-lab-oc-zero-drive-audit.csv', ocZeroDriveCsv(lastOcZeroDrive)); if (el) el.textContent += '\n已导出 ' + x.name + '（' + x.size + 'B）'; } catch (e) { if (el) el.textContent = '导出失败：' + e.message; } });
+    on('btnOcFiniteAudit', 'click', () => { const el = document.getElementById('ocFiniteReadout'); if (el) el.textContent = '有限尺寸对照计算中：360 个 θ × 子偶极…'; setTimeout(() => { try { el.textContent = formatOcFinite(runOcFiniteAudit()); } catch (e) { el.textContent = '有限尺寸对照失败：' + e.message; } }, 30); });
+    on('btnOcFiniteCsv', 'click', () => { const el = document.getElementById('ocFiniteReadout'); try { if (!lastOcFinite) throw new Error('请先运行有限尺寸对照'); const x = downloadTextFile('magnet-motor-lab-oc-finite-size.csv', ocFiniteCsv(lastOcFinite)); if (el) el.textContent += '\n已导出 ' + x.name + '（' + x.size + 'B）'; } catch (e) { if (el) el.textContent = '导出失败：' + e.message; } });
+    on('btnOcCasimirAudit', 'click', () => { const el = document.getElementById('ocCasimirReadout'); try { el.textContent = formatOcCasimir(runOcCasimirAudit()); } catch (e) { el.textContent = '数量级审计失败：' + e.message; } });
+    on('btnOcEfRun', 'click', () => { const el = document.getElementById('ocEfCompareReadout'); if (el) el.textContent = 'OC-EF 三组对照运行中：A/B/C × 4 初相位 × 0.6s…'; setTimeout(() => { try { el.textContent = formatOcEfCompare(runOcEfCompare()); } catch (e) { el.textContent = 'OC-EF 对照失败：' + e.message; } syncOcAuditUI(); }, 30); });
+    on('btnOcEfCsv', 'click', () => { const el = document.getElementById('ocEfCompareReadout'); try { if (!lastOcEfCompare) throw new Error('请先运行 OC-EF 三组对照'); const x = downloadTextFile('magnet-motor-lab-oc-ef-abc.csv', ocEfCompareCsv(lastOcEfCompare)); if (el) el.textContent += '\n已导出 ' + x.name + '（' + x.size + 'B）'; } catch (e) { if (el) el.textContent = '导出失败：' + e.message; } });
   }
 
   function updateFieldParticles(now) {
@@ -5417,6 +5932,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     rebuildOcVisuals();
     resetSim();
     bindControls();
+    bindOcAuditControls();
     setPanel(mqWide.matches);
     syncMode();
     syncPlayButton();
@@ -5433,10 +5949,19 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.27.0',
+      version: '3.28.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       ocNative: { preset: applyOcPreset, runScan: runOcDriveScan, scan: () => lastOcScan ? JSON.parse(JSON.stringify(lastOcScan)) : null, csv: () => lastOcScan ? ocScanRowsCsv(lastOcScan) : '', formatScan: formatOcScan },
+      ocAudit: {
+        ledger: () => { const l = ledgerEnergy(); return { total_J: l.total, residual_uJ: l.residual * 1e6, Krotor_mJ: l.e.Krotor * 1000, Ksecondary_mJ: l.e.Ksecondary * 1000, U_mJ: l.e.U * 1000, Ue_mJ: l.Ue * 1000, E_coil_mJ: l.E_coil * 1000 }; },
+        ledgerText: formatOcLedger, objectivesText: formatOcObjectives,
+        zeroDrive: runOcZeroDriveAudit, zeroDriveLast: () => lastOcZeroDrive ? JSON.parse(JSON.stringify(lastOcZeroDrive)) : null, zeroDriveCsv: () => lastOcZeroDrive ? ocZeroDriveCsv(lastOcZeroDrive) : '',
+        finite: runOcFiniteAudit, finiteLast: () => lastOcFinite ? JSON.parse(JSON.stringify(lastOcFinite)) : null, finiteCsv: () => lastOcFinite ? ocFiniteCsv(lastOcFinite) : '',
+        casimir: runOcCasimirAudit, casimirLast: () => lastOcCasimir ? JSON.parse(JSON.stringify(lastOcCasimir)) : null,
+        efDerived: ocEfDerived, efText: formatOcEfReadout, efCompare: runOcEfCompare, efCompareLast: () => lastOcEfCompare ? JSON.parse(JSON.stringify(lastOcEfCompare)) : null, efCompareCsv: () => lastOcEfCompare ? ocEfCompareCsv(lastOcEfCompare) : '',
+        efCompareText: formatOcEfCompare
+      },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },
       eggGolden: EGG_GOLDEN, applyEggPhasePreset, lastEggFit: () => lastEggFit ? JSON.parse(JSON.stringify(lastEggFit)) : null,
@@ -5453,7 +5978,8 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       resetSim, configurePhysicsAndReset, updateProjection, updateCamera, resetOrbit, kick, stepPhysics: physicsStep,
       getTelemetry() {
         const e = physics.mechEnergy(sim.theta, sim.w);
-        const residual = e.total - (sim.initialE + sim.work + sim.hypWork - sim.heat);
+        const led = ledgerEnergy();
+        const residual = led.residual;
         return {
           theta: sim.theta, w: sim.w, t: sim.t, playing: sim.playing, guard: sim.guard,
           rpm: sim.w / RPM, K_mJ: e.K * 1000, U_mJ: e.U * 1000, E_mJ: e.total * 1000,
@@ -5463,6 +5989,8 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
           hypPowerAtRefSpeed_mW: params.hypPower * sim.hypG * 1000, hypSpeedFactor: sim.hypSpeedFactor, hypSpeedRefRpm: HYP_SPEED_REF_RPM,
           hypG: sim.hypG, hypRms_T: sim.hypRmsT, hypIdleRpm: sim.hypIdleRpm,
           residual_uJ: residual * 1e6,
+          heatVisc_mJ: sim.heatVisc * 1000, heatCoulomb_mJ: sim.heatCoulomb * 1000, heatEddy_mJ: sim.heatEddy * 1000, heatCoil_mJ: sim.heatCoil * 1000,
+          efLoadJoule_uJ: sim.efLoadJoule * 1e6, efCoilJoule_uJ: sim.efCoilJoule * 1e6, efEnvWork_mJ: sim.efEnvWork * 1000, efCurrent_A: sim.efCurrent, efEmf_V: sim.efEmf, efUe_mJ: led.Ue * 1000, efCoilEnergy_mJ: led.E_coil * 1000, efMechWork_uJ: sim.efMechWork * 1e6,
           layout: params.layoutMode, ocAngles: sim.ocAngles.slice(), ocOmega: sim.ocOmega.slice(), ocRpm: sim.ocOmega.map((x) => x / RPM), ocSlots: physics.layout === 'oc' ? physics.ocSlots.slice() : [], ocHeightMm: physics.layout === 'oc' ? physics.ocHeightM.map((x) => x * 1000) : [], ocHeightAboveTableMm: params.layoutMode === 'oc' ? [params.ocStatorHeightA, params.ocStatorHeightB, params.ocStatorHeightC] : [], Krotor_mJ: e.Krotor === undefined ? e.K * 1000 : e.Krotor * 1000, Ksecondary_mJ: (e.Ksecondary || 0) * 1000,
           statorMagnets: params.layoutMode === 'oc' ? ocVisual.statorPivots.length : statorLayers.reduce((s, l) => s + l.magnets.children.length, 0),
           rotorMagnets: params.layoutMode === 'oc' ? ocVisual.rotorMagnets.children.length : rotorVisual.magnets.children.length,
