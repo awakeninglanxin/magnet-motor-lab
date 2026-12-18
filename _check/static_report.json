@@ -1,12 +1,12 @@
 {
-  "bytes": 2521732,
+  "bytes": 2533817,
   "passed": 6,
   "total": 6,
   "checks": [
     {
       "name": "html�ṹ",
       "ok": true,
-      "detail": "</html>=1 canvas=6"
+      "detail": "</html>=1 canvas=8"
     },
     {
       "name": "JS�﷨",

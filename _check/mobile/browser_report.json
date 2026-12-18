@@ -21,7 +21,7 @@
       "name": "WebGL上下文",
       "ok": true,
       "detail": {
-        "canvas": 6,
+        "canvas": 8,
         "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
       }
@@ -30,12 +30,12 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 39,
+        "frames": 26,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 654,
-            "nonblankRatio": 0.1205,
+            "uniqColors": 653,
+            "nonblankRatio": 0.121,
             "via": "raf"
           },
           {
@@ -64,8 +64,20 @@
           },
           {
             "i": 5,
-            "uniqColors": 245,
-            "nonblankRatio": 0.2651,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
+            "via": "raf"
+          },
+          {
+            "i": 6,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
+            "via": "raf"
+          },
+          {
+            "i": 7,
+            "uniqColors": 248,
+            "nonblankRatio": 0.2767,
             "via": "raf"
           }
         ]
@@ -89,7 +101,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 1122162,
+        "bytes": 1119457,
         "file": "page_mobile.png"
       }
     },
@@ -104,14 +116,14 @@
     }
   ],
   "diag": {
-    "canvasCount": 6,
+    "canvasCount": 8,
     "innerW": 390,
     "innerH": 844,
     "dpr": 3,
     "docW": 390,
     "clientW": 390,
     "overflowX": false,
-    "frames": 39,
+    "frames": 26,
     "canvases": [
       {
         "i": 0,
@@ -131,25 +143,39 @@
         "i": 2,
         "cssW": 0,
         "cssH": 0,
-        "bufW": 860,
-        "bufH": 360
+        "bufW": 320,
+        "bufH": 128
       },
       {
         "i": 3,
         "cssW": 0,
         "cssH": 0,
         "bufW": 860,
-        "bufH": 430
+        "bufH": 360
       },
       {
         "i": 4,
         "cssW": 0,
         "cssH": 0,
         "bufW": 860,
-        "bufH": 390
+        "bufH": 430
       },
       {
         "i": 5,
+        "cssW": 0,
+        "cssH": 0,
+        "bufW": 860,
+        "bufH": 390
+      },
+      {
+        "i": 6,
+        "cssW": 0,
+        "cssH": 0,
+        "bufW": 960,
+        "bufH": 360
+      },
+      {
+        "i": 7,
         "cssW": 342,
         "cssH": 55,
         "bufW": 684,
@@ -159,8 +185,8 @@
     "samples": [
       {
         "i": 0,
-        "uniqColors": 654,
-        "nonblankRatio": 0.1205,
+        "uniqColors": 653,
+        "nonblankRatio": 0.121,
         "via": "raf"
       },
       {
@@ -189,8 +215,20 @@
       },
       {
         "i": 5,
-        "uniqColors": 245,
-        "nonblankRatio": 0.2651,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
+        "via": "raf"
+      },
+      {
+        "i": 6,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
+        "via": "raf"
+      },
+      {
+        "i": 7,
+        "uniqColors": 248,
+        "nonblankRatio": 0.2767,
         "via": "raf"
       }
     ],

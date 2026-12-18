@@ -155,6 +155,10 @@ body.ready #scene { animation: canvasIn 1s ease both; }
   margin: 5px 0 0; font-family: var(--font-serif); font-weight: 800; font-size: 27px; line-height: 1.2; letter-spacing: -.025em; color: #f2f7ff;
 }
 .panel-head-meta { margin: 4px 0 0; color: var(--panel-muted); font-size: 10.5px; line-height: 1.6; }
+.panel-head-meta-fold { margin: 5px 0 2px; border: 1px solid rgba(125, 176, 227, .18); border-radius: 7px; background: rgba(11, 27, 47, .42); }
+.panel-head-meta-fold > summary { cursor: pointer; padding: 4px 8px; color: #a9c7e7; font-size: 10px; user-select: none; }
+.panel-head-meta-fold[open] > summary { border-bottom: 1px solid rgba(125, 176, 227, .16); }
+.panel-head-meta-fold > .panel-head-meta { margin: 0; padding: 5px 8px 6px; }
 /* Right-hand column = 2D field map only. The parameter console is a separate slide-in drawer. */
 .field-dock {
   position: fixed; top: var(--edge); right: var(--edge); z-index: 18; width: var(--panel-w);
@@ -548,12 +552,12 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 .gif-export-btn small { display: block; margin-top: 2px; color: #bda981; font: 500 7.2px/1.4 var(--font-num); }
 @media (max-width: 1180px) { .gif-export-btn { display: none; } }
 
-/* Wide desktop: 3 columns — 3D left, field map middle, docked parameter console right.
-   The console still collapses; closing it returns the field map to the right edge. */
-@media (min-width: 1600px) {
-  :root { --panel-w: clamp(392px, 24vw, 466px); }
-  body.panel-open .field-dock { right: calc(var(--edge) + var(--panel-w) + 16px); }
-  body.panel-open .panel-toggle { right: calc(var(--edge) + var(--panel-w) + var(--panel-w) + 26px); }
+/* v3.24 Desktop: ALWAYS 3 columns when console open — 3D left | |B| field map middle | parameters far right.
+   Both side columns shrink together with viewport instead of the console covering the field map. */
+@media (min-width: 1181px) {
+  body.panel-open { --panel-w: clamp(390px, 28vw, 430px); --field-w: clamp(330px, 26vw, 400px); }
+  body.panel-open .field-dock { width: var(--field-w); right: calc(var(--edge) + var(--panel-w) + 12px); }
+  body.panel-open .panel-toggle { right: calc(var(--edge) + var(--panel-w) + var(--field-w) + 26px); }
 }
 @media (max-width: 1180px) {
   :root { --reserve-right: 0px; }
@@ -653,3 +657,8 @@ body.ready #loader { opacity: 0; visibility: hidden; }
 body:not([data-layout="oc"]) #ocControls { display: none; }
 body[data-layout="oc"] .lab-only-section { display: none !important; }
 body[data-layout="oc"] #tuneStatus { display: none !important; }
+.oc-only-inline { display: none !important; }
+body[data-layout="oc"] #btnGapCompare { display: none !important; }
+body[data-layout="oc"] .oc-only-inline { display: flex !important; }
+canvas#ocCompareThumb { width: 76px; height: 44px; }
+canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }

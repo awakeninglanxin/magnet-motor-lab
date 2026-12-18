@@ -123,6 +123,10 @@
         <img class="gap-thumb" id="gapThumbImage" src="/*__GAP_IMG__*/" alt="Δx=10/28/60/160mm四联对照缩略图">
         <span class="gap-thumb-label"><b>Δx 四联对照</b><small>10 / 28 / 60 / 160 mm · 点击放大</small></span>
       </button>
+      <button class="gap-thumb-btn oc-only-inline" id="ocCompareBtn" type="button" aria-haspopup="dialog" aria-controls="ocCompareDialog" title="OC专用：转子边数8/9/10/12与轴向横卧切向N端几何四联对照">
+        <canvas class="gap-thumb" id="ocCompareThumb" width="320" height="128" aria-label="OC转子边数8/9/10/12四联对照缩略图"></canvas>
+        <span class="gap-thumb-label"><b>OC 边数四联对照</b><small>8 / 9 / 10 / 12 边 · 点击放大</small></span>
+      </button>
       <button class="egg-apply-btn gap-csv-btn" id="btnExportGapCsv" type="button" title="下载 ZIP 数据包：当前参数、Δx四档、蛋形相位、环向Fourier分量、m=0 Poincaré摘要">导出数据包 ZIP</button>
     </div>
     <details class="analysis-notes" id="analysisNotes">
@@ -158,8 +162,8 @@
           </div>
           <div class="field-layer-row">
             <label class="twist-control"><span>带半宽 W</span><input id="torusWidth" type="range" min="0.08" max="0.34" step="0.01" value="0.14" aria-label="参考带半宽world（总宽=2W）；双镜像默认0.24，双镜像两条带可调宽"><output id="torusWidthOut" for="torusWidth">0.14</output></label>
-            <label class="twist-control"><span>左右中心距 d（自动=Δx）</span><input id="torusSeparation" type="range" min="0.10" max="1.60" step="0.005" value="0.28" aria-label="左右两条参考带的中心距d自动等于外层两层间距Δx（world）；只读；左x=-d/2右x=+d/2" disabled><output id="torusSeparationOut" for="torusSeparation">0.280</output></label>
-            <span class="torus-mode-note">双镜像：左右各一条绕轴圆环带；h奇数=每条Möbius，镜像手性相反。d不是独立滑杆：由Δx自动计算，左中心x=−d/2、右x=+d/2。</span>
+            <label class="twist-control"><span id="torusSeparationLabel">左右中心距 d（自动=Δx）</span><input id="torusSeparation" type="range" min="0.10" max="1.60" step="0.005" value="0.28" aria-label="双镜像参考带中心间距d自动等于Δx；lab为左右中心距，OC为上下中心间距且中心平面在转子磁铁水平中间面；只读" disabled><output id="torusSeparationOut" for="torusSeparation">0.280</output></label>
+            <span class="torus-mode-note" id="torusModeNote">双镜像：左右各一条绕轴圆环带；h奇数=每条Möbius，镜像手性相反。d不是独立滑杆：由Δx自动计算，左中心x=−d/2、右x=+d/2。</span>
           </div>
           <div class="torus-verify" id="torusVerifyReadout">边界环数：—（勾选“显示参考层”后由网格索引实际验证）</div>
         </div>
@@ -232,12 +236,21 @@
   <p class="gap-dialog-note">图卡右上角为实时 G结构 / P隐 / 预估怠速；数值由 QA 逐档实拍。此图是界面读数对照，不是新物理证据。</p>
 </dialog>
 
+<dialog class="gap-dialog" id="ocCompareDialog" aria-label="OC转子边数四联对照图">
+  <div class="gap-dialog-head">
+    <span>OC MPMM 原生四联对照 · 转子 D48 边数 8 / 9 / 10 / 12</span>
+    <button class="gap-dialog-close" id="closeOcDialog" type="button" aria-label="关闭OC四联对照图">×</button>
+  </div>
+  <canvas class="gap-dialog-image" id="ocCompareLarge" width="960" height="360"></canvas>
+  <p class="gap-dialog-note">OC专用几何对照，不是夹心Δx扫参：每格按当前N画正N边形各边中点的一枚D48轴向横卧圆柱，红端=N沿切向交替。8边闭环无缝；奇数边（9）必有一处同号接缝。此图不是B场云图或新物理证据。</p>
+</dialog>
+
 <aside class="panel" id="panel" aria-label="仿真参数控制台">
   <div class="panel-top">
     <div>
       <div class="panel-kicker"><span class="live-dot"></span>CONTROL / LIVE PARAMETERS</div>
       <h2>参数控制台</h2>
-      <p class="panel-head-meta">结构版本 v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg；OC模式隐藏lab箭头开关/夹心模型说明/调优状态和按钮，只保留通用播放/拨动/重置与OC自有模型公式；默认外驱0、无假说。 · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形；奇数边交替切向有一处同号接缝 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向；不是D48DIA径向磁化。外圈3枚为带中心孔的R834DIA径向/直径充磁环，套在螺杆上靠孔-杆间隙可滑动/转动（无轴承；当前动力学只积分转动） · v3.18 OC近地降姿（转子盘中心距台面16mm、盘底6.5mm；最低环底约1.8mm） · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p>
+      <details class="panel-head-meta-fold"><summary>结构版本 v3.23 · 更新摘要（自动收起，点击展开）</summary><p class="panel-head-meta">结构版本 v3.26：进入OC默认应用“OC外驱注入 +50mN·m”（ocRotorDrive=.05N·m，外驱滑块±100mN·m默认+50，外功单列）；OC定子离台面高度最终默认按用户指定A6/B12/C18mm（内部相对转子面−10/−4/+2mm）；OC的2D切面改为上/中/下=定子C/B/A磁环赤道面（离台面+18/+12/+6mm；默认中=B，相对转子面−4mm），不再是lab左右外层。 · v3.25：双镜像参考层在OC中改为上下对照，标签“左右中心距d”→**“上下中心间距d”**，中心平面精确落在OC转子磁铁水平中间面y=−.700world（两带中心y=转子面±d/2=±.140→−.840/−.560world）；lab仍左右x±d/2。 · v3.24：桌面打开控制台固定三列（3D左｜|B|云图中｜参数右），控制台不再遮挡云图；OC三槽位强制唯一（选占用槽时与占用环交换）；OC专用“边数8/9/10/12四联几何对照”替代lab Δx对照；Koilon在OC整体移至转子面，赤道面与D48转子共面；版本摘要默认折叠。 · v3.23：OC三枚定子环高度以离台面中心高度独立可调（6–120mm），初始默认按用户指定为A/B/C=12/22/32mm；内部相对转子面−4/+6/+16mm自动派生，转子仍距台面16mm、环底始终高于台面。版本摘要默认折叠，不再占用参数面板顶部大量空间。 · v3.22：OC三枚定子环A/B/C各自独立阻尼c_sA/B/C、初速ω_sA/B/C(±300rpm)、初始角偏移α0A/B/C(0..360°，相对槽径向)并实际进入OC积分/初态；新增OC专属预设“无外驱滑行/外驱注入+5mN·m/瞬时拨动无粘滞”和“初速×外驱×转子阻尼”27组扫参及CSV导出，只写oc*参数 · v3.21：OC独立面板与底层状态彻底分层——OC转子初速/转子粘滞阻尼/外驱/初相位均用ocRotor*独立参数，resetSim与physicsStep走OC分支，不读写lab的initialRpm/damping/drive/phaseDeg · v3.20：OC显示独立参数面板（不显示夹心磁路滑杆）——外圈每层固定3枚R834DIA径向带孔环，占13均分点位；中间转子D48轴向横卧磁体数=正多边形边数，默认8枚/8边（八卦盘），3–16可调并实际重建点偶极+全部磁体图形 · v3.19：OC转子磁体为8枚K&J D48【轴向充磁】圆柱，平躺在八卦形八条边槽的居中中点，红端=N，N方向交替切向 · v3.18 OC近地降姿 · v3.17双镜像d自动=Δx · v3.16 Koilon默认球形 · v3.15 OC布局 · v3.14 Koilon假说/转矩审计 · 通量/分色/自动取景/CSV · 自适应蛋形·双镜像·FFT/history·ZIP/GIF·假说自激（唯象）。</p></details>
     </div>
     <button class="icon-btn" id="closePanel" type="button" aria-label="关闭参数面板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -262,12 +275,13 @@
           <div class="field"><div class="field-head"><label for="ocStatorCountFixed">外圈定子环 · 每层</label><output id="ocStatorCountFixedOut">3 枚 · 13点位</output></div><input id="ocStatorCountFixed" type="range" min="3" max="3" step="1" value="3" disabled aria-label="OC外圈每层固定3枚R834DIA径向环，分布在13等分槽位，槽位见下"></div>
           <div class="field"><div class="field-head"><label for="ocRotorSides">中间转子 · D48磁体数=边数</label><output id="ocRotorSidesOut">8 枚 / 8 边</output></div><input id="ocRotorSides" type="range" min="3" max="16" step="1" value="8" aria-label="OC水平转子D48磁体数量，即正多边形边数；默认8边形，可调3到16"></div>
         </div>
-        <p class="hint">OC专用几何，不沿用上方夹心参数：<b>外圈每层3枚</b>R834DIA径向带孔环，中心只能放在圆周<b>13等分点位</b>（下方A/B/C槽位0..12）；<b>中间转子磁体数=正多边形边数</b>，默认<b>8枚↔八卦/八边盘</b>，可改9枚↔九边、10枚↔十边……3–16边，每颗D48横卧在该边切向中点，红=N端、蓝=S端，N端沿切向交替。改边数会重建点偶极与全部D48图形并复位；奇数边绕一圈交替切向会在接缝处同号，默认8无此问题。</p>
+        <p class="hint">OC专用几何，不沿用上方夹心参数：<b>外圈每层3枚</b>R834DIA径向带孔环，中心只能放在圆周<b>13等分点位</b>（下方A/B/C槽位0..12）；<b>中间转子磁体数=正多边形边数</b>，默认<b>8枚↔八卦/八边盘</b>，可改9枚↔九边、10枚↔十边……3–16边，每颗D48横卧在该边切向中点，红=N端、蓝=S端，N端沿切向交替。改边数会重建点偶极与全部D48图形并复位；奇数边绕一圈交替切向会在接缝处同号，默认8无此问题。<b>A/B/C槽位严禁重叠：</b>若把某环改到已被占用的槽位，会自动与该占用环交换到本环旧槽位，三环始终占三个不同槽。</p>
         <div class="field-row">
-          <div class="field"><div class="field-head"><label for="ocHeightA">定子A 高度</label><output id="ocHeightAOut">-12 mm</output></div><input id="ocHeightA" type="range" min="-40" max="40" step="1" value="-12" aria-label="OC定子环A相对转子平面的高度mm"></div>
-          <div class="field"><div class="field-head"><label for="ocHeightB">定子B 高度</label><output id="ocHeightBOut">+0 mm</output></div><input id="ocHeightB" type="range" min="-40" max="40" step="1" value="0" aria-label="OC定子环B高度mm，单独可调"></div>
-          <div class="field"><div class="field-head"><label for="ocHeightC">定子C 高度</label><output id="ocHeightCOut">+12 mm</output></div><input id="ocHeightC" type="range" min="-40" max="40" step="1" value="12" aria-label="OC定子环C高度mm，单独可调"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorHeightA">定子A 离台面高度</label><output id="ocStatorHeightAOut">+6 mm</output></div><input id="ocStatorHeightA" type="range" min="6" max="120" step="1" value="6" aria-label="OC定子环A中心离台面高度mm，初始默认6，可独立调6到120"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorHeightB">定子B 离台面高度</label><output id="ocStatorHeightBOut">+12 mm</output></div><input id="ocStatorHeightB" type="range" min="6" max="120" step="1" value="12" aria-label="OC定子环B中心离台面高度mm，初始默认12，可独立调6到120"></div>
+          <div class="field"><div class="field-head"><label for="ocStatorHeightC">定子C 离台面高度</label><output id="ocStatorHeightCOut">+18 mm</output></div><input id="ocStatorHeightC" type="range" min="6" max="120" step="1" value="18" aria-label="OC定子环C中心离台面高度mm，初始默认18，可独立调6到120"></div>
         </div>
+        <p class="hint"><b>高度基准为离台面中心高度</b>：初始默认按用户指定为<b>A6 / B12 / C18 mm</b>，各环可独立在6–120mm调整；内部相对转子面高度自动=离台面高度−16mm（默认−10/−4/+2mm）。最低A环底距台面约4.016mm安全净空，三环底都在台面之上；转子盘仍不动。</p>
         <div class="field-row">
           <div class="field"><div class="field-head"><label for="ocSlotA">A 槽位/13</label><output id="ocSlotAOut">#0</output></div><input id="ocSlotA" type="range" min="0" max="12" step="1" value="0" aria-label="OC定子A在13个等分槽中的索引"></div>
           <div class="field"><div class="field-head"><label for="ocSlotB">B 槽位/13</label><output id="ocSlotBOut">#4</output></div><input id="ocSlotB" type="range" min="0" max="12" step="1" value="4" aria-label="OC定子B槽位索引"></div>
@@ -289,18 +303,18 @@
           <div class="field"><div class="field-head"><label for="ocStatorPhaseB">B环初始偏移 α₀B</label><output id="ocStatorPhaseBOut">0°</output></div><input id="ocStatorPhaseB" type="range" min="0" max="360" step="5" value="0" aria-label="OC定子B环相对槽径向的初始角偏移"></div>
           <div class="field"><div class="field-head"><label for="ocStatorPhaseC">C环初始偏移 α₀C</label><output id="ocStatorPhaseCOut">0°</output></div><input id="ocStatorPhaseC" type="range" min="0" max="360" step="5" value="0" aria-label="OC定子C环相对槽径向的初始角偏移"></div>
         </div>
-        <p class="hint"><b>OC独立动力学参数</b>：以下只作用于OC点偶极模型，不读写夹心lab的initialRpm/damping/drive/phaseDeg；改后重置OC初态。默认：转子80rpm、转子粘滞.00060N·m·s/rad、外驱0、初相位0°；无隐功率源。</p>
+        <p class="hint"><b>OC独立动力学参数</b>：以下只作用于OC点偶极模型，不读写夹心lab的initialRpm/damping/drive/phaseDeg；改后重置OC初态。进入OC默认：转子80rpm、转子粘滞.00060N·m·s/rad、<b>外驱+50mN·m（OC外驱注入）</b>、初相位0°；外功单列，无隐功率源。</p>
         <div class="field-row">
           <div class="field"><div class="field-head"><label for="ocRotorInitialRpm">OC转子初始转速 ω₀</label><output id="ocRotorInitialRpmOut">80 rpm</output></div><input id="ocRotorInitialRpm" type="range" min="0" max="300" step="5" value="80" aria-label="OC转子初始转速rpm，仅OC点偶极模型使用"></div>
           <div class="field"><div class="field-head"><label for="ocRotorDamping">OC转子粘滞阻尼 c_r</label><output id="ocRotorDampingOut">0.60 mN·m·s/rad</output></div><input id="ocRotorDamping" type="range" min="0" max="20" step="0.1" value="0.6" aria-label="OC转子独立粘滞阻尼，显示单位mN·m·s/rad，仅OC模型使用"></div>
         </div>
         <div class="field-row">
-          <div class="field"><div class="field-head"><label for="ocRotorDrive">OC转子外驱 τ_ext</label><output id="ocRotorDriveOut">0.0 mN·m</output></div><input id="ocRotorDrive" type="range" min="-20" max="20" step="0.5" value="0" aria-label="OC转子独立外驱扭矩，显示单位mN·m，默认0；正值持续注入外功"></div>
+          <div class="field"><div class="field-head"><label for="ocRotorDrive">OC转子外驱 τ_ext</label><output id="ocRotorDriveOut">+50.0 mN·m</output></div><input id="ocRotorDrive" type="range" min="-100" max="100" step="0.5" value="50" aria-label="OC转子独立外驱扭矩，显示单位mN·m，进入OC初始默认+50；正值持续注入外功"></div>
           <div class="field"><div class="field-head"><label for="ocRotorPhaseDeg">OC转子初始角 θ₀</label><output id="ocRotorPhaseDegOut">0.0°</output></div><input id="ocRotorPhaseDeg" type="range" min="0" max="90" step="1.5" value="0" aria-label="OC转子初始相位角，度，相对OC定子槽位"></div>
         </div>
         <div class="field-row">
           <button class="mini-btn" id="ocPresetCoast" type="button" title="仅设OC参数：无外驱、转子80rpm、转子与三环阻尼默认">OC无外驱滑行</button>
-          <button class="mini-btn" id="ocPresetDrive" type="button" title="仅设OC参数：转子80rpm、转子粘滞默认、外驱+5mN·m，三环默认阻尼；外功单独记账">OC外驱注入 +5mN·m</button>
+          <button class="mini-btn" id="ocPresetDrive" type="button" title="OC进入默认：转子80rpm、转子粘滞默认、外驱+50mN·m，三环默认阻尼；外功单独记账">OC外驱注入 +50mN·m</button>
           <button class="mini-btn" id="ocPresetKick" type="button" title="仅设OC参数：转子初速80rpm、转子与三环粘滞0、外驱0；一次初动能，非永动机">OC瞬时拨动·无粘滞</button>
         </div>
         <div class="phase-tools">
@@ -309,7 +323,7 @@
         </div>
         <pre class="torus-verify" id="ocScanReadout">OC扫参未运行：固定其他当前OC参数，每组从OC初态积分0.50s；外驱功与热单独记录。</pre>
         <pre class="torus-verify" id="ocReadout">OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。</pre>
-        <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，无假说功率；OC外驱默认0，若滑块调为正τext则计入外部功（不是无源）。不是原视频转速/永续输出实测；参数与原始仿真的差异见README §16。</p>
+        <p class="hint">OC为<b>点偶极动力学类比</b>：3枚定子环有各自角速度/角度并受磁力矩；只模拟磁相互作用+黏滞，无假说功率；<b>进入OC默认OC外驱注入+50mN·m</b>，计入外部功（不是无源）；可切回“无外驱滑行”做零外驱基线。不是原视频转速/永续输出实测；参数与原始仿真的差异见README §16。</p>
         <details class="model-notes oc-model-notes">
           <summary>OC物理模型与参数边界 · 点开看公式 <span class="chev" aria-hidden="true"></span></summary>
           <div class="notes-body">
@@ -318,7 +332,7 @@
             <span class="formula">m_s,j = m_s(0, cos α_j, sin α_j), j=A,B,C; β_j=360°·slot_j/13</span>
             <span class="formula">U = (μ₀/4π) Σ_l Σ_j [ m_r,l·m_s,j / r³ − 3(m_r,l·r̂)(m_s,j·r̂)/r³ ]</span>
             <span class="formula">I_r ω̇ = −∂U/∂θ − c_r ω + τ_ext;　I_s ω̇_j = −∂U/∂α_j − c_s ω_j</span>
-            <p>参数默认：OC转子初始转速 <code>ocRotorInitialRpm=80</code>、OC转子粘滞 <code>ocRotorDamping=.0006</code>N·m·s/rad、外驱<code>ocRotorDrive=0</code>、初相位<code>ocRotorPhaseDeg=0</code>；三环初速0、<code>ocStatorDamping=.00004</code>。这些状态与夹心lab的<code>initialRpm/damping/drive/phaseDeg</code>完全分开，切换不改写lab值。正外驱τext会通过W外=∫τextωdt单独入账，是外部能量输入，不是无源输出或永动机。</p>
+            <p>参数默认：OC转子初始转速 <code>ocRotorInitialRpm=80</code>、OC转子粘滞 <code>ocRotorDamping=.0006</code>N·m·s/rad、<b>外驱<code>ocRotorDrive=.05</code>N·m＝+50mN·m</b>、初相位<code>ocRotorPhaseDeg=0</code>；三环初速0、<code>ocStatorDamping=.00004</code>。这些状态与夹心lab的<code>initialRpm/damping/drive/phaseDeg</code>完全分开，切换不改写lab值。正外驱τext会通过W外=∫τextωdt单独入账，是外部能量输入，不是无源输出或永动机。</p>
             <p>环孔半径.0238125world、杆半径.014world，径向间隙.0098125world≈.981mm，无轴承；目前只积分α_j，未积分径向平移/倾斜/碰撞，也未建模螺杆材料磁性、磁滞/涡流、有限尺寸场。默认无外驱/无假说仍是耗散衰减的点偶极类比，不是原机性能实测。</p>
           </div>
         </details>

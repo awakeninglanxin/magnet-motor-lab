@@ -1,6 +1,6 @@
 {
   "url": "index.html",
-  "startedAt": "2026-12-17T14:45:37.014Z",
+  "startedAt": "2026-12-18T13:05:21.767Z",
   "desktop": {
     "inner": [
       1440,
@@ -59,7 +59,7 @@
       }
     },
     "panel": {
-      "clientHeight": 474,
+      "clientHeight": 767,
       "scrollHeight": 1982,
       "canScroll": true
     },
@@ -70,39 +70,40 @@
       "dockDisplay": "block",
       "dockInsideBrandRight": true
     },
-    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +12.9rpm 转角 θ +78.0° 动能 K 29.2mJ 机械能 E 29.2mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,488顶点 · 建立 57.3ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 22.3ms；极区闭合 局部 176/176，全局 40/40 能量账本误差 +2.7 µJ 假说隐源 W隐 41.02 mJ 仿真时钟 1.1 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 166,582",
+    "hudText": "LIVE TELEMETRY 红 N 向 蓝 S 向 假说自激 · 结构耦合供能中 镜头回正 中心转子 · 夹心盘 +10.3rpm 转角 θ +50.0° 动能 K 18.5mJ 机械能 E 18.5mJ 机械能 累计热耗 累计外功 假说隐源 W隐 E / mJ · 近 24 s 合并场线网格：当前 216条 · 2 mesh · 17,264顶点 · 建立 70.0ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 33.3ms；极区闭合 局部 176/176，全局 40/40 能量账本误差 +1.7 µJ 假说隐源 W隐 23.13 mJ 仿真时钟 0.7 s ΔE 是数值残差，不是“额外能量” FPS 20 三角面 166,382",
     "telemetry": {
-      "theta": 1.4289782980510408,
-      "w": 1.3807766762835951,
-      "t": 1.149499999999929,
+      "theta": 0.8720189022980023,
+      "w": 1.0764126916607555,
+      "t": 0.6994999999999784,
       "playing": true,
       "guard": false,
-      "rpm": 13.18544600019192,
-      "K_mJ": 30.504707676300352,
-      "U_mJ": 6.085579978063471e-14,
-      "E_mJ": 30.504707676300413,
-      "heat_mJ": 12.901912783156606,
+      "rpm": 10.278984041079687,
+      "K_mJ": 18.538628524293642,
+      "U_mJ": 4.8225350769559585e-14,
+      "E_mJ": 18.53862852429369,
+      "heat_mJ": 4.5905942101067705,
       "work_mJ": 0,
-      "hypWork_mJ": 43.40375882770951,
+      "hypWork_mJ": 23.12748307858769,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 51.685157600399194,
-      "hypP0Effective_mW": 51.685157600399194,
+      "hypPower_mW": 45.968865083894215,
+      "hypP0Effective_mW": 45.968865083894215,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.7600758470646939,
+      "hypSpeedFactor": 0.6760127218219737,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 2.8616317474146333,
+      "residual_uJ": 1.7396558126790695,
       "layout": "lab",
       "ocAngles": [],
       "ocOmega": [],
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
-      "Krotor_mJ": 30.504707676300352,
+      "ocHeightAboveTableMm": [],
+      "Krotor_mJ": 18.538628524293642,
       "Ksecondary_mJ": 0,
       "statorMagnets": 16,
       "rotorMagnets": 8,
@@ -110,7 +111,7 @@
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167190,
+      "triangles": 166382,
       "fps": 20
     },
     "params": {
@@ -119,12 +120,15 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
@@ -161,6 +165,7 @@
       "hypothesisMode": true,
       "hypPower": 0.068,
       "fieldSlice": "right",
+      "fieldSliceOc": "ocB",
       "showField3D": false,
       "showFieldShells": true,
       "showFieldContours": true,
@@ -200,8 +205,8 @@
     },
     "field": {
       "grid": 160,
-      "maxSlice_mT": 246.41329414846126,
-      "minColor_mT": 0.1554762777205298,
+      "maxSlice_mT": 239.68418894106,
+      "minColor_mT": 0.15123049936814006,
       "sliceXWorld": 0.14,
       "contours": 5,
       "arrows": 0,
@@ -214,11 +219,11 @@
     "fieldLines": {
       "lines": 216,
       "seeds": 232,
-      "points": 4280,
-      "maxMag_mT": 102.54801051406365,
-      "ms": 57.29999999701977,
-      "mergedVertices": 17488,
-      "mergedTriangles": 24936,
+      "points": 4232,
+      "maxMag_mT": 99.21782506179812,
+      "ms": 70,
+      "mergedVertices": 17264,
+      "mergedTriangles": 24600,
       "drawMeshes": 2,
       "highDensityMode": true,
       "probeBudget": 64,
@@ -241,23 +246,23 @@
       },
       "boundsWorld": {
         "min": [
-          -0.39042961728267656,
-          -1.6948326085735204,
-          -1.6948326085735204
+          -0.3845467686869979,
+          -1.694771331917237,
+          -1.694771331917237
         ],
         "max": [
-          0.3843498351159283,
-          1.6948326085735204,
-          1.6948326085735204
+          0.39261796029623286,
+          1.694771331917237,
+          1.694771331917237
         ],
         "center": [
-          -0.00303989108337413,
+          0.004035595804617487,
           0,
           0
         ],
-        "radiusWorld": 1.735401799904034,
+        "radiusWorld": 1.7017576215037657,
         "visibleTraceCount": 216,
-        "visiblePointCount": 4280,
+        "visiblePointCount": 4232,
         "scope": "local+global"
       },
       "builtLines": 216,
@@ -301,18 +306,18 @@
     "lineMeshes": 2,
     "lineVisible": true,
     "fieldShells": {
-      "tris": 35464,
+      "tris": 35228,
       "levels_mT": [
-        7.524724945856577,
-        24.62637255007607
+        7.5658085690127805,
+        24.760828044041826
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 136.81318083375595,
-      "ms": 48.5
+      "max_mT": 137.56015580023237,
+      "ms": 62.39999999990687
     },
     "shellMeshes": 2,
     "shellVisible": true,
@@ -331,7 +336,7 @@
       "step": "1",
       "output": "28 mm"
     },
-    "engineCardText": "G结构 1.000 · S速度 0.75 · P隐 51.1 mW · 怠速 22.2 rpm",
+    "engineCardText": "G结构 1.000 · S速度 0.68 · P隐 46.0 mW · 怠速 22.2 rpm",
     "layerControls": [
       {
         "id": "showFieldContours",
@@ -463,37 +468,38 @@
       "panelOpen": false,
       "toggleDisplay": "flex",
       "telemetry": {
-        "theta": 0.6739520563473804,
-        "w": 0.8977862806665582,
-        "t": 0.4995000000000004,
+        "theta": 0.5511055804433995,
+        "w": 0.7342345972897679,
+        "t": 0.34950000000000025,
         "playing": true,
         "guard": false,
-        "rpm": 8.573227464490227,
-        "K_mJ": 12.896323292049471,
-        "U_mJ": 7.327095704720288e-14,
-        "E_mJ": 12.896323292049544,
-        "heat_mJ": 2.2314598993538906,
+        "rpm": 7.011423932865223,
+        "K_mJ": 8.625607101716284,
+        "U_mJ": 9.817303549517486e-14,
+        "E_mJ": 8.625607101716382,
+        "heat_mJ": 1.0209607597352577,
         "work_mJ": 0,
-        "hypWork_mJ": 15.126572621768085,
+        "hypWork_mJ": 9.645757805649735,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 42.79737007137282,
-        "hypP0Effective_mW": 42.79737007137282,
+        "hypPower_mW": 40.14742716030983,
+        "hypP0Effective_mW": 40.14742716030983,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.6293730892848943,
+        "hypSpeedFactor": 0.5904033405927916,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 1.210569635258854,
+        "residual_uJ": 0.8100558018114823,
         "layout": "lab",
         "ocAngles": [],
         "ocOmega": [],
         "ocRpm": [],
         "ocSlots": [],
         "ocHeightMm": [],
-        "Krotor_mJ": 12.896323292049471,
+        "ocHeightAboveTableMm": [],
+        "Krotor_mJ": 8.625607101716284,
         "Ksecondary_mJ": 0,
         "statorMagnets": 16,
         "rotorMagnets": 8,
@@ -501,7 +507,7 @@
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 167286,
+        "triangles": 168614,
         "fps": 0
       },
       "params": {
@@ -510,12 +516,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -552,6 +561,7 @@
         "hypothesisMode": true,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -591,18 +601,18 @@
       }
     },
     "open": {
-      "x": 12,
+      "x": 12.650801658630371,
       "y": 12,
       "w": 366,
       "h": 820,
-      "right": 378,
+      "right": 378.65080165863037,
       "bottom": 832,
       "inert": false,
       "open": true,
       "expanded": "true",
       "bodyClass": "ready webgl-ok panel-open",
       "scrollHeight": 2180,
-      "clientHeight": 188
+      "clientHeight": 582
     }
   },
   "interactions": {
@@ -614,12 +624,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -656,6 +669,7 @@
         "hypothesisMode": true,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -694,37 +708,38 @@
         "koilonPhase": 0.35
       },
       "telemetry": {
-        "theta": 4.562378907071667,
-        "w": 1.9901643905808635,
-        "t": 2.9500000000001525,
+        "theta": 4.463106778478393,
+        "w": 1.9805791897398592,
+        "t": 2.900000000000136,
         "playing": false,
         "guard": false,
-        "rpm": 19.004670019584836,
-        "K_mJ": 63.3720688245776,
-        "U_mJ": 6.444399552241742e-14,
-        "E_mJ": 63.372068824577674,
-        "heat_mJ": 78.9831482326584,
+        "rpm": 18.91313809392237,
+        "K_mJ": 62.76310282928956,
+        "U_mJ": 3.731723571454016e-14,
+        "E_mJ": 62.76310282928959,
+        "heat_mJ": 76.61806849811711,
         "work_mJ": 0,
-        "hypWork_mJ": 142.34927394033437,
+        "hypWork_mJ": 139.37528530244214,
         "initialE_mJ": 9.157075533029469e-14,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
-        "hypPower_mW": 62.698261821272,
-        "hypP0Effective_mW": 62.698261821272,
+        "hypPower_mW": 62.53822554122923,
+        "hypP0Effective_mW": 62.53822554122923,
         "hypPowerAtRefSpeed_mW": 68,
-        "hypSpeedFactor": 0.9220332620775293,
+        "hypSpeedFactor": 0.919679787371018,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 1,
         "hypRms_T": 0.002799964568797443,
         "hypIdleRpm": 22.240186030868934,
-        "residual_uJ": 5.943116901621637,
+        "residual_uJ": 5.886024964485426,
         "layout": "lab",
         "ocAngles": [],
         "ocOmega": [],
         "ocRpm": [],
         "ocSlots": [],
         "ocHeightMm": [],
-        "Krotor_mJ": 63.3720688245776,
+        "ocHeightAboveTableMm": [],
+        "Krotor_mJ": 62.76310282928956,
         "Ksecondary_mJ": 0,
         "statorMagnets": 16,
         "rotorMagnets": 8,
@@ -732,10 +747,10 @@
         "pairs": 128,
         "statorLayers": 2,
         "statorShellMeshes": 5,
-        "triangles": 168294,
+        "triangles": 166718,
         "fps": 20
       },
-      "hypWorkText": "142.35",
+      "hypWorkText": "136.41",
       "status": "假说自激 · 结构耦合供能中"
     },
     "hypothesisSpeedLaw": {
@@ -872,8 +887,8 @@
     "fieldDefault": {
       "field": {
         "grid": 160,
-        "maxSlice_mT": 246.3402133442384,
-        "minColor_mT": 0.15543016685036487,
+        "maxSlice_mT": 245.26790821837656,
+        "minColor_mT": 0.1547535880556786,
         "sliceXWorld": 0.14,
         "contours": 5,
         "arrows": 0,
@@ -919,12 +934,12 @@
           "rotorProjection": true,
           "eggOutline": false
         },
-        "digest": 3284181145
+        "digest": 1045706807
       },
       "showFieldContoursOff": {
         "param": false,
         "legendChecked": false,
-        "digest": 135308285,
+        "digest": 1284598998,
         "stats": {
           "grid": 160,
           "maxSlice_mT": 243.47661423793866,
@@ -943,7 +958,7 @@
       "showFieldRotorProjectionOff": {
         "param": false,
         "legendChecked": false,
-        "digest": 3014435835,
+        "digest": 767438494,
         "stats": {
           "grid": 160,
           "maxSlice_mT": 243.47661423793866,
@@ -962,7 +977,7 @@
       "showFieldStatorProjectionOff": {
         "param": false,
         "legendChecked": false,
-        "digest": 3338344867,
+        "digest": 2734616284,
         "stats": {
           "grid": 160,
           "maxSlice_mT": 243.47661423793866,
@@ -979,7 +994,7 @@
         "contours": 5
       },
       "restored": {
-        "digest": 3284181145,
+        "digest": 1045706807,
         "stats": {
           "grid": 160,
           "maxSlice_mT": 243.47661423793866,
@@ -1030,7 +1045,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 58.399999998509884,
+        "ms": 125.19999999995343,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1115,7 +1130,7 @@
       "hint": "高密度模式：2.50×（>1.5×），探针自动封顶64；低性能设备可直接关闭“磁探针”。",
       "hintHigh": true,
       "sliderMax": "8",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 30,100顶点 · 建立 58.4ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 22.3ms；极区闭合 局部 176/176，全局 32/40（远场出界 8 条）",
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 30,100顶点 · 建立 125.2ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 33.3ms；极区闭合 局部 176/176，全局 32/40（远场出界 8 条）",
       "baseline": {
         "density": 1,
         "lines": 80,
@@ -1123,7 +1138,7 @@
         "globalLines": 16,
         "vertices": 6256,
         "triangles": 8904,
-        "ms": 22.30000000447035
+        "ms": 33.300000000046566
       }
     },
     "localLinesOff": {
@@ -1143,7 +1158,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 46.899999998509884,
+        "ms": 115.89999999990687,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1243,7 +1258,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 47.70000000298023,
+        "ms": 116.19999999995343,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1344,7 +1359,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 55.5,
+        "ms": 122.19999999995343,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1449,7 +1464,7 @@
         "seeds": 144,
         "points": 5705,
         "maxMag_mT": 95.2495441369052,
-        "ms": 34.100000001490116,
+        "ms": 68.79999999981374,
         "mergedVertices": 22916,
         "mergedTriangles": 33654,
         "drawMeshes": 2,
@@ -1554,7 +1569,7 @@
         "seeds": 352,
         "points": 6280,
         "maxMag_mT": 98.15503530652252,
-        "ms": 59.70000000298023,
+        "ms": 107.69999999995343,
         "mergedVertices": 25312,
         "mergedTriangles": 36144,
         "drawMeshes": 2,
@@ -1659,7 +1674,7 @@
         "seeds": 704,
         "points": 12632,
         "maxMag_mT": 103.23574757310492,
-        "ms": 135.89999999850988,
+        "ms": 225.5,
         "mergedVertices": 51200,
         "mergedTriangles": 73056,
         "drawMeshes": 2,
@@ -1762,7 +1777,7 @@
         "seeds": 56,
         "points": 4164,
         "maxMag_mT": 75.54747641297172,
-        "ms": 25.899999998509884,
+        "ms": 44.199999999953434,
         "mergedVertices": 16688,
         "mergedTriangles": 24792,
         "drawMeshes": 2,
@@ -1853,7 +1868,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 59.20000000298023,
+        "ms": 118,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -1961,7 +1976,7 @@
         "seeds": 232,
         "points": 7429,
         "maxMag_mT": 103.23574757310492,
-        "ms": 59.20000000298023,
+        "ms": 118,
         "mergedVertices": 30100,
         "mergedTriangles": 43854,
         "drawMeshes": 2,
@@ -2060,7 +2075,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 42.5
+        "ms": 82.5
       }
     },
     "fieldShellsOff": {
@@ -2083,7 +2098,7 @@
           36
         ],
         "max_mT": 133.7168674404693,
-        "ms": 39.399999998509884
+        "ms": 87.60000000009313
       }
     },
     "torusDefault": {
@@ -2533,7 +2548,7 @@
       "particleCount": 24
     },
     "fourierDefault": {
-      "elapsed_ms": 59.5,
+      "elapsed_ms": 111.7,
       "result": {
         "thetaDeg": 22.5,
         "meanAngleDeg": 22.5,
@@ -2603,8 +2618,8 @@
       ],
       "manifest": {
         "package": "magnet-motor-lab data package",
-        "generatedAt": "2026-12-17T14:46:14.013Z",
-        "appVersion": "3.22.0",
+        "generatedAt": "2026-12-18T13:06:03.666Z",
+        "appVersion": "3.26.0",
         "description": "Current parameter/Fourier snapshot plus reference Δx sweep, current egg-phase solution (documented 8-pair certificate or adaptive fit at current stator/rotor counts, Br, gap, theta0 and pattern), current egg-spiral layer parameters, Fourier auto-update history with m=0 iota only for closed ψ contours and stable flux IDs, and m=0 Poincaré summary. CSV files are UTF-8 BOM, CRLF. Separate UI downloads (not in this ZIP): 627-state θ×Δx×phase iota grid CSV/heatmap; 1125-state Br×phase-interpolation extended grid CSV/Br-t heatmap; locally bisected 154-event bifurcation-boundary CSV; persistent T-ID track maps.",
         "eggPhaseSolution": null,
         "gapSweepReference": {
@@ -2642,8 +2657,8 @@
       },
       "currentLines": [
         "key,value,unit",
-        "app_version,3.22.0,",
-        "generated_at,2026-12-17T14:46:14.013Z,ISO-8601",
+        "app_version,3.26.0,",
+        "generated_at,2026-12-18T13:06:03.666Z,ISO-8601",
         "snapshot_note,current state; not a saved simulation file,",
         "theta_deg,22.500000,deg",
         "rpm,0.000000,rpm",
@@ -2701,14 +2716,17 @@
         "ocRotorSides,8,\"OC rotor D48 count / regular polygon sides; default 8, range 3..16\"",
         "ocRotorInitialRpm,80,OC-only rotor initial speed rpm; separate from lab initialRpm",
         "ocRotorDamping,0.0006,OC-only rotor viscous damping N m s/rad; separate from lab damping",
-        "ocRotorDrive,0,\"OC-only external rotor torque N m; default 0, separate from lab drive\"",
+        "ocRotorDrive,0.05,\"OC-only external rotor torque N m; default 0, separate from lab drive\"",
         "ocRotorPhaseDeg,0,\"OC-only rotor initial angle deg; default 0, separate from lab phaseDeg\"",
         "ocSlotA,0,0..12 /13",
         "ocSlotB,4,0..12 /13",
         "ocSlotC,8,0..12 /13",
-        "ocHeightA,-12,mm vs rotor plane",
-        "ocHeightB,0,mm",
-        "ocHeightC,12,mm",
+        "ocStatorHeightA,6,\"OC stator A centre height above tabletop mm; adjustable 6..120, initial default12\"",
+        "ocStatorHeightB,12,OC stator B centre height above tabletop mm; initial default22",
+        "ocStatorHeightC,18,OC stator C centre height above tabletop mm; initial default32",
+        "ocHeightA,-10,internal mm vs rotor plane = ocStatorHeightA-16; not a free slider",
+        "ocHeightB,-4,internal mm vs rotor plane = ocStatorHeightB-16",
+        "ocHeightC,2,internal mm vs rotor plane = ocStatorHeightC-16",
         "ocStatorDampingA,0.00004,OC-only ring A rotational damping N m s/rad",
         "ocStatorInitialRpmA,0,OC-only ring A initial angular speed rpm",
         "ocStatorPhaseA,0,OC-only ring A initial angle offset from slot radial deg",
@@ -2812,13 +2830,13 @@
       ],
       "historyLines": [
         "seq,time_iso,perf_ms,sim_time_s,theta_deg,trigger,Etor_Epol,toroidalFraction,pol_m0,tor_m0,pol_m8_pair,tor_m8_pair,dominantPolMode,dominantTorMode,m0_significant,m0_closedLoops,nearRationalGlobalStreamlines,gap_mm,phase_signature,m0_fluxExtrema,m0_fluxIds,m0_iota_first,m0_iotaMedian,m0_iotaMin,m0_iotaMax,m0_bestRational,m0_bestRationalDistance,m0_rangeContains1_12,m0_rangeContains1_8,m0_near1_12,m0_near1_8",
-        "1,2026-12-17T14:46:13.977Z,59,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
-        "2,2026-12-17T14:46:14.000Z,21.5,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
+        "1,2026-12-18T13:06:03.608Z,110.9,0,22.5000,manual,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false",
+        "2,2026-12-18T13:06:03.647Z,37.5,0,22.5000,export,0.34382879,0.25585759,3.55834012e-32,2.93370990e-32,4.12676349e-30,3.98121168e-30,4,4,false,0,false,28,180.000;180.000;180.000;180.000;180.000;180.000;180.000;180.000,0,,,,,,,,false,false,false,false"
       ],
       "zip": {
         "name": "magnet-motor-lab-data-package.zip",
         "type": "application/zip",
-        "size": 16080
+        "size": 16494
       }
     },
     "initialRpm22": {
@@ -3054,27 +3072,27 @@
   "fieldPixels": {
     "w": 430,
     "h": 418,
-    "uniqueQuantized": 744,
+    "uniqueQuantized": 693,
     "nonDarkRatio": 0.963
   },
   "shellVisual": {
     "param": true,
     "visible": true,
     "stats": {
-      "tris": 35672,
+      "tris": 35320,
       "levels_mT": [
-        7.3724544657478726,
-        24.128032796993036
+        7.50671997359542,
+        24.567447186312283
       ],
       "grid": [
         24,
         36,
         36
       ],
-      "max_mT": 134.04462664996132,
-      "ms": 51.19999999552965
+      "max_mT": 136.4858177017349,
+      "ms": 44.0999999998603
     },
-    "triangles": 167510,
+    "triangles": 166782,
     "fps": 20
   },
   "gapCompare": {
@@ -3242,20 +3260,20 @@
     "before": {
       "count": 24,
       "p": [
-        0.08457132428884506,
-        -0.2767658233642578,
-        0.6287004947662354
+        0.18838319182395935,
+        -0.1952487975358963,
+        0.6881605386734009
       ]
     },
     "after": {
       "count": 24,
       "p": [
-        -0.3985763490200043,
-        -0.7740922570228577,
-        0.3883126974105835
+        -0.2302342802286148,
+        -0.541147768497467,
+        0.4955231845378876
       ]
     },
-    "moved": 0.7338607149567541
+    "moved": 0.5761907984585423
   },
   "torusMirror": {
     "params": {
@@ -3332,13 +3350,13 @@
     "before": {
       "p0": [
         0.14000000059604645,
-        -0.4630703032016754,
-        -0.9088266491889954
+        -0.3992011547088623,
+        -0.9386364817619324
       ],
       "p1": [
         -0.14000000059604645,
-        -0.4630703032016754,
-        -0.9088266491889954
+        -0.3992011547088623,
+        -0.9386364817619324
       ]
     },
     "after": {
@@ -3353,8 +3371,8 @@
         -1.011957049369812
       ]
     },
-    "moved0": 0.3507353807311417,
-    "moved1": 0.3507353807311417
+    "moved0": 0.28109222674214784,
+    "moved1": 0.28109222674214784
   },
   "torusMirrorManualD": {
     "attempt": "0.40",
@@ -3793,16 +3811,16 @@
   "panelOpen": {
     "open": true,
     "inert": false,
-    "x": 958.8914184570312,
+    "x": 1020.8125,
     "y": 16,
-    "w": 465.99993896484375,
+    "w": 403.1875,
     "h": 968,
-    "right": 1424.891357421875,
+    "right": 1424,
     "toggleText": "收起参数",
     "aria": "true",
     "dock": {
-      "x": 958,
-      "w": 466
+      "x": 634.421875,
+      "w": 374.390625
     },
     "scrim": "1"
   },
@@ -3812,19 +3830,19 @@
     "arrowsVisible": true,
     "panelOpen": true,
     "panelRect": {
-      "x": 958,
+      "x": 1020.8125,
       "y": 16,
-      "w": 466,
+      "w": 403.1875,
       "h": 968
     },
     "panelBody": {
-      "x": 959,
-      "y": 425,
-      "w": 464,
-      "h": 473.8
+      "x": 1021.8,
+      "y": 131.9,
+      "w": 401.2,
+      "h": 766.9
     },
-    "panelScrollTop": 1508,
-    "panelTextLen": 3470,
+    "panelScrollTop": 1303,
+    "panelTextLen": 2697,
     "panelVisible": true,
     "checkedAfterSecondClick": false
   },
@@ -3835,7 +3853,7 @@
     "aria": "false"
   },
   "dataPackageZip": {
-    "size": 16080,
+    "size": 16494,
     "type": "application/zip",
     "first4": [
       80,
@@ -3846,9 +3864,9 @@
     "file": "_check/qa-package-test.zip"
   },
   "densityDefaultPerf": {
-    "frames": 17,
-    "ms": 1403.9,
-    "fps": 12.11,
+    "frames": 14,
+    "ms": 1423,
+    "fps": 9.84,
     "telemetryFps": 20,
     "triangles": 187428,
     "lines": 216,
@@ -3860,9 +3878,9 @@
     "drawMeshes": 2
   },
   "density1Perf": {
-    "frames": 19,
-    "ms": 1437.5,
-    "fps": 13.22,
+    "frames": 16,
+    "ms": 1475.8,
+    "fps": 10.84,
     "telemetryFps": 20,
     "triangles": 151998,
     "lines": 80,
@@ -3874,9 +3892,9 @@
     "drawMeshes": 2
   },
   "density4Perf": {
-    "frames": 18,
-    "ms": 1439.7,
-    "fps": 12.5,
+    "frames": 14,
+    "ms": 1497,
+    "fps": 9.35,
     "telemetryFps": 20,
     "triangles": 179718,
     "lines": 304,
@@ -3888,9 +3906,9 @@
     "drawMeshes": 2
   },
   "density8Perf": {
-    "frames": 18,
-    "ms": 1434.4,
-    "fps": 12.55,
+    "frames": 16,
+    "ms": 1413.2,
+    "fps": 11.32,
     "telemetryFps": 20,
     "triangles": 216630,
     "lines": 624,
@@ -3902,7 +3920,7 @@
     "drawMeshes": 2
   },
   "gifExport": {
-    "size": 766547,
+    "size": 773128,
     "width": 360,
     "height": 360,
     "frames": 18,
@@ -4131,7 +4149,7 @@
     ],
     "bottomUnique": 9,
     "paletteBytes": 256,
-    "encodeMs": 4626.7,
+    "encodeMs": 6434.3,
     "name": "magnet-motor-lab-sticker.gif",
     "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 18帧 · |B|",
     "buttonDisabled": false,
@@ -4151,7 +4169,7 @@
     "buttonDisabled": false
   },
   "gifExportActual": {
-    "size": 782022,
+    "size": 775239,
     "width": 360,
     "height": 360,
     "frames": 18,
@@ -4379,7 +4397,7 @@
       2446388030
     ],
     "bottomUnique": 9,
-    "encodeMs": 4731.4,
+    "encodeMs": 6530.8,
     "name": "magnet-motor-lab-sticker-actual-rpm.gif",
     "buttonText": "GIF 导出微信动图 真机当前 · 15.00 rpm 反转 · 18帧 · |B|",
     "buttonDisabled": false,
@@ -4395,7 +4413,7 @@
   },
   "gifExportVariants": {
     "signed": {
-      "size": 925130,
+      "size": 918365,
       "width": 360,
       "height": 360,
       "frames": 24,
@@ -4518,7 +4536,7 @@
         2567031561
       ],
       "bottomUnique": 24,
-      "encodeMs": 4824.7,
+      "encodeMs": 8493.4,
       "name": "magnet-motor-lab-sticker-signed-24f.gif",
       "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 24帧 · Bx±",
       "buttonDisabled": false,
@@ -4533,7 +4551,7 @@
       ]
     },
     "vector": {
-      "size": 520785,
+      "size": 525459,
       "width": 360,
       "height": 360,
       "frames": 12,
@@ -4608,7 +4626,7 @@
         1491966101
       ],
       "bottomUnique": 12,
-      "encodeMs": 3681.6,
+      "encodeMs": 7550.1,
       "name": "magnet-motor-lab-sticker-vector-12f.gif",
       "buttonText": "GIF 导出微信动图 假说巡航 · 22.24 rpm · 12帧 · B矢量",
       "buttonDisabled": false,
@@ -4633,12 +4651,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -4675,6 +4696,7 @@
         "hypothesisMode": false,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -4759,12 +4781,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -4801,6 +4826,7 @@
         "hypothesisMode": false,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -4885,12 +4911,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -4927,6 +4956,7 @@
         "hypothesisMode": false,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -5011,12 +5041,15 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
         "ocRotorInitialRpm": 80,
         "ocRotorDamping": 0.0006,
-        "ocRotorDrive": 0,
+        "ocRotorDrive": 0.05,
         "ocRotorPhaseDeg": 0,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
@@ -5053,6 +5086,7 @@
         "hypothesisMode": false,
         "hypPower": 0.068,
         "fieldSlice": "right",
+        "fieldSliceOc": "ocB",
         "showField3D": false,
         "showFieldShells": true,
         "showFieldContours": true,
@@ -5164,7 +5198,7 @@
     "outlineStats": true,
     "readout": "θ0 22.5° · B₀1.0mT · RMS 0.54% · Fibonacci逐层 14层/540°",
     "tuneText": "黄金极限蛋调相已应用：8对相位 106.2° / 203.1° / 243.4° / 125.2° / 169.0° / 259.4° / 139.8° / 198.6°；保持8/8、alt-radial、Br1.30T、Δx28mm、θ0=22.5°、中面切面，已暂停。金色蛋螺旋14层/总转角540°（Fibonacci逐层；RMS径向残差0.535%）。",
-    "mapDigest": 368566215,
+    "mapDigest": 2292900200,
     "phasesInfo": "当前混合：1 对 106.226045° · 1 对 203.088442° · 1 对 243.376953° · 1 对 125.209134° · 1 对 168.995044° · 1 对 259.420031° · 1 对 139.793323° · 1 对 198.62779°。"
   },
   "farFieldClosure": {
@@ -5183,7 +5217,7 @@
       "global": 40,
       "points": 8125,
       "mergedVertices": 32780,
-      "ms": 82.80000000447035,
+      "ms": 107.39999999990687,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5229,7 +5263,7 @@
         0
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 82.8ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 22.5ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 107.4ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 35.0ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
     },
     "compactOff": {
       "checkbox": false,
@@ -5246,7 +5280,7 @@
       "global": 40,
       "points": 4314,
       "mergedVertices": 17536,
-      "ms": 67.29999999701977,
+      "ms": 58.299999999813735,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5292,7 +5326,7 @@
         0
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 17,536顶点 · 建立 67.3ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 22.5ms；极区闭合 局部 176/176，全局 30/40（远场出界 10 条，可勾“远场延拓”）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 17,536顶点 · 建立 58.3ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 35.0ms；极区闭合 局部 176/176，全局 30/40（远场出界 10 条，可勾“远场延拓”）"
     },
     "restoredOn": {
       "checkbox": true,
@@ -5309,7 +5343,7 @@
       "global": 40,
       "points": 8125,
       "mergedVertices": 32780,
-      "ms": 50.600000001490116,
+      "ms": 84.10000000009313,
       "termination": {
         "local": {
           "poleRegion": 176,
@@ -5394,7 +5428,7 @@
         -1.8396372426940366
       ],
       "colorMode": "termination",
-      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 50.6ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 22.5ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
+      "telemetry": "合并场线网格：当前 216条 · 2 mesh · 32,780顶点 · 建立 84.1ms ｜ 基准1.0×：80条 · 6,256顶点 · 建立 35.0ms；极区闭合 局部 176/176，全局 38/40（远场出界 2 条）"
     }
   },
   "fieldAutoFrameOnToggle": {
@@ -5930,7 +5964,7 @@
       "lines": 18,
       "points": 8624,
       "maxSteps": 261,
-      "ms": 34.3,
+      "ms": 35.4,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -5950,10 +5984,13 @@
       "streamMaxAbsXWorld": 1.4697949060398463,
       "color": "#f45cff",
       "shellColor": "#8a6cff",
+      "equatorLocalX": 0,
+      "equatorWorldY": 0,
+      "rotorPlaneWorldY": 0,
       "seedCount": 18
     },
     "digest": 3669624663,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.50, Z=1.50, a=0.00 → 球形半径1.50world（包住定子层外半径1.42）, 刀瓣n=3, ε=0.08, M₁=0.08, 旋流Ω=2.0, 相位=0.35；18条流线/8624点，包络最大径向1.455world，34.3ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.50, Z=1.50, a=0.00 → 球形半径1.50world（包住定子层外半径1.42）, 刀瓣n=3, ε=0.08, M₁=0.08, 旋流Ω=2.0, 相位=0.35；18条流线/8624点，包络最大径向1.455world，35.4ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6000,7 +6037,7 @@
       "lines": 18,
       "points": 6054,
       "maxSteps": 261,
-      "ms": 11.1,
+      "ms": 16.4,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6020,10 +6057,13 @@
       "streamMaxAbsXWorld": 1.2278495467761241,
       "color": "#f45cff",
       "shellColor": "#8a6cff",
+      "equatorLocalX": 0,
+      "equatorWorldY": 0,
+      "rotorPlaneWorldY": 0,
       "seedCount": 18
     },
     "digest": 3336828943,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.25, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6054点，包络最大径向1.252world，11.1ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.25, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6054点，包络最大径向1.252world，16.4ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6059,7 +6099,7 @@
       "lines": 18,
       "points": 6128,
       "maxSteps": 261,
-      "ms": 15.5,
+      "ms": 19.5,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6079,10 +6119,13 @@
       "streamMaxAbsXWorld": 1.2271026843275867,
       "color": "#f45cff",
       "shellColor": "#8a6cff",
+      "equatorLocalX": 0,
+      "equatorWorldY": 0,
+      "rotorPlaneWorldY": 0,
       "seedCount": 18
     },
     "digest": 1139719865,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6128点，包络最大径向1.299world，15.5ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.25, a=-0.20, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6128点，包络最大径向1.299world，19.5ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6114,7 +6157,7 @@
       "lines": 18,
       "points": 6299,
       "maxSteps": 261,
-      "ms": 16.9,
+      "ms": 17.7,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6134,10 +6177,13 @@
       "streamMaxAbsXWorld": 1.256053259404414,
       "color": "#f45cff",
       "shellColor": "#8a6cff",
+      "equatorLocalX": 0,
+      "equatorWorldY": 0,
+      "rotorPlaneWorldY": 0,
       "seedCount": 18
     },
     "digest": 142760685,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.30, a=0.00 → 球形半径1.30world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6299点，包络最大径向1.270world，16.9ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.30, Z=1.30, a=0.00 → 球形半径1.30world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6299点，包络最大径向1.270world，17.7ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6169,7 +6215,7 @@
       "lines": 18,
       "points": 6577,
       "maxSteps": 261,
-      "ms": 18.9,
+      "ms": 17.4,
       "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
       "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
       "params": {
@@ -6189,10 +6235,13 @@
       "streamMaxAbsXWorld": 1.3534033439283915,
       "color": "#f45cff",
       "shellColor": "#8a6cff",
+      "equatorLocalX": 0,
+      "equatorWorldY": 0,
+      "rotorPlaneWorldY": 0,
       "seedCount": 18
     },
     "digest": 1773677439,
-    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.40, Z=1.40, a=0.00 → 球形半径1.40world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6577点，包络最大径向1.361world，18.9ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
+    "readout": "Koilon假说流场（非B场、不入磁通/转矩账本）：ψ=z_K ρ²(1−η²)，η=ρ/ρ_e(z_K)，ρ_e=R√(1−(z_K/Z)²)(1+a z_K/Z)。R=1.40, Z=1.40, a=0.00 → 球形半径1.40world（未包住定子层外半径1.42）, 刀瓣n=5, ε=0.20, M₁=0.20, 旋流Ω=1.0, 相位=1.00；18条流线/6577点，包络最大径向1.361world，17.4ms。仅运动学类比，不是Maxwell场、不是Kryon原式复刻、无能量增益声明。",
     "color": "f45cff",
     "shellColor": "8a6cff",
     "bFieldPoints": 8125,
@@ -6932,8 +6981,8 @@
     "bootstrap": 400,
     "bootstrapBlock": 32,
     "biasTorque_Nm": 0.25,
-    "elapsedMs": 172.8,
-    "text": "闭合转矩积分审计（H0: R_T=∮τmag dθ+ΔU=0；静态点偶极零假设，非实测）\n20组几何：定子/转子数、Br、Δx、相位、pattern；N=512 θ/圈，moving-block bootstrap B=400（块长32）\n全部闭合残差在数值噪声内=true；注入+κ恒定探针 τbias=0.25Nm 的对照全部检出=true；最大|R_T|=7.922e-9mJ，最大|R_T|/∫|τ|dθ=1.576e-11；耗时172.8ms。\nR_T定义：W_torque=∮τmag dθ，ΔU=Uend−Ustart，R_T=W_torque+ΔU。bootstrap 95%区间是对θ区块重采样的离散不确定性，不是实验置信度。\n注意：这里∮τdθ来自同一势能数值差分，若系统无额外非保守项它应闭合到数值误差；真正发现额外能量还需装置实测输入/输出/热/内部能，本表不能把“0”当作已经证明不存在任何新物理。",
+    "elapsedMs": 192.2,
+    "text": "闭合转矩积分审计（H0: R_T=∮τmag dθ+ΔU=0；静态点偶极零假设，非实测）\n20组几何：定子/转子数、Br、Δx、相位、pattern；N=512 θ/圈，moving-block bootstrap B=400（块长32）\n全部闭合残差在数值噪声内=true；注入+κ恒定探针 τbias=0.25Nm 的对照全部检出=true；最大|R_T|=7.922e-9mJ，最大|R_T|/∫|τ|dθ=1.576e-11；耗时192.2ms。\nR_T定义：W_torque=∮τmag dθ，ΔU=Uend−Ustart，R_T=W_torque+ΔU。bootstrap 95%区间是对θ区块重采样的离散不确定性，不是实验置信度。\n注意：这里∮τdθ来自同一势能数值差分，若系统无额外非保守项它应闭合到数值误差；真正发现额外能量还需装置实测输入/输出/热/内部能，本表不能把“0”当作已经证明不存在任何新物理。",
     "hypothesis": "H0: R_T = ∮τmag dθ + ΔU = 0 on a closed static cycle; κ=0"
   },
   "energyAfterTorque": {
@@ -7874,7 +7923,7 @@
     }
   },
   "eggFourier": {
-    "elapsed_ms": 52.2,
+    "elapsed_ms": 51.8,
     "result": {
       "thetaDeg": 22.5,
       "meanAngleDeg": 22.5,
@@ -8168,10 +8217,10 @@
     "initialReadout": "θ=22.5° · 16×24×64 · soft30mm\nE环/E极 = 0.68246 → 环向占 |B|² 能 40.5634%\nm=0：极向 0.0755%，环向 ≈0\nm=±8：极向 1.2785%，环向 4.4818%\n主极向 m=±4：61.4122%；主环向 m=±4：33.1885%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
     "open": true,
     "after": {
-      "thetaDeg": 33.83519310401448,
-      "readout": "θ=5.6° · 16×24×64 · soft30mm\nE环/E极 = 0.70243 → 环向占 |B|² 能 41.2605%\nm=0：极向 0.0814%，环向 ≈0\nm=±8：极向 1.3783%，环向 4.6941%\n主极向 m=±4：58.4081%；主环向 m=±4：30.0518%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
-      "firstLine": "θ=5.6° · 16×24×64 · soft30mm",
-      "lastResultTheta": 5.641696894694578,
+      "thetaDeg": 33.05233430045065,
+      "readout": "θ=-11.3° · 16×24×64 · soft30mm\nE环/E极 = 0.69677 → 环向占 |B|² 能 41.0646%\nm=0：极向 0.0800%，环向 ≈0\nm=±8：极向 1.3544%，环向 4.6503%\n主极向 m=±4：59.1131%；主环向 m=±4：30.6176%\n判定：m=0极向ψ闭合等值线 8 条 → 有闭合通量面；ι=1.023e-7–2.636e-6，最近低阶有理 1/12 Δ=8.33e-2（否，偏离p/q q≤12）；Bφ0极小→环向推进很弱",
+      "firstLine": "θ=-11.3° · 16×24×64 · soft30mm",
+      "lastResultTheta": -11.260991367666186,
       "closedLoops": 8
     },
     "changed": true,
@@ -8184,17 +8233,17 @@
       },
       "last": {
         "seq": 5,
-        "timeIso": "2026-12-17T14:47:20.853Z",
-        "perfMs": 35.8,
-        "simTime_s": 1,
-        "thetaDeg": 5.641696894694578,
+        "timeIso": "2026-12-18T13:07:35.590Z",
+        "perfMs": 29.1,
+        "simTime_s": 0.9,
+        "thetaDeg": -11.260991367666186,
         "trigger": "auto",
-        "Etor_Epol": 0.7024310805339854,
-        "toroidalFraction": 0.412604708975156,
-        "pol_m0": 0.0008138312329762458,
-        "tor_m0": 2.9759078138200057e-12,
-        "pol_m8_pair": 0.013782532746979532,
-        "tor_m8_pair": 0.04694077242399176,
+        "Etor_Epol": 0.6967716768172864,
+        "toroidalFraction": 0.4106455136758609,
+        "pol_m0": 0.0007997403504364077,
+        "tor_m0": 2.9481349561923596e-12,
+        "pol_m8_pair": 0.013543898442753026,
+        "tor_m8_pair": 0.04650269454213702,
         "dominantPolMode": 4,
         "dominantTorMode": 4,
         "m0_significant": true,
@@ -8204,12 +8253,12 @@
         "phaseSignature": "106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628",
         "m0_fluxExtrema": 2,
         "m0_fluxIds": "1;2;3;4;5;6;7;8",
-        "m0_iota_first": 1.0225665161983035e-7,
-        "m0_iotaMedian": 0.0000011860126144066457,
-        "m0_iotaMin": 1.0225665161983035e-7,
-        "m0_iotaMax": 0.000002635749214784927,
+        "m0_iota_first": 1.0225665162489533e-7,
+        "m0_iotaMedian": 0.0000011860126144902336,
+        "m0_iotaMin": 1.0225665162489533e-7,
+        "m0_iotaMax": 0.0000026357492152289872,
         "m0_bestRational": "1/12",
-        "m0_bestRationalDistance": 0.08333069758411854,
+        "m0_bestRationalDistance": 0.0833306975841181,
         "m0_rangeContains1_12": false,
         "m0_rangeContains1_8": false,
         "m0_near1_12": false,
@@ -8255,15 +8304,15 @@
       ]
     },
     "packageHistory": {
-      "rows": 6,
+      "rows": 7,
       "header": "seq,time_iso,perf_ms,sim_time_s,theta_deg,trigger,Etor_Epol,toroidalFraction,pol_m0,tor_m0,pol_m8_pair,tor_m8_pair,dominantPolMode,dominantTorMode,m0_significant,m0_closedLoops,nearRationalGlobalStreamlines,gap_mm,phase_signature,m0_fluxExtrema,m0_fluxIds,m0_iota_first,m0_iotaMedian,m0_iotaMin,m0_iotaMax,m0_bestRational,m0_bestRationalDistance,m0_rangeContains1_12,m0_rangeContains1_8,m0_near1_12,m0_near1_8",
       "triggers": {
         "open": 3,
         "manual": 1,
-        "auto": 1,
+        "auto": 2,
         "export": 1
       },
-      "last": "6,2026-12-17T14:47:21.599Z,45.5,1.5,33.4904,export,0.66821763,0.40055783,7.16416241e-4,2.75382495e-12,1.21327738e-2,4.34377267e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574921e-6,1/12,8.33306976e-2,false,false,false,false"
+      "last": "7,2026-12-18T13:07:36.704Z,41.7,1.6,27.5083,export,0.67508671,0.40301598,7.35439647e-4,2.79818433e-12,1.24549423e-2,4.41374337e-2,4,4,true,8,false,28,106.226;203.088;243.377;125.209;168.995;259.420;139.793;198.628,2,1;2;3;4;5;6;7;8,1.02256652e-7,1.18601261e-6,1.02256652e-7,2.63574921e-6,1/12,8.33306976e-2,false,false,false,false"
     }
   },
   "m0Scan": {
@@ -8970,12 +9019,12 @@
         "fluxTrackMap": "F1=T104|F2=T105|F3=T106|F4=T107|F5=T108|F6=T109|F7=T110|F8=T111"
       }
     ],
-    "elapsedMs": 9137.1,
-    "thetaAtEnd": 0.48010968801812376,
+    "elapsedMs": 9552,
+    "thetaAtEnd": 0.2586195407916527,
     "heatmapPhase": "egg",
-    "heatmapDigest": 3942526747,
+    "heatmapDigest": 3193080939,
     "heatmapBrightSamples": 9912,
-    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 9137.1ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
+    "formatted": "参数网格扫描：627状态 = 19个θ(0–180°,10°) × 11个Δx(10–160mm) × 3相位；用时 9552ms。\n· all180：闭合 0/209；ι中位 —\n· egg：闭合 209/209；ι中位 8.660e-7–1.285e-6\n· half-egg：闭合 209/209；ι中位 2.063e-6–3.060e-6\n低阶有理面审计（全网格）：1/12 范围命中0格/近邻0格/minΔ=8.333e-2；1/8 范围命中0格/近邻0格/minΔ=1.250e-1；1/6 范围命中0格/近邻0格/minΔ=1.667e-1；1/5 范围命中0格/近邻0格/minΔ=2.000e-1；1/4 范围命中0格/近邻0格/minΔ=2.500e-1；1/3 范围命中0格/近邻0格/minΔ=3.333e-1；2/5 范围命中0格/近邻0格/minΔ=4.000e-1；1/2 范围命中0格/近邻0格/minΔ=5.000e-1。\n→ 未见ι穿过1/12或1/8（范围命中/近邻均0）；全部闭合面ι中位范围 8.660e-7–3.060e-6。可在下方查看ι(Δx,θ)热图并导出CSV/PNG。",
     "heatmapReadout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
     "thetaRestored": true
   },
@@ -8983,30 +9032,30 @@
     "csv": "_check/m0-iota-grid.csv",
     "csvBytes": 133568,
     "heatmap": "_check/m0-iota-heatmap-egg.png",
-    "pngBytes": 60572
+    "pngBytes": 60568
   },
   "m0HeatmapPhases": {
     "egg": {
       "phase": "egg",
-      "digest": 3942526747,
+      "digest": 3193080939,
       "readout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "egg"
     },
     "half": {
       "phase": "half-egg",
-      "digest": 196358608,
+      "digest": 1403214040,
       "readout": "热图：半插值蛋相位；627状态；闭合胞 209/209；ι中位范围 2.063e-6–3.060e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "half-egg"
     },
     "all180": {
       "phase": "all180",
-      "digest": 439937020,
+      "digest": 470835390,
       "readout": "热图：全180°；627状态；闭合胞 0/209；ι中位范围 无闭合→无定义。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "all180"
     },
     "restored": {
       "phase": "egg",
-      "digest": 3942526747,
+      "digest": 3193080939,
       "readout": "热图：金色蛋相位；627状态；闭合胞 209/209；ι中位范围 8.660e-7–1.285e-6。1/12/1/8范围命中 0/0；近邻 0/0。",
       "stored": "egg"
     }
@@ -9299,8 +9348,8 @@
         "iotaMedianMax": 0.0000012846667223071354
       }
     },
-    "elapsedMs": 16340.2,
-    "formatted": "扩展维度扫描：1125状态 = Br 0.8/1/1.3/1.6/2T × 相位t 0/0.25/0.5/0.75/1 × θ 9档 × Δx 5档；用时 16340.2ms。\nt=0.00（all180）：闭合 0/225，ι中位 —\nt=0.25（mix-0.25）：闭合 225/225，ι中位 3.406e-6–6.406e-6\nt=0.50（half-egg）：闭合 225/225，ι中位 1.627e-6–3.060e-6\nt=0.75（mix-0.75）：闭合 225/225，ι中位 1.007e-6–1.894e-6\nt=1.00（egg）：闭合 225/225，ι中位 6.830e-7–1.285e-6\n→ 1/12、1/8等8个目标均范围命中0/近邻0；ι全闭合面范围 4.902e-8–1.314e-5。Br不变性：180组完整序列最大相对差 1.61e-7。",
+    "elapsedMs": 17512.5,
+    "formatted": "扩展维度扫描：1125状态 = Br 0.8/1/1.3/1.6/2T × 相位t 0/0.25/0.5/0.75/1 × θ 9档 × Δx 5档；用时 17512.5ms。\nt=0.00（all180）：闭合 0/225，ι中位 —\nt=0.25（mix-0.25）：闭合 225/225，ι中位 3.406e-6–6.406e-6\nt=0.50（half-egg）：闭合 225/225，ι中位 1.627e-6–3.060e-6\nt=0.75（mix-0.75）：闭合 225/225，ι中位 1.007e-6–1.894e-6\nt=1.00（egg）：闭合 225/225，ι中位 6.830e-7–1.285e-6\n→ 1/12、1/8等8个目标均范围命中0/近邻0；ι全闭合面范围 4.902e-8–1.314e-5。Br不变性：180组完整序列最大相对差 1.61e-7。",
     "heatmapDigest": 2643902497,
     "heatmapBrightSamples": 9148,
     "heatmapReadout": "Br×相位t热图：固定Δx28mm,θ22.5°；25格。全局目标审计 1/12 范围命中0/近邻0；1/8 范围命中0/近邻0；Br不变最大相对差 1.61e-7。",
@@ -14065,8 +14114,8 @@
     "eventTypes": {
       "count-change": 154
     },
-    "elapsedMs": 43075.2,
-    "formatted": "分岔边界局部加密：粗网格闭合数跳变边 266条，保持闭合数但T身份替换边 0条；粗网格θ不变=true；细扫 1442状态 + 二分 1386次，用时 43075.2ms。\n得到 154条边界事件（含0条同闭合数身份替换；7个θ代表，二分宽度≤0.002mm），闭面数范围 4–9。\nB1 egg/θ0°：8→7 @Δx≈10.782mm，消失[T8] 新生[]\nB2 egg/θ0°：7→8 @Δx≈18.751mm，消失[] 新生[T9]\nB3 egg/θ0°：8→7 @Δx≈31.706mm，消失[T7] 新生[]\nB4 egg/θ0°：7→6 @Δx≈33.448mm，消失[T9] 新生[]\n…全部见CSV",
+    "elapsedMs": 45380.9,
+    "formatted": "分岔边界局部加密：粗网格闭合数跳变边 266条，保持闭合数但T身份替换边 0条；粗网格θ不变=true；细扫 1442状态 + 二分 1386次，用时 45380.9ms。\n得到 154条边界事件（含0条同闭合数身份替换；7个θ代表，二分宽度≤0.002mm），闭面数范围 4–9。\nB1 egg/θ0°：8→7 @Δx≈10.782mm，消失[T8] 新生[]\nB2 egg/θ0°：7→8 @Δx≈18.751mm，消失[] 新生[T9]\nB3 egg/θ0°：8→7 @Δx≈31.706mm，消失[T7] 新生[]\nB4 egg/θ0°：7→6 @Δx≈33.448mm，消失[T9] 新生[]\n…全部见CSV",
     "allBracketWidthsAtMost002": true,
     "allMapsMatchCounts": true,
     "unresolvedCount": 0,
@@ -14118,7 +14167,7 @@
     ]
   },
   "topologyBifurcation": {
-    "historyBefore": 7,
+    "historyBefore": 8,
     "all180": {
       "closedLoops": 0,
       "iotaMedian": null,
@@ -14161,10 +14210,10 @@
       "readout": "m=0 Poincaré：70条种子流线；ψ等值线19档 → 闭合通量面 8（ψ局部极值点 2）；max|Bφ0|/max|Bpol0|=1.34e-4；ι范围 1.0226e-7–2.6357e-6，最近有理 1/12（Δ=8.33e-2，q≤12，tol1e-3）；通量面编号 F1 F2 F3 F4 F5 F6 F7 F8（由内到外按面积）"
     },
     "phaseChanged": true,
-    "historyCountAfter": 9,
+    "historyCountAfter": 10,
     "postBifurcationIotaInvariant": {
-      "closedEntries": 8,
-      "closedWithFiniteIota": 8,
+      "closedEntries": 9,
+      "closedWithFiniteIota": 9,
       "zeroEntries": 1,
       "zeroWithIota": 0
     }
@@ -14230,6 +14279,7 @@
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
+      "ocHeightAboveTableMm": [],
       "Krotor_mJ": 0,
       "Ksecondary_mJ": 0,
       "statorMagnets": 20,
@@ -14315,7 +14365,7 @@
       "stride": 2,
       "seed": "0xDECAF123",
       "evals": 9423,
-      "elapsedMs": 16224.8
+      "elapsedMs": 16903.7
     },
     "rmsPercent": 1.658,
     "maxPercent": 3.9247,
@@ -14326,7 +14376,7 @@
     "outline": true,
     "outlineStats": true,
     "readout": "[10/12反演] θ0 22.5° · B₀1.0mT · RMS 1.66% · Fibonacci逐层 14层/540°",
-    "status": "已按你当前设置求解：定子每层 10 枚、转子 12 枚、alt-radial、Br 1.3T、Δx 28mm、θ0 22.5°（全部保留）。相位 202.5° / 73.1° / 12.3° / 316.5° / 151.6° / 30.2° / 7.1° / 56.0° / 51.8° / 357.3°；120射线RMS径向残差 1.658%，max 3.92%，拟合旋转 γ=133.5°，尺度 s=0.630；9423次评估/16225ms。已切中面、开金色蛋螺旋并暂停。",
+    "status": "已按你当前设置求解：定子每层 10 枚、转子 12 枚、alt-radial、Br 1.3T、Δx 28mm、θ0 22.5°（全部保留）。相位 202.5° / 73.1° / 12.3° / 316.5° / 151.6° / 30.2° / 7.1° / 56.0° / 51.8° / 357.3°；120射线RMS径向残差 1.658%，max 3.92%，拟合旋转 γ=133.5°，尺度 s=0.630；9423次评估/16904ms。已切中面、开金色蛋螺旋并暂停。",
     "buttonText": "套用蛋形调相",
     "buttonDisabled": false,
     "objects": {
@@ -14406,6 +14456,7 @@
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
+      "ocHeightAboveTableMm": [],
       "Krotor_mJ": 0,
       "Ksecondary_mJ": 0,
       "statorMagnets": 20,
@@ -14430,9 +14481,12 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
       "ocStatorDampingC": 0.00004,
@@ -14446,7 +14500,7 @@
       "ocStatorCountFixed": 3,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "labInitialRpm": 0,
       "labDamping": 0.012,
@@ -14471,15 +14525,17 @@
       "ocRotorInitialRpmOut": "80 rpm",
       "ocRotorDamping": "0.6",
       "ocRotorDampingOut": "0.60 mN·m·s/rad",
-      "ocRotorDrive": "0",
-      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
       "ocRotorPhaseDeg": "0",
       "ocRotorPhaseDegOut": "0.0°",
       "labArrowDisplay": "none",
       "labNotesDisplay": "none",
       "tuneStatusDisplay": "none",
       "tuneBtnDisplay": "none",
-      "ocNotesDisplay": "block"
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
     },
     "physics": {
       "layout": "oc",
@@ -14496,9 +14552,9 @@
         8
       ],
       "heightM": [
-        -0.012,
-        0,
-        0.012
+        -0.01,
+        -0.004,
+        0.002
       ],
       "rotorOrbitM": 0.060325,
       "statorOrbitM": 0.085725,
@@ -14517,9 +14573,9 @@
       "statorHolder": "loose clearance on screw / no bearing",
       "statorMagnetization": "diametric/radial through curved sides",
       "angles": [
-        0,
-        1.933287786824488,
-        3.866575573648976
+        -0.42947020713025796,
+        -1.2535157482255097,
+        2.7612263620754813
       ],
       "angleGapDeg": [
         110.76923076923077,
@@ -14554,10 +14610,10 @@
       "posts": [
         {
           "type": "CylinderGeometry",
-          "height": 0.040000000000000036,
+          "height": 0.06000000000000005,
           "radius": 0.019,
-          "y": -0.84,
-          "worldY": -0.84
+          "y": -0.83,
+          "worldY": -0.83
         },
         {
           "type": "CylinderGeometry",
@@ -14568,31 +14624,10 @@
         },
         {
           "type": "CylinderGeometry",
-          "height": 0.16000000000000003,
+          "height": 0.12,
           "radius": 0.019,
-          "y": -0.78,
-          "worldY": -0.78
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.012,
-          "radius": 0.075,
-          "y": -0.854,
-          "worldY": -0.854
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.035,
-          "radius": 0.036,
-          "y": -0.7266699999999999,
-          "worldY": -0.7266699999999999
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.28,
-          "radius": 0.019,
-          "y": -0.72,
-          "worldY": -0.72
+          "y": -0.8,
+          "worldY": -0.8
         },
         {
           "type": "CylinderGeometry",
@@ -14605,8 +14640,29 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.6066699999999999,
-          "worldY": -0.6066699999999999
+          "y": -0.76667,
+          "worldY": -0.76667
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.18000000000000005,
+          "radius": 0.019,
+          "y": -0.77,
+          "worldY": -0.77
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7066699999999999,
+          "worldY": -0.7066699999999999
         }
       ],
       "rotorPack": [
@@ -14920,18 +14976,18 @@
     "statorPivots": [
       {
         "pos": [
-          -0.12,
+          -0.1,
           0.8572500000000001,
           0
         ],
         "world": [
           -0.8572500000000002,
-          -0.8199999999999997,
+          -0.7999999999999998,
           0
         ],
-        "rot": 0,
+        "rot": -0.42947020713025796,
         "slot": 0,
-        "heightMm": -12,
+        "heightMm": -10,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -14940,18 +14996,18 @@
       },
       {
         "pos": [
-          0,
+          -0.04,
           -0.30398503941721355,
           0.8015426740420719
         ],
         "world": [
           0.3039850394172134,
-          -0.7000000000000001,
+          -0.74,
           0.8015426740420719
         ],
-        "rot": 1.933287786824488,
+        "rot": -1.2535157482255097,
         "slot": 4,
-        "heightMm": 0,
+        "heightMm": -4,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -14960,18 +15016,18 @@
       },
       {
         "pos": [
-          0.12,
+          0.02,
           -0.6416608388696766,
           -0.5684618987769215
         ],
         "world": [
           0.6416608388696765,
-          -0.5800000000000001,
+          -0.68,
           -0.5684618987769215
         ],
-        "rot": 3.866575573648976,
+        "rot": 2.7612263620754813,
         "slot": 8,
-        "heightMm": 12,
+        "heightMm": 2,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -14986,45 +15042,45 @@
     },
     "fieldHidden": true,
     "tel": {
-      "theta": 0,
-      "w": 8.377580409572781,
-      "t": 0,
-      "playing": false,
+      "theta": 28.296214867380446,
+      "w": 40.58671072606351,
+      "t": 1.0999999999998953,
+      "playing": true,
       "guard": false,
-      "rpm": 80,
-      "K_mJ": 40.35571577334315,
-      "U_mJ": 0.013156409053218226,
-      "E_mJ": 40.36887218239636,
-      "heat_mJ": 0,
-      "work_mJ": 0,
+      "rpm": 387.57453815363135,
+      "K_mJ": 947.2203233034631,
+      "U_mJ": 4.945708200206319,
+      "E_mJ": 952.1660315036695,
+      "heat_mJ": 502.98952577317743,
+      "work_mJ": 1414.7302205432331,
       "hypWork_mJ": 0,
-      "initialE_mJ": 40.36887218239636,
+      "initialE_mJ": 40.399916937479794,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
       "hypPower_mW": 0,
-      "hypP0Effective_mW": 141.67098154698112,
+      "hypP0Effective_mW": 0,
       "hypPowerAtRefSpeed_mW": 0,
-      "hypSpeedFactor": 0.5,
+      "hypSpeedFactor": 1.4967179994007531,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 0,
       "hypRms_T": 0.005715490782014666,
       "hypIdleRpm": 0,
-      "residual_uJ": 0,
+      "residual_uJ": 25.41979613412959,
       "layout": "oc",
       "ocAngles": [
-        0,
-        1.933287786824488,
-        3.866575573648976
+        -0.42947020713025796,
+        -1.2535157482255097,
+        2.7612263620754813
       ],
       "ocOmega": [
-        0,
-        0,
-        0
+        1.4660319624939766,
+        -3.454510182607181,
+        -3.7414889434640908
       ],
       "ocRpm": [
-        0,
-        0,
-        0
+        13.99957401369771,
+        -32.98814229139313,
+        -35.72858759255898
       ],
       "ocSlots": [
         0,
@@ -15032,12 +15088,17 @@
         8
       ],
       "ocHeightMm": [
-        -12,
-        0,
-        12
+        -10,
+        -4,
+        2
       ],
-      "Krotor_mJ": 40.35571577334315,
-      "Ksecondary_mJ": 0,
+      "ocHeightAboveTableMm": [
+        6,
+        12,
+        18
+      ],
+      "Krotor_mJ": 947.1866253476662,
+      "Ksecondary_mJ": 0.033697955797025614,
       "statorMagnets": 3,
       "rotorMagnets": 8,
       "particles": 11,
@@ -15045,11 +15106,11 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11868,
-      "fps": 21
+      "fps": 20
     },
-    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.013mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+    "readout": "OC MPMM点偶极模型：转子 366.7 rpm · 3枚间隙滑动/转动环 -18.6 / 34.9 / 46.5 rpm · t=1.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=847.733mJ · K环=0.049mJ · U=0.647mJ · 账本残差=25.1µJ · 热=409.226mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
-    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
   },
   "ocChanged": {
     "layout": "oc",
@@ -15063,9 +15124,12 @@
       "ocSlotA": 0,
       "ocSlotB": 5,
       "ocSlotC": 8,
-      "ocHeightA": -5,
-      "ocHeightB": 3,
-      "ocHeightC": 17,
+      "ocHeightA": -8,
+      "ocHeightB": 24,
+      "ocHeightC": 80,
+      "ocStatorHeightA": 8,
+      "ocStatorHeightB": 40,
+      "ocStatorHeightC": 96,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
       "ocStatorDampingC": 0.00004,
@@ -15079,7 +15143,7 @@
       "ocStatorCountFixed": 3,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "labInitialRpm": 0,
       "labDamping": 0.012,
@@ -15104,15 +15168,17 @@
       "ocRotorInitialRpmOut": "80 rpm",
       "ocRotorDamping": "0.6",
       "ocRotorDampingOut": "0.60 mN·m·s/rad",
-      "ocRotorDrive": "0",
-      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
       "ocRotorPhaseDeg": "0",
       "ocRotorPhaseDegOut": "0.0°",
       "labArrowDisplay": "none",
       "labNotesDisplay": "none",
       "tuneStatusDisplay": "none",
       "tuneBtnDisplay": "none",
-      "ocNotesDisplay": "block"
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
     },
     "physics": {
       "layout": "oc",
@@ -15129,9 +15195,9 @@
         8
       ],
       "heightM": [
-        -0.005,
-        0.003,
-        0.017
+        -0.008,
+        0.024,
+        0.08
       ],
       "rotorOrbitM": 0.060325,
       "statorOrbitM": 0.085725,
@@ -15150,9 +15216,9 @@
       "statorHolder": "loose clearance on screw / no bearing",
       "statorMagnetization": "diametric/radial through curved sides",
       "angles": [
-        0,
-        2.4166097335306103,
-        3.866575573648976
+        -0.4400928816912201,
+        2.4864478812492203,
+        3.862637101159101
       ],
       "angleGapDeg": [
         138.46153846153845,
@@ -15187,10 +15253,24 @@
       "posts": [
         {
           "type": "CylinderGeometry",
-          "height": 0.10999999999999999,
+          "height": 0.08000000000000007,
           "radius": 0.019,
-          "y": -0.8049999999999999,
-          "worldY": -0.8049999999999999
+          "y": -0.82,
+          "worldY": -0.82
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.4,
+          "radius": 0.019,
+          "y": -0.6599999999999999,
+          "worldY": -0.6599999999999999
         },
         {
           "type": "CylinderGeometry",
@@ -15203,15 +15283,15 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.77667,
-          "worldY": -0.77667
+          "y": -0.48666999999999994,
+          "worldY": -0.48666999999999994
         },
         {
           "type": "CylinderGeometry",
-          "height": 0.19000000000000006,
+          "height": 0.9600000000000001,
           "radius": 0.019,
-          "y": -0.7649999999999999,
-          "worldY": -0.7649999999999999
+          "y": -0.37999999999999995,
+          "worldY": -0.37999999999999995
         },
         {
           "type": "CylinderGeometry",
@@ -15224,29 +15304,8 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.6966699999999999,
-          "worldY": -0.6966699999999999
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.33000000000000007,
-          "radius": 0.019,
-          "y": -0.695,
-          "worldY": -0.695
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.012,
-          "radius": 0.075,
-          "y": -0.854,
-          "worldY": -0.854
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.035,
-          "radius": 0.036,
-          "y": -0.5566699999999999,
-          "worldY": -0.5566699999999999
+          "y": 0.07333000000000009,
+          "worldY": 0.07333000000000009
         }
       ],
       "rotorPack": [
@@ -15560,18 +15619,18 @@
     "statorPivots": [
       {
         "pos": [
-          -0.05,
+          -0.08,
           0.8572500000000001,
           0
         ],
         "world": [
           -0.8572500000000002,
-          -0.7499999999999998,
+          -0.7799999999999998,
           0
         ],
-        "rot": 0,
+        "rot": -0.4400928816912201,
         "slot": 0,
-        "heightMm": -5,
+        "heightMm": -8,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -15580,18 +15639,18 @@
       },
       {
         "pos": [
-          0.03,
+          0.24,
           -0.6416608388696765,
           0.5684618987769218
         ],
         "world": [
           0.6416608388696764,
-          -0.6700000000000002,
+          -0.4600000000000001,
           0.5684618987769218
         ],
-        "rot": 2.4166097335306103,
+        "rot": 2.4864478812492203,
         "slot": 5,
-        "heightMm": 3,
+        "heightMm": 24,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -15600,18 +15659,18 @@
       },
       {
         "pos": [
-          0.17,
+          0.8,
           -0.6416608388696766,
           -0.5684618987769215
         ],
         "world": [
-          0.6416608388696765,
-          -0.53,
+          0.6416608388696767,
+          0.09999999999999998,
           -0.5684618987769215
         ],
-        "rot": 3.866575573648976,
+        "rot": 3.862637101159101,
         "slot": 8,
-        "heightMm": 17,
+        "heightMm": 80,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -15626,45 +15685,45 @@
     },
     "fieldHidden": true,
     "tel": {
-      "theta": 0,
-      "w": 8.377580409572781,
-      "t": 0,
-      "playing": false,
+      "theta": 11.331970838925054,
+      "w": 28.416341326697726,
+      "t": 0.5999999999999502,
+      "playing": true,
       "guard": false,
-      "rpm": 80,
-      "K_mJ": 40.35571577334315,
-      "U_mJ": 1.7458778591900883,
-      "E_mJ": 42.10159363253323,
-      "heat_mJ": 0,
-      "work_mJ": 0,
+      "rpm": 271.356071203827,
+      "K_mJ": 464.33271684497953,
+      "U_mJ": 1.9706253437323276,
+      "E_mJ": 466.30334218871184,
+      "heat_mJ": 142.05288065255593,
+      "work_mJ": 566.548445043958,
       "hypWork_mJ": 0,
-      "initialE_mJ": 42.10159363253323,
+      "initialE_mJ": 41.80167016312021,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
       "hypPower_mW": 0,
-      "hypP0Effective_mW": 141.67098154698112,
+      "hypP0Effective_mW": 0,
       "hypPowerAtRefSpeed_mW": 0,
-      "hypSpeedFactor": 0.5,
+      "hypSpeedFactor": 1.4933274752413683,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 0,
       "hypRms_T": 0.005715490782014666,
       "hypIdleRpm": 0,
-      "residual_uJ": 0,
+      "residual_uJ": 6.107634189511657,
       "layout": "oc",
       "ocAngles": [
-        0,
-        2.4166097335306103,
-        3.866575573648976
+        -0.4400928816912201,
+        2.4864478812492203,
+        3.862637101159101
       ],
       "ocOmega": [
-        0,
-        0,
-        0
+        -3.8580950619494203,
+        2.7338940321495397,
+        0.14340713477155043
       ],
       "ocRpm": [
-        0,
-        0,
-        0
+        -36.842094001660946,
+        26.10676494636194,
+        1.3694372624122726
       ],
       "ocSlots": [
         0,
@@ -15672,24 +15731,29 @@
         8
       ],
       "ocHeightMm": [
-        -5,
-        3,
-        17
+        -8,
+        24,
+        80
       ],
-      "Krotor_mJ": 40.35571577334315,
-      "Ksecondary_mJ": 0,
+      "ocHeightAboveTableMm": [
+        8,
+        40,
+        96
+      ],
+      "Krotor_mJ": 464.3058612773487,
+      "Ksecondary_mJ": 0.02685556763083771,
       "statorMagnets": 3,
       "rotorMagnets": 8,
       "particles": 11,
       "pairs": 24,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 11964,
-      "fps": 21
+      "triangles": 11868,
+      "fps": 20
     },
-    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#5/#8（13等分） · 高度 -5/3/17mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=1.746mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+    "readout": "OC MPMM点偶极模型：转子 271.4 rpm · 3枚间隙滑动/转动环 -36.8 / 26.1 / 1.4 rpm · t=0.60s\n槽位 A/B/C=#0/#5/#8（13等分） · 离台面高度 8/40/96mm（相对转子面 -8/24/80mm） · Br=1.30T\nKrot=464.306mJ · K环=0.027mJ · U=1.971mJ · 账本残差=6.1µJ · 热=142.053mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
-    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-5/3/17 mm。"
+    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=8/40/96 mm（初始默认12/22/32，可调6–120）。"
   },
   "ocDynamics": {
     "initial": {
@@ -15706,211 +15770,211 @@
         3.866575573648976
       ],
       "Ksecondary_mJ": 0,
-      "E_mJ": 40.36887218239636,
+      "E_mJ": 40.399916937479794,
       "t": 0
     },
     "rows": [
       {
         "t": 0.12,
-        "thetaDeg": 52.5564,
-        "rpm": 66.3327,
+        "thetaDeg": 52.2943,
+        "rpm": 64.4068,
         "ocRpm": [
-          36.544,
-          -346.086,
-          -210.882
+          10.776,
+          -335.952,
+          -284.301
         ],
         "angles": [
-          -60.8483,
-          -23.2965,
-          193.669
+          -72.0651,
+          -19.2716,
+          180.6255
         ],
-        "Ksecondary_mJ": 2.178975,
-        "E_mJ": 32.525659,
-        "heat_mJ": 7.839442,
-        "res_uJ": -3.771491,
+        "Ksecondary_mJ": 2.550401,
+        "E_mJ": 32.260473,
+        "heat_mJ": 8.136772,
+        "res_uJ": -2.67175,
         "guard": false
       },
       {
         "t": 0.24,
-        "thetaDeg": 94.5578,
-        "rpm": 48.1825,
+        "thetaDeg": 93.5666,
+        "rpm": 47.4951,
         "ocRpm": [
-          -141.472,
-          -192.05,
-          -339.929
+          -124.901,
+          -212.188,
+          -326.167
         ],
         "angles": [
-          -13.6088,
-          -282.3704,
-          -5.0675
+          -10.4032,
+          -276.5854,
+          -54.3052
         ],
-        "Ksecondary_mJ": 2.269344,
-        "E_mJ": 18.111671,
-        "heat_mJ": 22.258446,
-        "res_uJ": 1.245408,
+        "Ksecondary_mJ": 2.197753,
+        "E_mJ": 16.418092,
+        "heat_mJ": 23.985372,
+        "res_uJ": 3.546984,
         "guard": false
       },
       {
         "t": 0.36,
-        "thetaDeg": 125.2192,
-        "rpm": 36.6842,
+        "thetaDeg": 123.8466,
+        "rpm": 37.2278,
         "ocRpm": [
-          -246.165,
-          -286.011,
-          -93.7
+          -245.038,
+          -268.1,
+          25.561
         ],
         "angles": [
-          -185.3659,
-          -373.318,
-          -187.7458
+          -187.4711,
+          -362.912,
+          -173.4319
         ],
-        "Ksecondary_mJ": 1.989433,
-        "E_mJ": 8.564657,
-        "heat_mJ": 31.802919,
-        "res_uJ": -1.296362,
+        "Ksecondary_mJ": 1.744616,
+        "E_mJ": 8.308733,
+        "heat_mJ": 32.091249,
+        "res_uJ": 0.065514,
         "guard": false
       },
       {
         "t": 0.48,
-        "thetaDeg": 148.1033,
-        "rpm": 27.8386,
+        "thetaDeg": 145.3624,
+        "rpm": 23.8952,
         "ocRpm": [
-          -157.349,
-          29.355,
-          -176.617
+          -158.32,
+          36.91,
+          -260.427
         ],
         "angles": [
-          -324.4673,
-          -459.4491,
-          -287.7341
+          -313.9989,
+          -460.0201,
+          -297.6618
         ],
-        "Ksecondary_mJ": 0.747645,
-        "E_mJ": 3.165576,
-        "heat_mJ": 37.202617,
-        "res_uJ": -0.680008,
+        "Ksecondary_mJ": 1.240274,
+        "E_mJ": 2.051048,
+        "heat_mJ": 38.349616,
+        "res_uJ": 0.747065,
         "guard": false
       },
       {
         "t": 0.6,
-        "thetaDeg": 164.2385,
-        "rpm": 18.3375,
+        "thetaDeg": 159.5849,
+        "rpm": 15.4671,
         "ocRpm": [
-          -0.802,
-          -232.814,
-          0.872
+          2.348,
+          -209.55,
+          70.352
         ],
         "angles": [
-          -375.0152,
-          -566.1353,
-          -340.9127
+          -370.0751,
+          -524.756,
+          -327.5547
         ],
-        "Ksecondary_mJ": 0.713293,
-        "E_mJ": 0.242167,
-        "heat_mJ": 40.125474,
-        "res_uJ": -1.231114,
+        "Ksecondary_mJ": 0.643052,
+        "E_mJ": -0.281426,
+        "heat_mJ": 40.681197,
+        "res_uJ": -0.146724,
         "guard": false
       },
       {
         "t": 0.72,
-        "thetaDeg": 176.0516,
-        "rpm": 12.7285,
+        "thetaDeg": 170.2251,
+        "rpm": 13.2152,
         "ocRpm": [
-          -98.438,
-          35.427,
-          -123.765
+          -51.181,
+          -6.515,
+          -106.944
         ],
         "angles": [
-          -402.9317,
-          -611.4359,
-          -382.9136
+          -375.5541,
+          -602.3922,
+          -347.7423
         ],
-        "Ksecondary_mJ": 0.345605,
-        "E_mJ": -0.999629,
-        "heat_mJ": 41.367229,
-        "res_uJ": -1.271761,
+        "Ksecondary_mJ": 0.185534,
+        "E_mJ": -1.562937,
+        "heat_mJ": 41.963062,
+        "res_uJ": 0.208454,
         "guard": false
       },
       {
         "t": 0.84,
-        "thetaDeg": 183.2943,
-        "rpm": 8.9063,
+        "thetaDeg": 177.4478,
+        "rpm": 7.6075,
         "ocRpm": [
-          -56.112,
-          -25.094,
-          -42.359
+          -62.382,
+          -13.931,
+          -61.163
         ],
         "angles": [
-          -468.3302,
-          -610.4942,
-          -449.9264
+          -427.2942,
+          -606.5713,
+          -410.9996
         ],
-        "Ksecondary_mJ": 0.073331,
-        "E_mJ": -2.05081,
-        "heat_mJ": 42.418316,
-        "res_uJ": -1.36597,
+        "Ksecondary_mJ": 0.102993,
+        "E_mJ": -2.342843,
+        "heat_mJ": 42.742876,
+        "res_uJ": 0.115942,
         "guard": false
       },
       {
         "t": 0.96,
-        "thetaDeg": 189.2711,
-        "rpm": 7.4185,
+        "thetaDeg": 182.2236,
+        "rpm": 5.9653,
         "ocRpm": [
-          -40.374,
-          -18.981,
-          -31.728
+          -39.937,
+          -3.384,
+          -42.629
         ],
         "angles": [
-          -499.0534,
-          -624.606,
-          -472.3198
+          -459.8202,
+          -612.4767,
+          -447.9668
         ],
-        "Ksecondary_mJ": 0.039439,
-        "E_mJ": -2.274406,
-        "heat_mJ": 42.64192,
-        "res_uJ": -1.357799,
+        "Ksecondary_mJ": 0.045053,
+        "E_mJ": -2.632099,
+        "heat_mJ": 43.032044,
+        "res_uJ": 0.028375,
         "guard": false
       }
     ],
     "tel": {
-      "theta": 3.303403998389869,
-      "w": 0.7768636620242111,
+      "theta": 3.18040222543467,
+      "w": 0.6246820760271197,
       "t": 0.9599999999999106,
       "playing": false,
       "guard": false,
-      "rpm": 7.418501515177485,
-      "K_mJ": 0.3864615963708061,
-      "U_mJ": -2.6608676423896114,
-      "E_mJ": -2.274406046018805,
-      "heat_mJ": 42.64192042983927,
+      "rpm": 5.9652744156373965,
+      "K_mJ": 0.26943377784884176,
+      "U_mJ": -2.901532662060094,
+      "E_mJ": -2.6320988842112523,
+      "heat_mJ": 43.03204419692835,
       "work_mJ": 0,
       "hypWork_mJ": 0,
-      "initialE_mJ": 40.36887218239636,
+      "initialE_mJ": 40.399916937479794,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
       "hypPower_mW": 0,
       "hypP0Effective_mW": 0,
       "hypPowerAtRefSpeed_mW": 0,
-      "hypSpeedFactor": 0.6001240053559791,
+      "hypSpeedFactor": 0.5671139242640103,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 0,
       "hypRms_T": 0.005715490782014666,
       "hypIdleRpm": 0,
-      "residual_uJ": -1.357798575898992,
+      "residual_uJ": 0.028375237298705613,
       "layout": "oc",
       "ocAngles": [
-        -8.710125615184868,
-        -10.901431374568281,
-        -8.243536359178599
+        -8.025376792631366,
+        -10.689735338786354,
+        -7.818496340171095
       ],
       "ocOmega": [
-        -4.2279564602508435,
-        -1.9876809556937705,
-        -3.322580045093194
+        -4.182145500473779,
+        -0.3543650069755579,
+        -4.464093219931598
       ],
       "ocRpm": [
-        -40.37401018957406,
-        -18.980954963297172,
-        -31.72830227970446
+        -39.93654774779583,
+        -3.383936551137241,
+        -42.62895014250776
       ],
       "ocSlots": [
         0,
@@ -15918,12 +15982,17 @@
         8
       ],
       "ocHeightMm": [
-        -12,
-        0,
-        12
+        -10,
+        -4,
+        2
       ],
-      "Krotor_mJ": 0.3470223608898589,
-      "Ksecondary_mJ": 0.03943923548094724,
+      "ocHeightAboveTableMm": [
+        6,
+        12,
+        18
+      ],
+      "Krotor_mJ": 0.22438092526299244,
+      "Ksecondary_mJ": 0.045052852585849346,
       "statorMagnets": 3,
       "rotorMagnets": 8,
       "particles": 11,
@@ -15931,7 +16000,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11868,
-      "fps": 22
+      "fps": 20
     }
   },
   "ocDynamicsVisual": {
@@ -15941,280 +16010,280 @@
       true,
       true
     ],
-    "rotorDegrees": 189.2711071343805
+    "rotorDegrees": 182.2236246714212
   },
   "ocLongTerm": [
     {
       "t": 1.2,
-      "rpm": 2.0702,
+      "rpm": 3.3303,
       "ocRpm": [
-        -5.362,
-        -16.633,
-        -3.54
+        -17.325,
+        -12.48,
+        -11.386
       ],
-      "res_uJ": -1.374383,
-      "heat_mJ": 42.848554,
-      "E_mJ": -2.481056,
+      "res_uJ": 0.065211,
+      "heat_mJ": 43.264556,
+      "E_mJ": -2.864574,
       "guard": false
     },
     {
       "t": 1.44,
-      "rpm": -1.7298,
+      "rpm": -1.0202,
       "ocRpm": [
-        3.253,
-        10.69,
-        2.382
+        2.718,
+        3.311,
+        1.627
       ],
-      "res_uJ": -1.417852,
-      "heat_mJ": 42.859027,
-      "E_mJ": -2.491573,
+      "res_uJ": 0.021956,
+      "heat_mJ": 43.28603,
+      "E_mJ": -2.886091,
       "guard": false
     },
     {
       "t": 1.68,
-      "rpm": -3.7673,
+      "rpm": -2.7866,
       "ocRpm": [
-        13.002,
-        18.532,
-        8.86
+        14.869,
+        8.494,
+        10.117
       ],
-      "res_uJ": -1.415251,
-      "heat_mJ": 42.914671,
-      "E_mJ": -2.547214,
+      "res_uJ": 0.029578,
+      "heat_mJ": 43.316778,
+      "E_mJ": -2.916831,
       "guard": false
     },
     {
       "t": 1.92,
-      "rpm": -2.5322,
+      "rpm": -1.0599,
       "ocRpm": [
-        15.052,
-        7.043,
-        11.684
+        8.139,
+        2.258,
+        6.311
       ],
-      "res_uJ": -1.390483,
-      "heat_mJ": 42.992566,
-      "E_mJ": -2.625085,
+      "res_uJ": 0.038586,
+      "heat_mJ": 43.356231,
+      "E_mJ": -2.956276,
       "guard": false
     },
     {
       "t": 2.16,
-      "rpm": -0.5322,
+      "rpm": 0.7006,
       "ocRpm": [
-        4.137,
-        1.191,
-        3.446
+        -3.931,
+        -1.061,
+        -3.292
       ],
-      "res_uJ": -1.39882,
-      "heat_mJ": 43.016034,
-      "E_mJ": -2.648561,
+      "res_uJ": 0.029944,
+      "heat_mJ": 43.359327,
+      "E_mJ": -2.95938,
       "guard": false
     },
     {
       "t": 2.4,
-      "rpm": 0.6652,
+      "rpm": 1.1411,
       "ocRpm": [
-        -3.518,
-        -1.109,
-        -2.885
+        -7.037,
+        -2.594,
+        -5.243
       ],
-      "res_uJ": -1.403067,
-      "heat_mJ": 43.017165,
-      "E_mJ": -2.649696,
+      "res_uJ": 0.032404,
+      "heat_mJ": 43.368361,
+      "E_mJ": -2.968412,
       "guard": false
     },
     {
       "t": 2.64,
-      "rpm": 1.2356,
+      "rpm": 0.4462,
       "ocRpm": [
-        -6.825,
-        -2.822,
-        -5.405
+        -2.958,
+        -1.438,
+        -2.011
       ],
-      "res_uJ": -1.403262,
-      "heat_mJ": 43.024642,
-      "E_mJ": -2.657174,
+      "res_uJ": 0.033808,
+      "heat_mJ": 43.374904,
+      "E_mJ": -2.974953,
       "guard": false
     },
     {
       "t": 2.88,
-      "rpm": 1.1861,
+      "rpm": -0.3735,
       "ocRpm": [
-        -6.211,
-        -3.711,
-        -4.693
+        1.799,
+        0.915,
+        1.294
       ],
-      "res_uJ": -1.400763,
-      "heat_mJ": 43.036273,
-      "E_mJ": -2.668801,
+      "res_uJ": 0.03207,
+      "heat_mJ": 43.375378,
+      "E_mJ": -2.975429,
       "guard": false
     },
     {
       "t": 3.12,
-      "rpm": 0.5261,
+      "rpm": -0.4918,
       "ocRpm": [
-        -2.802,
-        -2.152,
-        -2.057
+        2.985,
+        1.269,
+        2.149
       ],
-      "res_uJ": -1.400034,
-      "heat_mJ": 43.042351,
-      "E_mJ": -2.674879,
+      "res_uJ": 0.032856,
+      "heat_mJ": 43.377182,
+      "E_mJ": -2.977232,
       "guard": false
     },
     {
       "t": 3.36,
-      "rpm": -0.2356,
+      "rpm": -0.1029,
       "ocRpm": [
-        0.783,
-        0.723,
-        0.556
+        0.847,
+        0.317,
+        0.597
       ],
-      "res_uJ": -1.401496,
-      "heat_mJ": 43.042892,
-      "E_mJ": -2.675422,
+      "res_uJ": 0.032848,
+      "heat_mJ": 43.378179,
+      "E_mJ": -2.97823,
       "guard": false
     },
     {
       "t": 3.6,
-      "rpm": -0.5414,
+      "rpm": 0.2061,
       "ocRpm": [
-        2.541,
-        1.881,
-        1.866
+        -1.149,
+        -0.451,
+        -0.862
       ],
-      "res_uJ": -1.401321,
-      "heat_mJ": 43.044057,
-      "E_mJ": -2.676586,
+      "res_uJ": 0.032602,
+      "heat_mJ": 43.378279,
+      "E_mJ": -2.978329,
       "guard": false
     },
     {
       "t": 3.84,
-      "rpm": -0.3689,
+      "rpm": 0.1977,
       "ocRpm": [
-        1.991,
-        1.241,
-        1.496
+        -1.228,
+        -0.513,
+        -0.883
       ],
-      "res_uJ": -1.400858,
-      "heat_mJ": 43.045687,
-      "E_mJ": -2.678215,
+      "res_uJ": 0.032773,
+      "heat_mJ": 43.378683,
+      "E_mJ": -2.978733,
       "guard": false
     },
     {
       "t": 4.08,
-      "rpm": -0.0429,
+      "rpm": 0.0143,
       "ocRpm": [
-        0.373,
-        0.198,
-        0.287
+        -0.177,
+        -0.074,
+        -0.115
       ],
-      "res_uJ": -1.401041,
-      "heat_mJ": 43.046105,
-      "E_mJ": -2.678634,
+      "res_uJ": 0.032735,
+      "heat_mJ": 43.378819,
+      "E_mJ": -2.978869,
       "guard": false
     },
     {
       "t": 4.32,
-      "rpm": 0.1777,
+      "rpm": -0.1036,
       "ocRpm": [
-        -0.833,
-        -0.516,
-        -0.625
+        0.58,
+        0.25,
+        0.423
       ],
-      "res_uJ": -1.401164,
-      "heat_mJ": 43.046167,
-      "E_mJ": -2.678696,
+      "res_uJ": 0.032706,
+      "heat_mJ": 43.378848,
+      "E_mJ": -2.978898,
       "guard": false
     },
     {
       "t": 4.56,
-      "rpm": 0.2105,
+      "rpm": -0.0755,
       "ocRpm": [
-        -1.068,
-        -0.687,
-        -0.799
+        0.483,
+        0.199,
+        0.347
       ],
-      "res_uJ": -1.401079,
-      "heat_mJ": 43.046456,
-      "E_mJ": -2.678985,
+      "res_uJ": 0.032739,
+      "heat_mJ": 43.378927,
+      "E_mJ": -2.978978,
       "guard": false
     },
     {
       "t": 4.8,
-      "rpm": 0.1052,
+      "rpm": 0.0091,
       "ocRpm": [
-        -0.579,
-        -0.383,
-        -0.433
+        -0.015,
+        -0.008,
+        -0.016
       ],
-      "res_uJ": -1.401045,
-      "heat_mJ": 43.04666,
-      "E_mJ": -2.679188,
+      "res_uJ": 0.032725,
+      "heat_mJ": 43.378944,
+      "E_mJ": -2.978994,
       "guard": false
     },
     {
       "t": 5.04,
-      "rpm": -0.0243,
+      "rpm": 0.0487,
       "ocRpm": [
-        0.065,
-        0.055,
-        0.046
+        -0.283,
+        -0.118,
+        -0.207
       ],
-      "res_uJ": -1.401086,
-      "heat_mJ": 43.046684,
-      "E_mJ": -2.679213,
+      "res_uJ": 0.032724,
+      "heat_mJ": 43.378953,
+      "E_mJ": -2.979003,
       "guard": false
     },
     {
       "t": 5.28,
-      "rpm": -0.0881,
+      "rpm": 0.027,
       "ocRpm": [
-        0.419,
-        0.286,
-        0.311
+        -0.178,
+        -0.074,
+        -0.127
       ],
-      "res_uJ": -1.401089,
-      "heat_mJ": 43.04671,
-      "E_mJ": -2.679239,
+      "res_uJ": 0.032729,
+      "heat_mJ": 43.378968,
+      "E_mJ": -2.979018,
       "guard": false
     },
     {
       "t": 5.52,
-      "rpm": -0.0722,
+      "rpm": -0.0099,
       "ocRpm": [
-        0.377,
-        0.245,
-        0.281
+        0.043,
+        0.019,
+        0.033
       ],
-      "res_uJ": -1.401073,
-      "heat_mJ": 43.04676,
-      "E_mJ": -2.679289,
+      "res_uJ": 0.032726,
+      "heat_mJ": 43.378969,
+      "E_mJ": -2.97902,
       "guard": false
     },
     {
       "t": 5.76,
-      "rpm": -0.0184,
+      "rpm": -0.0218,
       "ocRpm": [
-        0.119,
-        0.073,
-        0.09
+        0.129,
+        0.054,
+        0.094
       ],
-      "res_uJ": -1.401076,
-      "heat_mJ": 43.046778,
-      "E_mJ": -2.679307,
+      "res_uJ": 0.032727,
+      "heat_mJ": 43.378972,
+      "E_mJ": -2.979022,
       "guard": false
     },
     {
       "t": 6,
-      "rpm": 0.0254,
+      "rpm": -0.0087,
       "ocRpm": [
-        -0.111,
-        -0.075,
-        -0.082
+        0.061,
+        0.025,
+        0.043
       ],
-      "res_uJ": -1.401081,
-      "heat_mJ": 43.046779,
-      "E_mJ": -2.679308,
+      "res_uJ": 0.032727,
+      "heat_mJ": 43.378974,
+      "E_mJ": -2.979025,
       "guard": false
     }
   ],
@@ -16231,9 +16300,12 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
         "ocStatorDampingC": 0.00004,
@@ -16280,7 +16352,9 @@
         "labNotesDisplay": "none",
         "tuneStatusDisplay": "none",
         "tuneBtnDisplay": "none",
-        "ocNotesDisplay": "block"
+        "ocNotesDisplay": "block",
+        "metaFoldOpen": false,
+        "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
       },
       "physics": {
         "layout": "oc",
@@ -16297,9 +16371,9 @@
           8
         ],
         "heightM": [
-          -0.012,
-          0,
-          0.012
+          -0.01,
+          -0.004,
+          0.002
         ],
         "rotorOrbitM": 0.060325,
         "statorOrbitM": 0.085725,
@@ -16355,10 +16429,10 @@
         "posts": [
           {
             "type": "CylinderGeometry",
-            "height": 0.040000000000000036,
+            "height": 0.06000000000000005,
             "radius": 0.019,
-            "y": -0.84,
-            "worldY": -0.84
+            "y": -0.83,
+            "worldY": -0.83
           },
           {
             "type": "CylinderGeometry",
@@ -16369,31 +16443,10 @@
           },
           {
             "type": "CylinderGeometry",
-            "height": 0.16000000000000003,
+            "height": 0.12,
             "radius": 0.019,
-            "y": -0.78,
-            "worldY": -0.78
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.012,
-            "radius": 0.075,
-            "y": -0.854,
-            "worldY": -0.854
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.035,
-            "radius": 0.036,
-            "y": -0.7266699999999999,
-            "worldY": -0.7266699999999999
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.28,
-            "radius": 0.019,
-            "y": -0.72,
-            "worldY": -0.72
+            "y": -0.8,
+            "worldY": -0.8
           },
           {
             "type": "CylinderGeometry",
@@ -16406,8 +16459,29 @@
             "type": "CylinderGeometry",
             "height": 0.035,
             "radius": 0.036,
-            "y": -0.6066699999999999,
-            "worldY": -0.6066699999999999
+            "y": -0.76667,
+            "worldY": -0.76667
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.18000000000000005,
+            "radius": 0.019,
+            "y": -0.77,
+            "worldY": -0.77
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.012,
+            "radius": 0.075,
+            "y": -0.854,
+            "worldY": -0.854
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.035,
+            "radius": 0.036,
+            "y": -0.7066699999999999,
+            "worldY": -0.7066699999999999
           }
         ],
         "rotorPack": [
@@ -16721,18 +16795,18 @@
       "statorPivots": [
         {
           "pos": [
-            -0.12,
+            -0.1,
             0.8572500000000001,
             0
           ],
           "world": [
             -0.8572500000000002,
-            -0.8199999999999997,
+            -0.7999999999999998,
             0
           ],
           "rot": 0,
           "slot": 0,
-          "heightMm": -12,
+          "heightMm": -10,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -16741,18 +16815,18 @@
         },
         {
           "pos": [
-            0,
+            -0.04,
             -0.30398503941721355,
             0.8015426740420719
           ],
           "world": [
             0.3039850394172134,
-            -0.7000000000000001,
+            -0.74,
             0.8015426740420719
           ],
           "rot": 1.933287786824488,
           "slot": 4,
-          "heightMm": 0,
+          "heightMm": -4,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -16761,18 +16835,18 @@
         },
         {
           "pos": [
-            0.12,
+            0.02,
             -0.6416608388696766,
             -0.5684618987769215
           ],
           "world": [
             0.6416608388696765,
-            -0.5800000000000001,
+            -0.68,
             -0.5684618987769215
           ],
           "rot": 3.866575573648976,
           "slot": 8,
-          "heightMm": 12,
+          "heightMm": 2,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -16794,18 +16868,18 @@
         "guard": false,
         "rpm": 80,
         "K_mJ": 40.35571577334315,
-        "U_mJ": 0.013156409053218226,
-        "E_mJ": 40.36887218239636,
+        "U_mJ": 0.04420116413665154,
+        "E_mJ": 40.399916937479794,
         "heat_mJ": 0,
         "work_mJ": 0,
         "hypWork_mJ": 0,
-        "initialE_mJ": 40.36887218239636,
+        "initialE_mJ": 40.399916937479794,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
         "hypPower_mW": 0,
         "hypP0Effective_mW": 0,
         "hypPowerAtRefSpeed_mW": 0,
-        "hypSpeedFactor": 0.500001304088623,
+        "hypSpeedFactor": 0.5000001544000512,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 0,
         "hypRms_T": 0.005715490782014666,
@@ -16833,9 +16907,14 @@
           8
         ],
         "ocHeightMm": [
-          -12,
-          0,
-          12
+          -10,
+          -4,
+          2
+        ],
+        "ocHeightAboveTableMm": [
+          6,
+          12,
+          18
         ],
         "Krotor_mJ": 40.35571577334315,
         "Ksecondary_mJ": 0,
@@ -16846,11 +16925,11 @@
         "statorLayers": 2,
         "statorShellMeshes": 5,
         "triangles": 11868,
-        "fps": 22
+        "fps": 21
       },
-      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.013mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.044mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
       "controlsDisabled": false,
-      "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+      "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
     },
     "9": {
       "layout": "oc",
@@ -16864,9 +16943,12 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
         "ocStatorDampingC": 0.00004,
@@ -16913,7 +16995,9 @@
         "labNotesDisplay": "none",
         "tuneStatusDisplay": "none",
         "tuneBtnDisplay": "none",
-        "ocNotesDisplay": "block"
+        "ocNotesDisplay": "block",
+        "metaFoldOpen": false,
+        "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
       },
       "physics": {
         "layout": "oc",
@@ -16930,9 +17014,9 @@
           8
         ],
         "heightM": [
-          -0.012,
-          0,
-          0.012
+          -0.01,
+          -0.004,
+          0.002
         ],
         "rotorOrbitM": 0.060325,
         "statorOrbitM": 0.085725,
@@ -16988,10 +17072,10 @@
         "posts": [
           {
             "type": "CylinderGeometry",
-            "height": 0.040000000000000036,
+            "height": 0.06000000000000005,
             "radius": 0.019,
-            "y": -0.84,
-            "worldY": -0.84
+            "y": -0.83,
+            "worldY": -0.83
           },
           {
             "type": "CylinderGeometry",
@@ -17002,31 +17086,10 @@
           },
           {
             "type": "CylinderGeometry",
-            "height": 0.16000000000000003,
+            "height": 0.12,
             "radius": 0.019,
-            "y": -0.78,
-            "worldY": -0.78
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.012,
-            "radius": 0.075,
-            "y": -0.854,
-            "worldY": -0.854
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.035,
-            "radius": 0.036,
-            "y": -0.7266699999999999,
-            "worldY": -0.7266699999999999
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.28,
-            "radius": 0.019,
-            "y": -0.72,
-            "worldY": -0.72
+            "y": -0.8,
+            "worldY": -0.8
           },
           {
             "type": "CylinderGeometry",
@@ -17039,8 +17102,29 @@
             "type": "CylinderGeometry",
             "height": 0.035,
             "radius": 0.036,
-            "y": -0.6066699999999999,
-            "worldY": -0.6066699999999999
+            "y": -0.76667,
+            "worldY": -0.76667
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.18000000000000005,
+            "radius": 0.019,
+            "y": -0.77,
+            "worldY": -0.77
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.012,
+            "radius": 0.075,
+            "y": -0.854,
+            "worldY": -0.854
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.035,
+            "radius": 0.036,
+            "y": -0.7066699999999999,
+            "worldY": -0.7066699999999999
           }
         ],
         "rotorPack": [
@@ -17392,18 +17476,18 @@
       "statorPivots": [
         {
           "pos": [
-            -0.12,
+            -0.1,
             0.8572500000000001,
             0
           ],
           "world": [
             -0.8572500000000002,
-            -0.8199999999999997,
+            -0.7999999999999998,
             0
           ],
           "rot": 0,
           "slot": 0,
-          "heightMm": -12,
+          "heightMm": -10,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -17412,18 +17496,18 @@
         },
         {
           "pos": [
-            0,
+            -0.04,
             -0.30398503941721355,
             0.8015426740420719
           ],
           "world": [
             0.3039850394172134,
-            -0.7000000000000001,
+            -0.74,
             0.8015426740420719
           ],
           "rot": 1.933287786824488,
           "slot": 4,
-          "heightMm": 0,
+          "heightMm": -4,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -17432,18 +17516,18 @@
         },
         {
           "pos": [
-            0.12,
+            0.02,
             -0.6416608388696766,
             -0.5684618987769215
           ],
           "world": [
             0.6416608388696765,
-            -0.5800000000000001,
+            -0.68,
             -0.5684618987769215
           ],
           "rot": 3.866575573648976,
           "slot": 8,
-          "heightMm": 12,
+          "heightMm": 2,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -17465,18 +17549,18 @@
         "guard": false,
         "rpm": 80,
         "K_mJ": 40.35571577334315,
-        "U_mJ": 3.129897258538119,
-        "E_mJ": 43.485613031881265,
+        "U_mJ": 4.264496480090919,
+        "E_mJ": 44.62021225343406,
         "heat_mJ": 0,
         "work_mJ": 0,
         "hypWork_mJ": 0,
-        "initialE_mJ": 43.485613031881265,
+        "initialE_mJ": 44.62021225343406,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
         "hypPower_mW": 0,
         "hypP0Effective_mW": 0,
         "hypPowerAtRefSpeed_mW": 0,
-        "hypSpeedFactor": 0.500001304088623,
+        "hypSpeedFactor": 0.5000001544000512,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 0,
         "hypRms_T": 0.005715490782014666,
@@ -17504,9 +17588,14 @@
           8
         ],
         "ocHeightMm": [
-          -12,
-          0,
-          12
+          -10,
+          -4,
+          2
+        ],
+        "ocHeightAboveTableMm": [
+          6,
+          12,
+          18
         ],
         "Krotor_mJ": 40.35571577334315,
         "Ksecondary_mJ": 0,
@@ -17519,9 +17608,9 @@
         "triangles": 12092,
         "fps": 21
       },
-      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=3.130mJ · 账本残差=0.0µJ · 热=0.000mJ\n9枚D48圆柱轴向充磁、横卧于正9边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=4.264mJ · 账本残差=0.0µJ · 热=0.000mJ\n9枚D48圆柱轴向充磁、横卧于正9边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
       "controlsDisabled": false,
-      "legend": "当前 OC MPMM：水平转子9枚D48轴向圆柱横卧在正9边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+      "legend": "当前 OC MPMM：水平转子9枚D48轴向圆柱横卧在正9边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
     },
     "10": {
       "layout": "oc",
@@ -17535,9 +17624,12 @@
         "ocSlotA": 0,
         "ocSlotB": 4,
         "ocSlotC": 8,
-        "ocHeightA": -12,
-        "ocHeightB": 0,
-        "ocHeightC": 12,
+        "ocHeightA": -10,
+        "ocHeightB": -4,
+        "ocHeightC": 2,
+        "ocStatorHeightA": 6,
+        "ocStatorHeightB": 12,
+        "ocStatorHeightC": 18,
         "ocStatorDampingA": 0.00004,
         "ocStatorDampingB": 0.00004,
         "ocStatorDampingC": 0.00004,
@@ -17584,7 +17676,9 @@
         "labNotesDisplay": "none",
         "tuneStatusDisplay": "none",
         "tuneBtnDisplay": "none",
-        "ocNotesDisplay": "block"
+        "ocNotesDisplay": "block",
+        "metaFoldOpen": false,
+        "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
       },
       "physics": {
         "layout": "oc",
@@ -17601,9 +17695,9 @@
           8
         ],
         "heightM": [
-          -0.012,
-          0,
-          0.012
+          -0.01,
+          -0.004,
+          0.002
         ],
         "rotorOrbitM": 0.060325,
         "statorOrbitM": 0.085725,
@@ -17659,10 +17753,10 @@
         "posts": [
           {
             "type": "CylinderGeometry",
-            "height": 0.040000000000000036,
+            "height": 0.06000000000000005,
             "radius": 0.019,
-            "y": -0.84,
-            "worldY": -0.84
+            "y": -0.83,
+            "worldY": -0.83
           },
           {
             "type": "CylinderGeometry",
@@ -17673,31 +17767,10 @@
           },
           {
             "type": "CylinderGeometry",
-            "height": 0.16000000000000003,
+            "height": 0.12,
             "radius": 0.019,
-            "y": -0.78,
-            "worldY": -0.78
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.012,
-            "radius": 0.075,
-            "y": -0.854,
-            "worldY": -0.854
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.035,
-            "radius": 0.036,
-            "y": -0.7266699999999999,
-            "worldY": -0.7266699999999999
-          },
-          {
-            "type": "CylinderGeometry",
-            "height": 0.28,
-            "radius": 0.019,
-            "y": -0.72,
-            "worldY": -0.72
+            "y": -0.8,
+            "worldY": -0.8
           },
           {
             "type": "CylinderGeometry",
@@ -17710,8 +17783,29 @@
             "type": "CylinderGeometry",
             "height": 0.035,
             "radius": 0.036,
-            "y": -0.6066699999999999,
-            "worldY": -0.6066699999999999
+            "y": -0.76667,
+            "worldY": -0.76667
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.18000000000000005,
+            "radius": 0.019,
+            "y": -0.77,
+            "worldY": -0.77
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.012,
+            "radius": 0.075,
+            "y": -0.854,
+            "worldY": -0.854
+          },
+          {
+            "type": "CylinderGeometry",
+            "height": 0.035,
+            "radius": 0.036,
+            "y": -0.7066699999999999,
+            "worldY": -0.7066699999999999
           }
         ],
         "rotorPack": [
@@ -18101,18 +18195,18 @@
       "statorPivots": [
         {
           "pos": [
-            -0.12,
+            -0.1,
             0.8572500000000001,
             0
           ],
           "world": [
             -0.8572500000000002,
-            -0.8199999999999997,
+            -0.7999999999999998,
             0
           ],
           "rot": 0,
           "slot": 0,
-          "heightMm": -12,
+          "heightMm": -10,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -18121,18 +18215,18 @@
         },
         {
           "pos": [
-            0,
+            -0.04,
             -0.30398503941721355,
             0.8015426740420719
           ],
           "world": [
             0.3039850394172134,
-            -0.7000000000000001,
+            -0.74,
             0.8015426740420719
           ],
           "rot": 1.933287786824488,
           "slot": 4,
-          "heightMm": 0,
+          "heightMm": -4,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -18141,18 +18235,18 @@
         },
         {
           "pos": [
-            0.12,
+            0.02,
             -0.6416608388696766,
             -0.5684618987769215
           ],
           "world": [
             0.6416608388696765,
-            -0.5800000000000001,
+            -0.68,
             -0.5684618987769215
           ],
           "rot": 3.866575573648976,
           "slot": 8,
-          "heightMm": 12,
+          "heightMm": 2,
           "names": [
             "oc-ring-red-north-half",
             "oc-ring-blue-south-half",
@@ -18174,18 +18268,18 @@
         "guard": false,
         "rpm": 80,
         "K_mJ": 40.35571577334315,
-        "U_mJ": 0.8332362489731312,
-        "E_mJ": 41.18895202231627,
+        "U_mJ": 1.1485611488424419,
+        "E_mJ": 41.50427692218559,
         "heat_mJ": 0,
         "work_mJ": 0,
         "hypWork_mJ": 0,
-        "initialE_mJ": 41.18895202231627,
+        "initialE_mJ": 41.50427692218559,
         "hypothesisMode": true,
         "hypPowerBase_mW": 68,
         "hypPower_mW": 0,
         "hypP0Effective_mW": 0,
         "hypPowerAtRefSpeed_mW": 0,
-        "hypSpeedFactor": 0.500001304088623,
+        "hypSpeedFactor": 0.5000001544000512,
         "hypSpeedRefRpm": 22.240186030869,
         "hypG": 0,
         "hypRms_T": 0.005715490782014666,
@@ -18213,9 +18307,14 @@
           8
         ],
         "ocHeightMm": [
-          -12,
-          0,
-          12
+          -10,
+          -4,
+          2
+        ],
+        "ocHeightAboveTableMm": [
+          6,
+          12,
+          18
         ],
         "Krotor_mJ": 40.35571577334315,
         "Ksecondary_mJ": 0,
@@ -18228,9 +18327,9 @@
         "triangles": 12316,
         "fps": 21
       },
-      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.833mJ · 账本残差=0.0µJ · 热=0.000mJ\n10枚D48圆柱轴向充磁、横卧于正10边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+      "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=1.149mJ · 账本残差=0.0µJ · 热=0.000mJ\n10枚D48圆柱轴向充磁、横卧于正10边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
       "controlsDisabled": false,
-      "legend": "当前 OC MPMM：水平转子10枚D48轴向圆柱横卧在正10边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+      "legend": "当前 OC MPMM：水平转子10枚D48轴向圆柱横卧在正10边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
     }
   },
   "ocNativeDynamics": {
@@ -18242,22 +18341,22 @@
         0,
         0
       ],
-      "E0_mJ": 116.50209366298958
+      "E0_mJ": 116.61509218751688
     },
     "after": {
       "t": 0.2399999999999899,
-      "wRpm": 52.156757236311385,
-      "thetaDeg": 142.54711508762466,
+      "wRpm": 50.06891264870507,
+      "thetaDeg": 141.32563639950718,
       "ocRpm": [
-        86.05517829302104,
-        -312.9561821415263,
-        -145.44834687908352
+        -16.902152880832435,
+        -303.69564772254535,
+        -101.39384833809311
       ],
-      "work_mJ": 26.090291980129603,
+      "work_mJ": 25.834597265066908,
       "hypWork_mJ": 0,
-      "heat_mJ": 120.83378673713865,
-      "E_mJ": 21.721338967773182,
-      "res_uJ": -37.259938207349904,
+      "heat_mJ": 120.69373024993199,
+      "E_mJ": 21.720346465487115,
+      "res_uJ": -35.61273716468777,
       "guard": false
     },
     "lab": {
@@ -18284,9 +18383,12 @@
     "ocSlotA": 0,
     "ocSlotB": 4,
     "ocSlotC": 8,
-    "ocHeightA": -12,
-    "ocHeightB": 0,
-    "ocHeightC": 12,
+    "ocHeightA": -10,
+    "ocHeightB": -4,
+    "ocHeightC": 2,
+    "ocStatorHeightA": 6,
+    "ocStatorHeightB": 12,
+    "ocStatorHeightC": 18,
     "ocStatorDampingA": 0.00004,
     "ocStatorDampingB": 0.00004,
     "ocStatorDampingC": 0.00004,
@@ -18320,9 +18422,12 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
       "ocStatorDampingC": 0.00004,
@@ -18336,7 +18441,7 @@
       "ocStatorCountFixed": 3,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "labInitialRpm": 0,
       "labDamping": 0.012,
@@ -18361,15 +18466,17 @@
       "ocRotorInitialRpmOut": "80 rpm",
       "ocRotorDamping": "0.6",
       "ocRotorDampingOut": "0.60 mN·m·s/rad",
-      "ocRotorDrive": "0",
-      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
       "ocRotorPhaseDeg": "0",
       "ocRotorPhaseDegOut": "0.0°",
       "labArrowDisplay": "none",
       "labNotesDisplay": "none",
       "tuneStatusDisplay": "none",
       "tuneBtnDisplay": "none",
-      "ocNotesDisplay": "block"
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
     },
     "physics": {
       "layout": "oc",
@@ -18386,9 +18493,9 @@
         8
       ],
       "heightM": [
-        -0.012,
-        0,
-        0.012
+        -0.01,
+        -0.004,
+        0.002
       ],
       "rotorOrbitM": 0.060325,
       "statorOrbitM": 0.085725,
@@ -18444,10 +18551,10 @@
       "posts": [
         {
           "type": "CylinderGeometry",
-          "height": 0.040000000000000036,
+          "height": 0.06000000000000005,
           "radius": 0.019,
-          "y": -0.84,
-          "worldY": -0.84
+          "y": -0.83,
+          "worldY": -0.83
         },
         {
           "type": "CylinderGeometry",
@@ -18458,31 +18565,10 @@
         },
         {
           "type": "CylinderGeometry",
-          "height": 0.16000000000000003,
+          "height": 0.12,
           "radius": 0.019,
-          "y": -0.78,
-          "worldY": -0.78
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.012,
-          "radius": 0.075,
-          "y": -0.854,
-          "worldY": -0.854
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.035,
-          "radius": 0.036,
-          "y": -0.7266699999999999,
-          "worldY": -0.7266699999999999
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.28,
-          "radius": 0.019,
-          "y": -0.72,
-          "worldY": -0.72
+          "y": -0.8,
+          "worldY": -0.8
         },
         {
           "type": "CylinderGeometry",
@@ -18495,8 +18581,29 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.6066699999999999,
-          "worldY": -0.6066699999999999
+          "y": -0.76667,
+          "worldY": -0.76667
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.18000000000000005,
+          "radius": 0.019,
+          "y": -0.77,
+          "worldY": -0.77
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7066699999999999,
+          "worldY": -0.7066699999999999
         }
       ],
       "rotorPack": [
@@ -18810,18 +18917,18 @@
     "statorPivots": [
       {
         "pos": [
-          -0.12,
+          -0.1,
           0.8572500000000001,
           0
         ],
         "world": [
           -0.8572500000000002,
-          -0.8199999999999997,
+          -0.7999999999999998,
           0
         ],
         "rot": 0,
         "slot": 0,
-        "heightMm": -12,
+        "heightMm": -10,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -18830,18 +18937,18 @@
       },
       {
         "pos": [
-          0,
+          -0.04,
           -0.30398503941721355,
           0.8015426740420719
         ],
         "world": [
           0.3039850394172134,
-          -0.7000000000000001,
+          -0.74,
           0.8015426740420719
         ],
         "rot": 1.933287786824488,
         "slot": 4,
-        "heightMm": 0,
+        "heightMm": -4,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -18850,18 +18957,18 @@
       },
       {
         "pos": [
-          0.12,
+          0.02,
           -0.6416608388696766,
           -0.5684618987769215
         ],
         "world": [
           0.6416608388696765,
-          -0.5800000000000001,
+          -0.68,
           -0.5684618987769215
         ],
         "rot": 3.866575573648976,
         "slot": 8,
-        "heightMm": 12,
+        "heightMm": 2,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -18883,18 +18990,18 @@
       "guard": false,
       "rpm": 80,
       "K_mJ": 40.35571577334315,
-      "U_mJ": 0.013156409053218226,
-      "E_mJ": 40.36887218239636,
+      "U_mJ": 0.04420116413665154,
+      "E_mJ": 40.399916937479794,
       "heat_mJ": 0,
       "work_mJ": 0,
       "hypWork_mJ": 0,
-      "initialE_mJ": 40.36887218239636,
+      "initialE_mJ": 40.399916937479794,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
       "hypPower_mW": 0,
       "hypP0Effective_mW": 0,
       "hypPowerAtRefSpeed_mW": 0,
-      "hypSpeedFactor": 1.3461483437230077,
+      "hypSpeedFactor": 1.335208306632412,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 0,
       "hypRms_T": 0.005715490782014666,
@@ -18922,9 +19029,14 @@
         8
       ],
       "ocHeightMm": [
-        -12,
-        0,
-        12
+        -10,
+        -4,
+        2
+      ],
+      "ocHeightAboveTableMm": [
+        6,
+        12,
+        18
       ],
       "Krotor_mJ": 40.35571577334315,
       "Ksecondary_mJ": 0,
@@ -18935,11 +19047,11 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 11868,
-      "fps": 22
+      "fps": 21
     },
-    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.013mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.044mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
-    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
   },
   "ocStatorIndependent": {
     "initAngles": [
@@ -18952,10 +19064,10 @@
       -30,
       90
     ],
-    "initialThetaDeg": 0.00004799999481510788,
-    "heatRateMeasured": 0.06229352900137999,
+    "initialThetaDeg": 0.000048000020234706103,
+    "heatRateMeasured": 0.062293558357799976,
     "heatRateExpected": 0.06229365311154232,
-    "heatRel": 0.000001992340409263478
+    "heatRel": 0.0000015210818054890013
   },
   "ocStatorIndependentParams": {
     "initialRpm": 0,
@@ -18967,9 +19079,12 @@
     "ocSlotA": 0,
     "ocSlotB": 4,
     "ocSlotC": 8,
-    "ocHeightA": -12,
-    "ocHeightB": 0,
-    "ocHeightC": 12,
+    "ocHeightA": -10,
+    "ocHeightB": -4,
+    "ocHeightC": 2,
+    "ocStatorHeightA": 6,
+    "ocStatorHeightB": 12,
+    "ocStatorHeightC": 18,
     "ocStatorDampingA": 0.0001,
     "ocStatorDampingB": 0.00002,
     "ocStatorDampingC": 0.0002,
@@ -18983,7 +19098,7 @@
     "ocStatorCountFixed": 3,
     "ocRotorInitialRpm": 80,
     "ocRotorDamping": 0.0006,
-    "ocRotorDrive": 0,
+    "ocRotorDrive": 0.05,
     "ocRotorPhaseDeg": 0,
     "labInitialRpm": 0,
     "labDamping": 0.012,
@@ -19003,9 +19118,12 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
       "ocStatorDampingC": 0.00004,
@@ -19019,7 +19137,7 @@
       "ocStatorCountFixed": 3,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "labInitialRpm": 0,
       "labDamping": 0.012,
@@ -19044,15 +19162,17 @@
       "ocRotorInitialRpmOut": "80 rpm",
       "ocRotorDamping": "0.6",
       "ocRotorDampingOut": "0.60 mN·m·s/rad",
-      "ocRotorDrive": "0",
-      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
       "ocRotorPhaseDeg": "0",
       "ocRotorPhaseDegOut": "0.0°",
       "labArrowDisplay": "none",
       "labNotesDisplay": "none",
       "tuneStatusDisplay": "none",
       "tuneBtnDisplay": "none",
-      "ocNotesDisplay": "block"
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
     },
     "physics": {
       "layout": "oc",
@@ -19069,9 +19189,9 @@
         8
       ],
       "heightM": [
-        -0.012,
-        0,
-        0.012
+        -0.01,
+        -0.004,
+        0.002
       ],
       "rotorOrbitM": 0.060325,
       "statorOrbitM": 0.085725,
@@ -19127,10 +19247,10 @@
       "posts": [
         {
           "type": "CylinderGeometry",
-          "height": 0.040000000000000036,
+          "height": 0.06000000000000005,
           "radius": 0.019,
-          "y": -0.84,
-          "worldY": -0.84
+          "y": -0.83,
+          "worldY": -0.83
         },
         {
           "type": "CylinderGeometry",
@@ -19141,31 +19261,10 @@
         },
         {
           "type": "CylinderGeometry",
-          "height": 0.16000000000000003,
+          "height": 0.12,
           "radius": 0.019,
-          "y": -0.78,
-          "worldY": -0.78
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.012,
-          "radius": 0.075,
-          "y": -0.854,
-          "worldY": -0.854
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.035,
-          "radius": 0.036,
-          "y": -0.7266699999999999,
-          "worldY": -0.7266699999999999
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.28,
-          "radius": 0.019,
-          "y": -0.72,
-          "worldY": -0.72
+          "y": -0.8,
+          "worldY": -0.8
         },
         {
           "type": "CylinderGeometry",
@@ -19178,8 +19277,29 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.6066699999999999,
-          "worldY": -0.6066699999999999
+          "y": -0.76667,
+          "worldY": -0.76667
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.18000000000000005,
+          "radius": 0.019,
+          "y": -0.77,
+          "worldY": -0.77
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7066699999999999,
+          "worldY": -0.7066699999999999
         }
       ],
       "rotorPack": [
@@ -19493,18 +19613,18 @@
     "statorPivots": [
       {
         "pos": [
-          -0.12,
+          -0.1,
           0.8572500000000001,
           0
         ],
         "world": [
           -0.8572500000000002,
-          -0.8199999999999997,
+          -0.7999999999999998,
           0
         ],
         "rot": 0,
         "slot": 0,
-        "heightMm": -12,
+        "heightMm": -10,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -19513,18 +19633,18 @@
       },
       {
         "pos": [
-          0,
+          -0.04,
           -0.30398503941721355,
           0.8015426740420719
         ],
         "world": [
           0.3039850394172134,
-          -0.7000000000000001,
+          -0.74,
           0.8015426740420719
         ],
         "rot": 1.933287786824488,
         "slot": 4,
-        "heightMm": 0,
+        "heightMm": -4,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -19533,18 +19653,18 @@
       },
       {
         "pos": [
-          0.12,
+          0.02,
           -0.6416608388696766,
           -0.5684618987769215
         ],
         "world": [
           0.6416608388696765,
-          -0.5800000000000001,
+          -0.68,
           -0.5684618987769215
         ],
         "rot": 3.866575573648976,
         "slot": 8,
-        "heightMm": 12,
+        "heightMm": 2,
         "names": [
           "oc-ring-red-north-half",
           "oc-ring-blue-south-half",
@@ -19566,18 +19686,18 @@
       "guard": false,
       "rpm": 80,
       "K_mJ": 40.35571577334315,
-      "U_mJ": 0.013156409053218226,
-      "E_mJ": 40.36887218239636,
+      "U_mJ": 0.04420116413665154,
+      "E_mJ": 40.399916937479794,
       "heat_mJ": 0,
       "work_mJ": 0,
       "hypWork_mJ": 0,
-      "initialE_mJ": 40.36887218239636,
+      "initialE_mJ": 40.399916937479794,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
       "hypPower_mW": 0,
       "hypP0Effective_mW": 0,
       "hypPowerAtRefSpeed_mW": 0,
-      "hypSpeedFactor": 1.4282592003004642,
+      "hypSpeedFactor": 1.4282592708335122,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 0,
       "hypRms_T": 0.005715490782014666,
@@ -19605,9 +19725,14 @@
         8
       ],
       "ocHeightMm": [
-        -12,
-        0,
-        12
+        -10,
+        -4,
+        2
+      ],
+      "ocHeightAboveTableMm": [
+        6,
+        12,
+        18
       ],
       "Krotor_mJ": 40.35571577334315,
       "Ksecondary_mJ": 0,
@@ -19620,13 +19745,847 @@
       "triangles": 11868,
       "fps": 21
     },
-    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 高度 -12/0/12mm · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.013mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.044mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
     "controlsDisabled": false,
-    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；高度 A/B/C=-12/0/12 mm。"
+    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
+  },
+  "ocSlotCollision": {
+    "AtoB": {
+      "slots": [
+        4,
+        0,
+        8
+      ],
+      "physicsSlots": [
+        4,
+        0,
+        8
+      ],
+      "pivots": [
+        4,
+        0,
+        8
+      ]
+    },
+    "CtoA": {
+      "slots": [
+        8,
+        0,
+        4
+      ],
+      "physicsSlots": [
+        8,
+        0,
+        4
+      ],
+      "pivots": [
+        8,
+        0,
+        4
+      ]
+    }
+  },
+  "ocSlotRestored": {
+    "layout": "oc",
+    "param": {
+      "initialRpm": 0,
+      "damping": 0.012,
+      "hypothesisMode": true,
+      "drive": 0,
+      "phaseDeg": 22.5,
+      "br": 1.3,
+      "ocSlotA": 0,
+      "ocSlotB": 4,
+      "ocSlotC": 8,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
+      "ocStatorDampingA": 0.00004,
+      "ocStatorDampingB": 0.00004,
+      "ocStatorDampingC": 0.00004,
+      "ocStatorInitialRpmA": 0,
+      "ocStatorInitialRpmB": 0,
+      "ocStatorInitialRpmC": 0,
+      "ocStatorPhaseA": 0,
+      "ocStatorPhaseB": 0,
+      "ocStatorPhaseC": 0,
+      "ocRotorSides": 8,
+      "ocStatorCountFixed": 3,
+      "ocRotorInitialRpm": 80,
+      "ocRotorDamping": 0.0006,
+      "ocRotorDrive": 0.05,
+      "ocRotorPhaseDeg": 0,
+      "labInitialRpm": 0,
+      "labDamping": 0.012,
+      "labDrive": 0,
+      "labPhaseDeg": 22.5,
+      "labHypothesisMode": true
+    },
+    "bodyLayout": "oc",
+    "uiPanel": {
+      "ocControls": "block",
+      "tuner": "none",
+      "labGeometry": "none",
+      "labCoupling": "none",
+      "labDynamics": "none",
+      "rotorSidesValue": "8",
+      "rotorSidesOut": "8 枚 / 8 边",
+      "rotorSidesDisabled": false,
+      "statorFixedValue": "3",
+      "statorFixedOut": "3 枚 · 13点位",
+      "statorFixedDisabled": true,
+      "ocRotorInitialRpm": "80",
+      "ocRotorInitialRpmOut": "80 rpm",
+      "ocRotorDamping": "0.6",
+      "ocRotorDampingOut": "0.60 mN·m·s/rad",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
+      "ocRotorPhaseDeg": "0",
+      "ocRotorPhaseDegOut": "0.0°",
+      "labArrowDisplay": "none",
+      "labNotesDisplay": "none",
+      "tuneStatusDisplay": "none",
+      "tuneBtnDisplay": "none",
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
+    },
+    "physics": {
+      "layout": "oc",
+      "Ns": 3,
+      "Nr": 8,
+      "Irotor": 0.00115,
+      "Isecondary": 0.0000024,
+      "maxOmega": 800,
+      "mo": 0.7151337133789063,
+      "mr": 0.41607779687499996,
+      "slots": [
+        0,
+        4,
+        8
+      ],
+      "heightM": [
+        -0.01,
+        -0.004,
+        0.002
+      ],
+      "rotorOrbitM": 0.060325,
+      "statorOrbitM": 0.085725,
+      "rotorVolumeM3": 4.021990615336388e-7,
+      "statorVolumeM3": 6.912796370109417e-7,
+      "pattern": "alt-tangential",
+      "rotorMagnetization": "axial",
+      "rotorMomentPattern": "alt-tangential",
+      "rotorPart": "K&J D48 axial cylinder (NOT D48DIA)",
+      "rotorMagRWorld": 0.03175,
+      "rotorMagThickWorld": 0.127,
+      "statorBoreRWorld": 0.0238125,
+      "statorInnerRWorld": 0.0238125,
+      "statorScrewRWorld": 0.014,
+      "statorRadialClearanceWorld": 0.0098125,
+      "statorHolder": "loose clearance on screw / no bearing",
+      "statorMagnetization": "diametric/radial through curved sides",
+      "angles": [
+        0,
+        1.933287786824488,
+        3.866575573648976
+      ],
+      "angleGapDeg": [
+        110.76923076923077,
+        110.76923076923077,
+        138.46153846153845
+      ]
+    },
+    "rigRot": 1.5707963267948966,
+    "labHidden": true,
+    "labCount": 27,
+    "ocGroupVisible": true,
+    "benchVisible": true,
+    "pose": {
+      "groupLocalX": -0.7,
+      "groupWorld": [
+        -1.554312234475219e-16,
+        -0.7,
+        0
+      ],
+      "rotorWorld": [
+        -1.554312234475219e-16,
+        -0.7,
+        0
+      ],
+      "tableTopYWorld": -0.86,
+      "rotorPlaneYWorld": -0.7,
+      "rotorBottomGapWorld": 0.06474999999999997,
+      "rotorDiscThickWorld": 0.1905,
+      "statorThickWorld": 0.0635,
+      "statorOuterRWorld": 0.0635,
+      "statorInnerRWorld": 0.0238125,
+      "posts": [
+        {
+          "type": "CylinderGeometry",
+          "height": 0.06000000000000005,
+          "radius": 0.019,
+          "y": -0.83,
+          "worldY": -0.83
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.12,
+          "radius": 0.019,
+          "y": -0.8,
+          "worldY": -0.8
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.76667,
+          "worldY": -0.76667
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.18000000000000005,
+          "radius": 0.019,
+          "y": -0.77,
+          "worldY": -0.77
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7066699999999999,
+          "worldY": -0.7066699999999999
+        }
+      ],
+      "rotorPack": [
+        {
+          "name": "oc-d48-axial-rotor-1",
+          "u": [
+            0,
+            0,
+            1
+          ],
+          "rotX": 0,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            0.6032500000000001,
+            0
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-2",
+          "u": [
+            0,
+            0.7071067811865475,
+            -0.7071067811865476
+          ],
+          "rotX": -2.356194490192345,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            0.42656216575078487,
+            0.4265621657507848
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-3",
+          "u": [
+            0,
+            -1,
+            6.123233995736766e-17
+          ],
+          "rotX": 1.5707963267948966,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            3.693840907928205e-17,
+            0.6032500000000001
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-4",
+          "u": [
+            0,
+            0.7071067811865476,
+            0.7071067811865475
+          ],
+          "rotX": -0.7853981633974484,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            -0.4265621657507848,
+            0.42656216575078487
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-5",
+          "u": [
+            0,
+            -1.2246467991473532e-16,
+            -1
+          ],
+          "rotX": 3.141592653589793,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            -0.6032500000000001,
+            7.38768181585641e-17
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-6",
+          "u": [
+            0,
+            -0.7071067811865475,
+            0.7071067811865477
+          ],
+          "rotX": 0.7853981633974482,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            -0.4265621657507849,
+            -0.4265621657507848
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-7",
+          "u": [
+            0,
+            1,
+            -1.8369701987210297e-16
+          ],
+          "rotX": -1.5707963267948968,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            -1.1081522723784613e-16,
+            -0.6032500000000001
+          ]
+        },
+        {
+          "name": "oc-d48-axial-rotor-8",
+          "u": [
+            0,
+            -0.7071067811865477,
+            -0.7071067811865474
+          ],
+          "rotX": 2.356194490192345,
+          "children": [
+            "oc-d48-red-N-end",
+            "oc-d48-blue-S-end"
+          ],
+          "redMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -1.0132790162487026e-9
+          ],
+          "redMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            0.06350000202655792
+          ],
+          "blueMin": [
+            -0.03175000101327896,
+            -0.03175000101327896,
+            -0.06350000202655792
+          ],
+          "blueMax": [
+            0.03175000101327896,
+            0.03175000101327896,
+            1.0132790162487026e-9
+          ],
+          "center": [
+            0,
+            0.42656216575078476,
+            -0.4265621657507849
+          ]
+        }
+      ]
+    },
+    "rotorMagnets": 8,
+    "statorPivots": [
+      {
+        "pos": [
+          -0.1,
+          0.8572500000000001,
+          0
+        ],
+        "world": [
+          -0.8572500000000002,
+          -0.7999999999999998,
+          0
+        ],
+        "rot": 0,
+        "slot": 0,
+        "heightMm": -10,
+        "names": [
+          "oc-ring-red-north-half",
+          "oc-ring-blue-south-half",
+          "oc-ring-clearance-screw"
+        ]
+      },
+      {
+        "pos": [
+          -0.04,
+          -0.30398503941721355,
+          0.8015426740420719
+        ],
+        "world": [
+          0.3039850394172134,
+          -0.74,
+          0.8015426740420719
+        ],
+        "rot": 1.933287786824488,
+        "slot": 4,
+        "heightMm": -4,
+        "names": [
+          "oc-ring-red-north-half",
+          "oc-ring-blue-south-half",
+          "oc-ring-clearance-screw"
+        ]
+      },
+      {
+        "pos": [
+          0.02,
+          -0.6416608388696766,
+          -0.5684618987769215
+        ],
+        "world": [
+          0.6416608388696765,
+          -0.68,
+          -0.5684618987769215
+        ],
+        "rot": 3.866575573648976,
+        "slot": 8,
+        "heightMm": 2,
+        "names": [
+          "oc-ring-red-north-half",
+          "oc-ring-blue-south-half",
+          "oc-ring-clearance-screw"
+        ]
+      }
+    ],
+    "table": {
+      "w": 2.159,
+      "d": 1.9685000000000001,
+      "y": -0.905
+    },
+    "fieldHidden": true,
+    "tel": {
+      "theta": 0,
+      "w": 8.377580409572781,
+      "t": 0,
+      "playing": false,
+      "guard": false,
+      "rpm": 80,
+      "K_mJ": 40.35571577334315,
+      "U_mJ": 0.04420116413665154,
+      "E_mJ": 40.399916937479794,
+      "heat_mJ": 0,
+      "work_mJ": 0,
+      "hypWork_mJ": 0,
+      "initialE_mJ": 40.399916937479794,
+      "hypothesisMode": true,
+      "hypPowerBase_mW": 68,
+      "hypPower_mW": 0,
+      "hypP0Effective_mW": 0,
+      "hypPowerAtRefSpeed_mW": 0,
+      "hypSpeedFactor": 1.4282592708335122,
+      "hypSpeedRefRpm": 22.240186030869,
+      "hypG": 0,
+      "hypRms_T": 0.005715490782014666,
+      "hypIdleRpm": 0,
+      "residual_uJ": 0,
+      "layout": "oc",
+      "ocAngles": [
+        0,
+        1.933287786824488,
+        3.866575573648976
+      ],
+      "ocOmega": [
+        0,
+        0,
+        0
+      ],
+      "ocRpm": [
+        0,
+        0,
+        0
+      ],
+      "ocSlots": [
+        0,
+        4,
+        8
+      ],
+      "ocHeightMm": [
+        -10,
+        -4,
+        2
+      ],
+      "ocHeightAboveTableMm": [
+        6,
+        12,
+        18
+      ],
+      "Krotor_mJ": 40.35571577334315,
+      "Ksecondary_mJ": 0,
+      "statorMagnets": 3,
+      "rotorMagnets": 8,
+      "particles": 11,
+      "pairs": 24,
+      "statorLayers": 2,
+      "statorShellMeshes": 5,
+      "triangles": 11868,
+      "fps": 21
+    },
+    "readout": "OC MPMM点偶极模型：转子 80.0 rpm · 3枚间隙滑动/转动环 0.0 / 0.0 / 0.0 rpm · t=0.00s\n槽位 A/B/C=#0/#4/#8（13等分） · 离台面高度 6/12/18mm（相对转子面 -10/-4/2mm） · Br=1.30T\nKrot=40.356mJ · K环=0.000mJ · U=0.044mJ · 账本残差=0.0µJ · 热=0.000mJ\n8枚D48圆柱轴向充磁、横卧于正8边形各边中点；红端=N极，沿切向交替。A/B/C是3枚径向充磁带孔R834DIA环，套在螺杆上有径向间隙可滑动/转动，无轴承；当前模型只积分转动，不求解径向滑动/倾斜。非CAD实测、无额外能量结论。",
+    "controlsDisabled": false,
+    "legend": "当前 OC MPMM：水平转子8枚D48轴向圆柱横卧在正8边形各边槽中点（N端交替切向）；13均分槽位中每层3枚R834DIA径向环靠螺杆孔间隙滑动/转动；离台面高度 A/B/C=6/12/18 mm（初始默认12/22/32，可调6–120）。"
+  },
+  "ocKoilonAlignment": {
+    "visible": true,
+    "localX": -0.7,
+    "world": [
+      -1.554312234475219e-16,
+      -0.7,
+      0
+    ],
+    "rotorWorld": [
+      -1.554312234475219e-16,
+      -0.7,
+      0
+    ],
+    "equatorWorldY": -0.7,
+    "rotorPlaneWorldY": -0.7,
+    "R": 1.4,
+    "Z": 1.4,
+    "sphere": true
+  },
+  "ocTorusVertical": {
+    "groupLocalX": -0.7,
+    "groupWorldY": -0.7,
+    "hi": {
+      "min": -0.8000000014901163,
+      "max": -0.32000000476837176
+    },
+    "lo": {
+      "min": -1.0799999952316286,
+      "max": -0.5999999985098841
+    },
+    "hiCenter": -0.560000003129244,
+    "loCenter": -0.8399999968707563,
+    "separation": 0.28,
+    "halfSeparation": 0.14,
+    "label": "上下中心间距 d（自动=Δx）",
+    "note": "OC双镜像：上/下各一条绕轴圆环带，关于转子磁铁水平中间面镜像；h奇数=每条Möbius。d由Δx自动计算，上中心y=转子面+d/2、下中心y=转子面−d/2。",
+    "readout": "双镜像黄带（OC上下对照）：上/下各1条（中心y=转子面±0.140world；上下中心间距 d=0.280world＝Δx/100，自动跟随d基准Δx=28mm；中心平面=OC转子磁铁水平中间面world y=-0.700world；半宽W=0.24，总宽=0.48world）；每带半扭转 h=1（奇数） → 每带边界环数=1 ✓ Möbius单边界；两条合计边界环=2；带面顶点2688，三角4608，坏边界顶点0；左右镜像反射x→−x、手性相反；是几何参考，不是磁通管或NASA装置复原。"
+  },
+  "ocTorusVerticalBrief": {
+    "groupWorldY": -0.7,
+    "hiCenter": -0.560000003129244,
+    "loCenter": -0.8399999968707563,
+    "label": "上下中心间距 d（自动=Δx）",
+    "separation": 0.28
+  },
+  "ocSlice": [
+    {
+      "value": "ocB",
+      "options": [
+        "上 · 定子C磁环赤道面（离台面+18mm；相对转子面+2mm）",
+        "中 · 定子B磁环赤道面（离台面+12mm；相对转子面-4mm）",
+        "下 · 定子A磁环赤道面（离台面+6mm；相对转子面-10mm）"
+      ],
+      "xWorld": -0.04,
+      "xM": -0.004,
+      "statsXWorld": -0.04,
+      "paramsX": "ocB",
+      "heights": [
+        -10,
+        -4,
+        2
+      ]
+    },
+    {
+      "value": "ocC",
+      "options": [
+        "上 · 定子C磁环赤道面（离台面+18mm；相对转子面+2mm）",
+        "中 · 定子B磁环赤道面（离台面+12mm；相对转子面-4mm）",
+        "下 · 定子A磁环赤道面（离台面+6mm；相对转子面-10mm）"
+      ],
+      "xWorld": 0.02,
+      "xM": 0.002,
+      "statsXWorld": 0.02,
+      "paramsX": "ocC",
+      "heights": [
+        -10,
+        -4,
+        2
+      ]
+    },
+    {
+      "value": "ocA",
+      "options": [
+        "上 · 定子C磁环赤道面（离台面+18mm；相对转子面+2mm）",
+        "中 · 定子B磁环赤道面（离台面+12mm；相对转子面-4mm）",
+        "下 · 定子A磁环赤道面（离台面+6mm；相对转子面-10mm）"
+      ],
+      "xWorld": -0.1,
+      "xM": -0.010000000000000002,
+      "statsXWorld": -0.1,
+      "paramsX": "ocA",
+      "heights": [
+        -10,
+        -4,
+        2
+      ]
+    },
+    {
+      "value": "ocB",
+      "options": [
+        "上 · 定子C磁环赤道面（离台面+18mm；相对转子面+2mm）",
+        "中 · 定子B磁环赤道面（离台面+12mm；相对转子面-4mm）",
+        "下 · 定子A磁环赤道面（离台面+6mm；相对转子面-10mm）"
+      ],
+      "xWorld": -0.04,
+      "xM": -0.004,
+      "statsXWorld": -0.04,
+      "paramsX": "ocB",
+      "heights": [
+        -10,
+        -4,
+        2
+      ]
+    }
+  ],
+  "ocThreeColumn": {
+    "inner": [
+      1440,
+      1000
+    ],
+    "panel": {
+      "x": 1021,
+      "y": 16,
+      "w": 403,
+      "h": 968,
+      "right": 1424
+    },
+    "field": {
+      "x": 634,
+      "y": 16,
+      "w": 374,
+      "h": 968,
+      "right": 1009
+    },
+    "hud": {
+      "x": 24,
+      "y": 719,
+      "w": 570,
+      "h": 261,
+      "right": 594
+    },
+    "panelOpen": true,
+    "fieldDisplay": "block",
+    "ocBtnDisplay": "flex",
+    "gapBtnDisplay": "none",
+    "thumbBytes": 21518,
+    "largeBytes": 69314
+  },
+  "ocCompareDialog": {
+    "open": true,
+    "title": "OC MPMM 原生四联对照 · 转子 D48 边数 8 / 9 / 10 / 12",
+    "width": 960,
+    "height": 360,
+    "nonbg": 24335
   },
   "ocPresets": {
     "drive": {
-      "drive": 0.005,
+      "drive": 0.05,
       "rotorDamp": 0.0006,
       "rpm": 80,
       "ringDamp": [
@@ -19681,15 +20640,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": -11.069077699593187,
-        "statorRpmA": 22.577004274854552,
-        "statorRpmB": 84.50372255101169,
-        "statorRpmC": 22.20674639543248,
-        "work_mJ": 1.9211829409758387,
-        "heat_mJ": 3.443092050983019,
+        "finalRpm": -10.3921602995413,
+        "statorRpmA": 20.262152041803276,
+        "statorRpmB": 67.95997001460628,
+        "statorRpmC": 22.646691004451835,
+        "work_mJ": 1.729946028988489,
+        "heat_mJ": 3.6521067351353764,
         "hypWork_mJ": 0,
-        "E_mJ": -1.5085652542646137,
-        "res_uJ": 0.18744668934828762,
+        "E_mJ": -1.877710211790936,
+        "res_uJ": 0.24933021930038068,
         "guard": false
       },
       {
@@ -19697,15 +20656,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": -10.460428017972015,
-        "statorRpmA": 23.164180360600547,
-        "statorRpmB": 75.59871449422113,
-        "statorRpmC": 23.513243233170158,
-        "work_mJ": 1.8404749361192156,
-        "heat_mJ": 3.4974984992121803,
+        "finalRpm": -9.87469218816656,
+        "statorRpmA": 21.01639296665296,
+        "statorRpmB": 61.03961673339798,
+        "statorRpmC": 24.190396206219724,
+        "work_mJ": 1.6614717292584924,
+        "heat_mJ": 3.710433640869932,
         "hypWork_mJ": 0,
-        "E_mJ": -1.6436659439807866,
-        "res_uJ": 0.20121005895961352,
+        "E_mJ": -2.0045129366274104,
+        "res_uJ": 0.2478108473771834,
         "guard": false
       },
       {
@@ -19713,15 +20672,15 @@
         "drive_mNm": -5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": -8.833270883270103,
-        "statorRpmA": 25.253006944006316,
-        "statorRpmB": 51.366975054637386,
-        "statorRpmC": 26.797202782424545,
-        "work_mJ": 1.5967888460806536,
-        "heat_mJ": 3.6073633887563936,
+        "finalRpm": -8.46607581342574,
+        "statorRpmA": 23.190301608983713,
+        "statorRpmB": 42.5079434124164,
+        "statorRpmC": 28.52553285094848,
+        "work_mJ": 1.4532223585512343,
+        "heat_mJ": 3.832414492338935,
         "hypWork_mJ": 0,
-        "E_mJ": -1.9972313335243053,
-        "res_uJ": 0.18680009821652258,
+        "E_mJ": -2.3347795739918724,
+        "res_uJ": 0.2113956591763902,
         "guard": false
       },
       {
@@ -19729,15 +20688,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 0.26346154512346,
-        "statorRpmA": 1.750999209466383,
-        "statorRpmB": -0.3248486490361967,
-        "statorRpmC": -4.44321194651181,
+        "finalRpm": 2.461687594469872,
+        "statorRpmA": -17.917562715436752,
+        "statorRpmB": -3.4965824670481473,
+        "statorRpmC": -14.227941108344325,
         "work_mJ": 0,
-        "heat_mJ": 2.6090436565951727,
+        "heat_mJ": 2.9269779126824984,
         "hypWork_mJ": 0,
-        "E_mJ": -2.595883677626255,
-        "res_uJ": 0.003569915699424414,
+        "E_mJ": -2.882784696059167,
+        "res_uJ": -0.007947513320193111,
         "guard": false
       },
       {
@@ -19745,15 +20704,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 0.2776181732396268,
-        "statorRpmA": 1.622606697754719,
-        "statorRpmB": -0.34021362015962026,
-        "statorRpmC": -4.564956309252285,
+        "finalRpm": 2.35083086689675,
+        "statorRpmA": -17.28947321586008,
+        "statorRpmB": -3.332341119484201,
+        "statorRpmC": -13.692497707371919,
         "work_mJ": 0,
-        "heat_mJ": 2.6092096290385793,
+        "heat_mJ": 2.9290987781672913,
         "hypWork_mJ": 0,
-        "E_mJ": -2.5960496703466327,
-        "res_uJ": 0.0035496387283499853,
+        "E_mJ": -2.884904910034021,
+        "res_uJ": -0.0072960033813129765,
         "guard": false
       },
       {
@@ -19761,15 +20720,15 @@
         "drive_mNm": 0,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 0.30086089336268623,
-        "statorRpmA": 1.3545709521790226,
-        "statorRpmB": -0.37294710180785867,
-        "statorRpmC": -4.816684976640204,
+        "finalRpm": 2.0149807664102055,
+        "statorRpmA": -15.3502951945648,
+        "statorRpmB": -2.8470643782755616,
+        "statorRpmC": -12.003063890636694,
         "work_mJ": 0,
-        "heat_mJ": 2.6097805476192004,
+        "heat_mJ": 2.934000087735418,
         "hypWork_mJ": 0,
-        "E_mJ": -2.5966206275606014,
-        "res_uJ": 0.003511005380527066,
+        "E_mJ": -2.8898043826417905,
+        "res_uJ": -0.005459043023615245,
         "guard": false
       },
       {
@@ -19777,15 +20736,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 10.531698088125047,
-        "statorRpmA": -13.249505485485232,
-        "statorRpmB": -87.75584017608863,
-        "statorRpmC": -17.336092569209644,
-        "work_mJ": 1.7660056720465915,
-        "heat_mJ": 3.336462417612204,
+        "finalRpm": 9.797241722585493,
+        "statorRpmA": -10.497856802611299,
+        "statorRpmB": -77.76809907860579,
+        "statorRpmC": -2.066971082362173,
+        "work_mJ": 1.7658261610353632,
+        "heat_mJ": 3.5993984147440363,
         "hypWork_mJ": 0,
-        "E_mJ": -1.5571811340914639,
-        "res_uJ": 0.11920242093052535,
+        "E_mJ": -1.7892811502420063,
+        "res_uJ": 0.08993933001523804,
         "guard": false
       },
       {
@@ -19793,15 +20752,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 9.854479832384255,
-        "statorRpmA": -13.963293313294852,
-        "statorRpmB": -80.09194116122963,
-        "statorRpmC": -17.258747036074396,
-        "work_mJ": 1.6952350842418111,
-        "heat_mJ": 3.3854999461605035,
+        "finalRpm": 8.999789989450749,
+        "statorRpmA": -11.138363332505264,
+        "statorRpmB": -70.26076971377049,
+        "statorRpmC": -2.115639908781573,
+        "work_mJ": 1.6918545777527771,
+        "heat_mJ": 3.648960700843427,
         "hypWork_mJ": 0,
-        "E_mJ": -1.6769653243245082,
-        "res_uJ": 0.14312854096582353,
+        "E_mJ": -1.912786191150314,
+        "res_uJ": 0.11876780368468703,
         "guard": false
       },
       {
@@ -19809,15 +20768,15 @@
         "drive_mNm": 5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 8.11296557062186,
-        "statorRpmA": -16.15178982321563,
-        "statorRpmB": -58.4270234196537,
-        "statorRpmC": -17.786916924917502,
-        "work_mJ": 1.4837285794506858,
-        "heat_mJ": 3.4915427821261407,
+        "finalRpm": 7.001195481521053,
+        "statorRpmA": -13.176108455003472,
+        "statorRpmB": -49.96957308397089,
+        "statorRpmC": -3.162561810463552,
+        "work_mJ": 1.476135733342285,
+        "heat_mJ": 3.7578681273513204,
         "hypWork_mJ": 0,
-        "E_mJ": -1.9944890915640006,
-        "res_uJ": 0.16870205823580828,
+        "E_mJ": -2.2373781967238413,
+        "res_uJ": 0.15303314854220318,
         "guard": false
       },
       {
@@ -19825,15 +20784,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 15.511611776887232,
-        "statorRpmA": -104.66810387370248,
-        "statorRpmB": 69.18956874866973,
-        "statorRpmC": -171.41036726233116,
-        "work_mJ": -11.998930390280966,
-        "heat_mJ": 28.418005376750767,
+        "finalRpm": 12.569376499035416,
+        "statorRpmA": -100.58615405925751,
+        "statorRpmB": 53.70685983074621,
+        "statorRpmC": -227.63591340815555,
+        "work_mJ": -11.865317612584281,
+        "heat_mJ": 29.16914669769538,
         "hypWork_mJ": 0,
-        "E_mJ": -0.048927494852326045,
-        "res_uJ": -0.8639102169571804,
+        "E_mJ": -0.6339633498344464,
+        "res_uJ": 0.5840229654167657,
         "guard": false
       },
       {
@@ -19841,15 +20800,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 12.5296057446787,
-        "statorRpmA": 14.366325164312318,
-        "statorRpmB": -0.42097640730885183,
-        "statorRpmC": -68.79652543516869,
-        "work_mJ": -10.958678097710143,
-        "heat_mJ": 30.76881263840603,
+        "finalRpm": 12.72577375865729,
+        "statorRpmA": 21.14896975493301,
+        "statorRpmB": -23.489561619032603,
+        "statorRpmC": -96.70171372498412,
+        "work_mJ": -10.935051411674943,
+        "heat_mJ": 31.020917155769126,
         "hypWork_mJ": 0,
-        "E_mJ": -1.359875211549415,
-        "res_uJ": -1.2566578296031166,
+        "E_mJ": -1.5557770819421537,
+        "res_uJ": 0.2745480221172467,
         "guard": false
       },
       {
@@ -19857,15 +20816,15 @@
         "drive_mNm": -5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 4.8872680262340875,
-        "statorRpmA": 19.15787135264828,
-        "statorRpmB": -55.19869668775711,
-        "statorRpmC": -3.40022785364223,
-        "work_mJ": -8.831791177640842,
-        "heat_mJ": 33.992937211207874,
+        "finalRpm": 4.634299649938523,
+        "statorRpmA": 20.61449073968468,
+        "statorRpmB": -38.170164205061496,
+        "statorRpmC": 18.594653466549342,
+        "work_mJ": -8.482011710168635,
+        "heat_mJ": 34.71229882317092,
         "hypWork_mJ": 0,
-        "E_mJ": -2.4596801142605744,
-        "res_uJ": -3.8239078082266156,
+        "E_mJ": -2.796755158263488,
+        "res_uJ": -2.361562403731428,
         "guard": false
       },
       {
@@ -19873,15 +20832,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 30.143415826958908,
-        "statorRpmA": -41.06277555228766,
-        "statorRpmB": -250.04936471412827,
-        "statorRpmC": -32.79826869022498,
+        "finalRpm": 28.41413189492512,
+        "statorRpmA": -44.51402474478888,
+        "statorRpmB": -182.43563615756798,
+        "statorRpmC": -36.11759228679945,
         "work_mJ": 0,
-        "heat_mJ": 35.47425867351119,
+        "heat_mJ": 36.39716645717337,
         "hypWork_mJ": 0,
-        "E_mJ": 4.893470205388212,
-        "res_uJ": -1.1433034969639961,
+        "E_mJ": 4.003692446557001,
+        "res_uJ": 0.9419662505751741,
         "guard": false
       },
       {
@@ -19889,15 +20848,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 26.38128441679187,
-        "statorRpmA": -131.69779377818006,
-        "statorRpmB": -19.95890496441875,
-        "statorRpmC": -147.66991077841536,
+        "finalRpm": 22.96967089641384,
+        "statorRpmA": -140.06721918576991,
+        "statorRpmB": 22.473715693651684,
+        "statorRpmC": -180.67470513911374,
         "work_mJ": 0,
-        "heat_mJ": 37.72285929665682,
+        "heat_mJ": 39.070784641867185,
         "hypWork_mJ": 0,
-        "E_mJ": 2.6461102478408325,
-        "res_uJ": 0.09736210129221087,
+        "E_mJ": 1.330629223318274,
+        "res_uJ": 1.4969277056593906,
         "guard": false
       },
       {
@@ -19905,15 +20864,15 @@
         "drive_mNm": 0,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 12.04345001434203,
-        "statorRpmA": 49.01721202263163,
-        "statorRpmB": -111.42959420250979,
-        "statorRpmC": -0.9727737605648905,
+        "finalRpm": 10.754073801197778,
+        "statorRpmA": 61.184450862804084,
+        "statorRpmB": -117.72188176447494,
+        "statorRpmC": 19.2292007484876,
         "work_mJ": 0,
-        "heat_mJ": 41.79728684591014,
+        "heat_mJ": 42.02569691429452,
         "hypWork_mJ": 0,
-        "E_mJ": -1.4321587021641753,
-        "res_uJ": -3.744038650393836,
+        "E_mJ": -1.6281339532858485,
+        "res_uJ": -2.353976471121486,
         "guard": false
       },
       {
@@ -19921,15 +20880,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 61.994728641489516,
-        "statorRpmA": 147.29067910975553,
-        "statorRpmB": -227.7277514666318,
-        "statorRpmC": -204.7859215930149,
-        "work_mJ": 17.873367829690373,
-        "heat_mJ": 31.985109207763234,
+        "finalRpm": 44.087623747224235,
+        "statorRpmA": -201.46360445096968,
+        "statorRpmB": -157.72779916406864,
+        "statorRpmC": -260.0651956835027,
+        "work_mJ": 16.24304771908942,
+        "heat_mJ": 44.085316136390695,
         "hypWork_mJ": 0,
-        "E_mJ": 26.25905922149074,
-        "res_uJ": 1.9284171672399875,
+        "E_mJ": 12.55950281601553,
+        "res_uJ": 1.8542958370084546,
         "guard": false
       },
       {
@@ -19937,15 +20896,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 39.20865287798823,
-        "statorRpmA": -72.64916146624235,
-        "statorRpmB": -261.0091452681485,
-        "statorRpmC": -62.28938712169626,
-        "work_mJ": 15.24016557103546,
-        "heat_mJ": 47.30857744657027,
+        "finalRpm": 39.08816139057252,
+        "statorRpmA": -8.429334971859708,
+        "statorRpmB": -274.5086898814227,
+        "statorRpmC": -28.86527632284536,
+        "work_mJ": 14.953846978729707,
+        "heat_mJ": 47.36930169261623,
         "hypWork_mJ": 0,
-        "E_mJ": 8.300627066744054,
-        "res_uJ": 0.16675988250176854,
+        "E_mJ": 7.985062955713626,
+        "res_uJ": 0.600732120352096,
         "guard": false
       },
       {
@@ -19953,15 +20912,15 @@
         "drive_mNm": 5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 21.036980271227897,
-        "statorRpmA": -98.0641709845299,
-        "statorRpmB": 35.7679976815456,
-        "statorRpmC": -177.3617063134194,
-        "work_mJ": 11.87735994793578,
-        "heat_mJ": 50.65220822261228,
+        "finalRpm": 18.821124336282477,
+        "statorRpmA": -99.47726670193116,
+        "statorRpmB": 16.724520940034903,
+        "statorRpmC": -244.87956152683122,
+        "work_mJ": 11.830501185324747,
+        "heat_mJ": 51.001876074275046,
         "hypWork_mJ": 0,
-        "E_mJ": 1.5905069720951,
-        "res_uJ": -3.5169356247645793,
+        "E_mJ": 1.2262277125899248,
+        "res_uJ": -2.314335939574124,
         "guard": false
       },
       {
@@ -19969,15 +20928,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 122.43845265392818,
-        "statorRpmA": 84.6463228920261,
-        "statorRpmB": -106.63150411891887,
-        "statorRpmC": -88.3173743681632,
-        "work_mJ": -36.87006595978996,
-        "heat_mJ": 25.23708887823278,
+        "finalRpm": 121.79104908170517,
+        "statorRpmA": 87.81874070356741,
+        "statorRpmB": -108.7663768104456,
+        "statorRpmC": -96.34166518838846,
+        "work_mJ": -36.787162335184014,
+        "heat_mJ": 25.662118447920463,
         "hypWork_mJ": 0,
-        "E_mJ": 99.32453752085844,
-        "res_uJ": -4.32714354461905,
+        "E_mJ": 99.01680194930883,
+        "res_uJ": -0.9815250959360755,
         "guard": false
       },
       {
@@ -19985,15 +20944,15 @@
         "drive_mNm": -5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 101.01520112921892,
-        "statorRpmA": -107.90805837525978,
-        "statorRpmB": -13.55233906682887,
-        "statorRpmC": 111.8582816641749,
-        "work_mJ": -33.76937723308553,
-        "heat_mJ": 59.78479992314347,
+        "finalRpm": 100.82496743119452,
+        "statorRpmA": -115.08347974027112,
+        "statorRpmB": -0.2626573083610283,
+        "statorRpmC": 154.572549378606,
+        "work_mJ": -33.67589267377237,
+        "heat_mJ": 60.184024018987856,
         "hypWork_mJ": 0,
-        "E_mJ": 67.88429162490654,
-        "res_uJ": 2.4492787097374347,
+        "E_mJ": 67.61201678673696,
+        "res_uJ": 4.8692219879464815,
         "guard": false
       },
       {
@@ -20001,15 +20960,15 @@
         "drive_mNm": -5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 38.93797597299617,
-        "statorRpmA": -233.5223466461067,
-        "statorRpmB": -23.116252358790774,
-        "statorRpmC": -189.36189916155726,
-        "work_mJ": -24.72207121474807,
-        "heat_mJ": 119.94994681022216,
+        "finalRpm": 31.306010952967178,
+        "statorRpmA": -244.90272191856346,
+        "statorRpmB": -80.44924124163498,
+        "statorRpmC": -428.1857337863424,
+        "work_mJ": -24.44119843655606,
+        "heat_mJ": 124.01033601091301,
         "hypWork_mJ": 0,
-        "E_mJ": 16.74922132687172,
-        "res_uJ": -14.780150583870721,
+        "E_mJ": 13.00421957648862,
+        "res_uJ": -11.310233551537971,
         "guard": false
       },
       {
@@ -20017,15 +20976,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 144.81920080359944,
-        "statorRpmA": -29.671280204714567,
-        "statorRpmB": 112.02375878073616,
-        "statorRpmC": 16.43805405357029,
+        "finalRpm": 144.48545996202267,
+        "statorRpmA": -22.396199995095802,
+        "statorRpmB": 106.82346861728128,
+        "statorRpmC": 7.150101636372963,
         "work_mJ": 0,
-        "heat_mJ": 27.968967010983985,
+        "heat_mJ": 28.31354980550383,
         "hypWork_mJ": 0,
-        "E_mJ": 133.4640249343587,
-        "res_uJ": -3.0275570831461707,
+        "E_mJ": 133.15167491272854,
+        "res_uJ": -1.8395392768766339,
         "guard": false
       },
       {
@@ -20033,15 +20992,15 @@
         "drive_mNm": 0,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 119.02298618486215,
-        "statorRpmA": 64.05820899261825,
-        "statorRpmB": -124.31985089372401,
-        "statorRpmC": -77.41938214695041,
+        "finalRpm": 118.3396988960145,
+        "statorRpmA": 60.01922764079403,
+        "statorRpmB": -121.4544635161353,
+        "statorRpmC": -81.12081288785647,
         "work_mJ": 0,
-        "heat_mJ": 67.10001300255317,
+        "heat_mJ": 67.38482729928144,
         "hypWork_mJ": 0,
-        "E_mJ": 94.33348547866846,
-        "res_uJ": -2.5210212041826274,
+        "E_mJ": 94.08114433560775,
+        "res_uJ": -1.0926226200469458,
         "guard": false
       },
       {
@@ -20049,15 +21008,15 @@
         "drive_mNm": 0,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 58.88679760528603,
-        "statorRpmA": -201.23585509788148,
-        "statorRpmB": -185.5927059626713,
-        "statorRpmC": 30.657318826530922,
+        "finalRpm": 58.428037948408516,
+        "statorRpmA": -246.81021343900161,
+        "statorRpmB": -177.8048624393364,
+        "statorRpmC": 168.81043654395998,
         "work_mJ": 0,
-        "heat_mJ": 134.3844571319094,
+        "heat_mJ": 135.07309559268805,
         "hypWork_mJ": 0,
-        "E_mJ": 27.042525501302972,
-        "res_uJ": -9.036869213451675,
+        "E_mJ": 26.38972243207825,
+        "res_uJ": -4.246232742935452,
         "guard": false
       },
       {
@@ -20065,15 +21024,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.2,
         "t": 0.49999999999996125,
-        "finalRpm": 163.4221806882773,
-        "statorRpmA": -56.796416849661284,
-        "statorRpmB": -43.4421450308847,
-        "statorRpmC": 54.907504796377005,
-        "work_mJ": 42.23941666446002,
-        "heat_mJ": 31.153114232546425,
+        "finalRpm": 163.37174640241116,
+        "statorRpmA": -63.62167118225693,
+        "statorRpmB": -39.365312057002804,
+        "statorRpmC": 83.11935241438513,
+        "work_mJ": 42.170566877901265,
+        "heat_mJ": 31.44781009271326,
         "hypWork_mJ": 0,
-        "E_mJ": 172.52538205873395,
-        "res_uJ": 3.0601243945493906,
+        "E_mJ": 172.19633297215023,
+        "res_uJ": 6.5119294529736305,
         "guard": false
       },
       {
@@ -20081,15 +21040,15 @@
         "drive_mNm": 5,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 139.8316242397425,
-        "statorRpmA": 30.00386738064141,
-        "statorRpmB": 89.2521008315939,
-        "statorRpmC": -45.669597050634664,
-        "work_mJ": 38.83365442713915,
-        "heat_mJ": 75.5221920258397,
+        "finalRpm": 139.22236421835606,
+        "statorRpmA": 42.087507600455595,
+        "statorRpmB": 82.74322136290841,
+        "statorRpmC": -73.35730182801416,
+        "work_mJ": 38.75855736278768,
+        "heat_mJ": 75.71914110928475,
         "hypWork_mJ": 0,
-        "E_mJ": 124.74533427922961,
-        "res_uJ": -2.147624495643652,
+        "E_mJ": 124.50536715219509,
+        "res_uJ": -1.1133588170425535,
         "guard": false
       },
       {
@@ -20097,15 +21056,15 @@
         "drive_mNm": 5,
         "damping_mNm": 2,
         "t": 0.49999999999996125,
-        "finalRpm": 74.38781181926399,
-        "statorRpmA": 131.1586752843631,
-        "statorRpmB": -210.73632485249664,
-        "statorRpmC": -151.35924776857348,
-        "work_mJ": 29.3731799690782,
-        "heat_mJ": 150.227164504894,
+        "finalRpm": 73.36430778269005,
+        "statorRpmA": 131.90130262180833,
+        "statorRpmB": -215.6271664527191,
+        "statorRpmC": -169.21833404613346,
+        "work_mJ": 29.259534245103172,
+        "heat_mJ": 150.27955902919956,
         "hypWork_mJ": 0,
-        "E_mJ": 40.57038908966618,
-        "res_uJ": -11.645876943827682,
+        "E_mJ": 40.43789484237627,
+        "res_uJ": -9.144631036558938,
         "guard": false
       }
     ],
@@ -20123,7 +21082,7 @@
     },
     "steps": 500,
     "h": 0.001,
-    "csvBytes": 6095,
+    "csvBytes": 6092,
     "csvLines": 27,
     "header": "rotorInitialRpm_setting,rotorDrive_mNm_setting,rotorDamping_mNm_setting,t_s,rotorFinalRpm,statorFinalRpmA,statorFinalRpmB,statorFinalRpmC,externalWork_mJ,viscousHeat_mJ,hypWork_mJ,Emech_mJ,residual_uJ,guard,rotorSides,statorDampingAmNm,statorDampingBmNm,statorDampingCmNm,statorInitialRpmA,statorInitialRpmB,statorInitialRpmC,statorPhaseAdeg,statorPhaseBdeg,statorPhaseCdeg",
     "after": {
@@ -20138,25 +21097,25 @@
     "n": 27,
     "steps": 500,
     "h": 0.001,
-    "maxAbsRes_uJ": 14.780150583870721,
+    "maxAbsRes_uJ": 11.310233551537971,
     "guards": 0,
     "positiveWorkRows": 12,
-    "csvBytes": 6095,
+    "csvBytes": 6092,
     "csvLines": 27,
     "reference": {
       "rpm": 80,
       "drive_mNm": 0,
       "damping_mNm": 0.6,
       "t": 0.49999999999996125,
-      "finalRpm": 26.38128441679187,
-      "statorRpmA": -131.69779377818006,
-      "statorRpmB": -19.95890496441875,
-      "statorRpmC": -147.66991077841536,
+      "finalRpm": 22.96967089641384,
+      "statorRpmA": -140.06721918576991,
+      "statorRpmB": 22.473715693651684,
+      "statorRpmC": -180.67470513911374,
       "work_mJ": 0,
-      "heat_mJ": 37.72285929665682,
+      "heat_mJ": 39.070784641867185,
       "hypWork_mJ": 0,
-      "E_mJ": 2.6461102478408325,
-      "res_uJ": 0.09736210129221087,
+      "E_mJ": 1.330629223318274,
+      "res_uJ": 1.4969277056593906,
       "guard": false
     },
     "after": {
@@ -20217,6 +21176,7 @@
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
+      "ocHeightAboveTableMm": [],
       "Krotor_mJ": 19.760362252824926,
       "Ksecondary_mJ": 0,
       "statorMagnets": 20,
@@ -20226,7 +21186,7 @@
       "statorLayers": 2,
       "statorShellMeshes": 5,
       "triangles": 201828,
-      "fps": 21
+      "fps": 20
     }
   },
   "ocGroundPose": {
@@ -20247,20 +21207,20 @@
     "rotorBottomClearanceWorld": 0.06474999999999997,
     "rotorPlaneClearanceWorld": 0.16000000000000003,
     "statorWorldY": [
-      -0.8199999999999997,
-      -0.7000000000000001,
-      -0.5800000000000001
+      -0.7999999999999998,
+      -0.74,
+      -0.68
     ],
     "ringTubeHalfWorld": 0.01984375,
-    "lowestStatorBottomWorldY": -0.8398437499999998,
-    "lowestStatorBottomClearanceWorld": 0.02015625000000021,
+    "lowestStatorBottomWorldY": -0.8198437499999999,
+    "lowestStatorBottomClearanceWorld": 0.040156250000000115,
     "posts": [
       {
         "type": "CylinderGeometry",
-        "height": 0.040000000000000036,
+        "height": 0.06000000000000005,
         "radius": 0.019,
-        "y": -0.84,
-        "worldY": -0.84
+        "y": -0.83,
+        "worldY": -0.83
       },
       {
         "type": "CylinderGeometry",
@@ -20271,31 +21231,10 @@
       },
       {
         "type": "CylinderGeometry",
-        "height": 0.16000000000000003,
+        "height": 0.12,
         "radius": 0.019,
-        "y": -0.78,
-        "worldY": -0.78
-      },
-      {
-        "type": "CylinderGeometry",
-        "height": 0.012,
-        "radius": 0.075,
-        "y": -0.854,
-        "worldY": -0.854
-      },
-      {
-        "type": "CylinderGeometry",
-        "height": 0.035,
-        "radius": 0.036,
-        "y": -0.7266699999999999,
-        "worldY": -0.7266699999999999
-      },
-      {
-        "type": "CylinderGeometry",
-        "height": 0.28,
-        "radius": 0.019,
-        "y": -0.72,
-        "worldY": -0.72
+        "y": -0.8,
+        "worldY": -0.8
       },
       {
         "type": "CylinderGeometry",
@@ -20308,8 +21247,29 @@
         "type": "CylinderGeometry",
         "height": 0.035,
         "radius": 0.036,
-        "y": -0.6066699999999999,
-        "worldY": -0.6066699999999999
+        "y": -0.76667,
+        "worldY": -0.76667
+      },
+      {
+        "type": "CylinderGeometry",
+        "height": 0.18000000000000005,
+        "radius": 0.019,
+        "y": -0.77,
+        "worldY": -0.77
+      },
+      {
+        "type": "CylinderGeometry",
+        "height": 0.012,
+        "radius": 0.075,
+        "y": -0.854,
+        "worldY": -0.854
+      },
+      {
+        "type": "CylinderGeometry",
+        "height": 0.035,
+        "radius": 0.036,
+        "y": -0.7066699999999999,
+        "worldY": -0.7066699999999999
       }
     ]
   },
@@ -20513,17 +21473,17 @@
   },
   "ocLongTermSummary": {
     "t": 6,
-    "rpm": 0.0254,
+    "rpm": -0.0087,
     "ocRpm": [
-      -0.111,
-      -0.075,
-      -0.082
+      0.061,
+      0.025,
+      0.043
     ],
-    "res_uJ": -1.401081,
-    "heat_mJ": 43.046779,
-    "E_mJ": -2.679308,
+    "res_uJ": 0.032727,
+    "heat_mJ": 43.378974,
+    "E_mJ": -2.979025,
     "sustainedNonzero": false,
-    "maxAbsRes_uJ": 1.417852,
+    "maxAbsRes_uJ": 0.065211,
     "guard": false
   },
   "short": {
@@ -20546,41 +21506,42 @@
       "bottom": 700
     },
     "panelBody": {
-      "client": 206,
+      "client": 500,
       "scroll": 1942
     },
     "telemetry": {
-      "theta": 0.8421934133188582,
-      "w": 1.053471275417871,
-      "t": 0.6714999999999814,
+      "theta": 0.819214675418,
+      "w": 1.0350218910553954,
+      "t": 0.6494999999999839,
       "playing": true,
       "guard": false,
-      "rpm": 10.05990965328466,
-      "K_mJ": 17.756827650088894,
-      "U_mJ": 8.468141950607189e-14,
-      "E_mJ": 17.75682765008898,
-      "heat_mJ": 4.2094861618776305,
+      "rpm": 9.883731010187242,
+      "K_mJ": 17.14032503942219,
+      "U_mJ": 7.319919313236723e-14,
+      "E_mJ": 17.14032503942226,
+      "heat_mJ": 3.921582059585549,
       "work_mJ": 0,
-      "hypWork_mJ": 21.964647464080805,
+      "hypWork_mJ": 21.06029855985137,
       "initialE_mJ": 9.157075533029469e-14,
       "hypothesisMode": true,
       "hypPowerBase_mW": 68,
-      "hypPower_mW": 45.54985189403187,
-      "hypP0Effective_mW": 45.54985189403187,
+      "hypPower_mW": 45.214986106052706,
+      "hypP0Effective_mW": 45.214986106052706,
       "hypPowerAtRefSpeed_mW": 68,
-      "hypSpeedFactor": 0.6698507631475273,
+      "hypSpeedFactor": 0.6649262662654809,
       "hypSpeedRefRpm": 22.240186030869,
       "hypG": 1,
       "hypRms_T": 0.002799964568797443,
       "hypIdleRpm": 22.240186030868934,
-      "residual_uJ": 1.6663478857141534,
+      "residual_uJ": 1.6085391563516738,
       "layout": "lab",
       "ocAngles": [],
       "ocOmega": [],
       "ocRpm": [],
       "ocSlots": [],
       "ocHeightMm": [],
-      "Krotor_mJ": 17.756827650088894,
+      "ocHeightAboveTableMm": [],
+      "Krotor_mJ": 17.14032503942219,
       "Ksecondary_mJ": 0,
       "statorMagnets": 16,
       "rotorMagnets": 8,
@@ -20588,8 +21549,8 @@
       "pairs": 128,
       "statorLayers": 2,
       "statorShellMeshes": 5,
-      "triangles": 167110,
-      "fps": 21
+      "triangles": 167414,
+      "fps": 20
     },
     "params": {
       "layoutMode": "lab",
@@ -20597,12 +21558,15 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
       "ocRotorInitialRpm": 80,
       "ocRotorDamping": 0.0006,
-      "ocRotorDrive": 0,
+      "ocRotorDrive": 0.05,
       "ocRotorPhaseDeg": 0,
       "ocStatorDampingA": 0.00004,
       "ocStatorDampingB": 0.00004,
@@ -20639,6 +21603,7 @@
       "hypothesisMode": true,
       "hypPower": 0.068,
       "fieldSlice": "right",
+      "fieldSliceOc": "ocB",
       "showField3D": false,
       "showFieldShells": true,
       "showFieldContours": true,
@@ -20701,25 +21666,25 @@
         "bottom": 980
       },
       "toggle": {
-        "x": 863.4,
+        "x": 955,
         "y": 24,
         "w": 93,
         "h": 34,
-        "right": 956.4,
+        "right": 1048,
         "bottom": 58
       },
       "fieldDock": {
-        "x": 966.4,
+        "x": 1062,
         "y": 16,
-        "w": 460.8,
+        "w": 400,
         "h": 968,
-        "right": 1427.2,
+        "right": 1462,
         "bottom": 984
       },
       "panel": {
-        "x": 1443.2,
+        "x": 1474,
         "y": 16,
-        "w": 460.8,
+        "w": 430,
         "h": 968,
         "right": 1904,
         "bottom": 984
@@ -20733,20 +21698,20 @@
     "hudClearOfDock": true,
     "dockClearOfPanel": true,
     "brandClearOfDock": true,
-    "cameraReserve": 952,
-    "visibleThreeDSpan": 968,
-    "panelWidth": 460.8
+    "cameraReserve": 856,
+    "visibleThreeDSpan": 1064,
+    "panelWidth": 430
   },
   "wideCollapsed": {
     "panelOpen": false,
     "panelInert": true,
     "fieldDock": {
-      "x": 1443.2,
-      "w": 460.8,
+      "x": 1438,
+      "w": 466,
       "right": 1904
     },
     "toggleText": "参数面板",
-    "cameraReserve": 493
+    "cameraReserve": 498
   },
   "wideReopened": {
     "panelOpen": true,
@@ -20758,5 +21723,5 @@
     "consoleErrors": [],
     "logErrors": []
   },
-  "finishedAt": "2026-12-17T14:49:16.119Z"
+  "finishedAt": "2026-12-18T13:09:41.347Z"
 }

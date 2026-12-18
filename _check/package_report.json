@@ -1,6 +1,6 @@
 {
   "file": "qa-package-test.zip",
-  "size": 16080,
+  "size": 16494,
   "testzip": null,
   "names": [
     "manifest.json",
@@ -14,7 +14,7 @@
     "fourier-auto-history.csv",
     "README.txt"
   ],
-  "appVersion": "3.22.0",
+  "appVersion": "3.26.0",
   "files": [
     "current-parameters.csv",
     "gap-sweep-4points.csv",
@@ -26,7 +26,7 @@
     "fourier-auto-history.csv"
   ],
   "csvRows": {
-    "current-parameters.csv": 84,
+    "current-parameters.csv": 87,
     "gap-sweep-4points.csv": 4,
     "golden-egg-phases.csv": 8,
     "fourier-components.csv": 22,
@@ -40,9 +40,9 @@
     "ocSlotA,0,0..12 /13",
     "ocSlotB,4,0..12 /13",
     "ocSlotC,8,0..12 /13",
-    "ocHeightA,-12,mm vs rotor plane",
-    "ocHeightB,0,mm",
-    "ocHeightC,12,mm",
+    "ocHeightA,-10,internal mm vs rotor plane = ocStatorHeightA-16; not a free slider",
+    "ocHeightB,-4,internal mm vs rotor plane = ocStatorHeightB-16",
+    "ocHeightC,2,internal mm vs rotor plane = ocStatorHeightC-16",
     "ocStatorDampingA,0.00004,OC-only ring A rotational damping N m s/rad",
     "ocStatorDampingB,0.00004,OC-only ring B rotational damping N m s/rad",
     "ocStatorDampingC,0.00004,OC-only ring C rotational damping N m s/rad"

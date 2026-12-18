@@ -56,3 +56,12 @@ PARAM|ocStatorInitialRpmA/B/C|新增各0rpm范围−300..300|v3.22|三环独立�
 PARAM|ocStatorPhaseA/B/C|新增各0°范围0..360相对槽径向|v3.22|α_j(0)=β_j+phase_j；QA10/20/35°→初角10/130.769/256.538°
 PARAM|ocPreset buttons|新增OC无外驱滑行/外驱+5mN·m注入/瞬时拨动无粘滞|v3.22|只写oc*，labDrive/Damp/Rpm/Phase/Hyp原样；外驱正功单列，瞬时初动能非无源
 PARAM|ocNative.runScan/CSV|新增27组扫参|v3.22|初速{0,80,160}×外驱{−5,0,+5}mN·m×转子阻尼{.2,.6,2}mN；.50s/组共27行，最大|残差|14.78µJ，0guard，12组work>0，CSV6095B/27行
+PARAM|ocStatorHeightA/B/C|12/48/84→…→最终默认6/12/18mm|v3.26|离台面高度；内部ocHeightA/B/C=−10/−4/+2mm自动派生；范围6–120；最低A环底净空4.0156mm
+PARAM|ocRotorDrive（OC进入默认）|0→+.05N·m=+50mN·m|v3.26|进入OC自动applyOcPreset('drive')且开始播放；滑块范围−100..+100mN·m step.5；外功单列；无外驱/瞬时预设仍0
+PARAM|ocPresetDrive|+5mN·m→+50mN·m|v3.26|OC默认入口预设，非lab一键方案
+PARAM|fieldSliceOc|新增默认ocB|v3.26|OC 2D切片改上/中/下=定子C/B/A赤道面；默认B离台12mm相对转子−4mm→fieldSliceXWorld−.04world；选项高度动态排序
+PARAM|ocSlotA/B/C|允许重叠→强制唯一，占用时交换|v3.26|A设占用B槽#4→[4,0,8]；C再设#4→[8,0,4]；params/physics/pivots一致；恢复[0,4,8]
+PARAM|面板三列/版本摘要|≥1600才三列、摘要占屏→≥1181固定三列、摘要默认折叠|v3.24|340宽限制下panel403/field374不重叠；details.panel-head-meta-fold默认closed
+PARAM|torus镜像d/中心面|左右中心距→OC上下中心间距；组偏移−.70|v3.25|两带中心world y−.560/−.840，中心−.70=OC转子面；lab保持左右
+PARAM|Koilon equator OC|world y0→−.70|v3.25|koilonFlowGroup.position.x=OC_CONST.rotorPlaneYWorld；赤道面/转子面同y实测
+PARAM|OC四联对照|lab Δx四联→OC边数8/9/10/12四联|v3.24|OC隐藏#btnGapCompare显示#ocCompareBtn；canvas非空/弹窗标题/几何对照

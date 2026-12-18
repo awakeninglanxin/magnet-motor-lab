@@ -20,7 +20,7 @@
       "name": "WebGL上下文",
       "ok": true,
       "detail": {
-        "canvas": 6,
+        "canvas": 8,
         "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
       }
@@ -29,17 +29,17 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 38,
+        "frames": 27,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 776,
-            "nonblankRatio": 0.1496,
+            "uniqColors": 775,
+            "nonblankRatio": 0.1498,
             "via": "raf"
           },
           {
             "i": 1,
-            "uniqColors": 3817,
+            "uniqColors": 3836,
             "nonblankRatio": 1,
             "via": "raf"
           },
@@ -63,8 +63,20 @@
           },
           {
             "i": 5,
-            "uniqColors": 225,
-            "nonblankRatio": 0.2826,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
+            "via": "raf"
+          },
+          {
+            "i": 6,
+            "uniqColors": 1,
+            "nonblankRatio": 0,
+            "via": "raf"
+          },
+          {
+            "i": 7,
+            "uniqColors": 215,
+            "nonblankRatio": 0.2937,
             "via": "raf"
           }
         ]
@@ -88,20 +100,20 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 575752,
+        "bytes": 576234,
         "file": "page.png"
       }
     }
   ],
   "diag": {
-    "canvasCount": 6,
+    "canvasCount": 8,
     "innerW": 1258,
     "innerH": 646,
     "dpr": 1,
     "docW": 1258,
     "clientW": 1258,
     "overflowX": false,
-    "frames": 38,
+    "frames": 27,
     "canvases": [
       {
         "i": 0,
@@ -119,43 +131,57 @@
       },
       {
         "i": 2,
+        "cssW": 0,
+        "cssH": 0,
+        "bufW": 320,
+        "bufH": 128
+      },
+      {
+        "i": 3,
         "cssW": 414,
         "cssH": 173,
         "bufW": 860,
         "bufH": 360
       },
       {
-        "i": 3,
+        "i": 4,
         "cssW": 414,
         "cssH": 207,
         "bufW": 860,
         "bufH": 430
       },
       {
-        "i": 4,
+        "i": 5,
         "cssW": 414,
         "cssH": 207,
         "bufW": 860,
         "bufH": 390
       },
       {
-        "i": 5,
-        "cssW": 683,
+        "i": 6,
+        "cssW": 0,
+        "cssH": 0,
+        "bufW": 960,
+        "bufH": 360
+      },
+      {
+        "i": 7,
+        "cssW": 682,
         "cssH": 54,
-        "bufW": 683,
+        "bufW": 682,
         "bufH": 54
       }
     ],
     "samples": [
       {
         "i": 0,
-        "uniqColors": 776,
-        "nonblankRatio": 0.1496,
+        "uniqColors": 775,
+        "nonblankRatio": 0.1498,
         "via": "raf"
       },
       {
         "i": 1,
-        "uniqColors": 3817,
+        "uniqColors": 3836,
         "nonblankRatio": 1,
         "via": "raf"
       },
@@ -179,8 +205,20 @@
       },
       {
         "i": 5,
-        "uniqColors": 225,
-        "nonblankRatio": 0.2826,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
+        "via": "raf"
+      },
+      {
+        "i": 6,
+        "uniqColors": 1,
+        "nonblankRatio": 0,
+        "via": "raf"
+      },
+      {
+        "i": 7,
+        "uniqColors": 215,
+        "nonblankRatio": 0.2937,
         "via": "raf"
       }
     ],

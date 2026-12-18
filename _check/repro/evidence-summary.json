@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.22.0",
-  "zipBytes": 16080,
+  "appVersion": "3.26.0",
+  "zipBytes": 16494,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-17T14:49:16.119Z"
+    "finishedAt": "2026-12-18T13:09:41.347Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 34.3,
+    "ms": 35.4,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -37,6 +37,9 @@
     "streamMaxAbsXWorld": 1.4697949060398463,
     "color": "#f45cff",
     "shellColor": "#8a6cff",
+    "equatorLocalX": 0,
+    "equatorWorldY": 0,
+    "rotorPlaneWorldY": 0,
     "seedCount": 18
   },
   "torqueLedger": {
@@ -48,7 +51,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 172.8
+    "elapsedMs": 192.2
   },
   "oc": {
     "slots": [
@@ -57,9 +60,9 @@
       8
     ],
     "heightM": [
-      -0.012,
-      0,
-      0.012
+      -0.01,
+      -0.004,
+      0.002
     ],
     "angleGapDeg": [
       110.76923076923077,
@@ -251,6 +254,12 @@
       ]
     },
     "rotorSides": 8,
+    "statorHeightsAboveTableMm": [
+      6,
+      12,
+      18
+    ],
+    "versionSummaryCollapsed": true,
     "nativeDynamics": {
       "before": {
         "wRpm": 135,
@@ -260,22 +269,22 @@
           0,
           0
         ],
-        "E0_mJ": 116.50209366298958
+        "E0_mJ": 116.61509218751688
       },
       "after": {
         "t": 0.2399999999999899,
-        "wRpm": 52.156757236311385,
-        "thetaDeg": 142.54711508762466,
+        "wRpm": 50.06891264870507,
+        "thetaDeg": 141.32563639950718,
         "ocRpm": [
-          86.05517829302104,
-          -312.9561821415263,
-          -145.44834687908352
+          -16.902152880832435,
+          -303.69564772254535,
+          -101.39384833809311
         ],
-        "work_mJ": 26.090291980129603,
+        "work_mJ": 25.834597265066908,
         "hypWork_mJ": 0,
-        "heat_mJ": 120.83378673713865,
-        "E_mJ": 21.721338967773182,
-        "res_uJ": -37.259938207349904,
+        "heat_mJ": 120.69373024993199,
+        "E_mJ": 21.720346465487115,
+        "res_uJ": -35.61273716468777,
         "guard": false
       },
       "lab": {
@@ -302,9 +311,12 @@
       "ocSlotA": 0,
       "ocSlotB": 4,
       "ocSlotC": 8,
-      "ocHeightA": -12,
-      "ocHeightB": 0,
-      "ocHeightC": 12,
+      "ocHeightA": -10,
+      "ocHeightB": -4,
+      "ocHeightC": 2,
+      "ocStatorHeightA": 6,
+      "ocStatorHeightB": 12,
+      "ocStatorHeightC": 18,
       "ocStatorDampingA": 4e-05,
       "ocStatorDampingB": 4e-05,
       "ocStatorDampingC": 4e-05,
@@ -337,14 +349,14 @@
         -30,
         90
       ],
-      "initialThetaDeg": 4.799999481510788e-05,
-      "heatRateMeasured": 0.06229352900137999,
+      "initialThetaDeg": 4.8000020234706103e-05,
+      "heatRateMeasured": 0.062293558357799976,
       "heatRateExpected": 0.06229365311154232,
-      "heatRel": 1.992340409263478e-06
+      "heatRel": 1.5210818054890013e-06
     },
     "presets": {
       "drive": {
-        "drive": 0.005,
+        "drive": 0.05,
         "rotorDamp": 0.0006,
         "rpm": 80,
         "ringDamp": [
@@ -396,25 +408,25 @@
       "n": 27,
       "steps": 500,
       "h": 0.001,
-      "maxAbsRes_uJ": 14.780150583870721,
+      "maxAbsRes_uJ": 11.310233551537971,
       "guards": 0,
       "positiveWorkRows": 12,
-      "csvBytes": 6095,
+      "csvBytes": 6092,
       "csvLines": 27,
       "reference": {
         "rpm": 80,
         "drive_mNm": 0,
         "damping_mNm": 0.6,
         "t": 0.49999999999996125,
-        "finalRpm": 26.38128441679187,
-        "statorRpmA": -131.69779377818006,
-        "statorRpmB": -19.95890496441875,
-        "statorRpmC": -147.66991077841536,
+        "finalRpm": 22.96967089641384,
+        "statorRpmA": -140.06721918576991,
+        "statorRpmB": 22.473715693651684,
+        "statorRpmC": -180.67470513911374,
         "work_mJ": 0,
-        "heat_mJ": 37.72285929665682,
+        "heat_mJ": 39.070784641867185,
         "hypWork_mJ": 0,
-        "E_mJ": 2.6461102478408325,
-        "res_uJ": 0.09736210129221087,
+        "E_mJ": 1.330629223318274,
+        "res_uJ": 1.4969277056593906,
         "guard": false
       },
       "after": {
@@ -441,15 +453,17 @@
       "ocRotorInitialRpmOut": "80 rpm",
       "ocRotorDamping": "0.6",
       "ocRotorDampingOut": "0.60 mN·m·s/rad",
-      "ocRotorDrive": "0",
-      "ocRotorDriveOut": "0.0 mN·m",
+      "ocRotorDrive": "50",
+      "ocRotorDriveOut": "50.0 mN·m",
       "ocRotorPhaseDeg": "0",
       "ocRotorPhaseDegOut": "0.0°",
       "labArrowDisplay": "none",
       "labNotesDisplay": "none",
       "tuneStatusDisplay": "none",
       "tuneBtnDisplay": "none",
-      "ocNotesDisplay": "block"
+      "ocNotesDisplay": "block",
+      "metaFoldOpen": false,
+      "metaSummary": "结构版本 v3.23 · 更新摘要（自动收起，点击展开）"
     },
     "countTests": {
       "8": {
@@ -503,20 +517,20 @@
       "rotorBottomClearanceWorld": 0.06474999999999997,
       "rotorPlaneClearanceWorld": 0.16000000000000003,
       "statorWorldY": [
-        -0.8199999999999997,
-        -0.7000000000000001,
-        -0.5800000000000001
+        -0.7999999999999998,
+        -0.74,
+        -0.68
       ],
       "ringTubeHalfWorld": 0.01984375,
-      "lowestStatorBottomWorldY": -0.8398437499999998,
-      "lowestStatorBottomClearanceWorld": 0.02015625000000021,
+      "lowestStatorBottomWorldY": -0.8198437499999999,
+      "lowestStatorBottomClearanceWorld": 0.040156250000000115,
       "posts": [
         {
           "type": "CylinderGeometry",
-          "height": 0.040000000000000036,
+          "height": 0.06000000000000005,
           "radius": 0.019,
-          "y": -0.84,
-          "worldY": -0.84
+          "y": -0.83,
+          "worldY": -0.83
         },
         {
           "type": "CylinderGeometry",
@@ -527,31 +541,10 @@
         },
         {
           "type": "CylinderGeometry",
-          "height": 0.16000000000000003,
+          "height": 0.12,
           "radius": 0.019,
-          "y": -0.78,
-          "worldY": -0.78
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.012,
-          "radius": 0.075,
-          "y": -0.854,
-          "worldY": -0.854
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.035,
-          "radius": 0.036,
-          "y": -0.7266699999999999,
-          "worldY": -0.7266699999999999
-        },
-        {
-          "type": "CylinderGeometry",
-          "height": 0.28,
-          "radius": 0.019,
-          "y": -0.72,
-          "worldY": -0.72
+          "y": -0.8,
+          "worldY": -0.8
         },
         {
           "type": "CylinderGeometry",
@@ -564,52 +557,73 @@
           "type": "CylinderGeometry",
           "height": 0.035,
           "radius": 0.036,
-          "y": -0.6066699999999999,
-          "worldY": -0.6066699999999999
+          "y": -0.76667,
+          "worldY": -0.76667
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.18000000000000005,
+          "radius": 0.019,
+          "y": -0.77,
+          "worldY": -0.77
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.012,
+          "radius": 0.075,
+          "y": -0.854,
+          "worldY": -0.854
+        },
+        {
+          "type": "CylinderGeometry",
+          "height": 0.035,
+          "radius": 0.036,
+          "y": -0.7066699999999999,
+          "worldY": -0.7066699999999999
         }
       ]
     },
     "transient096": {
       "t": 0.96,
-      "thetaDeg": 189.2711,
-      "rpm": 7.4185,
+      "thetaDeg": 182.2236,
+      "rpm": 5.9653,
       "ocRpm": [
-        -40.374,
-        -18.981,
-        -31.728
+        -39.937,
+        -3.384,
+        -42.629
       ],
       "angles": [
-        -499.0534,
-        -624.606,
-        -472.3198
+        -459.8202,
+        -612.4767,
+        -447.9668
       ],
-      "Ksecondary_mJ": 0.039439,
-      "E_mJ": -2.274406,
-      "heat_mJ": 42.64192,
-      "res_uJ": -1.357799,
+      "Ksecondary_mJ": 0.045053,
+      "E_mJ": -2.632099,
+      "heat_mJ": 43.032044,
+      "res_uJ": 0.028375,
       "guard": false
     },
     "longTerm": {
       "t": 6,
-      "rpm": 0.0254,
+      "rpm": -0.0087,
       "ocRpm": [
-        -0.111,
-        -0.075,
-        -0.082
+        0.061,
+        0.025,
+        0.043
       ],
-      "res_uJ": -1.401081,
-      "heat_mJ": 43.046779,
-      "E_mJ": -2.679308,
+      "res_uJ": 0.032727,
+      "heat_mJ": 43.378974,
+      "E_mJ": -2.979025,
       "sustainedNonzero": false,
-      "maxAbsRes_uJ": 1.417852,
+      "maxAbsRes_uJ": 0.065211,
       "guard": false
     }
   },
   "gifBytes": {
-    "cruiseAssumedIdle": 766547,
-    "actualCurrentRpm": 782022,
-    "signedBx24frames": 925130,
-    "vector12frames": 520785
+    "cruiseAssumedIdle": 773128,
+    "actualCurrentRpm": 775239,
+    "signedBx24frames": 918365,
+    "vector12frames": 525459
   },
   "csv": {
     "fieldLineCsv": {
