@@ -203,10 +203,11 @@ try {
   const realClick = async (pt) => {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: pt.x, y: pt.y, button: 'left', clickCount: 1 });
   };
-  // parameter console must be a separate, default-collapsed drawer; open it with a real click
+  // v3.27 parameter console must be OPEN on desktop at initial boot; mobile remains collapsed.
+  report.panelDefaultOpen = await evalJS(`(()=>{const p=document.getElementById('panel'),b=p.getBoundingClientRect(),d=document.getElementById('fieldDock').getBoundingClientRect();return{open:p.classList.contains('open'),inert:p.inert,x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,toggleText:document.getElementById('panelToggleText').textContent,aria:document.getElementById('panelToggle').getAttribute('aria-expanded'),dock:{x:d.x,w:d.width}};})()`);
+  if(!report.panelDefaultOpen.open||report.panelDefaultOpen.inert||report.panelDefaultOpen.dock.x+report.panelDefaultOpen.dock.w>report.panelDefaultOpen.x+1) throw new Error('Desktop boot panel default-open assertion failed: '+JSON.stringify(report.panelDefaultOpen));
   const tg = await evalJS(`(()=>{const b=document.getElementById('panelToggle').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2};})()`);
-  await realClick(tg);
-  await sleep(420);
+  if(!report.panelDefaultOpen.open){await realClick(tg);await sleep(420);}
   report.panelOpen = await evalJS(`(()=>{const p=document.getElementById('panel'),b=p.getBoundingClientRect(),d=document.getElementById('fieldDock').getBoundingClientRect();return{open:p.classList.contains('open'),inert:p.inert,x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,toggleText:document.getElementById('panelToggleText').textContent,aria:document.getElementById('panelToggle').getAttribute('aria-expanded'),dock:{x:d.x,w:d.width},scrim:getComputedStyle(document.getElementById('scrim')).opacity};})()`);
   report.screenshots.desktopPanelOpen = await shot('desktop-1440-panel-open.png');
   await evalJS("(()=>{const pb=document.querySelector('.panel-body'),hc=document.getElementById('hypControl');pb.scrollTop=Math.max(0,pb.scrollTop+hc.getBoundingClientRect().top-pb.getBoundingClientRect().top-8);})()");

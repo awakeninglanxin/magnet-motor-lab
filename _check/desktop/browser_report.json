@@ -29,17 +29,17 @@
       "name": "画面非空",
       "ok": true,
       "detail": {
-        "frames": 27,
+        "frames": 35,
         "samples": [
           {
             "i": 0,
-            "uniqColors": 775,
-            "nonblankRatio": 0.1498,
+            "uniqColors": 465,
+            "nonblankRatio": 0.0859,
             "via": "raf"
           },
           {
             "i": 1,
-            "uniqColors": 3836,
+            "uniqColors": 5155,
             "nonblankRatio": 1,
             "via": "raf"
           },
@@ -75,8 +75,8 @@
           },
           {
             "i": 7,
-            "uniqColors": 215,
-            "nonblankRatio": 0.2937,
+            "uniqColors": 234,
+            "nonblankRatio": 0.2774,
             "via": "raf"
           }
         ]
@@ -100,7 +100,7 @@
       "name": "整页截图",
       "ok": true,
       "detail": {
-        "bytes": 576234,
+        "bytes": 651899,
         "file": "page.png"
       }
     }
@@ -113,7 +113,7 @@
     "docW": 1258,
     "clientW": 1258,
     "overflowX": false,
-    "frames": 27,
+    "frames": 35,
     "canvases": [
       {
         "i": 0,
@@ -124,9 +124,9 @@
       },
       {
         "i": 1,
-        "cssW": 430,
+        "cssW": 294,
         "cssH": 269,
-        "bufW": 430,
+        "bufW": 294,
         "bufH": 269
       },
       {
@@ -138,22 +138,22 @@
       },
       {
         "i": 3,
-        "cssW": 414,
-        "cssH": 173,
+        "cssW": 278,
+        "cssH": 116,
         "bufW": 860,
         "bufH": 360
       },
       {
         "i": 4,
-        "cssW": 414,
-        "cssH": 207,
+        "cssW": 278,
+        "cssH": 139,
         "bufW": 860,
         "bufH": 430
       },
       {
         "i": 5,
-        "cssW": 414,
-        "cssH": 207,
+        "cssW": 278,
+        "cssH": 139,
         "bufW": 860,
         "bufH": 390
       },
@@ -166,22 +166,22 @@
       },
       {
         "i": 7,
-        "cssW": 682,
+        "cssW": 417,
         "cssH": 54,
-        "bufW": 682,
+        "bufW": 417,
         "bufH": 54
       }
     ],
     "samples": [
       {
         "i": 0,
-        "uniqColors": 775,
-        "nonblankRatio": 0.1498,
+        "uniqColors": 465,
+        "nonblankRatio": 0.0859,
         "via": "raf"
       },
       {
         "i": 1,
-        "uniqColors": 3836,
+        "uniqColors": 5155,
         "nonblankRatio": 1,
         "via": "raf"
       },
@@ -217,8 +217,8 @@
       },
       {
         "i": 7,
-        "uniqColors": 215,
-        "nonblankRatio": 0.2937,
+        "uniqColors": 234,
+        "nonblankRatio": 0.2774,
         "via": "raf"
       }
     ],

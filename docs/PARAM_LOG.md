@@ -65,3 +65,4 @@ PARAM|面板三列/版本摘要|≥1600才三列、摘要占屏→≥1181固定�
 PARAM|torus镜像d/中心面|左右中心距→OC上下中心间距；组偏移−.70|v3.25|两带中心world y−.560/−.840，中心−.70=OC转子面；lab保持左右
 PARAM|Koilon equator OC|world y0→−.70|v3.25|koilonFlowGroup.position.x=OC_CONST.rotorPlaneYWorld；赤道面/转子面同y实测
 PARAM|OC四联对照|lab Δx四联→OC边数8/9/10/12四联|v3.24|OC隐藏#btnGapCompare显示#ocCompareBtn；canvas非空/弹窗标题/几何对照
+PARAM|mqWide / boot panel|min-width1600且默认收起→min-width1181且桌面默认open|v3.27|桌面首次渲染参数控制台open、非inert、按钮“收起参数”；1440实测panel1020.8..1424、field634.4..1008.8三列不重叠；移动端≤1180仍默认收起

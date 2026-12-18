@@ -925,7 +925,7 @@
 
   /* ───────────────────────────── camera / orbit ───────────────────────────── */
   const mqMobile = window.matchMedia('(max-width: 1180px)');
-  const mqWide = window.matchMedia('(min-width: 1600px)');
+  const mqWide = window.matchMedia('(min-width: 1181px)'); // v3.27: desktop boots with the parameter console already open
   const view = { W: 1, H: 1, P: 0, B: 0, fullW: 1, fullH: 1, fit: 12 };
   const orbit = { yaw: -0.26, pitch: 0.12, zoom: 1, target: new THREE.Vector3(0, -0.02, 0) };
   const DEFAULT_ORBIT = { yaw: -0.26, pitch: 0.12, zoom: 1 };
@@ -4169,7 +4169,7 @@
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.26.0',
+      version: '3.27.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       ocNative: { preset: applyOcPreset, runScan: runOcDriveScan, scan: () => lastOcScan ? JSON.parse(JSON.stringify(lastOcScan)) : null, csv: () => lastOcScan ? ocScanRowsCsv(lastOcScan) : '', formatScan: formatOcScan },
