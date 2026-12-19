@@ -133,6 +133,9 @@ def main():
     pkg = sync_package(qa)
     gifs = sync_gif(qa)
     csvs = validate_new_csvs(qa)
+    oc_v329 = qa.get("ocV329")
+    negative_path = OUT / "repro" / "oc-negative-controls-v329.json"
+    negative = read_json(negative_path) if negative_path.exists() else None
     oc_default = qa["ocDefault"]
     transient = qa["ocDynamics"]["rows"][7]
     summary = {
@@ -142,6 +145,8 @@ def main():
         "koilon": qa["koilonDefault"]["stats"],
         "torqueLedger": {k: qa["torqueLedger"][k] for k in ("configs", "allPassZero", "controlAllDetected", "maxAbsR_T_mJ", "maxAbsR_T_over_Wabs", "biasTorque_Nm", "samples", "bootstrap", "elapsedMs")},
         "oc": {"slots": oc_default["physics"]["slots"], "heightM": oc_default["physics"]["heightM"], "angleGapDeg": oc_default["physics"]["angleGapDeg"], "rotorMagnets": qa.get("ocRotorMagnets"), "rotorSides": qa["ocDefault"]["param"].get("ocRotorSides"), "statorHeightsAboveTableMm": [qa["ocDefault"]["param"].get("ocStatorHeightA"), qa["ocDefault"]["param"].get("ocStatorHeightB"), qa["ocDefault"]["param"].get("ocStatorHeightC")], "versionSummaryCollapsed": qa["ocDefault"].get("uiPanel", {}).get("metaFoldOpen") is False, "nativeDynamics": qa.get("ocNativeDynamics"), "nativeParams": qa.get("ocNativeParams"), "statorIndependent": qa.get("ocStatorIndependent"), "presets": qa.get("ocPresets"), "driveScanSummary": qa.get("ocNativeScanSummary"), "controlUi": qa["ocDefault"].get("uiPanel"), "countTests": {k: {"paramSides": v["param"].get("ocRotorSides"), "physicsNr": v["physics"]["Nr"], "visualMagnets": v["rotorMagnets"], "outText": v["uiPanel"].get("rotorSidesOut")} for k, v in qa.get("ocCountTests", {}).items()}, "statorRings": qa.get("ocStatorRings"), "groundPose": qa.get("ocGroundPose"), "transient096": transient, "longTerm": qa["ocLongTermSummary"]},
+        "ocV329": oc_v329,
+        "negativeControls": None if negative is None else {"pass": negative["pass"], "criterion": negative["criterion"], "rows": negative["rows"]},
         "gifBytes": {k: gifs["modes"][k]["sizeBytes"] for k in gifs["modes"]},
         "csv": csvs,
     }

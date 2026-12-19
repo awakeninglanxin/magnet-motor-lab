@@ -7,8 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
+import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runOcV329Regression } from './qa_oc_v329.mjs';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(TOOLS);
@@ -28,8 +30,8 @@ const getPort = () => new Promise((resolve, reject) => {
 });
 
 const port = await getPort();
-const profile = path.join(TOOLS, '.chrome-profile-qa');
-fs.rmSync(profile, { recursive: true, force: true });
+// A fresh OS-temp profile avoids reusing a live browser and never bulk-deletes an old profile at startup.
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'magnet-motor-lab-qa-'));
 const chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run',
   '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
@@ -39,13 +41,16 @@ const chrome = spawn(CHROME, [
 ], { stdio: 'ignore', windowsHide: true });
 
 let ws;
+let chromeExit = null;
+chrome.once('exit', (code, signal) => { chromeExit = { code, signal }; });
 try {
   let target = null;
-  for (let i = 0; i < 80 && !target; i++) {
+  for (let i = 0; i < 300 && !target; i++) {
+    if (chromeExit) throw new Error('Chrome exited before CDP target: ' + JSON.stringify(chromeExit));
     try { const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); target = list.find((x) => x.type === 'page'); } catch (_) {}
     if (!target) await sleep(200);
   }
-  if (!target) throw new Error('No Chrome page target');
+  if (!target) throw new Error('No Chrome page target after 60s');
   ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
   let seq = 0; const pending = new Map(); const consoleErrors = []; const pageErrors = []; const logErrors = [];
@@ -874,6 +879,9 @@ try {
   await evalJS("document.getElementById('panelToggle').click()");
   await sleep(350);
   report.wideReopened = await evalJS("({panelOpen:document.getElementById('panel').classList.contains('open'),toggleText:document.getElementById('panelToggleText').textContent,panelInert:document.getElementById('panel').inert})");
+
+  // v3.28 physics golden + v3.29 status/presets/experiments/snapshots/mobile workbench.
+  report.ocV329 = await runOcV329Regression({ evalJS, send, waitFor, sleep, shot, url });
 
   report.console = { pageErrors, consoleErrors, logErrors };
   report.finishedAt = new Date().toISOString();

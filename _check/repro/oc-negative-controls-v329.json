@@ -1,0 +1,63 @@
+{
+  "schema": "magnet-motor-lab/negative-controls/v1",
+  "version": "3.29.0",
+  "pass": true,
+  "criterion": "original must pass; tauCoil reversal and W_env sign corruption must each fail the same runtime predicates",
+  "rows": [
+    {
+      "id": "original",
+      "tau": {
+        "bSlower": true,
+        "workBalanced": true,
+        "ratioWorkB": 1.0001548905582947,
+        "dRpmBA": 1.929751292095716e-7
+      },
+      "env": {
+        "work_mJ": 0.007391795000786999,
+        "residual_uJ": 0.03444988981885985,
+        "guard": false
+      },
+      "tauPass": true,
+      "envPass": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tauCoil-reversed",
+      "tau": {
+        "bSlower": false,
+        "workBalanced": false,
+        "ratioWorkB": -1.0001548905635285,
+        "dRpmBA": -1.9297211650837198e-7
+      },
+      "env": {
+        "work_mJ": 0.007391797075469953,
+        "residual_uJ": 0.035918890750174376,
+        "guard": false
+      },
+      "tauPass": false,
+      "envPass": true,
+      "pass": false,
+      "errors": []
+    },
+    {
+      "id": "W-env-sign-broken",
+      "tau": {
+        "bSlower": true,
+        "workBalanced": true,
+        "ratioWorkB": 1.0001548905582947,
+        "dRpmBA": 1.929751292095716e-7
+      },
+      "env": {
+        "work_mJ": -0.007391795000786999,
+        "residual_uJ": 14.818039891398554,
+        "guard": false
+      },
+      "tauPass": true,
+      "envPass": false,
+      "pass": false,
+      "errors": []
+    }
+  ],
+  "generatedAt": "2026-12-19T08:58:25.275Z"
+}

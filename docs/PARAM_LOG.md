@@ -81,3 +81,9 @@ PARAM|ocCasimirGapNm / ocCasimirAreaCm2|新增→100 nm / 1.00 cm²|v3.28|Casimi
 PARAM|新增details|新增→#ocEfDetails、#ocAuditDetails|v3.28|全在OC面板ocControls内、默认收起；ocAudit API；按钮btnOcEfRun/btnOcEfCsv/btnOcZeroDriveAudit/btnOcZeroDriveCsv/btnOcFiniteAudit/btnOcFiniteCsv/btnOcCasimirAudit
 PARAM|sim.efMechWork|新增→0|v3.28|线圈从转子取走累计功∫(τ_coil·ω)dt；与负载+线圈焦耳+½LI²比值1.00003
 PARAM|sim.efEnvWork|修正符号→+∂Ue/∂t−I·dΨ_exp/dt|v3.28|原把ocEarthDipoleEnvPower取负导致扰动残差≈2|W_env|；修正后5µT/2Hz残差0.034µJ与无扰动同底
+
+PARAM|workbenchPreset|新增UI组织状态→coast；可选baseline/coast/ef-open/ef-load/ef-shield/losses|v3.29|只调用既有OC预设并设置既有物理字段；不是新物理参数，不改变页面默认lab与OC默认+50mN·m基线
+PARAM|workbenchState.runs|新增会话内快照数组→空，最多12条|v3.29|保存实验前params、结果result、派生metrics、版本与ID；不写localStorage/不上传，刷新清空；当前实时快照明确不是闭环审计
+PARAM|workbench report schema|新增→magnet-motor-lab/run-report/v1|v3.29|导出JSON含当前状态与快照；声明模型计算记录不是装置实测；文件名magnet-motor-lab-v3.29-run-report.json
+PARAM|源码入口src/app.js|408,835B单文件→389B有序include入口+src/app/10片段|v3.29|仅构建源模块化；合并后SHA-256与拆分前cc66b73d…c54c4一致，最终仍为单文件index.html
+PARAM|实验A/OC-EF快速文案|固定16组/4相位→按实际rows.length/唯一phase数|v3.29|工作台允许小步数快速回归；避免4组结果显示“全部16组”、2相位显示“×4初相位”；默认完整实验仍16组/4相位

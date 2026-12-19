@@ -671,6 +671,64 @@ body[data-layout="oc"] #btnGapCompare { display: none !important; }
 body[data-layout="oc"] .oc-only-inline { display: flex !important; }
 canvas#ocCompareThumb { width: 76px; height: 44px; }
 canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
+
+/* v3.29: reproducible experiment workflow and an always-visible energy-boundary verdict. */
+.experiment-status { margin: -2px 0 11px; padding: 9px 11px 8px; border: 1px solid rgba(94,224,255,.22); border-radius: 11px; background: rgba(15,38,62,.68); }
+.experiment-status-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.experiment-status-main strong { min-width: 0; color: #eaf6ff; font-size: 10.5px; line-height: 1.55; font-weight: 600; }
+.experiment-state-badge { flex: none; padding: 3px 7px; border-radius: 6px; color: #8fe9ff; background: rgba(94,224,255,.10); font: 700 9px/1.4 var(--font-sans); white-space: nowrap; }
+.experiment-status[data-tone="input"] { border-color: rgba(255,189,95,.36); background: rgba(72,46,20,.38); }
+.experiment-status[data-tone="input"] .experiment-state-badge { color: #ffd28a; background: rgba(255,189,95,.12); }
+.experiment-status[data-tone="guard"] { border-color: rgba(255,111,114,.42); background: rgba(74,27,36,.42); }
+.experiment-status[data-tone="guard"] .experiment-state-badge { color: #ffaaa8; background: rgba(255,111,114,.13); }
+.experiment-status-metrics { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 6px; color: #91a9c5; font: 500 8.5px/1.45 var(--font-num); font-variant-numeric: tabular-nums; }
+.experiment-status-metrics b { margin-left: 3px; color: #d7eaff; font-weight: 600; }
+.experiment-hub { margin: 2px 0 14px; padding: 12px; border: 1px solid rgba(94,224,255,.22); border-radius: 13px; background: linear-gradient(150deg,rgba(18,45,70,.62),rgba(9,23,42,.58)); }
+.experiment-hub-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.experiment-kicker { color: #6fdff5; font: 600 7.5px/1.4 var(--font-num); letter-spacing: .12em; }
+.experiment-hub h3 { margin: 3px 0 0; color: #eef8ff; font: 700 16px/1.3 var(--font-serif); }
+.experiment-hub h3 em { color: #88a9ca; font: 600 8px/1 var(--font-num); font-style: normal; }
+.experiment-count { flex: none; padding: 3px 6px; border: 1px solid rgba(134,184,224,.20); border-radius: 6px; color: #a8c6e3; font: 600 8px/1.4 var(--font-num); }
+.experiment-intro { margin: 7px 0 9px; color: #9eb8d3; font-size: 9px; line-height: 1.65; }
+.preset-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 6px; margin-bottom: 9px; }
+.preset-row > label { color: #a9c7e2; font-size: 9px; white-space: nowrap; }
+.preset-row select, .run-select-row select { min-width: 0; width: 100%; padding: 5px 6px; border: 1px solid rgba(138,187,230,.28); border-radius: 6px; background: #0c1d33; color: #dcedff; font-size: 8.5px; }
+.experiment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.experiment-card { display: flex; align-items: flex-start; gap: 7px; min-width: 0; padding: 8px; text-align: left; border: 1px solid rgba(130,181,224,.19); border-radius: 8px; background: rgba(7,22,40,.52); color: #deedfb; cursor: pointer; }
+.experiment-card:hover { border-color: rgba(94,224,255,.48); background: rgba(18,47,70,.68); }
+.experiment-card:disabled { opacity: .55; cursor: wait; }
+.experiment-card.is-active { border-color: #65dff5; box-shadow: inset 0 0 0 1px rgba(94,224,255,.18); }
+.experiment-letter { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border-radius: 6px; background: rgba(94,224,255,.12); color: #7ce9ff; font: 700 10px/1 var(--font-num); }
+.experiment-card b { display: block; font-size: 9.5px; line-height: 1.4; }
+.experiment-card small { display: block; margin-top: 2px; color: #8faac5; font-size: 7.6px; line-height: 1.5; }
+.experiment-progress { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #a5bed7; font-size: 8.5px; line-height: 1.5; }
+.experiment-progress-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #6b88a7; }
+.experiment-progress.is-running .experiment-progress-dot { background: #ffd184; animation: livePulse 1s ease-in-out infinite; }
+.experiment-progress.is-done .experiment-progress-dot { background: #69dfba; }
+.experiment-progress.is-error .experiment-progress-dot { background: #ff8d91; }
+.experiment-result, .run-compare-out { max-height: 230px; overflow: auto; margin: 7px 0 0; padding: 7px 8px; border: 1px solid rgba(130,176,218,.14); border-radius: 7px; background: rgba(3,14,28,.46); color: #bcd2e8; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 8px/1.65 var(--font-sans); }
+.snapshot-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.run-compare { margin-top: 8px; border-top: 1px solid rgba(130,176,218,.15); padding-top: 7px; }
+.run-compare > summary { cursor: pointer; color: #b9d4eb; font-size: 9px; }
+#runCompareHint { margin-left: 5px; color: #7899b9; font-size: 8px; }
+.run-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+.run-select-row label { min-width: 0; color: #8faac5; font-size: 8px; }
+.run-select-row select { margin-top: 3px; }
+@media (max-width:700px) {
+  .experiment-status { margin-bottom: 8px; padding: 7px 8px; }
+  .experiment-status-main { align-items: flex-start; gap: 6px; }
+  .experiment-status-main strong { font-size: 9px; }
+  .experiment-state-badge { font-size: 8px; padding: 2px 5px; }
+  .experiment-status-metrics { gap: 2px 9px; font-size: 7.5px; }
+  .experiment-hub { padding: 10px; }
+  .experiment-card { padding: 7px 6px; }
+  .preset-row { grid-template-columns: 1fr auto; }
+  .preset-row > label { grid-column: 1 / -1; }
+}
+@media (max-width:700px) and (max-height:740px) {
+  .experiment-status-metrics span:nth-child(2) { display: none; }
+  .experiment-status-main strong { font-size: 8.5px; }
+}
 </style>
 </head>
 <body>
@@ -935,6 +993,46 @@ canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
         <p class="hint">OC依据<a href="https://studfile.net/preview/8196430/" target="_blank" rel="noopener">公开OC MPMM资料</a>与本地图纸39935703：底板8.50×7.75in、半径3.375in的13等分定子槽、转子盘R2.875in、<b>8枚K&amp;J D48轴向充磁圆柱</b>（非D48DIA）。图纸红箭头指N极：每个圆柱<b>横卧平放</b>在八卦形八条边槽的居中中点，磁轴沿边方向，N端交替顺/逆时针切向（红=N端、蓝=S端）；不是径向充磁、不是竖立。<b>外圈三枚是R834DIA径向/直径充磁带孔圆环</b>（N/S在相对弧侧），套在螺杆上靠孔-杆径向间隙可滑动/摆动/转动，<b>没有轴承</b>；本版只对其转动自由度积分，螺杆材料/磁性未建模。默认槽位 #0/#4/#8（间隔4/4/5格，非正三角）。<b>v3.18整组贴近台面</b>：转子盘中心在台面上16.0mm、盘底净空6.48mm；最低A环中心离台面4mm、环底净空约2.02mm。高度−12/0/+12mm相对转子面可独立调；原夹心布局参数在lab模式保留/恢复。</p>
       </div>
       <div id="ocControls">
+        <section class="experiment-hub" id="experimentHub" aria-label="OC可复核实验工作台">
+          <div class="experiment-hub-head">
+            <div><span class="experiment-kicker">REPRODUCIBLE EXPERIMENTS</span><h3>实验工作台 <em>v3.29</em></h3></div>
+            <span class="experiment-count" id="runCount">0 次快照</span>
+          </div>
+          <p class="experiment-intro">先选实验条件，再一键运行。所有实验使用同一套 OC 物理内核；结果保留参数、判据、版本和 CSV，不把模型结果写成实测。</p>
+          <div class="preset-row">
+            <label for="workbenchPreset">实验预设</label>
+            <select id="workbenchPreset" aria-label="OC实验预设">
+              <option value="baseline">v3.28 基线 · 外驱 +50 mN·m</option>
+              <option value="coast" selected>零外驱 · 标准阻尼滑行</option>
+              <option value="ef-open">地磁 + 线圈开路（A）</option>
+              <option value="ef-load">地磁 + 闭路负载（B）</option>
+              <option value="ef-shield">屏蔽地磁 + 闭路负载（C）</option>
+              <option value="losses">损耗分解 · 粘滞 + 库仑 + 涡流</option>
+            </select>
+            <button class="mini-btn" id="btnApplyWorkbenchPreset" type="button">应用预设</button>
+          </div>
+          <div class="experiment-grid">
+            <button class="experiment-card" type="button" data-oc-experiment="zero"><span class="experiment-letter">A</span><span><b>零外驱闭环</b><small>8 初相位 × 正/反初速<br>判据：无加速、残差受控</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="ef"><span class="experiment-letter">B</span><span><b>地磁三组对照</b><small>开路 / 闭路 / 屏蔽<br>判据：Lenz 与能量闭合</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="finite"><span class="experiment-letter">C</span><span><b>有限尺寸对照</b><small>点偶极 vs 分段磁体<br>判据：RMS 差与闭合积分</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="casimir"><span class="experiment-letter">D</span><span><b>Casimir 数量级</b><small>理想平行板估算<br>判据：不冒充循环净取能</small></span></button>
+          </div>
+          <div class="experiment-progress" id="experimentProgress" role="status" aria-live="polite"><span class="experiment-progress-dot"></span><span id="experimentProgressText">待运行：可先应用预设，也可直接按当前参数实验。</span></div>
+          <pre class="experiment-result" id="experimentResult">尚未从实验工作台运行。原有详细面板和 CSV 按钮全部保留。</pre>
+          <div class="snapshot-actions">
+            <button class="mini-btn" id="btnCaptureRun" type="button" title="保存当前参数和实时遥测，不是已完成审计的替代品">保存当前快照</button>
+            <button class="mini-btn" id="btnExportRunReport" type="button">导出运行报告 JSON</button>
+            <button class="mini-btn" id="btnClearRuns" type="button">清空快照</button>
+          </div>
+          <details class="run-compare" id="runCompareDetails">
+            <summary>运行对比：参数差 + 指标差 <span id="runCompareHint">至少保存 2 次</span><span class="chev" aria-hidden="true"></span></summary>
+            <div class="run-select-row">
+              <label>基准 A<select id="runSelectA" aria-label="运行对比基准A"><option value="">暂无快照</option></select></label>
+              <label>对照 B<select id="runSelectB" aria-label="运行对比对照B"><option value="">暂无快照</option></select></label>
+            </div>
+            <pre class="run-compare-out" id="runCompareOut">保存两次实验或当前状态后，可在这里比较。审计快照保存实验开始前的参数；当前快照保存此刻遥测。</pre>
+          </details>
+        </section>
         <div class="field-row">
           <div class="field"><div class="field-head"><label for="ocStatorCountFixed">外圈定子环 · 每层</label><output id="ocStatorCountFixedOut">3 枚 · 13点位</output></div><input id="ocStatorCountFixed" type="range" min="3" max="3" step="1" value="3" disabled aria-label="OC外圈每层固定3枚R834DIA径向环，分布在13等分槽位，槽位见下"></div>
           <div class="field"><div class="field-head"><label for="ocRotorSides">中间转子 · D48磁体数=边数</label><output id="ocRotorSidesOut">8 枚 / 8 边</output></div><input id="ocRotorSides" type="range" min="3" max="16" step="1" value="8" aria-label="OC水平转子D48磁体数量，即正多边形边数；默认8边形，可调3到16"></div>
@@ -1222,6 +1320,18 @@ canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
 </aside>
 
 <section class="hud" id="hud" aria-label="实时遥测">
+  <div class="experiment-status" id="experimentStatus" data-tone="zero">
+    <div class="experiment-status-main">
+      <span class="experiment-state-badge" id="experimentStateBadge">零外驱检查中</span>
+      <strong id="experimentConclusion">正在读取当前实验边界…</strong>
+    </div>
+    <div class="experiment-status-metrics" aria-label="外部输入与能量残差">
+      <span>外驱功率 <b id="experimentExternalPower">0 W</b></span>
+      <span>环境输入 <b id="experimentEnvWork">0 µJ</b></span>
+      <span>账本残差 <b id="experimentResidual">0 µJ</b></span>
+      <span>保护 <b id="experimentGuard">正常</b></span>
+    </div>
+  </div>
   <div class="hud-head">
     <div class="hud-title">
       <span>LIVE TELEMETRY</span>
@@ -1230,6 +1340,7 @@ canvas#ocCompareLarge { width: min(920px, 88vw); height: auto; }
     </div>
     <div class="hud-tools">
       <span class="status-pill" id="statusBadge">自由衰减</span>
+      <button class="hud-tool" id="btnOpenWorkbench" type="button" title="打开 OC 实验工作台；lab 模式下先引导切换布局">实验台</button>
       <button class="hud-tool" id="btnCameraReset" type="button">镜头回正</button>
     </div>
   </div>
@@ -3574,6 +3685,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       } else if (ui.ocReadout.textContent.indexOf('OC MPMM') === 0) ui.ocReadout.textContent = 'OC布局未启用。切到“OC MPMM复刻布局”后会显示水平转子与三枚自由转动的定子磁环；初始梯度高度默认-12/0/+12mm，可分别调。';
     }
     if (params.layoutMode === 'oc' && physics.layout === 'oc') updateOcAuditLive();
+    updateWorkbenchStatus();
     updateHypReadout();
     if (ui.btnExportGif && ui.gifMode && !gifExportBusy) {
       const gifModeNow = ui.gifMode.value, frameStr = ui.gifFrames ? ui.gifFrames.value : '18', ov = ui.gifOverlay ? ui.gifOverlay.value : 'abs';
@@ -4427,7 +4539,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
       syncControlUI(); resetSim(); sim.playing = wasPlaying; syncPlayButton(); lastHudDraw = -1e9;
     }
     const anyAccel = rows.some((r) => r.keepRatio > 1.02), maxKeep = Math.max(...rows.map((r) => r.keepRatio)), maxRes = Math.max(...rows.map((r) => Math.abs(r.res_uJ)));
-    lastOcZeroDrive = { rows, steps: o.steps, h: o.h, tSpan: o.steps * o.h, rpm: o.rpm, anyAccel, maxKeepRatio: maxKeep, maxAbsResidual_uJ: maxRes, guard: rows.some((r) => r.guard), verdict: anyAccel ? '存在末速高于初速的样本：须先排查初始势能释放/数值误差，不能直接称为自持' : '全部 16 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速' };
+    lastOcZeroDrive = { rows, steps: o.steps, h: o.h, tSpan: o.steps * o.h, rpm: o.rpm, anyAccel, maxKeepRatio: maxKeep, maxAbsResidual_uJ: maxRes, guard: rows.some((r) => r.guard), verdict: anyAccel ? '存在末速高于初速的样本：须先排查初始势能释放/数值误差，不能直接称为自持' : '全部 ' + rows.length + ' 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速' };
     return lastOcZeroDrive;
   }
   function formatOcZeroDrive(r) {
@@ -4544,7 +4656,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
   }
   function formatOcEfCompare(r) {
     if (!r) return '尚未运行 OC-EF 三组对照。';
-    return 'OC-EF 三组对照（v3.28，' + r.rows.length + ' 次运行 = A/B/C × 4 初相位，每组 ' + r.tSpan.toFixed(2) + ' s，ω₀=' + r.rpm + ' rpm，τ_ext=0）\n' +
+    return 'OC-EF 三组对照（v3.28，' + r.rows.length + ' 次运行 = A/B/C × ' + new Set(r.rows.map((x) => x.phaseDeg)).size + ' 初相位，每组 ' + r.tSpan.toFixed(2) + ' s，ω₀=' + r.rpm + ' rpm，τ_ext=0）\n' +
       'A | ' + r.groups[0] + '：末速均值 ' + r.rpmA.toFixed(6) + ' rpm\n' +
       'B | ' + r.groups[1] + '：末速均值 ' + r.rpmB.toFixed(6) + ' rpm，负载电能均值 ' + fmtSci(r.loadB_J, 3) + ' J，线圈焦耳 ' + fmtSci(r.coilJouleB_J, 3) + ' J，最大|I|均值 ' + fmtSci(r.maxIB_A, 3) + ' A\n' +
       'C | ' + r.groups[2] + '：末速均值 ' + r.rpmC.toFixed(6) + ' rpm，负载电能均值 ' + fmtSci(r.loadC_J, 3) + ' J，最大|I|均值 ' + fmtSci(r.maxIC_A, 3) + ' A\n' +
@@ -4608,6 +4720,273 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     on('btnOcEfRun', 'click', () => { const el = document.getElementById('ocEfCompareReadout'); if (el) el.textContent = 'OC-EF 三组对照运行中：A/B/C × 4 初相位 × 0.6s…'; setTimeout(() => { try { el.textContent = formatOcEfCompare(runOcEfCompare()); } catch (e) { el.textContent = 'OC-EF 对照失败：' + e.message; } syncOcAuditUI(); }, 30); });
     on('btnOcEfCsv', 'click', () => { const el = document.getElementById('ocEfCompareReadout'); try { if (!lastOcEfCompare) throw new Error('请先运行 OC-EF 三组对照'); const x = downloadTextFile('magnet-motor-lab-oc-ef-abc.csv', ocEfCompareCsv(lastOcEfCompare)); if (el) el.textContent += '\n已导出 ' + x.name + '（' + x.size + 'B）'; } catch (e) { if (el) el.textContent = '导出失败：' + e.message; } });
   }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     v3.29 EXPERIMENT WORKBENCH
+     UI orchestration only. Physics remains in physicsStep/ocAudit; this module never
+     duplicates a field formula. Snapshots store pre-run parameters plus audit metrics.
+     ═══════════════════════════════════════════════════════════════════════════ */
+  const WORKBENCH_VERSION = '3.29.0';
+  const workbenchState = { runs: [], active: null, preset: 'coast', serial: 0 };
+  const WORKBENCH_EXPERIMENTS = {
+    zero: { label: '实验A · 零外驱闭环', readout: 'ocZeroDriveReadout', run: runOcZeroDriveAudit, format: formatOcZeroDrive },
+    ef: { label: '实验B · OC-EF 三组对照', readout: 'ocEfCompareReadout', run: runOcEfCompare, format: formatOcEfCompare },
+    finite: { label: '实验C · 有限尺寸对照', readout: 'ocFiniteReadout', run: runOcFiniteAudit, format: formatOcFinite },
+    casimir: { label: '实验D · Casimir 数量级', readout: 'ocCasimirReadout', run: runOcCasimirAudit, format: formatOcCasimir }
+  };
+  const cloneData = (v) => JSON.parse(JSON.stringify(v));
+
+  function workbenchStatus() {
+    const oc = params.layoutMode === 'oc' && physics.layout === 'oc';
+    const led = ledgerEnergy();
+    const drive = oc ? +params.ocRotorDrive || 0 : +params.drive || 0;
+    const externalPower = drive * sim.w;
+    const hypActive = !oc && !!params.hypothesisMode && sim.hypPowerW > 1e-12;
+    const envActive = oc && !!params.ocEfOn && !params.ocEfShield && (+params.ocEfDistUT || 0) > 0;
+    const ideal = !oc && !hypActive && Math.abs(drive) <= 1e-15 && (+params.damping || 0) === 0;
+    let tone = 'zero', badge = oc ? '零外驱实验' : '标准守恒';
+    let conclusion = oc
+      ? '当前无显式外驱/环境输入；是否衰减须由闭环实验与完整账本判定。'
+      : '当前无显式外驱/隐源输入；有限初能仍受磁势与阻尼约束。';
+    if (sim.guard) {
+      tone = 'guard'; badge = '数值保护';
+      conclusion = 'guard 已触发：本段状态不能用于物理结论，请降低初速/步长或检查参数。';
+    } else if (hypActive) {
+      tone = 'input'; badge = '假说隐源输入';
+      conclusion = '人为唯象隐源正在注入能量；持续转动不是标准物理下的自持证据。';
+    } else if (Math.abs(drive) > 1e-15) {
+      tone = 'input'; badge = '外部驱动输入';
+      conclusion = 'P_ext=τ_ext·ω=' + fmtSci(externalPower, 4) + ' W；有外部能量通道，不能据此宣称自持。';
+    } else if (envActive) {
+      tone = 'input'; badge = '环境时变输入';
+      conclusion = '地磁扰动已启用，功单列为 W_env；这是显式环境输入，不是静态地磁免费供能。';
+    } else if (ideal) {
+      tone = 'zero'; badge = '理想无耗散';
+      conclusion = 'c=0 且无输入：持续转动仅来自一次初动能与保守势交换，不对外提供净能量。';
+    } else if (oc && params.ocEfOn) {
+      badge = params.ocEfCoilMode === 'load' ? '零外驱 · 闭路线圈' : '零外驱 · 静态地磁';
+      conclusion = params.ocEfCoilMode === 'load'
+        ? '静态地磁只有保守势 −m·B；负载电能必须由转子动能支付，并产生 Lenz 反作用。'
+        : '静态地磁只提供保守势 −m·B；开路无电流，不能据此宣称自持。';
+    }
+    return {
+      version: WORKBENCH_VERSION, layout: params.layoutMode, tone, badge, conclusion,
+      externalPower_W: externalPower, envWork_uJ: sim.efEnvWork * 1e6,
+      residual_uJ: led.residual * 1e6, guard: !!sim.guard,
+      rpm: sim.w / RPM, t_s: sim.t, total_J: led.total,
+      heat_mJ: sim.heat * 1000, work_mJ: sim.work * 1000,
+      hypWork_mJ: sim.hypWork * 1000
+    };
+  }
+
+  function updateWorkbenchStatus() {
+    const root = document.getElementById('experimentStatus');
+    if (!root) return;
+    const s = workbenchStatus();
+    root.dataset.tone = s.tone;
+    document.getElementById('experimentStateBadge').textContent = s.badge;
+    document.getElementById('experimentConclusion').textContent = s.conclusion;
+    document.getElementById('experimentExternalPower').textContent = fmtSci(s.externalPower_W, 4) + ' W';
+    document.getElementById('experimentEnvWork').textContent = fmtSci(s.envWork_uJ, 4) + ' µJ';
+    document.getElementById('experimentResidual').textContent = fmtSci(s.residual_uJ, 4) + ' µJ';
+    const guard = document.getElementById('experimentGuard');
+    guard.textContent = s.guard ? '已触发' : '正常';
+    guard.style.color = s.guard ? '#ffaaa8' : '';
+  }
+
+  function workbenchMetrics(kind, result) {
+    if (kind === 'current') return { rpm: result.rpm, t_s: result.t_s, total_J: result.total_J, heat_mJ: result.heat_mJ, work_mJ: result.work_mJ, residual_uJ: result.residual_uJ, envWork_uJ: result.envWork_uJ };
+    if (kind === 'zero') return { runs: result.rows.length, maxKeepRatio: result.maxKeepRatio, maxAbsResidual_uJ: result.maxAbsResidual_uJ, anyAccel: result.anyAccel, guard: result.guard };
+    if (kind === 'ef') return { runs: result.rows.length, rpmA: result.rpmA, rpmB: result.rpmB, rpmC: result.rpmC, dRpmBA: result.dRpmBA, coilWorkB_J: result.coilWorkB_J, circuitEnergyB_J: result.circuitEnergyB_J, ratioWorkB: result.ratioWorkB, closePct: result.closePct, workBalanced: result.workBalanced, guard: result.guard };
+    if (kind === 'finite') return { nseg: result.nseg, samples: result.samples, maxAbsPoint_Nm: result.maxAbsPoint_Nm, maxAbsFinite_Nm: result.maxAbsFinite_Nm, rmsDiff_Nm: result.rmsDiff_Nm, relRms: result.relRms, cycleWorkPoint_J: result.cycleWorkPoint_J, cycleWorkFinite_J: result.cycleWorkFinite_J };
+    if (kind === 'casimir') return { gapNm: result.gapNm, areaCm2: result.areaCm2, F_N: result.F_N, U_J: result.U_J, rotorKE_80rpm_J: result.rotorKE_80rpm_J, ratio_U_to_KE80: result.ratio_U_to_KE80 };
+    return {};
+  }
+
+  function workbenchSummary(kind, result) {
+    if (kind === 'zero') return 'maxKeep=' + result.maxKeepRatio.toFixed(6) + ' · anyAccel=' + result.anyAccel + ' · max|res|=' + result.maxAbsResidual_uJ.toFixed(3) + 'µJ';
+    if (kind === 'ef') return 'B−A=' + fmtSci(result.dRpmBA, 4) + 'rpm · 功收支比=' + fmtSci(result.ratioWorkB, 5) + ' · C−B闭合=' + result.closePct.toFixed(4) + '%';
+    if (kind === 'finite') return 'n=' + result.nseg + ' · RMS差=' + (100 * (result.relRms || 0)).toFixed(4) + '% · 闭合积分=' + fmtSci(result.cycleWorkFinite_J, 3) + 'J';
+    if (kind === 'casimir') return 'F=' + fmtSci(result.F_N, 5) + 'N · U=' + fmtSci(result.U_J, 5) + 'J · U/E_kick80=' + fmtSci(result.ratio_U_to_KE80, 4);
+    return '';
+  }
+
+  function recordWorkbenchRun(kind, paramsBefore, result, label, summary) {
+    const spec = WORKBENCH_EXPERIMENTS[kind];
+    const record = {
+      id: 'R' + String(++workbenchState.serial).padStart(2, '0'),
+      createdAt: new Date().toISOString(), version: WORKBENCH_VERSION,
+      kind, label: label || (spec ? spec.label : '当前实时状态'),
+      params: cloneData(paramsBefore), metrics: workbenchMetrics(kind, result),
+      summary: summary || workbenchSummary(kind, result), result: cloneData(result)
+    };
+    workbenchState.runs.push(record);
+    if (workbenchState.runs.length > 12) workbenchState.runs.shift();
+    renderRunComparison();
+    return record;
+  }
+
+  function captureCurrentRun() {
+    const s = workbenchStatus();
+    const result = {
+      rpm: s.rpm, t_s: s.t_s, total_J: s.total_J, heat_mJ: s.heat_mJ,
+      work_mJ: s.work_mJ, hypWork_mJ: s.hypWork_mJ,
+      residual_uJ: s.residual_uJ, envWork_uJ: s.envWork_uJ, guard: s.guard
+    };
+    const record = recordWorkbenchRun('current', params, result, '当前实时快照', 't=' + s.t_s.toFixed(3) + 's · rpm=' + s.rpm.toFixed(6) + ' · 残差=' + fmtSci(s.residual_uJ, 4) + 'µJ');
+    setExperimentProgress('已保存 ' + record.id + '：当前参数与实时遥测（不是已完成的闭环审计）。', 'done');
+    return record;
+  }
+
+  function formatWorkbenchValue(v) {
+    if (Array.isArray(v)) return '[' + v.map(formatWorkbenchValue).join(', ') + ']';
+    if (typeof v === 'number') return Number.isFinite(v) ? (Math.abs(v) > 0 && Math.abs(v) < 1e-4 ? v.toExponential(4) : String(+v.toFixed(8))) : String(v);
+    return String(v);
+  }
+
+  function compareWorkbenchRuns(idA, idB) {
+    const a = workbenchState.runs.find((r) => r.id === idA), b = workbenchState.runs.find((r) => r.id === idB);
+    if (!a || !b) return { ok: false, text: '请选择两个有效快照。', parameterDiffs: [], metricDiffs: [] };
+    const keys = Array.from(new Set([...Object.keys(a.params || {}), ...Object.keys(b.params || {})])).sort();
+    const parameterDiffs = [];
+    for (const k of keys) {
+      const av = a.params?.[k], bv = b.params?.[k];
+      if (JSON.stringify(av) !== JSON.stringify(bv)) parameterDiffs.push({ key: k, A: av, B: bv });
+    }
+    const metricKeys = Array.from(new Set([...Object.keys(a.metrics || {}), ...Object.keys(b.metrics || {})])).sort();
+    const metricDiffs = [];
+    for (const k of metricKeys) {
+      const av = a.metrics?.[k], bv = b.metrics?.[k];
+      if (JSON.stringify(av) !== JSON.stringify(bv)) metricDiffs.push({ key: k, A: av, B: bv, delta: typeof av === 'number' && typeof bv === 'number' ? bv - av : null });
+    }
+    const lines = [a.id + '（' + a.label + '） → ' + b.id + '（' + b.label + '）', '版本：' + a.version + ' → ' + b.version + '；参数差 ' + parameterDiffs.length + ' 项；指标差 ' + metricDiffs.length + ' 项。'];
+    lines.push('', '[参数差 · B−A]');
+    if (!parameterDiffs.length) lines.push('无：两次实验的参数完全一致。');
+    for (const d of parameterDiffs.slice(0, 40)) lines.push(d.key + ': ' + formatWorkbenchValue(d.A) + ' → ' + formatWorkbenchValue(d.B));
+    if (parameterDiffs.length > 40) lines.push('…另有 ' + (parameterDiffs.length - 40) + ' 项，完整值见导出 JSON。');
+    lines.push('', '[指标差 · B−A]');
+    if (!metricKeys.length || !metricDiffs.length) lines.push('无可比较的数值差异。');
+    for (const d of metricDiffs) lines.push(d.key + ': ' + formatWorkbenchValue(d.A) + ' → ' + formatWorkbenchValue(d.B) + (d.delta === null ? '' : ' · Δ=' + formatWorkbenchValue(d.delta)));
+    lines.push('', '注意：不同实验类型的指标名可能相同但物理含义不同；跨类型对比只作记录，不构成同一实验对照。');
+    return { ok: true, A: a.id, B: b.id, parameterDiffs, metricDiffs, text: lines.join('\n') };
+  }
+
+  function renderRunComparison() {
+    const count = document.getElementById('runCount'); if (!count) return;
+    const runs = workbenchState.runs;
+    count.textContent = runs.length + ' 次快照';
+    const sa = document.getElementById('runSelectA'), sb = document.getElementById('runSelectB');
+    const oldA = sa.value, oldB = sb.value;
+    const options = runs.map((r) => '<option value="' + r.id + '">' + r.id + ' · ' + r.label + '</option>').join('');
+    sa.innerHTML = options || '<option value="">暂无快照</option>';
+    sb.innerHTML = options || '<option value="">暂无快照</option>';
+    sa.value = runs.some((r) => r.id === oldA) ? oldA : (runs[Math.max(0, runs.length - 2)]?.id || '');
+    sb.value = runs.some((r) => r.id === oldB) ? oldB : (runs[runs.length - 1]?.id || '');
+    document.getElementById('runCompareHint').textContent = runs.length < 2 ? '至少保存 2 次' : '共 ' + runs.length + ' 次';
+    document.getElementById('runCompareOut').textContent = compareWorkbenchRuns(sa.value, sb.value).text;
+  }
+
+  function workbenchReport() {
+    return {
+      schema: 'magnet-motor-lab/run-report/v1', version: WORKBENCH_VERSION,
+      exportedAt: new Date().toISOString(), source: 'index.html',
+      note: '模型计算记录，不是装置实测；审计 params 为实验开始前配置，result 为对应审计输出。',
+      currentStatus: workbenchStatus(), runs: cloneData(workbenchState.runs)
+    };
+  }
+
+  function exportRunReport() {
+    if (!workbenchState.runs.length) throw new Error('请先运行实验或保存当前快照');
+    const text = JSON.stringify(workbenchReport(), null, 2) + '\n';
+    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'magnet-motor-lab-v3.29-run-report.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800);
+    return { name: a.download, size: blob.size, runs: workbenchState.runs.length };
+  }
+
+  function setExperimentProgress(text, state) {
+    const root = document.getElementById('experimentProgress');
+    root.classList.toggle('is-running', state === 'running');
+    root.classList.toggle('is-done', state === 'done');
+    root.classList.toggle('is-error', state === 'error');
+    document.getElementById('experimentProgressText').textContent = text;
+  }
+
+  function setWorkbenchBusy(kind) {
+    workbenchState.active = kind;
+    for (const b of document.querySelectorAll('[data-oc-experiment]')) {
+      b.disabled = !!kind; b.classList.toggle('is-active', b.dataset.ocExperiment === kind);
+    }
+  }
+
+  async function runWorkbenchExperiment(kind, opts) {
+    const spec = WORKBENCH_EXPERIMENTS[kind];
+    if (!spec) throw new Error('未知实验：' + kind);
+    if (params.layoutMode !== 'oc') throw new Error('请先切换到 OC MPMM 布局');
+    if (workbenchState.active) throw new Error('另一项实验正在运行：' + workbenchState.active);
+    const paramsBefore = cloneData(params), started = performance.now();
+    setWorkbenchBusy(kind);
+    setExperimentProgress(spec.label + ' 正在计算；请等待真实积分/采样完成…', 'running');
+    document.getElementById('experimentResult').textContent = spec.label + ' 运行中，尚未产生结论。';
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    try {
+      const result = spec.run(opts);
+      const text = spec.format(result), record = recordWorkbenchRun(kind, paramsBefore, result);
+      document.getElementById(spec.readout).textContent = text;
+      document.getElementById('experimentResult').textContent = record.id + ' · ' + record.label + '\n' + record.summary + '\n完整判据已同步到原实验面板；可导出 JSON 或原 CSV。';
+      setExperimentProgress(record.id + ' 完成，用时 ' + ((performance.now() - started) / 1000).toFixed(2) + ' s；参数已恢复到实验前状态。', 'done');
+      updateWorkbenchStatus();
+      return { record, result };
+    } catch (err) {
+      document.getElementById('experimentResult').textContent = spec.label + ' 失败：' + (err?.message || err);
+      setExperimentProgress('实验失败：' + (err?.message || err), 'error');
+      throw err;
+    } finally {
+      setWorkbenchBusy(null); syncOcAuditUI(); updateWorkbenchStatus();
+    }
+  }
+
+  function applyWorkbenchPreset(id) {
+    if (params.layoutMode !== 'oc') applyLayoutMode('oc');
+    if (id === 'baseline') applyOcPreset('drive'); else applyOcPreset('coast');
+    params.ocEfOn = false; params.ocEfShield = false; params.ocEfCoilMode = 'open';
+    params.ocEfDistUT = 0; params.ocRotorCoulomb = 0; params.ocRotorEddy = 0;
+    if (id === 'ef-open') { params.ocEfOn = true; params.ocEfCoilMode = 'open'; }
+    if (id === 'ef-load') { params.ocEfOn = true; params.ocEfCoilMode = 'load'; }
+    if (id === 'ef-shield') { params.ocEfOn = true; params.ocEfShield = true; params.ocEfCoilMode = 'load'; }
+    if (id === 'losses') { params.ocRotorCoulomb = 0.0002; params.ocRotorEddy = 0.00005; }
+    workbenchState.preset = id;
+    const select = document.getElementById('workbenchPreset'); if (select) select.value = id;
+    physics.configure(params); syncControlUI(); resetSim(); sim.playing = true; syncPlayButton(); lastHudDraw = -1e9;
+    updateWorkbenchStatus();
+    const labels = { baseline: 'v3.28 外驱基线', coast: '零外驱标准阻尼', 'ef-open': 'A 地磁+开路', 'ef-load': 'B 地磁+闭路', 'ef-shield': 'C 屏蔽+闭路', losses: '损耗分解' };
+    setExperimentProgress('已应用预设：' + (labels[id] || id) + '。转子 80 rpm；预设只组织条件，不预设实验结论。', 'done');
+    return workbenchStatus();
+  }
+
+  function bindWorkbench() {
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    on('btnApplyWorkbenchPreset', () => applyWorkbenchPreset(document.getElementById('workbenchPreset').value));
+    for (const b of document.querySelectorAll('[data-oc-experiment]')) b.addEventListener('click', () => { runWorkbenchExperiment(b.dataset.ocExperiment).catch(() => {}); });
+    on('btnCaptureRun', () => captureCurrentRun());
+    on('btnExportRunReport', () => {
+      try { const x = exportRunReport(); setExperimentProgress('已导出 ' + x.name + '（' + x.size + ' B，含 ' + x.runs + ' 次快照）。', 'done'); }
+      catch (err) { setExperimentProgress('导出失败：' + err.message, 'error'); }
+    });
+    on('btnClearRuns', () => {
+      workbenchState.runs.length = 0; renderRunComparison();
+      setExperimentProgress('已清空本页内存中的快照；磁盘文件与物理参数未改动。', 'done');
+    });
+    for (const id of ['runSelectA', 'runSelectB']) document.getElementById(id)?.addEventListener('change', renderRunComparison);
+    on('btnOpenWorkbench', () => {
+      setPanel(true);
+      const target = document.getElementById(params.layoutMode === 'oc' ? 'experimentHub' : 'ocLayoutSection');
+      target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    renderRunComparison(); updateWorkbenchStatus();
+  }
+
 
   function updateFieldParticles(now) {
     if (params.layoutMode === 'oc') { fieldParticleMesh.visible = false; return; }
@@ -5933,6 +6312,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
     resetSim();
     bindControls();
     bindOcAuditControls();
+    bindWorkbench();
     setPanel(mqWide.matches);
     syncMode();
     syncPlayButton();
@@ -5949,7 +6329,7 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
 
     // Debug / verification surface (read-only by convention).
     window.__rotorLab = {
-      version: '3.28.0',
+      version: '3.29.0',
       renderer, scene, camera, rig, rotorVisual, statorLayers, statorShell, physics, params, sim, orbit, view, hist,
       ocLayout: { group: ocVisualGroup, bench: ocBenchGroup, posts: ocPostGroup, visual: ocVisual, labBenchObjects, constants: OC_CONST, apply: applyLayoutMode, resetOrbit },
       ocNative: { preset: applyOcPreset, runScan: runOcDriveScan, scan: () => lastOcScan ? JSON.parse(JSON.stringify(lastOcScan)) : null, csv: () => lastOcScan ? ocScanRowsCsv(lastOcScan) : '', formatScan: formatOcScan },
@@ -5961,6 +6341,12 @@ window.GIFGen={GIFEncoder:ct,quantize:H,applyPalette:nt};
         casimir: runOcCasimirAudit, casimirLast: () => lastOcCasimir ? JSON.parse(JSON.stringify(lastOcCasimir)) : null,
         efDerived: ocEfDerived, efText: formatOcEfReadout, efCompare: runOcEfCompare, efCompareLast: () => lastOcEfCompare ? JSON.parse(JSON.stringify(lastOcEfCompare)) : null, efCompareCsv: () => lastOcEfCompare ? ocEfCompareCsv(lastOcEfCompare) : '',
         efCompareText: formatOcEfCompare
+      },
+      workbench: {
+        status: workbenchStatus, applyPreset: applyWorkbenchPreset, run: runWorkbenchExperiment,
+        capture: captureCurrentRun, runs: () => cloneData(workbenchState.runs),
+        compare: compareWorkbenchRuns, report: workbenchReport, reportText: () => JSON.stringify(workbenchReport(), null, 2) + '\n',
+        clear: () => { workbenchState.runs.length = 0; renderRunComparison(); }
       },
       fieldViz: { drawFieldMap, updateFieldVectors, updateFieldLines, updateFieldShells, updateFieldVisuals, fieldStats, fieldLineStats, fieldLineBaseline, fieldLineGroup, fieldParticleMesh, fieldParticleState, fieldShellStats, fieldShellGroup, fieldArrowMesh, fieldSamples, vectorMags: fieldVecStore.mag, lut: FIELD_LUT, sliceXWorld: fieldSliceXWorld, fieldLineDetails: () => lastFieldLineDetails.map((r) => Object.assign({}, r)), fieldLineTermCsv: () => fieldLineTermCsv(), autoFrameFieldLines: () => autoFrameFieldLines(), fluxAudit: (opts) => computeFluxAudit(opts), lastFluxAudit: () => lastFluxAudit ? JSON.parse(JSON.stringify(lastFluxAudit)) : null, formatFluxAudit: (r) => formatFluxAudit(r) },
       plans: { specs: PLAN_SPECS, state: planState, apply: applyTunePlan },

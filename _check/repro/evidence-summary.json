@@ -3,13 +3,13 @@
     "qa": "screenshots/qa-report.json",
     "package": "_check/qa-package-test.zip"
   },
-  "appVersion": "3.28.0",
+  "appVersion": "3.29.0",
   "zipBytes": 16491,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
-    "finishedAt": "2026-12-18T15:35:40.710Z"
+    "finishedAt": "2026-12-19T09:03:37.019Z"
   },
   "koilon": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lines": 18,
     "points": 8624,
     "maxSteps": 261,
-    "ms": 34.6,
+    "ms": 40.8,
     "formula": "psi = z_K*rho^2*(1-(rho/rho_e(z_K))^2)",
     "axisMap": "z_K -> lab x; rho=sqrt(y^2+z^2)",
     "params": {
@@ -51,7 +51,7 @@
     "biasTorque_Nm": 0.25,
     "samples": 512,
     "bootstrap": 400,
-    "elapsedMs": 175.9
+    "elapsedMs": 251.8
   },
   "oc": {
     "slots": [
@@ -619,11 +619,316 @@
       "guard": false
     }
   },
+  "ocV329": {
+    "pass": true,
+    "goldenVersion": "3.28.0",
+    "appVersion": "3.29.0",
+    "version": "3.29.0",
+    "v328": {
+      "baseline": {
+        "rpm": -0.008739008650656022,
+        "ringRpm": [
+          0.06071671346172447,
+          0.024996596242195173,
+          0.042907177821807044
+        ],
+        "heat_mJ": 43.37897431332772,
+        "E_mJ": -2.9790246486703924,
+        "residual_uJ": 0.03272717753006679,
+        "guard": false,
+        "t": 5.999999999999355
+      },
+      "losses": {
+        "heatVisc_mJ": 38.20840095633814,
+        "heatCoulomb_mJ": 0.5093434057680937,
+        "heatEddy_mJ": 0.7324129415253303,
+        "heat_mJ": 39.4501573036317,
+        "residual_uJ": 1.236578751174968,
+        "guard": false
+      },
+      "zero": {
+        "rows": 16,
+        "anyAccel": false,
+        "maxKeepRatio": 0.1195580767563161,
+        "maxAbsResidual_uJ": 2.0288868226425034,
+        "guard": false,
+        "verdict": "全部 16 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速"
+      },
+      "finite": {
+        "nseg": 4,
+        "samples": 361,
+        "relRms": 0.0835136939935759,
+        "cycleWorkPoint_J": -2.6455277720013534e-13,
+        "cycleWorkFinite_J": -3.003483556697842e-13
+      },
+      "casimir": {
+        "F_N": 0.0013001257724477532,
+        "U_J": 4.333752574825844e-11,
+        "ratio": 1.0738881696873512e-09
+      },
+      "ef": {
+        "rows": 12,
+        "rpmA": 15.378107419810213,
+        "rpmB": 15.378106243365394,
+        "rpmC": 15.467144090295916,
+        "ratioWorkB": 1.0000296941610456,
+        "workBalanced": true,
+        "closePct": 0.022490700046662405,
+        "bSlower": true,
+        "guard": false,
+        "maxAbsResidual_uJ": 0.14739456078929772
+      },
+      "disturbance": {
+        "envWork_mJ": 0.007391795000786999,
+        "residual_uJ": 0.03444988981885985,
+        "heatCoil_mJ": 7.403160007416022e-07,
+        "guard": false
+      }
+    },
+    "workbench": {
+      "labStatus": {
+        "tone": "input",
+        "badge": "假说隐源输入",
+        "guard": false,
+        "externalPower_W": 0,
+        "envWork_uJ": 0
+      },
+      "coastStatus": {
+        "tone": "zero",
+        "badge": "零外驱实验",
+        "guard": false,
+        "externalPower_W": 0,
+        "envWork_uJ": 0
+      },
+      "staticStatus": {
+        "tone": "zero",
+        "badge": "零外驱 · 闭路线圈",
+        "guard": false,
+        "externalPower_W": 0,
+        "envWork_uJ": 0
+      },
+      "envStatus": {
+        "tone": "input",
+        "badge": "环境时变输入",
+        "guard": false,
+        "externalPower_W": 0,
+        "envWork_uJ": 0
+      },
+      "driveStatus": {
+        "tone": "input",
+        "badge": "外部驱动输入",
+        "guard": false,
+        "externalPower_W": 0.41887902047863906,
+        "envWork_uJ": 0
+      },
+      "guardStatus": {
+        "tone": "guard",
+        "badge": "数值保护",
+        "guard": true,
+        "externalPower_W": 0.41887902047863906,
+        "envWork_uJ": 0
+      },
+      "openButton": true,
+      "zero": {
+        "runs": 4,
+        "anyAccel": false,
+        "paramsDrive": 0,
+        "storedRows": 4,
+        "verdict": "全部 4 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速"
+      },
+      "ef": {
+        "rows": 6,
+        "bSlower": true,
+        "workBalanced": true,
+        "paramsMode": "load",
+        "readout": "OC-EF 三组对照（v3.28，6 次运行 = A/B/C × 2 初相位，每组 0.18 s，ω₀=80 rpm，τ_ext=0）\nA | 地磁场 + 线圈开路：末速均值 57.684994 rpm\nB | 地磁场 + 线圈闭路接负载：末速均值 57.684994 rpm，负载电能均值 8.944e-11 J，线圈焦耳 8.944e-11 J，最大|I|"
+      },
+      "runs": [
+        {
+          "id": "R01",
+          "kind": "zero",
+          "version": "3.29.0"
+        },
+        {
+          "id": "R02",
+          "kind": "ef",
+          "version": "3.29.0"
+        },
+        {
+          "id": "R03",
+          "kind": "finite",
+          "version": "3.29.0"
+        },
+        {
+          "id": "R04",
+          "kind": "casimir",
+          "version": "3.29.0"
+        },
+        {
+          "id": "R05",
+          "kind": "current",
+          "version": "3.29.0"
+        }
+      ],
+      "finiteNseg": 4,
+      "casimirF_N": 0.0013001257724477532,
+      "currentId": "R05",
+      "compare": {
+        "ok": true,
+        "paramDiffCount": 2,
+        "metricDiffCount": 12,
+        "hasCoulomb": true
+      },
+      "report": {
+        "schema": "magnet-motor-lab/run-report/v1",
+        "version": "3.29.0",
+        "runs": 5,
+        "note": "模型计算记录，不是装置实测；审计 params 为实验开始前配置，result 为对应审计输出。"
+      },
+      "dom": {
+        "hub": true,
+        "cards": 4,
+        "status": true,
+        "runCount": "5 次快照"
+      }
+    },
+    "screenshots": {
+      "desktop": "v329-qa-workbench-desktop.png",
+      "mobile": "v329-qa-workbench-mobile.png"
+    },
+    "desktop": {
+      "inner": [
+        1440,
+        1000
+      ],
+      "overflowX": false,
+      "status": {
+        "x": 43,
+        "y": 667.640625,
+        "w": 532,
+        "h": 55.90625,
+        "bottom": 723.546875,
+        "right": 575
+      },
+      "hud": {
+        "x": 24,
+        "y": 653.640625,
+        "w": 570,
+        "h": 326.359375,
+        "bottom": 980,
+        "right": 594
+      },
+      "panel": {
+        "x": 1020.8125,
+        "y": 16,
+        "w": 403.1875,
+        "h": 968,
+        "bottom": 984,
+        "right": 1424
+      },
+      "hub": {
+        "x": 1041.8125,
+        "y": 131.859375,
+        "w": 361.1875,
+        "h": 406.421875,
+        "bottom": 538.28125,
+        "right": 1403
+      }
+    },
+    "mobile": {
+      "inner": [
+        390,
+        844
+      ],
+      "overflowX": false,
+      "statusVisible": true,
+      "hubVisible": true,
+      "panelOpen": true,
+      "panel": {
+        "x": 12.120776176452637,
+        "y": 12,
+        "w": 366,
+        "h": 820,
+        "bottom": 832,
+        "right": 378.12077617645264
+      },
+      "hub": {
+        "x": 33.12077713012695,
+        "y": 127.578125,
+        "w": 324,
+        "h": 389.046875,
+        "bottom": 516.625,
+        "right": 357.12077713012695
+      },
+      "cards": 4,
+      "scrollable": true
+    }
+  },
+  "negativeControls": {
+    "pass": true,
+    "criterion": "original must pass; tauCoil reversal and W_env sign corruption must each fail the same runtime predicates",
+    "rows": [
+      {
+        "id": "original",
+        "tau": {
+          "bSlower": true,
+          "workBalanced": true,
+          "ratioWorkB": 1.0001548905582947,
+          "dRpmBA": 1.929751292095716e-07
+        },
+        "env": {
+          "work_mJ": 0.007391795000786999,
+          "residual_uJ": 0.03444988981885985,
+          "guard": false
+        },
+        "tauPass": true,
+        "envPass": true,
+        "pass": true,
+        "errors": []
+      },
+      {
+        "id": "tauCoil-reversed",
+        "tau": {
+          "bSlower": false,
+          "workBalanced": false,
+          "ratioWorkB": -1.0001548905635285,
+          "dRpmBA": -1.9297211650837198e-07
+        },
+        "env": {
+          "work_mJ": 0.007391797075469953,
+          "residual_uJ": 0.035918890750174376,
+          "guard": false
+        },
+        "tauPass": false,
+        "envPass": true,
+        "pass": false,
+        "errors": []
+      },
+      {
+        "id": "W-env-sign-broken",
+        "tau": {
+          "bSlower": true,
+          "workBalanced": true,
+          "ratioWorkB": 1.0001548905582947,
+          "dRpmBA": 1.929751292095716e-07
+        },
+        "env": {
+          "work_mJ": -0.007391795000786999,
+          "residual_uJ": 14.818039891398554,
+          "guard": false
+        },
+        "tauPass": true,
+        "envPass": false,
+        "pass": false,
+        "errors": []
+      }
+    ]
+  },
   "gifBytes": {
-    "cruiseAssumedIdle": 769533,
-    "actualCurrentRpm": 775328,
-    "signedBx24frames": 922513,
-    "vector12frames": 525127
+    "cruiseAssumedIdle": 768218,
+    "actualCurrentRpm": 777000,
+    "signedBx24frames": 917262,
+    "vector12frames": 527897
   },
   "csv": {
     "fieldLineCsv": {

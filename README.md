@@ -1,19 +1,21 @@
-# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.28.0）
+# 夹心磁转子 · 3D 场线 / 等磁密包络面交互仿真台（v3.29.0）
 
-**打开 [`index.html`](./index.html)**（单文件 **2,590,890 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
+**打开 [`index.html`](./index.html)**（单文件 **2,619,973 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
 **历程归档与交接作业（2026-12-18）**：[项目历程、经验教训与归档说明](docs/PROJECT_JOURNEY_v327_RETROSPECTIVE.md) · [给 GPT Astra 6.3 的正式作业书](docs/ASTRA_6_3_HOMEWORK.md)。后者明确区分已实现事实、工作假设与待验证猜想，并把“最小拨动自持巡航/零点能与Casimir/拓扑缺陷”的终极目标转成可证伪研究任务、代码PR与评分标准。 · **v3.28 审阅视频落地**：[两段审阅视频 → v3.28 实现与验证](docs/VIDEO_REVIEW_v328.md)（视频原件与逐帧 OCR/校对归档在 `D:\AAA我的文件\磁动机\视频归档\2026-12-18_磁动机GPT审阅\`；要点：外驱先入账、零外驱闭环、有限尺寸对照、Casimir 数量级、OC-EF 地磁模块与 A/B/C 三组对照） · **公式与下一版**：[公式全集 v3.28](docs/FORMULAS_v328.md)（符号/公式/源码函数/实测/边界） · [v3.29+ 路线图与文档维护](docs/ROADMAP_v329.md)（回归固化/温升退磁/磁滞/径向自由度/线圈物理化/优化器）。
 
-## 本地启动 / 验证入口（v3.15.0归档便携化 · v3.28.0沿用）
+**v3.29 实验工作流与可信度升级（不改默认物理基线）**：首屏 HUD 新增能量边界/结论状态条，明确区分外部驱动、假说隐源、环境时变输入、静态地磁、理想无耗散和数值 guard；OC 面板新增可复核实验台，提供基线/零外驱/地磁开路/地磁闭路/屏蔽闭路/损耗分解六种预设，以及零外驱、OC-EF、有限尺寸、Casimir 四张实验卡。实验直接调用既有 `ocAudit` 内核，自动保存“实验前参数＋实验结果”，支持当前状态快照、参数差/指标差比较和 JSON 报告导出（最多 12 次，刷新清空，不上传）。原主闭包无损拆为 `src/app/00…90` 十个有序片段，`src/workbench.js` 独立组织 UI；`build.mjs` 仍生成零外部依赖的单文件 `index.html`。实现与验收详见 [v3.29 实施与验证](docs/IMPLEMENTATION_v329.md)。
+
+## 本地启动 / 验证入口（v3.15.0归档便携化 · v3.29.0沿用）
 
 | 入口 | 命令（在新归档目录执行） | 用途 |
 |---|---|---|
 | 线上 GitHub Pages | https://awakeninglanxin.github.io/magnet-motor-lab/ | 已发布单文件；改源码后需提交推送并等Pages built |
 | 本地启动 | `node tools/serve.mjs` | **零依赖** loopback预览：`http://127.0.0.1:4173/`；可选`--port 4174 --no-open`。默认仅GET/HEAD、拒绝对`.git`/隐藏目录/`_scratch`的访问，不自动打开浏览器时加`--no-open` |
-| 本地一键验证 | `pwsh -NoProfile -File tools/verify_local.ps1` | 在当前工作树依次跑 **build→QA→pixel→static_check→browser_probe desktop/mobile→report_sync**；不依赖旧`E:`工作区。完成写`_check/local-verification.json` |
+| 本地一键验证 | `pwsh -NoProfile -File tools/verify_local.ps1` | 在当前工作树依次跑 **build→QA（含 v3.28 golden 与 v3.29 工作台）→pixel→static_check→browser_probe desktop/mobile→物理符号阴性对照→report_sync**；不依赖旧`E:`工作区。完成写`_check/local-verification.json` |
 
 - 验证脚本均相对自身位置定位项目根目录：`build.mjs`/`tools/qa.mjs`/`tools/pixel_check.py`的ROOT都是`import.meta.url`或`__file__`推导；Chrome可用`$env:CHROME_PATH`或`-ChromePath`指定，Python可用`$env:PYTHON`或`-Python`指定，web3d-validate目录可用`$env:WEB3D_VALIDATE_DIR`或`-Web3dDir`指定。默认自动找本机用户目录的`web3d-validate`和DSH bundled Python；找不到会明确报错而不会回退写旧目录。注：一键脚本请用 PowerShell 7（`pwsh`）运行；Windows PowerShell 5.1 的 `Get-Content -Raw` 默认按 ANSI 解码 UTF-8 的 `qa-report.json`，会在 `ConvertFrom-Json` 处报错（不是脚本逻辑失败）。
-- 一键脚本生成的`tools/qa-run.json`、`tools/pixel-run.json`、`tools/static-run.json`、`tools/browser-*-run.txt`和`.chrome-profile-qa/`均是本地日志（已`.gitignore`）；正式可复算记录是`tools/qa.mjs`写出的`screenshots/qa-report.json`、`screenshots/pixel-report.json`、`_check/static_report.json`、`_check/{desktop,mobile}/browser_report.json`、`_check/{package,gif}_report.json`与本README；提交前按常规脱敏绝对路径。
+- 一键脚本生成的`tools/qa-run.json`、`tools/pixel-run.json`、`tools/static-run.json`、`tools/browser-*-run.txt`和`tools/negative-control-run.json`均是本地日志（已`.gitignore`）；QA 与专项探针每次使用独立的 OS 临时 Chrome profile，启动阶段不递归删除旧 profile。正式可复算记录是`tools/qa.mjs`写出的`screenshots/qa-report.json`、`screenshots/pixel-report.json`、`_check/static_report.json`、`_check/{desktop,mobile}/browser_report.json`、`_check/{package,gif}_report.json`、`_check/repro/oc-negative-controls-v329.json`与本README；提交前按常规脱敏绝对路径。
 - 本轮从新归档目录实际重跑的记录见`_check/local-verification.json`；`_check/repro/`收录归档搬运的脱敏证据与可移植探针，见其[目录说明](_check/repro/README.md)。原始工作区级`_scratch`仅作本地原料保存在项目忽略目录`_scratch/workspace-import-20261217/`，**不入Git、不被服务器公开**；详细取舍见`docs/SCRATCH_TRIAGE.md`。
 
 **v3.28 按两段审阅视频新增 OC-EF 地磁模块与审计工具（默认关闭，不改旧基线）**：`docs/VIDEO_REVIEW_v328.md` 逐条列出视频建议→实现→数值验证。① **OC-EF（`#ocEfDetails`，默认关）**：地磁场 B（强度25–65µT默认50、倾角60°、偏角0°）以 (m×B) 力矩和保守势 −m·B 进入转子与三环（账本加 `U_earth`）；时变扰动 `B_ac=A·sin(2πft)·ŷ`（`ocEfDistUT/Hz`）的偶极 Σm·dB/dt 与线圈 −I·dΨ_exp/dt **单列为外部输入 W_env**；转子旁点线圈（(0,.22m,0)、法线+y）`Ψ=N·A·B_n`、`e=−dΨ/dt`、闭路 LR 电路 `I=(I+(h/L)e)/(1+(h/L)(R_c+R_L))`，焦耳热入 `heatCoil`，Lenz 反作用 `τ_coil=I·(dΨ_motion/dt)/ω` 回馈转子，`½LI²` 入总能量（`ledgerEnergy` 返回 `{e,Ue,E_coil,total,residual}`）。② **审计工具（`#ocAuditDetails`）**：OC 动力学加库仑 `τ_c·sgn(ω)` 与涡流 `k_e·ω`（默认0，热分项 `heatVisc/heatCoulomb/heatEddy/heatCoil`）；实时 `#ocLedgerReadout` 账本分账与 `#ocObjectiveReadout` 5项多目标指标；按钮：零外驱闭环实验A（16组=8相位×±80rpm×0.8s，`#btnOcZeroDriveAudit`）、有限尺寸分段对照（每枚n段默认4，360θ，`#btnOcFiniteAudit`）、Casimir/零点能数量级（`#btnOcCasimirAudit`）；OC-EF 三组对照 A/B/C（12次×0.6s，`#btnOcEfRun`）与各自 CSV。③ **实测（`_check/repro/oc-audit-v328.json`，`probe_oc_v328_audit.mjs`）**：默认关闭6s滑行与v3.27逐位一致（rpm−.008739、热43.378974mJ、残差.0327µJ）；实验A最大末速/初速0.1196、最大|残差|2.03µJ、0guard；有限尺寸 |τ|max 15.6942→15.6346mN·m、RMS差8.35%、闭合积分~1e−13J；Casimir 100nm/1cm² F=1.300mN、U=43.34pJ（/E_kick80rpm=1.07e−9）；OC-EF三组末速 A15.37810742/B15.37810624/C15.46714409rpm，B比A低1.18e−6rpm且「线圈取走功6.6584e−10J＝负载3.3289e−10＋线圈3.3289e−10＋½LI²3.77e−14」比值**1.00003**；C−B 势能对账闭合差−3.9e−9J（可逆交换17.35µJ的0.022%，屏蔽后反而更快⇒静态地磁无净能量注入）；5µT/2Hz扰动 W_env=+7.39µJ/1s、残差0.034µJ（与无扰动同噪声底）。page/console/log error 0/0/0；`tools/verify_local.ps1` OK（2,590,890B，pixel 31、static 6/6、desktop 6/6、mobile 7/7）。
@@ -671,12 +673,13 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 - **1181–1599px**：照旧两列，云图在右，参数抽屉点击后浮在云图上；≤1180px隐藏云图卡，抽屉带 scrim。参数抽屉在桌面/手机都由 `#panelToggle` 开合，`aria-expanded`/`inert` 同步。
 - 四套一键方案点击后仍然各跑：①c0 τ0 rpm22 → 60s恒22rpm；②c0 τ0 rpm0.5 → 30s恒0.5rpm；③c0.5mN·m·s/rad rpm80 → 120s从80降到12.2683rpm；④c5、τext10mN·m → 60s稳态19.097rpm、W外1072.02mJ。前两套是理想无耗散条件，不是永动机。
 
-## 四、QA（2026-12-17，Chrome159 headless / WARP；全部从构建产物复跑）
+## 四、QA（2026-12-19，Chrome159 headless / WARP；全部从构建产物复跑）
 
 | 检查 | 结果 |
 |---|---|
+| **v3.29 实验台 / 快照 / 回归** | `ocV329.pass=true`：首屏状态语义（假说隐源/外驱/环境输入/静态地磁闭路/零外驱/guard）全过；快速实验A 4组无加速、快速OC-EF 6组 `bSlower/workBalanced=true`，动态文案不再冒称16组/4相位；自动保存R01–R04实验与R05当前快照，比较检出2项参数差和12项指标差，JSON schema=`magnet-motor-lab/run-report/v1`；桌面1440与手机390×844均可见、无横向溢出，手机抽屉可滚动。主QA同时复核v3.28全部golden；`tauCoil`反号、`W_env`错账两个运行时变体均被阴性对照拒绝 |
 | **v3.28 OC-EF / 审计工具** | 默认关闭6s滑行与v3.27逐位一致（rpm−.008739、热43.378974mJ、res .0327µJ）；损耗通道c_r.6mN/τ_c.2mN/k_e.05mN 0.5s 热39.4502=粘滞38.2084+库仑.5093+涡流.7324mJ/res1.24µJ；实验A 16组 maxKeep .1196、maxRes2.03µJ、0guard；有限尺寸n4 RMS差.6846mN(8.35%)、闭合积分−2.65e−13/−3.00e−13J；Casimir 100nm/1cm² F1.300mN/U43.34pJ/U/E_kick80=1.07e−9；OC-EF三组 rpmA15.37810742/B15.37810624/C15.46714409，线圈功6.6584e−10=负载+线圈焦耳3.3289e−10×2+½LI²3.77e−14（比1.00003），C−B对账闭合差−3.9e−9J（0.022%）；扰动5µT/2Hz W_env+7.39µJ/1s res .034µJ；page/console/log 0/0/0 |
-| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440默认 FPS **20**、三角面 **166,382**；真实鼠标点 `#showArrows` 后 `checked=true`、面板 `checkVisibility()=true`；1440默认抽屉 `open=false,inert=true`；**1920宽屏** `panelOpen=true,inert=false`，HUD右缘744<云图卡966.4<参数面板1443.2，无重叠，`view.P=952`；收起后云图卡回x1443.2，`view.P=493`，重开恢复；手机抽屉可开合 |
+| `tools/qa.mjs` | 退出0，page/console/log error **0/0/0**；1440桌面、1280×720短屏、390×844手机、1920宽屏均通过；宽屏三列HUD、云图、参数面板无重叠，手机抽屉可开合；真实鼠标点 `#showArrows` 后 `checked=true` 且面板可见；性能同时记录初始telemetry与直接rAF探针，避免把单一时点FPS当稳定帧率 |
 | 图层独立断言（v3.3默认2.5×） | 2D：关闭等值线/转子投影/定子投影三者的 canvas 摘要值分别与默认不同，恢复后摘要回到默认值。3D：默认场线 **216** 条（局部176+全局40）、探针 **64**、种子232、采样点4053、2个合并网格、16,596顶点/23,598三角面；局部关闭→显示40条，全局关闭→176条，探针关闭→0；密度0.5×→40/20，1.5×→120/60，4×→304/64，8×→624/64；1×参考=80/40、6,256顶点；流速输出1→2→1 |
 | 等磁密面 | 默认 **2** 层、三角面约 **35,228**、iso≈7.57/24.76mT、3D网格24×36×36；关闭/打开时 mesh count/visible 正确 |
 | 假说动态P0速度律 | `S0=.5, S(ωref)=1, S(2ωref)=1.3, S(10ωref)=1.4901, S(−ωref)=1, S(1e12)=1.5`；rest: G1, P0*=68mW, S=.5, P0eff=P隐=34.000mW, hypIdleRpm22.240186；30s final22.2401848rpm,S=.99999997,P隐≈68mW；kick到44.2402rpm时S=1.298262,P0eff=88.2818mW, final回到22.240186rpm/P隐68mW；rest读数和UI文本一致 |
@@ -705,30 +708,35 @@ E − E0 = W外 + W隐 − Q热 + 数值残差
 | v3.3–3.10 高密度/遥测 | 默认2.5×：**216条/64探针**、16,596顶点、建立53.7ms（单次；随CPU调度约20–64ms），HUD基准1×80条/6,256顶点/39.1ms；8×624条（496+128）/64探针、51,200顶点、三角面73,056、建立约128–194ms；>1.5×提示金色并封顶64 |
 | **v3.8–3.10 双模+叠加+可变帧GIF** | 4个真实按钮导出：①巡航/abs/18帧 **769,797B**,150ms×18=2700ms,encode8182.1ms,bottom9/field9/raw9；②真机−15rpm/abs/18帧 **775,328B**,220ms×18=3960ms,encode6441.2ms,bottom9/field9；③巡航/signed Bx/24帧 **917,671B**,110ms×24=2640ms,encode6166.3ms,field6/raw6/bottom**24**,Pillow fullUnique24；④巡航/vector/12帧 **520,942B**,220ms×12=2640ms,encode5345.1ms,field3/raw3/bottom**12**,Pillow fullUnique12。全部360×360/loop0/按钮恢复/Blob same；zero-rpm真实模式拒绝且按钮不锁死；`gif_report.json`四模式Pillow统计 |
 | **v3.12 远场延拓默认开启** | 新页/egg快照：checkbox=true,param=true,`farMode=true,maxSteps=3000`,extent=(12,12,12)；默认局部176/176极区闭合，全局**38/40双端回极区**,2/40出界；**8,125点/32,780顶点**，约99ms（v3.9曾默认关，本轮改开）。取消勾选：false/150步/extent(1.72,1.88,1.88)，全局30/40闭合10出界，4,314点/17,536顶点，约63.9ms；重点恢复true与8125点。主状态默认全180为局部176/176闭合、全局32/40闭合8出界（随θ变化）。历史16转子探针：旧默认29/40闭合11出界→远场38/40闭合2出界、局部177/177。终止数由`termination`统计，不把截断当磁漏；`pixel 31/31 PASS` |
-| `static_check.py` | **6/6 PASS**；2,590,890 B 单文件，无外部资源 |
+| `static_check.py` | **6/6 PASS**；2,619,973 B 单文件，无外部资源 |
 | `browser_probe.js` 桌面 | **6/6 PASS**：0运行期错误、WebGL2、3canvas、画面非空、无横向溢出、截图 |
 | `browser_probe.js` 手机390×844 DPR3 | **7/7 PASS**（手机视口生效） |
-| `tools/pixel_check.py` | **31张全 PASS**；lumStd 47.13–100.13，非背景42.15–99.22%，独特色7,484–33,717 |
+| `tools/pixel_check.py` | **33张全 PASS**；含v3.29桌面/移动实验台实拍；逐张统计亮度、非背景比例与独特色，不以“文件存在”代替像素验收 |
 
-复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐+Q热`。
+复算入口：`window.__rotorLab.getTelemetry()` 返回 `hypG/hypRms_T/hypPower_mW/hypIdleRpm/hypWork_mJ` 与残差；`window.__rotorLab.fieldViz` 暴露 `fieldLineStats/fieldLineGroup/fieldShellStats/fieldParticleMesh`（只读查看用）。`getTelemetry().residual_uJ` 为 `E−E0−W外−W隐−W_env+Q热`（无环境扰动时 `W_env=0`）。
 
 ## 文件 / 重跑
 
 ```
 magnet-motor-lab/
-├─ index.html                交付单文件（2,590,890 B；SHA-256 252fb15f…fb2c9133c5；含内嵌四联图data URL）
+├─ index.html                交付单文件（2,619,973 B；SHA-256 16d50e30…5038e13；含内嵌四联图data URL）
 ├─ index.sha256
 ├─ build.mjs                 src/ + three + gifenc + CSS/JS + gap图 → index.html
-├─ src/template.html         v3.28.0：OC-EF 地磁模块details #ocEfDetails + 审计工具details #ocAuditDetails、版本摘要加v3.28行；v3.27.0：桌面默认展开参数台；v3.26：默认OC外驱+50mN·m、三环高度6/12/18mm、OC上中下切片、独立UI/槽位唯一/OC四联对照；离台面高度滑条12/48/84默认×3、版本摘要details默认折叠；v3.22：三环独立阻尼/初速/初相位滑条、OC预设/27组扫参CSV/更新说明；v3.21：OC独立参数面/隐藏lab箭头说明调优、OC自有模型公式与动力学滑条；v3.20：OC独立参数面板（外圈每层3/13点位、转子边数3–16可调默认8）；v3.19：D48轴向横卧/切向交替N方向、R834DIA径向间隙环；OC近地提示/低姿；v3.17双镜像d只读自动=Δx（±d/2）；v3.16 Koilon球形默认/RZ联动/包络读数；v3.15 OC布局下拉/A-B-C高度/槽位/阻尼滑杆/rpm读板；v3.14 Koilon非B场面板、v3.13磁通/终止色/取景/CSV
-├─ src/styles.css            v3.7：GIF模式选择浮层、m0热图/网格工具；蛋螺旋/高密度/遥测样式
-├─ src/app.js                v3.28：OC-EF（地磁/扰动/拾取线圈/LR/Lenz反作用/账本U_earth+E_coil+W_env+efMechWork）、库仑+涡流通道、审计工具与 ocAudit API、版本3.28.0；v3.27：桌面≥1181px启动默认setPanel(true)，移动端默认收起；v3.26：OC默认注入驱动、三环独立参数、切片随定子赤道、槽位唯一交换、三列布局/Koilon共面/上下双镜像、OC原生四联；ocStatorHeightA/B/C离台面高度→内部相对高度派生、重算动力学；v3.22：三环A/B/C独立状态、OC原生预设/扫参/CSV；v3.21：ocRotor*独立动力学状态/OC分支resetSim+physicsStep/不写lab值；v3.20：OC独立UI显隐、ocRotorSides默认8可调重建physics+visual；v3.19：D48轴向横卧/切向交替、径向间隙环与轴向M/I验证；OC视觉组整体降至rotorPlaneYWorld−.70、低轴/短支柱/薄脚垫、相机目标；v3.17双镜像d自动=Δx中心±d/2；v3.16 Koilon球形锁球；v3.15 OC卧式8转子+3自由径向环；v3.14 Koilon假说层+转矩R_T审计
+├─ src/template.html         v3.29.0：HUD #experimentStatus 状态结论条、#experimentHub 六预设/四实验卡/快照比较、#btnOpenWorkbench；v3.28.0：OC-EF 地磁模块details #ocEfDetails + 审计工具details #ocAuditDetails、版本摘要加v3.28行；v3.27.0：桌面默认展开参数台；v3.26：默认OC外驱+50mN·m、三环高度6/12/18mm、OC上中下切片、独立UI/槽位唯一/OC四联对照；离台面高度滑条12/48/84默认×3、版本摘要details默认折叠；v3.22：三环独立阻尼/初速/初相位滑条、OC预设/27组扫参CSV/更新说明；v3.21：OC独立参数面/隐藏lab箭头说明调优、OC自有模型公式与动力学滑条；v3.20：OC独立参数面板（外圈每层3/13点位、转子边数3–16可调默认8）；v3.19：D48轴向横卧/切向交替N方向、R834DIA径向间隙环；OC近地提示/低姿；v3.17双镜像d只读自动=Δx（±d/2）；v3.16 Koilon球形默认/RZ联动/包络读数；v3.15 OC布局下拉/A-B-C高度/槽位/阻尼滑杆/rpm读板；v3.14 Koilon非B场面板、v3.13磁通/终止色/取景/CSV
+├─ src/styles.css            v3.29：状态条/实验卡/进度/快照比较及移动端；v3.7：GIF模式选择浮层、m0热图/网格工具；蛋螺旋/高密度/遥测样式
+├─ src/app.js                v3.29：389 B 有序 include 入口；构建时展开下列模块并内联 workbench；v3.28：
+├─ src/app/00…90-*.js        原主闭包按 core/geometry/physics/controls/field-lines/oc-audit/visual-extras/field-analysis/tuner-loop/boot-api 无损拆分（10 片段）
+├─ src/workbench.js          v3.29 状态语义、实验编排、运行快照、参数/指标比较和 JSON 报告（不复制物理公式）OC-EF（地磁/扰动/拾取线圈/LR/Lenz反作用/账本U_earth+E_coil+W_env+efMechWork）、库仑+涡流通道、审计工具与 ocAudit API、版本3.28.0；v3.27：桌面≥1181px启动默认setPanel(true)，移动端默认收起；v3.26：OC默认注入驱动、三环独立参数、切片随定子赤道、槽位唯一交换、三列布局/Koilon共面/上下双镜像、OC原生四联；ocStatorHeightA/B/C离台面高度→内部相对高度派生、重算动力学；v3.22：三环A/B/C独立状态、OC原生预设/扫参/CSV；v3.21：ocRotor*独立动力学状态/OC分支resetSim+physicsStep/不写lab值；v3.20：OC独立UI显隐、ocRotorSides默认8可调重建physics+visual；v3.19：D48轴向横卧/切向交替、径向间隙环与轴向M/I验证；OC视觉组整体降至rotorPlaneYWorld−.70、低轴/短支柱/薄脚垫、相机目标；v3.17双镜像d自动=Δx中心±d/2；v3.16 Koilon球形锁球；v3.15 OC卧式8转子+3自由径向环；v3.14 Koilon假说层+转矩R_T审计
 ├─ vendor/three.min.js       r160
 ├─ vendor/gifenc.global.js   gifenc1.0.3 MIT（内联GIF LZW/调色板编码器，含许可头）
-├─ tools/qa.mjs              v3.15 OC切换/水平方向/8+3磁体/非正三角槽/独立高度/自由环转动/6s衰减/账本残差/切回恢复；v3.14 Koilon与转矩审计；v3.13通量/分色/取景/CSV；m0网格/T追踪；GIF/ZIP/手机
+├─ tools/qa.mjs              主浏览器回归；末尾调用 qa_oc_v329.mjs；v3.15 OC切换/水平方向/8+3磁体/非正三角槽/独立高度/自由环转动/6s衰减/账本残差/切回恢复；v3.14 Koilon与转矩审计；v3.13通量/分色/取景/CSV；m0网格/T追踪；GIF/ZIP/手机
+├─ tools/qa_oc_v329.mjs      v3.28 物理 golden + v3.29 状态/实验/快照/比较/桌面与移动工作台断言
+├─ tools/qa_negative_control.mjs  运行时反转 tauCoil / 破坏 W_env；两个已知错误变体必须失败
+├─ tools/split_app_source.mjs 主闭包拆分工具；默认 dry-run，--apply 前备份并做逐字等值断言
 ├─ tools/gap_compare.py      读QA报告+4张实拍 → screenshots/gap-compare-4panel.png
 ├─ tools/pixel_check.py
 ├─ tools/serve.mjs           v3.15归档便携化：loopback零依赖本地预览，拒绝.git/隐藏目录/_scratch
-├─ tools/verify_local.ps1    一键build→QA→pixel→static→desktop/mobile浏览器→report_sync；可选Python/Chrome/web3d参数
+├─ tools/verify_local.ps1    一键build→QA（含ocV329）→pixel→static→desktop/mobile浏览器→阴性对照→report_sync；可选Python/Chrome/web3d参数
 ├─ tools/report_sync.py      从真实QA/包/GIF/CSV重算package/gif报告和v315证据摘要
 ├─ docs/KOILON_HYPOTHESIS_SPEC.md  可证伪假说规格（G1）：Koilon运动学方程/参数表、κ耦合两类、磁矩内部能、R_exp账本、升级门槛/预测
 ├─ docs/OC_MPMM_LAYOUT.md  v3.15 OC图纸尺寸来源→点偶极模型、自由三环方程/惯量/默认、独立高度/槽位、衰减实测及证据边界
@@ -736,13 +744,17 @@ magnet-motor-lab/
 ├─ docs/VIDEO_REVIEW_v328.md  两段审阅视频建议→v3.28实现→探针验证数字→边界（OC-EF 公式表/三组对照判据/复现入口）
 ├─ docs/FORMULAS_v328.md  公式全集：符号与单位/几何磁矩/点偶极与有限分段/积分格式与热/OC-EF/账本推导/审计公式/函数索引/实测/边界
 ├─ docs/ROADMAP_v329.md  v3.29+ 路线图与文档维护分工：P0 回归+温升退磁+磁滞+径向自由度、P1 有限尺寸/线圈物理化、P2 优化器/实验记录
-├─ screenshots/              31张截图（新增v3.15 OC水平转子/不等高三环与点偶极场；v3.14 Koilon品红流线与绿色偶极B线同屏；v3.13自动取景/磁通审计；v3.10自适应蛋形反演、v3.11双镜像Möbius；含1920三列、Δx四联、torus等）+qa/pixel报告
+├─ docs/IMPLEMENTATION_v329.md  v3.29 实施范围、模块边界、实验/快照语义、QA golden、阴性对照、最终构建与验收证据
+├─ screenshots/              33张截图（新增v3.29桌面/移动实验台；v3.15 OC水平转子/不等高三环与点偶极场；v3.14 Koilon品红流线与绿色偶极B线同屏；v3.13自动取景/磁通审计；v3.10自适应蛋形反演、v3.11双镜像Möbius；含1920三列、Δx四联、torus等）+qa/pixel报告
 └─ _check/                  static/probes/package/gif报告 + 627格/1125格/154边界CSV + 216行场线终止CSV + 20行转矩台账审计CSV + 两张m0热图/F编号Poincare PNG + 四GIF样例 + local-verification + repro/(归档核验/OC长时探针/OC-v3.28审计探针与输出/证据摘要)
 ```
 
 ```powershell
 node build.mjs
 node tools/qa.mjs
+node tools/qa_negative_control.mjs
+node _check/repro/probe_oc_v328_audit.mjs > _check/repro/oc-audit-v329-baseline.json
+node _check/repro/probe_oc_v329_workbench.mjs > _check/repro/oc-workbench-v329.json
 python tools/gap_compare.py
 python tools/pixel_check.py
 python <web3d-validate>/static_check.py --page index.html --json

@@ -1,4 +1,4 @@
-# v3.29+ 路线图与文档维护计划（预判，2026-12-19）
+# v3.29+ 路线图与文档维护计划（持续更新，2026-12-19）
 
 > 依据：两段审阅视频（见 [VIDEO_REVIEW_v328.md](VIDEO_REVIEW_v328.md)）、v3.28 探针实测（`_check/repro/oc-audit-v328.json`）、[ASTRA_6_3_HOMEWORK.md](ASTRA_6_3_HOMEWORK.md) 与当前边界（[FORMULAS_v328.md](FORMULAS_v328.md) §9）。
 > 原则不变：**新增物理量默认关闭**、旧基线逐位不变；每项都要有可复算判据；先补「可信度/可验证」，再补「画面/功能」。
@@ -7,7 +7,7 @@
 
 ## 0. 结论先行（本轮怎么改善）
 
-1. **最该先做的不是再加按钮，而是把 v3.28 的实测固化成回归**：`tools/qa.mjs` 目前没有覆盖 OC-EF 与审计工具，后续任何步长/公式改动都可能悄悄改掉基线（见 P0-1）。
+1. **第一优先级已落地：v3.28 实测已固化为主 QA 回归**。`tools/qa.mjs` 现在调用 `tools/qa_oc_v329.mjs`，覆盖 OC-EF、审计工具、状态语义、实验工作流、快照比较与移动端；另有 `tauCoil` 反号和 `W_env` 错账两项运行时阴性对照（见 P0-1）。
 2. **公式需要独立文档**：已新增 [FORMULAS_v328.md](FORMULAS_v328.md)（符号→公式→源码函数→实测→边界），因为视频审阅文档是「建议↔实现」台账，不适合当公式手册；后续物理改动必须先改公式文档。
 3. **模型上最大的两个空白**（视频 R5 / R7 明说）：温升与退磁/应力模型（多目标第⑤项目前如实留空）、磁滞与环的径向滑动/倾斜自由度。先做“一阶、可关闭、入账”的版本，不追求 FEM。
 4. **OC-EF 目前只是点线圈量级演示**：下一步才有意义的是有限绕组/几何电感/负载类型/屏蔽系数与时间序列记录（P1-2），以及把“地磁场不是能源、外部时变场单列”的判据固化到自动测试。
@@ -34,16 +34,14 @@
 
 ---
 
-## 2. P0：先补可信度与回归（建议下一轮就做）
+## 2. P0：可信度与回归（P0-1 已落地，其余为后续候选）
 
-### P0-1 把 v3.28 探针固化为自动回归（QA golden）
-- **问题**：`probe_oc_v328_audit.mjs` 是手动脚本；`tools/qa.mjs` 不检查 OC-EF、实验 A/C/D、三组对照，改一行公式基线就可能漂移。
-- **做法**：在 `tools/qa.mjs` 增加 `ocV328` 用例（调用 `window.__rotorLab.ocAudit`，用小 opts 控制时长）：断言
-  ① 关闭态 6 s 滑行 rpm/热/残差与 golden 在容差内；② 实验 A `anyAccel=false, maxKeepRatio<1.02`；
-  ③ 三组对照 `bSlower=true, workBalanced=true, closePct<0.1`；④ 残差 `|res|<5 µJ` 且 `guard=false`；
-  ⑤ `version==='3.28.0'`。把 golden 值写入 `_check/repro/qa-golden-v328.json` 或直接引用 `oc-audit-v328.json`。
-- **验收**：`pwsh tools/verify_local.ps1` 日志出现 `ocV328` 且 PASS；故意把 `tauCoil` 改号/去掉 `−I·dFluxExp` 时回归必须 FAIL（做一次阴性对照，记入证据摘要）。
-- **涉及**：`tools/qa.mjs`、`tools/report_sync.py`、`README.md`、`_check/repro/`。
+### P0-1 把 v3.28 探针固化为自动回归（QA golden）——v3.29 已实现
+- **实现**：新增 `tools/qa_oc_v329.mjs`，由 `tools/qa.mjs` 真实调用并写入 `report.ocV329`；不是复制物理公式，而是调用 `window.__rotorLab.ocAudit` 与 `workbench`。
+- **golden**：6 s coast 的 rpm/三环 rpm/热/总能量/残差、16 组实验 A、有限尺寸 RMS/闭合积分、Casimir、OC-EF 功收支与势能闭合、5 µT/2 Hz 的 `W_env` 均与 `_check/repro/oc-audit-v328.json` 对账；另验损耗分项、guard、状态语义和桌面/移动工作台。
+- **工作台回归**：快速实验 A 为 4 组、OC-EF 为 6 组，验证参数在运行前保存、结果与快照一一对应；快照比较、当前遥测、JSON schema 和动态组数文案均有断言。
+- **阴性对照已实测**：`tools/qa_negative_control.mjs` 生成两份仅用于测试的临时 HTML。原页通过；反转 `tauCoil` 后 `bSlower=false`、功收支比约 −1.00015；破坏 `W_env` 后残差 14.818 µJ（正常 0.03445 µJ）。报告为 `_check/repro/oc-negative-controls-v329.json`。
+- **一键入口**：`pwsh tools/verify_local.ps1` 增加 ocV329 PASS 检查与阴性对照步骤；最终构建/全套验收数字以 `_check/local-verification.json` 和 v3.29 实施文档为准。
 
 ### P0-2 一阶温升 / 退磁裕度（补上多目标第⑤项）
 - **问题**：`formatOcObjectives` ⑤ 明说“未建热传导/应力模型”，视频 R7 的温升/应力目标目前是空的；`ocLedger` 只给累计 `Q`（mJ）。
@@ -120,9 +118,9 @@
 
 ---
 
-## 6. 建议的执行顺序（下一个会话可直接照做）
+## 6. 建议的执行顺序（P0-1 已完成，后续会话可照做）
 
-1. **P0-1**（半天）：把 `oc-audit-v328.json` 关键断言搬进 `qa.mjs`，跑 `verify_local.ps1`，做一次阴性对照。
+1. **P0-1 已完成**：v3.28 golden 与 v3.29 工作台已进入 `qa.mjs`，一键验证和两项阴性对照均已实测通过；后续修改物理公式时必须保持这套回归有效。
 2. **P0-2**（1 天）：集总热模型 + 退磁裕度读数（默认关），补公式与 PARAM_LOG，重跑探针与 QA。
 3. **P1-2 的“时间序列 CSV + 负载类型 RC/RL”**（1 天）：不改默认，先把实验记录与电路做扎实。
 4. **P0-3/P0-4**：磁滞先做；径向滑动若工作量大，先写规格/原型分支，不半成品进默认路径。
@@ -137,3 +135,15 @@
 - 新增本文件 [ROADMAP_v329.md](ROADMAP_v329.md)。
 - 更新：`README.md`（文献索引/文件树加入两篇新文档）、[VIDEO_REVIEW_v328.md](VIDEO_REVIEW_v328.md)（顶部公式文档链接）、[ASTRA_6_3_HOMEWORK.md](ASTRA_6_3_HOMEWORK.md)（v3.28 状态附注）、[OC_MPMM_LAYOUT.md](OC_MPMM_LAYOUT.md)（v3.28 模块增补）、[PROJECT_JOURNEY_v327_RETROSPECTIVE.md](PROJECT_JOURNEY_v327_RETROSPECTIVE.md)（v3.28 补记）、[_check/repro/README.md](../_check/repro/README.md)（新文档/证据索引）。
 - 未改任何物理源码与默认参数：`index.html` 仍为 2,590,890 B / SHA-256 `252fb15f…c9133c5`，v3.28 探针结果不受影响。
+
+---
+
+## 8. v3.29.0 实施状态（2026-12-19）
+
+- **首屏状态结论条**：区分外部驱动、假说隐源、环境时变输入、静态地磁/闭路线圈、零外驱、理想无耗散和数值 guard；读数与 `getTelemetry()` 同源。
+- **OC 可复核实验台**：六种预设、四张实验卡、忙碌/完成/失败反馈与真实进度；实验继续调用原 `ocAudit` 内核，不在 UI 层复制物理公式。
+- **运行快照与比较**：自动保存实验前参数和实验结果，支持当前状态快照、参数差/指标差、两次运行选择与 JSON 报告导出；最多保留 12 次。
+- **源码模块化**：`src/app.js` 变为有序入口，原闭包无损拆到 `src/app/00…90` 十个片段；`src/workbench.js` 独立承载 UI 编排。构建时合并，交付仍是零外部依赖单文件。
+- **回归与阴性对照**：v3.28 golden、工作台、桌面/移动布局已接入主 QA；`tauCoil` 反号和 `W_env` 错账变体必须被同一判据拒绝。
+- **兼容性修复**：浏览器验证每次使用独立 OS 临时 profile，不在启动时递归删除旧 profile，避免安全删除门禁让 QA 在加载页面前退出。
+- 最终构建字节、SHA、完整验证结果和证据索引见 `docs/IMPLEMENTATION_v329.md` 与 `_check/local-verification.json`。

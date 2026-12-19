@@ -1,0 +1,2974 @@
+{
+  "version": "3.29.0",
+  "labStatus": {
+    "version": "3.29.0",
+    "layout": "lab",
+    "tone": "input",
+    "badge": "假说隐源输入",
+    "conclusion": "人为唯象隐源正在注入能量；持续转动不是标准物理下的自持证据。",
+    "externalPower_W": 0,
+    "envWork_uJ": 0,
+    "residual_uJ": 0.5538656556482169,
+    "guard": false,
+    "rpm": 5.795964624842508,
+    "t_s": 0.25250000000000017,
+    "total_J": 0.005894251610975563,
+    "heat_mJ": 0.493105613210117,
+    "work_mJ": 0,
+    "hypWork_mJ": 6.38680335852994
+  },
+  "labOpenPanel": true,
+  "coastStatus": {
+    "version": "3.29.0",
+    "layout": "oc",
+    "tone": "zero",
+    "badge": "零外驱实验",
+    "conclusion": "当前无显式外驱/环境输入；是否衰减须由闭环实验与完整账本判定。",
+    "externalPower_W": 0,
+    "envWork_uJ": 0,
+    "residual_uJ": 0,
+    "guard": false,
+    "rpm": 80,
+    "t_s": 0,
+    "total_J": 0.040399916937479796,
+    "heat_mJ": 0,
+    "work_mJ": 0,
+    "hypWork_mJ": 0
+  },
+  "zero": {
+    "id": "R01",
+    "runs": 4,
+    "anyAccel": false,
+    "maxKeepRatio": 0.8050851233451585,
+    "maxRes": 2.67175022323346,
+    "paramsDrive": 0,
+    "resultStored": 4
+  },
+  "ef": {
+    "id": "R02",
+    "rows": 6,
+    "bSlower": true,
+    "workBalanced": true,
+    "ratioWorkB": 1.0001548905582953,
+    "closePct": 0.6209621550343584,
+    "paramsMode": "load"
+  },
+  "finite": {
+    "id": "R03",
+    "nseg": 4,
+    "relRms": 0.0835136939935759
+  },
+  "casimir": {
+    "id": "R04",
+    "F_N": 0.0013001257724477532,
+    "U_J": 4.333752574825844e-11
+  },
+  "compare": {
+    "A": "R01",
+    "B": "R05",
+    "ok": true,
+    "paramDiffCount": 2,
+    "metricDiffCount": 12,
+    "hasCoulomb": true,
+    "text": "R01（实验A · 零外驱闭环） → R05（当前实时快照）\n版本：3.29.0 → 3.29.0；参数差 2 项；指标差 12 项。\n\n[参数差 · B−A]\nocRotorCoulomb: 0 → 0.0002\nocRotorEddy: 0 → 5.0000e-5\n\n[指标差 · B−A]\nanyAccel: false → undefined\nenvWork_uJ: undefined → 0\nguard: false → undefined\nheat_mJ: undefined → 0\nmaxAbsResidual_uJ: 2.67175022 → undefined\nmaxKeepRatio: 0.80508512 → undefined\nresidual_uJ: undefined → 0\nrpm: undefined → 80\nruns: 4 → undefined\nt_s: undefined → 0\ntotal_J: undefined → 0.04039992\nwork_mJ: undefined → 0\n\n注意：不同实验类型的指标名可能相同但物理含义不同；跨类型对比只作记录，不构成同一实验对照。"
+  },
+  "runs": [
+    {
+      "id": "R01",
+      "kind": "zero",
+      "version": "3.29.0",
+      "metricKeys": [
+        "runs",
+        "maxKeepRatio",
+        "maxAbsResidual_uJ",
+        "anyAccel",
+        "guard"
+      ]
+    },
+    {
+      "id": "R02",
+      "kind": "ef",
+      "version": "3.29.0",
+      "metricKeys": [
+        "runs",
+        "rpmA",
+        "rpmB",
+        "rpmC",
+        "dRpmBA",
+        "coilWorkB_J",
+        "circuitEnergyB_J",
+        "ratioWorkB",
+        "closePct",
+        "workBalanced",
+        "guard"
+      ]
+    },
+    {
+      "id": "R03",
+      "kind": "finite",
+      "version": "3.29.0",
+      "metricKeys": [
+        "nseg",
+        "samples",
+        "maxAbsPoint_Nm",
+        "maxAbsFinite_Nm",
+        "rmsDiff_Nm",
+        "relRms",
+        "cycleWorkPoint_J",
+        "cycleWorkFinite_J"
+      ]
+    },
+    {
+      "id": "R04",
+      "kind": "casimir",
+      "version": "3.29.0",
+      "metricKeys": [
+        "gapNm",
+        "areaCm2",
+        "F_N",
+        "U_J",
+        "rotorKE_80rpm_J",
+        "ratio_U_to_KE80"
+      ]
+    },
+    {
+      "id": "R05",
+      "kind": "current",
+      "version": "3.29.0",
+      "metricKeys": [
+        "rpm",
+        "t_s",
+        "total_J",
+        "heat_mJ",
+        "work_mJ",
+        "residual_uJ",
+        "envWork_uJ"
+      ]
+    }
+  ],
+  "report": {
+    "schema": "magnet-motor-lab/run-report/v1",
+    "version": "3.29.0",
+    "exportedAt": "2026-12-19T08:50:03.607Z",
+    "source": "index.html",
+    "note": "模型计算记录，不是装置实测；审计 params 为实验开始前配置，result 为对应审计输出。",
+    "currentStatus": {
+      "version": "3.29.0",
+      "layout": "oc",
+      "tone": "zero",
+      "badge": "零外驱实验",
+      "conclusion": "当前无显式外驱/环境输入；是否衰减须由闭环实验与完整账本判定。",
+      "externalPower_W": 0,
+      "envWork_uJ": 0,
+      "residual_uJ": 0,
+      "guard": false,
+      "rpm": 80,
+      "t_s": 0,
+      "total_J": 0.040399916937479796,
+      "heat_mJ": 0,
+      "work_mJ": 0,
+      "hypWork_mJ": 0
+    },
+    "runs": [
+      {
+        "id": "R01",
+        "createdAt": "2026-12-19T08:50:03.086Z",
+        "version": "3.29.0",
+        "kind": "zero",
+        "label": "实验A · 零外驱闭环",
+        "params": {
+          "layoutMode": "oc",
+          "ocRotorSides": 8,
+          "ocSlotA": 0,
+          "ocSlotB": 4,
+          "ocSlotC": 8,
+          "ocStatorHeightA": 6,
+          "ocStatorHeightB": 12,
+          "ocStatorHeightC": 18,
+          "ocHeightA": -10,
+          "ocHeightB": -4,
+          "ocHeightC": 2,
+          "ocRotorInitialRpm": 80,
+          "ocRotorDamping": 0.0006,
+          "ocRotorDrive": 0,
+          "ocRotorPhaseDeg": 0,
+          "ocRotorCoulomb": 0,
+          "ocRotorEddy": 0,
+          "ocEfOn": false,
+          "ocEfBearthUT": 50,
+          "ocEfInclDeg": 60,
+          "ocEfDeclDeg": 0,
+          "ocEfTurns": 1000,
+          "ocEfAreaCm2": 1,
+          "ocEfRcoil": 10,
+          "ocEfLcoilMh": 10,
+          "ocEfRload": 10,
+          "ocEfCoilMode": "open",
+          "ocEfShield": false,
+          "ocEfDistUT": 0,
+          "ocEfDistHz": 1,
+          "ocFiniteSeg": 4,
+          "ocCasimirGapNm": 100,
+          "ocCasimirAreaCm2": 1,
+          "ocStatorDampingA": 0.00004,
+          "ocStatorDampingB": 0.00004,
+          "ocStatorDampingC": 0.00004,
+          "ocStatorInitialRpmA": 0,
+          "ocStatorInitialRpmB": 0,
+          "ocStatorInitialRpmC": 0,
+          "ocStatorPhaseA": 0,
+          "ocStatorPhaseB": 0,
+          "ocStatorPhaseC": 0,
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "globalPhaseDeg": 180,
+          "pairPhasesDeg": [
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180
+          ],
+          "pairIndex": 0,
+          "phaseDeg": 22.5,
+          "br": 1.3,
+          "gapMm": 28,
+          "damping": 0.012,
+          "drive": 0,
+          "initialRpm": 0,
+          "simSpeed": 1,
+          "showArrows": false,
+          "hypothesisMode": true,
+          "hypPower": 0.068,
+          "fieldSlice": "right",
+          "fieldSliceOc": "ocB",
+          "showField3D": false,
+          "showFieldShells": true,
+          "showFieldContours": true,
+          "showFieldRotorProjection": true,
+          "showFieldStatorProjection": true,
+          "showLocalLines": true,
+          "showGlobalLines": true,
+          "showFieldProbes": true,
+          "fieldLineFar": true,
+          "fieldLineDensity": 2.5,
+          "fieldProbeSpeed": 1,
+          "showEggOutline": false,
+          "eggSpiralMode": "fibonacci",
+          "eggSpiralN": 14,
+          "eggSpiralTotalDeg": 540,
+          "eggAngleLaw": "uniform",
+          "eggK": 0.6180339887498948,
+          "eggB": 1.618033988749895,
+          "showTorusRef": false,
+          "torusKnotNK": "2,3",
+          "torusTwist": 1,
+          "torusTopology": "single",
+          "torusWidth": 0.14,
+          "torusSeparation": 0.28,
+          "fieldLineColorMode": "termination",
+          "fluxTargetRadius": 0.925,
+          "fluxOuterRadius": 1.5,
+          "showKoilonFlow": false,
+          "koilonR": 1.5,
+          "koilonZ": 1.5,
+          "koilonSkew": 0,
+          "koilonKnifeEps": 0.08,
+          "koilonKnifeN": 3,
+          "koilonM1": 0.08,
+          "koilonSwirl": 2,
+          "koilonPhase": 0.35
+        },
+        "metrics": {
+          "runs": 4,
+          "maxKeepRatio": 0.8050851233451585,
+          "maxAbsResidual_uJ": 2.67175022323346,
+          "anyAccel": false,
+          "guard": false
+        },
+        "summary": "maxKeep=0.805085 · anyAccel=false · max|res|=2.672µJ",
+        "result": {
+          "rows": [
+            {
+              "dir": 1,
+              "phaseDeg": 0,
+              "rpm0": 80,
+              "finalRpm": 64.40680986761268,
+              "maxAbsRpm": 79.97714258833346,
+              "keepRatio": 0.8050851233451585,
+              "reversed": false,
+              "heat_mJ": 8.136772061475707,
+              "E0_mJ": 40.399916937479794,
+              "E_mJ": 32.2604731258603,
+              "dE_mJ": -8.139443811619497,
+              "res_uJ": -2.6717501437900637,
+              "guard": false
+            },
+            {
+              "dir": 1,
+              "phaseDeg": 90,
+              "rpm0": 80,
+              "finalRpm": 64.40680986750309,
+              "maxAbsRpm": 79.9771425883344,
+              "keepRatio": 0.8050851233437886,
+              "reversed": false,
+              "heat_mJ": 8.136772061478085,
+              "E0_mJ": 40.399916937479794,
+              "E_mJ": 32.260473125778475,
+              "dE_mJ": -8.139443811701321,
+              "res_uJ": -2.67175022323346,
+              "guard": false
+            },
+            {
+              "dir": -1,
+              "phaseDeg": 0,
+              "rpm0": -80,
+              "finalRpm": -59.866605340202554,
+              "maxAbsRpm": 79.93465464728101,
+              "keepRatio": 0.7483325667525319,
+              "reversed": false,
+              "heat_mJ": 9.701472449808609,
+              "E0_mJ": 40.399916937479794,
+              "E_mJ": 30.699391453779253,
+              "dE_mJ": -9.700525483700543,
+              "res_uJ": 0.9469661080667435,
+              "guard": false
+            },
+            {
+              "dir": -1,
+              "phaseDeg": 90,
+              "rpm0": -80,
+              "finalRpm": -59.86660534015208,
+              "maxAbsRpm": 79.93465464727984,
+              "keepRatio": 0.748332566751901,
+              "reversed": false,
+              "heat_mJ": 9.701472449816107,
+              "E0_mJ": 40.399916937479794,
+              "E_mJ": 30.699391453736713,
+              "dE_mJ": -9.700525483743085,
+              "res_uJ": 0.9469660730218599,
+              "guard": false
+            }
+          ],
+          "steps": 120,
+          "h": 0.001,
+          "tSpan": 0.12,
+          "rpm": 80,
+          "anyAccel": false,
+          "maxKeepRatio": 0.8050851233451585,
+          "maxAbsResidual_uJ": 2.67175022323346,
+          "guard": false,
+          "verdict": "全部 4 组末速低于初速、无反向越限：零外驱闭环下未出现自持加速"
+        }
+      },
+      {
+        "id": "R02",
+        "createdAt": "2026-12-19T08:50:03.480Z",
+        "version": "3.29.0",
+        "kind": "ef",
+        "label": "实验B · OC-EF 三组对照",
+        "params": {
+          "layoutMode": "oc",
+          "ocRotorSides": 8,
+          "ocSlotA": 0,
+          "ocSlotB": 4,
+          "ocSlotC": 8,
+          "ocStatorHeightA": 6,
+          "ocStatorHeightB": 12,
+          "ocStatorHeightC": 18,
+          "ocHeightA": -10,
+          "ocHeightB": -4,
+          "ocHeightC": 2,
+          "ocRotorInitialRpm": 80,
+          "ocRotorDamping": 0.0006,
+          "ocRotorDrive": 0,
+          "ocRotorPhaseDeg": 0,
+          "ocRotorCoulomb": 0,
+          "ocRotorEddy": 0,
+          "ocEfOn": true,
+          "ocEfBearthUT": 50,
+          "ocEfInclDeg": 60,
+          "ocEfDeclDeg": 0,
+          "ocEfTurns": 1000,
+          "ocEfAreaCm2": 1,
+          "ocEfRcoil": 10,
+          "ocEfLcoilMh": 10,
+          "ocEfRload": 10,
+          "ocEfCoilMode": "load",
+          "ocEfShield": false,
+          "ocEfDistUT": 0,
+          "ocEfDistHz": 1,
+          "ocFiniteSeg": 4,
+          "ocCasimirGapNm": 100,
+          "ocCasimirAreaCm2": 1,
+          "ocStatorDampingA": 0.00004,
+          "ocStatorDampingB": 0.00004,
+          "ocStatorDampingC": 0.00004,
+          "ocStatorInitialRpmA": 0,
+          "ocStatorInitialRpmB": 0,
+          "ocStatorInitialRpmC": 0,
+          "ocStatorPhaseA": 0,
+          "ocStatorPhaseB": 0,
+          "ocStatorPhaseC": 0,
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "globalPhaseDeg": 180,
+          "pairPhasesDeg": [
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180
+          ],
+          "pairIndex": 0,
+          "phaseDeg": 22.5,
+          "br": 1.3,
+          "gapMm": 28,
+          "damping": 0.012,
+          "drive": 0,
+          "initialRpm": 0,
+          "simSpeed": 1,
+          "showArrows": false,
+          "hypothesisMode": true,
+          "hypPower": 0.068,
+          "fieldSlice": "right",
+          "fieldSliceOc": "ocB",
+          "showField3D": false,
+          "showFieldShells": true,
+          "showFieldContours": true,
+          "showFieldRotorProjection": true,
+          "showFieldStatorProjection": true,
+          "showLocalLines": true,
+          "showGlobalLines": true,
+          "showFieldProbes": true,
+          "fieldLineFar": true,
+          "fieldLineDensity": 2.5,
+          "fieldProbeSpeed": 1,
+          "showEggOutline": false,
+          "eggSpiralMode": "fibonacci",
+          "eggSpiralN": 14,
+          "eggSpiralTotalDeg": 540,
+          "eggAngleLaw": "uniform",
+          "eggK": 0.6180339887498948,
+          "eggB": 1.618033988749895,
+          "showTorusRef": false,
+          "torusKnotNK": "2,3",
+          "torusTwist": 1,
+          "torusTopology": "single",
+          "torusWidth": 0.14,
+          "torusSeparation": 0.28,
+          "fieldLineColorMode": "termination",
+          "fluxTargetRadius": 0.925,
+          "fluxOuterRadius": 1.5,
+          "showKoilonFlow": false,
+          "koilonR": 1.5,
+          "koilonZ": 1.5,
+          "koilonSkew": 0,
+          "koilonKnifeEps": 0.08,
+          "koilonKnifeN": 3,
+          "koilonM1": 0.08,
+          "koilonSwirl": 2,
+          "koilonPhase": 0.35
+        },
+        "metrics": {
+          "runs": 6,
+          "rpmA": 57.68499400194652,
+          "rpmB": 57.684993808989425,
+          "rpmC": 57.61176280659982,
+          "dRpmBA": 1.9295709563493801e-7,
+          "coilWorkB_J": 1.7943779292112413e-10,
+          "circuitEnergyB_J": 1.7941000400543996e-10,
+          "ratioWorkB": 1.0001548905582953,
+          "closePct": 0.6209621550343584,
+          "workBalanced": true,
+          "guard": false
+        },
+        "summary": "B−A=1.9296e-7rpm · 功收支比=1.00015 · C−B闭合=0.6210%",
+        "result": {
+          "rows": [
+            {
+              "group": "A",
+              "label": "地磁场 + 线圈开路",
+              "phaseDeg": 0,
+              "rpm0": 80,
+              "finalRpm": 57.6849940019957,
+              "dropRpm": 22.315005998004303,
+              "maxI": 0,
+              "loadJoule": 0,
+              "coilJoule": 0,
+              "heatCoil": 0,
+              "heatVisc": 0.0165973666722035,
+              "heatTotal": 0.0165973666722035,
+              "efMechWork": 0,
+              "eMech": 0.023813561457137353,
+              "Ue": -0.000008814705304450237,
+              "Ue0": 0.0000018435366779438227,
+              "EcoilEnd": 0,
+              "dEtotal": -0.01659701372232484,
+              "res_uJ": 0.35294987866044125,
+              "guard": false
+            },
+            {
+              "group": "B",
+              "label": "地磁场 + 线圈闭路接负载",
+              "phaseDeg": 0,
+              "rpm0": 80,
+              "finalRpm": 57.68499380902057,
+              "dropRpm": 22.31500619097943,
+              "maxI": 0.000015393355096922817,
+              "loadJoule": 8.943720348497188e-11,
+              "coilJoule": 8.943720348497188e-11,
+              "heatCoil": 1.7887440696994376e-10,
+              "heatVisc": 0.016597366652754273,
+              "heatTotal": 0.016597366652754273,
+              "efMechWork": 1.7943779292119555e-10,
+              "eMech": 0.02381356129716822,
+              "Ue": -0.000008814705327370391,
+              "Ue0": 0.0000018435366779438227,
+              "EcoilEnd": 5.355970355677516e-13,
+              "dEtotal": -0.016597013881781295,
+              "res_uJ": 0.35277097297850557,
+              "guard": false
+            },
+            {
+              "group": "C",
+              "label": "屏蔽/补偿地磁场 + 线圈闭路接负载",
+              "phaseDeg": 0,
+              "rpm0": 80,
+              "finalRpm": 57.61176280664143,
+              "dropRpm": 22.38823719335857,
+              "maxI": 0.000015376942850344622,
+              "loadJoule": 8.850550497387518e-11,
+              "coilJoule": 8.850550497387518e-11,
+              "heatCoil": 1.7701100994775035e-10,
+              "heatVisc": 0.016606385862150477,
+              "heatTotal": 0.016606385862150477,
+              "efMechWork": 1.775732201490497e-10,
+              "eMech": 0.02379381766212236,
+              "Ue": 0,
+              "Ue0": 0,
+              "EcoilEnd": 5.346663148268878e-13,
+              "dEtotal": -0.01660609927482277,
+              "res_uJ": 0.2865873277059505,
+              "guard": false
+            },
+            {
+              "group": "A",
+              "label": "地磁场 + 线圈开路",
+              "phaseDeg": 90,
+              "rpm0": 80,
+              "finalRpm": 57.68499400189735,
+              "dropRpm": 22.31500599810265,
+              "maxI": 0,
+              "loadJoule": 0,
+              "coilJoule": 0,
+              "heatCoil": 0,
+              "heatVisc": 0.016597366672188443,
+              "heatTotal": 0.016597366672188443,
+              "efMechWork": 0,
+              "eMech": 0.023813561457060074,
+              "Ue": -0.000008814705304433137,
+              "Ue0": 0.0000018435366779438193,
+              "EcoilEnd": 0,
+              "dEtotal": -0.0165970137224021,
+              "res_uJ": 0.3529497863419273,
+              "guard": false
+            },
+            {
+              "group": "B",
+              "label": "地磁场 + 线圈闭路接负载",
+              "phaseDeg": 90,
+              "rpm0": 80,
+              "finalRpm": 57.68499380895828,
+              "dropRpm": 22.315006191041718,
+              "maxI": 0.000015393355096934384,
+              "loadJoule": 8.943720348489936e-11,
+              "coilJoule": 8.943720348489936e-11,
+              "heatCoil": 1.7887440696979872e-10,
+              "heatVisc": 0.016597366652744163,
+              "heatTotal": 0.016597366652744163,
+              "efMechWork": 1.794377929210527e-10,
+              "eMech": 0.02381356129710179,
+              "Ue": -0.000008814705327352033,
+              "Ue0": 0.0000018435366779438193,
+              "EcoilEnd": 5.355970355696859e-13,
+              "dEtotal": -0.016597013881847707,
+              "res_uJ": 0.3527708964563836,
+              "guard": false
+            },
+            {
+              "group": "C",
+              "label": "屏蔽/补偿地磁场 + 线圈闭路接负载",
+              "phaseDeg": 90,
+              "rpm0": 80,
+              "finalRpm": 57.61176280655821,
+              "dropRpm": 22.38823719344179,
+              "maxI": 0.00001537694285033125,
+              "loadJoule": 8.850550497399041e-11,
+              "coilJoule": 8.850550497399041e-11,
+              "heatCoil": 1.7701100994798083e-10,
+              "heatVisc": 0.016606385862139403,
+              "heatTotal": 0.016606385862139403,
+              "efMechWork": 1.7757322014928523e-10,
+              "eMech": 0.02379381766204711,
+              "Ue": 0,
+              "Ue0": 0,
+              "EcoilEnd": 5.346663148320884e-13,
+              "dEtotal": -0.01660609927489802,
+              "res_uJ": 0.2865872413826409,
+              "guard": false
+            }
+          ],
+          "tSpan": 0.18,
+          "rpm": 80,
+          "groups": [
+            "地磁场 + 线圈开路",
+            "地磁场 + 线圈闭路接负载",
+            "屏蔽/补偿地磁场 + 线圈闭路接负载"
+          ],
+          "rpmA": 57.68499400194652,
+          "rpmB": 57.684993808989425,
+          "rpmC": 57.61176280659982,
+          "loadB_J": 8.943720348493561e-11,
+          "loadC_J": 8.85055049739328e-11,
+          "coilJouleB_J": 8.943720348493561e-11,
+          "eCoilEndB_J": 5.355970355687187e-13,
+          "circuitEnergyB_J": 1.7941000400543996e-10,
+          "coilWorkB_J": 1.7943779292112413e-10,
+          "ratioWorkB": 1.0001548905582953,
+          "workBalanced": true,
+          "dEmechBA_J": 1.5998662811211872e-10,
+          "maxIB_A": 0.0000153933550969286,
+          "maxIC_A": 0.000015376942850337934,
+          "dRpmBA": 1.9295709563493801e-7,
+          "dRpmCB": -0.07323100238960478,
+          "dErawCB_J": -0.000019743635050271935,
+          "dUeNetB_J": -0.000010658242005305032,
+          "dHeatCB_J": -0.000009019209395721983,
+          "dCloseCB_J": -6.618364924491934e-8,
+          "closePct": 0.6209621550343584,
+          "Ue0B_J": 0.000001843536677943821,
+          "UeEndB_J": -0.000008814705327361211,
+          "bSlower": true,
+          "note": "B 较 A 末速低 1.930e-7 rpm（Lenz 反作用方向为减速）。线圈从转子取走的累计功 1.794e-10 J ＝ 负载焦耳热 8.944e-11 ＋ 线圈焦耳 8.944e-11 ＋ 末态 ½LI² 5.356e-13 ＝ 1.794e-10 J（比值 1.0002，闭合）；末态机械能差 1.600e-10 J 小于该值，因为 B 略慢后粘滞散热随之少了一部分（耗散反馈，不是能量不守恒）。⇒ 负载电能来自转子动能，不是地磁场。",
+          "cNote": "C 较 B 末速差 -0.073 rpm（屏蔽后更慢）。对账：B 的地球势能 −m·B 由 1.844e-6 J 变到 -8.815e-6 J（可逆交换 -1.066e-5 J）；B 末态机械能比 C 低 -1.974e-5 J，累计热损比 C 多 -9.019e-6 J；闭合差 -6.618e-8 J，仅占可逆势能交换的 0.62%。⇒ 静态地磁场只做保守功（动能 ↔ −m·B 势能互换），并通过挪动衰减轨迹的相位多耗了散热，没有净能量注入：若地磁场在供能，B 应快于 C 且闭合差应与 µJ 级势能同量级。",
+          "guard": false
+        }
+      },
+      {
+        "id": "R03",
+        "createdAt": "2026-12-19T08:50:03.551Z",
+        "version": "3.29.0",
+        "kind": "finite",
+        "label": "实验C · 有限尺寸对照",
+        "params": {
+          "layoutMode": "oc",
+          "ocRotorSides": 8,
+          "ocSlotA": 0,
+          "ocSlotB": 4,
+          "ocSlotC": 8,
+          "ocStatorHeightA": 6,
+          "ocStatorHeightB": 12,
+          "ocStatorHeightC": 18,
+          "ocHeightA": -10,
+          "ocHeightB": -4,
+          "ocHeightC": 2,
+          "ocRotorInitialRpm": 80,
+          "ocRotorDamping": 0.0006,
+          "ocRotorDrive": 0,
+          "ocRotorPhaseDeg": 0,
+          "ocRotorCoulomb": 0,
+          "ocRotorEddy": 0,
+          "ocEfOn": true,
+          "ocEfBearthUT": 50,
+          "ocEfInclDeg": 60,
+          "ocEfDeclDeg": 0,
+          "ocEfTurns": 1000,
+          "ocEfAreaCm2": 1,
+          "ocEfRcoil": 10,
+          "ocEfLcoilMh": 10,
+          "ocEfRload": 10,
+          "ocEfCoilMode": "load",
+          "ocEfShield": false,
+          "ocEfDistUT": 0,
+          "ocEfDistHz": 1,
+          "ocFiniteSeg": 4,
+          "ocCasimirGapNm": 100,
+          "ocCasimirAreaCm2": 1,
+          "ocStatorDampingA": 0.00004,
+          "ocStatorDampingB": 0.00004,
+          "ocStatorDampingC": 0.00004,
+          "ocStatorInitialRpmA": 0,
+          "ocStatorInitialRpmB": 0,
+          "ocStatorInitialRpmC": 0,
+          "ocStatorPhaseA": 0,
+          "ocStatorPhaseB": 0,
+          "ocStatorPhaseC": 0,
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "globalPhaseDeg": 180,
+          "pairPhasesDeg": [
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180
+          ],
+          "pairIndex": 0,
+          "phaseDeg": 22.5,
+          "br": 1.3,
+          "gapMm": 28,
+          "damping": 0.012,
+          "drive": 0,
+          "initialRpm": 0,
+          "simSpeed": 1,
+          "showArrows": false,
+          "hypothesisMode": true,
+          "hypPower": 0.068,
+          "fieldSlice": "right",
+          "fieldSliceOc": "ocB",
+          "showField3D": false,
+          "showFieldShells": true,
+          "showFieldContours": true,
+          "showFieldRotorProjection": true,
+          "showFieldStatorProjection": true,
+          "showLocalLines": true,
+          "showGlobalLines": true,
+          "showFieldProbes": true,
+          "fieldLineFar": true,
+          "fieldLineDensity": 2.5,
+          "fieldProbeSpeed": 1,
+          "showEggOutline": false,
+          "eggSpiralMode": "fibonacci",
+          "eggSpiralN": 14,
+          "eggSpiralTotalDeg": 540,
+          "eggAngleLaw": "uniform",
+          "eggK": 0.6180339887498948,
+          "eggB": 1.618033988749895,
+          "showTorusRef": false,
+          "torusKnotNK": "2,3",
+          "torusTwist": 1,
+          "torusTopology": "single",
+          "torusWidth": 0.14,
+          "torusSeparation": 0.28,
+          "fieldLineColorMode": "termination",
+          "fluxTargetRadius": 0.925,
+          "fluxOuterRadius": 1.5,
+          "showKoilonFlow": false,
+          "koilonR": 1.5,
+          "koilonZ": 1.5,
+          "koilonSkew": 0,
+          "koilonKnifeEps": 0.08,
+          "koilonKnifeN": 3,
+          "koilonM1": 0.08,
+          "koilonSwirl": 2,
+          "koilonPhase": 0.35
+        },
+        "metrics": {
+          "nseg": 4,
+          "samples": 361,
+          "maxAbsPoint_Nm": 0.015694152766216683,
+          "maxAbsFinite_Nm": 0.015634580395710054,
+          "rmsDiff_Nm": 0.0006846417173360112,
+          "relRms": 0.0835136939935759,
+          "cycleWorkPoint_J": -2.6455277720013534e-13,
+          "cycleWorkFinite_J": -3.003483556697842e-13
+        },
+        "summary": "n=4 · RMS差=8.3514% · 闭合积分=-3.003e-13J",
+        "result": {
+          "nseg": 4,
+          "samples": 361,
+          "maxAbsPoint_Nm": 0.015694152766216683,
+          "maxAbsFinite_Nm": 0.015634580395710054,
+          "maxAbsDiff_Nm": 0.0012269345221228864,
+          "rmsPoint_Nm": 0.0081979575396183,
+          "rmsDiff_Nm": 0.0006846417173360112,
+          "relRms": 0.0835136939935759,
+          "cycleWorkPoint_J": -2.6455277720013534e-13,
+          "cycleWorkFinite_J": -3.003483556697842e-13,
+          "rotorSegLen_mm": 12.700000000000001,
+          "statorSegLen_mm": 12.700000000000001,
+          "elapsedMs": 18.5,
+          "rows": [
+            {
+              "deg": 0,
+              "tauPoint": 0.0025600191974313805,
+              "tauFinite": 0.0034500894187990817
+            },
+            {
+              "deg": 1,
+              "tauPoint": 0.0012508883623146491,
+              "tauFinite": 0.0023173075212618716
+            },
+            {
+              "deg": 2,
+              "tauPoint": 0.000033120210697276664,
+              "tauFinite": 0.001169495482031789
+            },
+            {
+              "deg": 3,
+              "tauPoint": -0.0010237053314201758,
+              "tauFinite": 0.00006229167635266736
+            },
+            {
+              "deg": 4,
+              "tauPoint": -0.0018852709918366903,
+              "tauFinite": -0.000963211493204552
+            },
+            {
+              "deg": 5,
+              "tauPoint": -0.002554202965972252,
+              "tauFinite": -0.001886634828744682
+            },
+            {
+              "deg": 6,
+              "tauPoint": -0.00306598327804667,
+              "tauFinite": -0.0027114876478872073
+            },
+            {
+              "deg": 7,
+              "tauPoint": -0.0034807004927178,
+              "tauFinite": -0.003464228789744859
+            },
+            {
+              "deg": 8,
+              "tauPoint": -0.0038725319321045166,
+              "tauFinite": -0.004188993068545387
+            },
+            {
+              "deg": 9,
+              "tauPoint": -0.004318632624124644,
+              "tauFinite": -0.004938782375446017
+            },
+            {
+              "deg": 10,
+              "tauPoint": -0.004888631442148336,
+              "tauFinite": -0.005764715018752655
+            },
+            {
+              "deg": 11,
+              "tauPoint": -0.005635459230041508,
+              "tauFinite": -0.0067053061744747405
+            },
+            {
+              "deg": 12,
+              "tauPoint": -0.006587932764221502,
+              "tauFinite": -0.007777701168027762
+            },
+            {
+              "deg": 13,
+              "tauPoint": -0.007745449251438974,
+              "tauFinite": -0.0089723837732366
+            },
+            {
+              "deg": 14,
+              "tauPoint": -0.009075251385039403,
+              "tauFinite": -0.010252232271121264
+            },
+            {
+              "deg": 15,
+              "tauPoint": -0.010512862469089484,
+              "tauFinite": -0.011555994753372887
+            },
+            {
+              "deg": 16,
+              "tauPoint": -0.011966290222500517,
+              "tauFinite": -0.012805436641659741
+            },
+            {
+              "deg": 17,
+              "tauPoint": -0.013324309906716928,
+              "tauFinite": -0.013914768711125855
+            },
+            {
+              "deg": 18,
+              "tauPoint": -0.014468510791830392,
+              "tauFinite": -0.014800686544305488
+            },
+            {
+              "deg": 19,
+              "tauPoint": -0.015287920127721956,
+              "tauFinite": -0.015391527779053981
+            },
+            {
+              "deg": 20,
+              "tauPoint": -0.01569415276564748,
+              "tauFinite": -0.015634580395081216
+            },
+            {
+              "deg": 21,
+              "tauPoint": -0.01563450289889575,
+              "tauFinite": -0.015501196976938787
+            },
+            {
+              "deg": 22,
+              "tauPoint": -0.015100477673141493,
+              "tauFinite": -0.014989808506463006
+            },
+            {
+              "deg": 23,
+              "tauPoint": -0.014130057185773804,
+              "tauFinite": -0.01412703643109876
+            },
+            {
+              "deg": 24,
+              "tauPoint": -0.012803268996700813,
+              "tauFinite": -0.012966921039543024
+            },
+            {
+              "deg": 25,
+              "tauPoint": -0.011232087415003311,
+              "tauFinite": -0.011588023957352686
+            },
+            {
+              "deg": 26,
+              "tauPoint": -0.009546755072202063,
+              "tauFinite": -0.010088070196968791
+            },
+            {
+              "deg": 27,
+              "tauPoint": -0.007881063828233878,
+              "tauFinite": -0.008576023771298888
+            },
+            {
+              "deg": 28,
+              "tauPoint": -0.006358871709548872,
+              "tauFinite": -0.007162012184203959
+            },
+            {
+              "deg": 29,
+              "tauPoint": -0.0050833719147241885,
+              "tauFinite": -0.005946130577575824
+            },
+            {
+              "deg": 30,
+              "tauPoint": -0.0041297046872771324,
+              "tauFinite": -0.005007608040274829
+            },
+            {
+              "deg": 31,
+              "tauPoint": -0.003540736453317393,
+              "tauFinite": -0.004395933932436948
+            },
+            {
+              "deg": 32,
+              "tauPoint": -0.0033254249474749804,
+              "tauFinite": -0.004125310473952759
+            },
+            {
+              "deg": 33,
+              "tauPoint": -0.0034591853081511292,
+              "tauFinite": -0.004173328148533197
+            },
+            {
+              "deg": 34,
+              "tauPoint": -0.003885971431747889,
+              "tauFinite": -0.004484171013999748
+            },
+            {
+              "deg": 35,
+              "tauPoint": -0.004522200189316372,
+              "tauFinite": -0.004976008899772264
+            },
+            {
+              "deg": 36,
+              "tauPoint": -0.005262951130653205,
+              "tauFinite": -0.005551556981936607
+            },
+            {
+              "deg": 37,
+              "tauPoint": -0.005990873676981443,
+              "tauFinite": -0.006110179521980757
+            },
+            {
+              "deg": 38,
+              "tauPoint": -0.00658781685832551,
+              "tauFinite": -0.006559579066880115
+            },
+            {
+              "deg": 39,
+              "tauPoint": -0.006948399744683211,
+              "tauFinite": -0.00682524313963019
+            },
+            {
+              "deg": 40,
+              "tauPoint": -0.006993780336437236,
+              "tauFinite": -0.006856455442641462
+            },
+            {
+              "deg": 41,
+              "tauPoint": -0.006683121655712796,
+              "tauFinite": -0.006628607032948922
+            },
+            {
+              "deg": 42,
+              "tauPoint": -0.006020089977410748,
+              "tauFinite": -0.006142386378867048
+            },
+            {
+              "deg": 43,
+              "tauPoint": -0.0050523940761789884,
+              "tauFinite": -0.005420847868113295
+            },
+            {
+              "deg": 44,
+              "tauPoint": -0.003863819396680498,
+              "tauFinite": -0.004505249570608237
+            },
+            {
+              "deg": 45,
+              "tauPoint": -0.002560019197756641,
+              "tauFinite": -0.003450089419037606
+            },
+            {
+              "deg": 46,
+              "tauPoint": -0.001250888362271281,
+              "tauFinite": -0.002317307521045031
+            },
+            {
+              "deg": 47,
+              "tauPoint": -0.00003312021067559262,
+              "tauFinite": -0.0011694954819233688
+            },
+            {
+              "deg": 48,
+              "tauPoint": 0.0010237053314418598,
+              "tauFinite": -0.00006229167635266736
+            },
+            {
+              "deg": 49,
+              "tauPoint": 0.0018852709920318467,
+              "tauFinite": 0.0009632114933346563
+            },
+            {
+              "deg": 50,
+              "tauPoint": 0.0025542029657770957,
+              "tauFinite": 0.0018866348283977372
+            },
+            {
+              "deg": 51,
+              "tauPoint": 0.00306598327815509,
+              "tauFinite": 0.0027114876479088913
+            },
+            {
+              "deg": 52,
+              "tauPoint": 0.00348070049282622,
+              "tauFinite": 0.003464228789658123
+            },
+            {
+              "deg": 53,
+              "tauPoint": 0.0038725319321478847,
+              "tauFinite": 0.004188993068220126
+            },
+            {
+              "deg": 54,
+              "tauPoint": 0.004318632623951171,
+              "tauFinite": 0.004938782375272545
+            },
+            {
+              "deg": 55,
+              "tauPoint": 0.004888631442235072,
+              "tauFinite": 0.005764715018861075
+            },
+            {
+              "deg": 56,
+              "tauPoint": 0.005635459229933088,
+              "tauFinite": 0.006705306174192848
+            },
+            {
+              "deg": 57,
+              "tauPoint": 0.006587932764243186,
+              "tauFinite": 0.007777701167615766
+            },
+            {
+              "deg": 58,
+              "tauPoint": 0.007745449251807603,
+              "tauFinite": 0.00897238377393049
+            },
+            {
+              "deg": 59,
+              "tauPoint": 0.00907525138464909,
+              "tauFinite": 0.010252232270600847
+            },
+            {
+              "deg": 60,
+              "tauPoint": 0.010512862469111168,
+              "tauFinite": 0.011555994753351203
+            },
+            {
+              "deg": 61,
+              "tauPoint": 0.01196629022261978,
+              "tauFinite": 0.012805436641692267
+            },
+            {
+              "deg": 62,
+              "tauPoint": 0.013324309906695244,
+              "tauFinite": 0.013914768710865647
+            },
+            {
+              "deg": 63,
+              "tauPoint": 0.014468510792459229,
+              "tauFinite": 0.014800686544880115
+            },
+            {
+              "deg": 64,
+              "tauPoint": 0.015287920127824955,
+              "tauFinite": 0.015391527779005192
+            },
+            {
+              "deg": 65,
+              "tauPoint": 0.015694152765587846,
+              "tauFinite": 0.0156345803951029
+            },
+            {
+              "deg": 66,
+              "tauPoint": 0.015634502899128853,
+              "tauFinite": 0.015501196977058049
+            },
+            {
+              "deg": 67,
+              "tauPoint": 0.015100477673240088,
+              "tauFinite": 0.01498980850661886
+            },
+            {
+              "deg": 68,
+              "tauPoint": 0.014130057185784646,
+              "tauFinite": 0.014127036431115023
+            },
+            {
+              "deg": 69,
+              "tauPoint": 0.012803268996765866,
+              "tauFinite": 0.012966921039811364
+            },
+            {
+              "deg": 70,
+              "tauPoint": 0.011232087414976206,
+              "tauFinite": 0.011588023957363528
+            },
+            {
+              "deg": 71,
+              "tauPoint": 0.009546755072223747,
+              "tauFinite": 0.010088070197136843
+            },
+            {
+              "deg": 72,
+              "tauPoint": 0.007881063828114616,
+              "tauFinite": 0.008576023771222994
+            },
+            {
+              "deg": 73,
+              "tauPoint": 0.006358871709516346,
+              "tauFinite": 0.007162012184344905
+            },
+            {
+              "deg": 74,
+              "tauPoint": 0.0050833719147350305,
+              "tauFinite": 0.005946130577749296
+            },
+            {
+              "deg": 75,
+              "tauPoint": 0.00412970468721208,
+              "tauFinite": 0.005007608040166409
+            },
+            {
+              "deg": 76,
+              "tauPoint": 0.0035407364532631827,
+              "tauFinite": 0.004395933932328528
+            },
+            {
+              "deg": 77,
+              "tauPoint": 0.0033254249476050847,
+              "tauFinite": 0.004125310474126231
+            },
+            {
+              "deg": 78,
+              "tauPoint": 0.0034591853081836553,
+              "tauFinite": 0.004173328148598249
+            },
+            {
+              "deg": 79,
+              "tauPoint": 0.003885971431812941,
+              "tauFinite": 0.004484171013945538
+            },
+            {
+              "deg": 80,
+              "tauPoint": 0.0045222001895006865,
+              "tauFinite": 0.004976008899880684
+            },
+            {
+              "deg": 81,
+              "tauPoint": 0.005262951130772468,
+              "tauFinite": 0.005551556981958291
+            },
+            {
+              "deg": 82,
+              "tauPoint": 0.005990873677068179,
+              "tauFinite": 0.006110179522089177
+            },
+            {
+              "deg": 83,
+              "tauPoint": 0.00658781685832551,
+              "tauFinite": 0.006559579066793378
+            },
+            {
+              "deg": 84,
+              "tauPoint": 0.006948399744661527,
+              "tauFinite": 0.006825243139543454
+            },
+            {
+              "deg": 85,
+              "tauPoint": 0.006993780336675761,
+              "tauFinite": 0.006856455442945038
+            },
+            {
+              "deg": 86,
+              "tauPoint": 0.006683121655257431,
+              "tauFinite": 0.006628607032471873
+            },
+            {
+              "deg": 87,
+              "tauPoint": 0.006020089977497484,
+              "tauFinite": 0.0061423863787586274
+            },
+            {
+              "deg": 88,
+              "tauPoint": 0.0050523940762223565,
+              "tauFinite": 0.005420847868373504
+            },
+            {
+              "deg": 89,
+              "tauPoint": 0.003863819396680498,
+              "tauFinite": 0.004505249570738341
+            },
+            {
+              "deg": 90,
+              "tauPoint": 0.002560019197713273,
+              "tauFinite": 0.003450089418972554
+            },
+            {
+              "deg": 91,
+              "tauPoint": 0.0012508883623146491,
+              "tauFinite": 0.0023173075211968194
+            },
+            {
+              "deg": 92,
+              "tauPoint": 0.00003312021065390858,
+              "tauFinite": 0.001169495481966737
+            },
+            {
+              "deg": 93,
+              "tauPoint": -0.0010237053313334396,
+              "tauFinite": 0.00006229167628761523
+            },
+            {
+              "deg": 94,
+              "tauPoint": -0.001885270992205319,
+              "tauFinite": -0.0009632114934864446
+            },
+            {
+              "deg": 95,
+              "tauPoint": -0.002554202965993936,
+              "tauFinite": -0.0018866348287229979
+            },
+            {
+              "deg": 96,
+              "tauPoint": -0.003065983278068354,
+              "tauFinite": -0.002711487647800471
+            },
+            {
+              "deg": 97,
+              "tauPoint": -0.003480700492761168,
+              "tauFinite": -0.003464228789636439
+            },
+            {
+              "deg": 98,
+              "tauPoint": -0.0038725319320828326,
+              "tauFinite": -0.00418899306835023
+            },
+            {
+              "deg": 99,
+              "tauPoint": -0.004318632624146328,
+              "tauFinite": -0.004938782375662858
+            },
+            {
+              "deg": 100,
+              "tauPoint": -0.004888631442213388,
+              "tauFinite": -0.005764715018904443
+            },
+            {
+              "deg": 101,
+              "tauPoint": -0.005635459229976456,
+              "tauFinite": -0.006705306174409688
+            },
+            {
+              "deg": 102,
+              "tauPoint": -0.0065879327642648705,
+              "tauFinite": -0.0077777011675940816
+            },
+            {
+              "deg": 103,
+              "tauPoint": -0.007745449251569079,
+              "tauFinite": -0.008972383773366704
+            },
+            {
+              "deg": 104,
+              "tauPoint": -0.009075251385158665,
+              "tauFinite": -0.010252232271294737
+            },
+            {
+              "deg": 105,
+              "tauPoint": -0.010512862469154536,
+              "tauFinite": -0.011555994753296992
+            },
+            {
+              "deg": 106,
+              "tauPoint": -0.011966290222587253,
+              "tauFinite": -0.012805436641909107
+            },
+            {
+              "deg": 107,
+              "tauPoint": -0.01332430990672777,
+              "tauFinite": -0.013914768710941541
+            },
+            {
+              "deg": 108,
+              "tauPoint": -0.014468510792491755,
+              "tauFinite": -0.014800686544890957
+            },
+            {
+              "deg": 109,
+              "tauPoint": -0.015287920127293696,
+              "tauFinite": -0.015391527778549827
+            },
+            {
+              "deg": 110,
+              "tauPoint": -0.015694152765652898,
+              "tauFinite": -0.015634580395135426
+            },
+            {
+              "deg": 111,
+              "tauPoint": -0.015634502899126143,
+              "tauFinite": -0.01550119697711226
+            },
+            {
+              "deg": 112,
+              "tauPoint": -0.015100477672917537,
+              "tauFinite": -0.014989808506101493
+            },
+            {
+              "deg": 113,
+              "tauPoint": -0.014130057186191222,
+              "tauFinite": -0.014127036431569033
+            },
+            {
+              "deg": 114,
+              "tauPoint": -0.012803268996809234,
+              "tauFinite": -0.012966921039751732
+            },
+            {
+              "deg": 115,
+              "tauPoint": -0.01123208741499789,
+              "tauFinite": -0.011588023957341844
+            },
+            {
+              "deg": 116,
+              "tauPoint": -0.009546755072706217,
+              "tauFinite": -0.010088070197630155
+            },
+            {
+              "deg": 117,
+              "tauPoint": -0.007881063828038722,
+              "tauFinite": -0.0085760237711471
+            },
+            {
+              "deg": 118,
+              "tauPoint": -0.006358871709917501,
+              "tauFinite": -0.007162012184540062
+            },
+            {
+              "deg": 119,
+              "tauPoint": -0.0050833719147675566,
+              "tauFinite": -0.005946130577640876
+            },
+            {
+              "deg": 120,
+              "tauPoint": -0.004129704687201238,
+              "tauFinite": -0.005007608040177251
+            },
+            {
+              "deg": 121,
+              "tauPoint": -0.0035407364535992854,
+              "tauFinite": -0.004395933932642947
+            },
+            {
+              "deg": 122,
+              "tauPoint": -0.003325424947268982,
+              "tauFinite": -0.004125310473725077
+            },
+            {
+              "deg": 123,
+              "tauPoint": -0.0034591853081836553,
+              "tauFinite": -0.004173328148544039
+            },
+            {
+              "deg": 124,
+              "tauPoint": -0.003885971431780415,
+              "tauFinite": -0.004484171013869644
+            },
+            {
+              "deg": 125,
+              "tauPoint": -0.004522200189435634,
+              "tauFinite": -0.004976008899902368
+            },
+            {
+              "deg": 126,
+              "tauPoint": -0.005262951130848362,
+              "tauFinite": -0.005551556982099237
+            },
+            {
+              "deg": 127,
+              "tauPoint": -0.005990873677100705,
+              "tauFinite": -0.006110179522045809
+            },
+            {
+              "deg": 128,
+              "tauPoint": -0.0065878168583905624,
+              "tauFinite": -0.006559579066966851
+            },
+            {
+              "deg": 129,
+              "tauPoint": -0.006948399744704895,
+              "tauFinite": -0.0068252431397819785
+            },
+            {
+              "deg": 130,
+              "tauPoint": -0.0069937803365022885,
+              "tauFinite": -0.00685645544290167
+            },
+            {
+              "deg": 131,
+              "tauPoint": -0.006683121655387535,
+              "tauFinite": -0.006628607032710398
+            },
+            {
+              "deg": 132,
+              "tauPoint": -0.0060200899774758,
+              "tauFinite": -0.006142386378845364
+            },
+            {
+              "deg": 133,
+              "tauPoint": -0.005052394076265725,
+              "tauFinite": -0.005420847868113295
+            },
+            {
+              "deg": 134,
+              "tauPoint": -0.0038638193969840746,
+              "tauFinite": -0.0045052495708033935
+            },
+            {
+              "deg": 135,
+              "tauPoint": -0.0025600191975398007,
+              "tauFinite": -0.003450089418994238
+            },
+            {
+              "deg": 136,
+              "tauPoint": -0.0012508883623363332,
+              "tauFinite": -0.00231730752141366
+            },
+            {
+              "deg": 137,
+              "tauPoint": -0.00003312021061054049,
+              "tauFinite": -0.0011694954819016848
+            },
+            {
+              "deg": 138,
+              "tauPoint": 0.0010237053313768077,
+              "tauFinite": -0.00006229167630929927
+            },
+            {
+              "deg": 139,
+              "tauPoint": 0.0018852709919234265,
+              "tauFinite": 0.0009632114931178158
+            },
+            {
+              "deg": 140,
+              "tauPoint": 0.002554202966037304,
+              "tauFinite": 0.0018866348286579457
+            },
+            {
+              "deg": 141,
+              "tauPoint": 0.00306598327804667,
+              "tauFinite": 0.002711487647735419
+            },
+            {
+              "deg": 142,
+              "tauPoint": 0.003480700492739484,
+              "tauFinite": 0.003464228789701491
+            },
+            {
+              "deg": 143,
+              "tauPoint": 0.003872531932343041,
+              "tauFinite": 0.0041889930689573834
+            },
+            {
+              "deg": 144,
+              "tauPoint": 0.004318632623864435,
+              "tauFinite": 0.004938782375250861
+            },
+            {
+              "deg": 145,
+              "tauPoint": 0.004888631442625385,
+              "tauFinite": 0.005764715019186336
+            },
+            {
+              "deg": 146,
+              "tauPoint": 0.00563545923010656,
+              "tauFinite": 0.00670530617436632
+            },
+            {
+              "deg": 147,
+              "tauPoint": 0.006587932763896242,
+              "tauFinite": 0.0077777011675723975
+            },
+            {
+              "deg": 148,
+              "tauPoint": 0.007745449251785919,
+              "tauFinite": 0.008972383773605229
+            },
+            {
+              "deg": 149,
+              "tauPoint": 0.00907525138486593,
+              "tauFinite": 0.01025223227099116
+            },
+            {
+              "deg": 150,
+              "tauPoint": 0.010512862468764223,
+              "tauFinite": 0.011555994752917522
+            },
+            {
+              "deg": 151,
+              "tauPoint": 0.011966290222966724,
+              "tauFinite": 0.012805436642234368
+            },
+            {
+              "deg": 152,
+              "tauPoint": 0.013324309907139767,
+              "tauFinite": 0.013914768711461958
+            },
+            {
+              "deg": 153,
+              "tauPoint": 0.014468510792003864,
+              "tauFinite": 0.014800686544435592
+            },
+            {
+              "deg": 154,
+              "tauPoint": 0.015287920128269478,
+              "tauFinite": 0.01539152777952561
+            },
+            {
+              "deg": 155,
+              "tauPoint": 0.01569415276618958,
+              "tauFinite": 0.015634580395710054
+            },
+            {
+              "deg": 156,
+              "tauPoint": 0.01563450289858675,
+              "tauFinite": 0.01550119697658913
+            },
+            {
+              "deg": 157,
+              "tauPoint": 0.015100477672735256,
+              "tauFinite": 0.014989808506040167
+            },
+            {
+              "deg": 158,
+              "tauPoint": 0.014130057185714173,
+              "tauFinite": 0.014127036431129931
+            },
+            {
+              "deg": 159,
+              "tauPoint": 0.012803268996332185,
+              "tauFinite": 0.012966921039122895
+            },
+            {
+              "deg": 160,
+              "tauPoint": 0.011232087414558788,
+              "tauFinite": 0.011588023956853953
+            },
+            {
+              "deg": 161,
+              "tauPoint": 0.009546755072483955,
+              "tauFinite": 0.010088070197467524
+            },
+            {
+              "deg": 162,
+              "tauPoint": 0.00788106382829893,
+              "tauFinite": 0.008576023771559096
+            },
+            {
+              "deg": 163,
+              "tauPoint": 0.006358871709754871,
+              "tauFinite": 0.007162012184464168
+            },
+            {
+              "deg": 164,
+              "tauPoint": 0.005083371914496506,
+              "tauFinite": 0.005946130577456562
+            },
+            {
+              "deg": 165,
+              "tauPoint": 0.004129704687168712,
+              "tauFinite": 0.005007608040047146
+            },
+            {
+              "deg": 166,
+              "tauPoint": 0.0035407364536751795,
+              "tauFinite": 0.004395933932892313
+            },
+            {
+              "deg": 167,
+              "tauPoint": 0.0033254249473774022,
+              "tauFinite": 0.004125310473898549
+            },
+            {
+              "deg": 168,
+              "tauPoint": 0.003459185308140287,
+              "tauFinite": 0.00417332814839225
+            },
+            {
+              "deg": 169,
+              "tauPoint": 0.0038859714319647294,
+              "tauFinite": 0.004484171014238272
+            },
+            {
+              "deg": 170,
+              "tauPoint": 0.0045222001890236375,
+              "tauFinite": 0.0049760088994470035
+            },
+            {
+              "deg": 171,
+              "tauPoint": 0.005262951131076044,
+              "tauFinite": 0.0055515569823594456
+            },
+            {
+              "deg": 172,
+              "tauPoint": 0.00599087367669955,
+              "tauFinite": 0.0061101795217856
+            },
+            {
+              "deg": 173,
+              "tauPoint": 0.006587816858629087,
+              "tauFinite": 0.006559579067140323
+            },
+            {
+              "deg": 174,
+              "tauPoint": 0.0069483997444446865,
+              "tauFinite": 0.006825243139543454
+            },
+            {
+              "deg": 175,
+              "tauPoint": 0.006993780336263764,
+              "tauFinite": 0.0068564554425764096
+            },
+            {
+              "deg": 176,
+              "tauPoint": 0.006683121655561008,
+              "tauFinite": 0.006628607032905554
+            },
+            {
+              "deg": 177,
+              "tauPoint": 0.006020089977280644,
+              "tauFinite": 0.006142386378671891
+            },
+            {
+              "deg": 178,
+              "tauPoint": 0.005052394076352461,
+              "tauFinite": 0.005420847868243399
+            },
+            {
+              "deg": 179,
+              "tauPoint": 0.0038638193969623906,
+              "tauFinite": 0.004505249570955182
+            },
+            {
+              "deg": 180,
+              "tauPoint": 0.0025600191973880124,
+              "tauFinite": 0.0034500894187340296
+            },
+            {
+              "deg": 181,
+              "tauPoint": 0.0012508883624013853,
+              "tauFinite": 0.0023173075213702918
+            },
+            {
+              "deg": 182,
+              "tauPoint": 0.00003312021074064475,
+              "tauFinite": 0.0011694954819233688
+            },
+            {
+              "deg": 183,
+              "tauPoint": -0.0010237053313117556,
+              "tauFinite": 0.00006229167646108758
+            },
+            {
+              "deg": 184,
+              "tauPoint": -0.001885270992140267,
+              "tauFinite": -0.0009632114934864446
+            },
+            {
+              "deg": 185,
+              "tauPoint": -0.002554202966037304,
+              "tauFinite": -0.0018866348286796298
+            },
+            {
+              "deg": 186,
+              "tauPoint": -0.00306598327804667,
+              "tauFinite": -0.0027114876475619466
+            },
+            {
+              "deg": 187,
+              "tauPoint": -0.0034807004924575914,
+              "tauFinite": -0.0034642287894629665
+            },
+            {
+              "deg": 188,
+              "tauPoint": -0.0038725319324731454,
+              "tauFinite": -0.0041889930689573834
+            },
+            {
+              "deg": 189,
+              "tauPoint": -0.004318632623799383,
+              "tauFinite": -0.0049387823750773885
+            },
+            {
+              "deg": 190,
+              "tauPoint": -0.004888631442148336,
+              "tauFinite": -0.0057647150185574985
+            },
+            {
+              "deg": 191,
+              "tauPoint": -0.005635459230128244,
+              "tauFinite": -0.0067053061744747405
+            },
+            {
+              "deg": 192,
+              "tauPoint": -0.00658793276415645,
+              "tauFinite": -0.00777770116785429
+            },
+            {
+              "deg": 193,
+              "tauPoint": -0.007745449251850971,
+              "tauFinite": -0.008972383773583545
+            },
+            {
+              "deg": 194,
+              "tauPoint": -0.009075251384876772,
+              "tauFinite": -0.010252232270904424
+            },
+            {
+              "deg": 195,
+              "tauPoint": -0.010512862469371376,
+              "tauFinite": -0.011555994753546359
+            },
+            {
+              "deg": 196,
+              "tauPoint": -0.011966290222847462,
+              "tauFinite": -0.012805436642104264
+            },
+            {
+              "deg": 197,
+              "tauPoint": -0.013324309907172293,
+              "tauFinite": -0.013914768711613746
+            },
+            {
+              "deg": 198,
+              "tauPoint": -0.014468510791537657,
+              "tauFinite": -0.014800686543980228
+            },
+            {
+              "deg": 199,
+              "tauPoint": -0.015287920128193584,
+              "tauFinite": -0.01539152777952561
+            },
+            {
+              "deg": 200,
+              "tauPoint": -0.015694152766216683,
+              "tauFinite": -0.015634580395645
+            },
+            {
+              "deg": 201,
+              "tauPoint": -0.015634502899100393,
+              "tauFinite": -0.015501196977030944
+            },
+            {
+              "deg": 202,
+              "tauPoint": -0.015100477673400685,
+              "tauFinite": -0.014989808506672054
+            },
+            {
+              "deg": 203,
+              "tauPoint": -0.01413005718575212,
+              "tauFinite": -0.014127036431113668
+            },
+            {
+              "deg": 204,
+              "tauPoint": -0.012803268996803813,
+              "tauFinite": -0.012966921039545734
+            },
+            {
+              "deg": 205,
+              "tauPoint": -0.01123208741456421,
+              "tauFinite": -0.011588023957032846
+            },
+            {
+              "deg": 206,
+              "tauPoint": -0.009546755072462271,
+              "tauFinite": -0.010088070197272368
+            },
+            {
+              "deg": 207,
+              "tauPoint": -0.007881063828786821,
+              "tauFinite": -0.008576023771862673
+            },
+            {
+              "deg": 208,
+              "tauPoint": -0.006358871709288664,
+              "tauFinite": -0.007162012184073855
+            },
+            {
+              "deg": 209,
+              "tauPoint": -0.005083371914789241,
+              "tauFinite": -0.005946130577879401
+            },
+            {
+              "deg": 210,
+              "tauPoint": -0.004129704686897662,
+              "tauFinite": -0.00500760803985199
+            },
+            {
+              "deg": 211,
+              "tauPoint": -0.0035407364536968636,
+              "tauFinite": -0.004395933932892313
+            },
+            {
+              "deg": 212,
+              "tauPoint": -0.0033254249470629836,
+              "tauFinite": -0.004125310473573288
+            },
+            {
+              "deg": 213,
+              "tauPoint": -0.003459185308140287,
+              "tauFinite": -0.00417332814839225
+            },
+            {
+              "deg": 214,
+              "tauPoint": -0.0038859714319647294,
+              "tauFinite": -0.004484171014205746
+            },
+            {
+              "deg": 215,
+              "tauPoint": -0.004522200189750053,
+              "tauFinite": -0.004976008900064999
+            },
+            {
+              "deg": 216,
+              "tauPoint": -0.00526295113110857,
+              "tauFinite": -0.005551556982402814
+            },
+            {
+              "deg": 217,
+              "tauPoint": -0.005990873676677866,
+              "tauFinite": -0.006110179521742232
+            },
+            {
+              "deg": 218,
+              "tauPoint": -0.006587816858802559,
+              "tauFinite": -0.0065595790673571635
+            },
+            {
+              "deg": 219,
+              "tauPoint": -0.0069483997449434195,
+              "tauFinite": -0.006825243139868715
+            },
+            {
+              "deg": 220,
+              "tauPoint": -0.006993780336220396,
+              "tauFinite": -0.00685645544268483
+            },
+            {
+              "deg": 221,
+              "tauPoint": -0.006683121655604376,
+              "tauFinite": -0.006628607032797134
+            },
+            {
+              "deg": 222,
+              "tauPoint": -0.006020089977302328,
+              "tauFinite": -0.006142386378628523
+            },
+            {
+              "deg": 223,
+              "tauPoint": -0.0050523940761789884,
+              "tauFinite": -0.005420847868069927
+            },
+            {
+              "deg": 224,
+              "tauPoint": -0.0038638193969840746,
+              "tauFinite": -0.004505249570933498
+            },
+            {
+              "deg": 225,
+              "tauPoint": -0.0025600191973880124,
+              "tauFinite": -0.0034500894186689775
+            },
+            {
+              "deg": 226,
+              "tauPoint": -0.0012508883624447534,
+              "tauFinite": -0.00231730752141366
+            },
+            {
+              "deg": 227,
+              "tauPoint": -0.00003312021065390858,
+              "tauFinite": -0.0011694954817932646
+            },
+            {
+              "deg": 228,
+              "tauPoint": 0.0010237053313984917,
+              "tauFinite": -0.0000622916763743514
+            },
+            {
+              "deg": 229,
+              "tauPoint": 0.001885270992140267,
+              "tauFinite": 0.0009632114933346563
+            },
+            {
+              "deg": 230,
+              "tauPoint": 0.0025542029659072,
+              "tauFinite": 0.0018866348286145777
+            },
+            {
+              "deg": 231,
+              "tauPoint": 0.003065983278024986,
+              "tauFinite": 0.002711487647757103
+            },
+            {
+              "deg": 232,
+              "tauPoint": 0.0034807004925660116,
+              "tauFinite": 0.0034642287894412825
+            },
+            {
+              "deg": 233,
+              "tauPoint": 0.0038725319319527283,
+              "tauFinite": 0.004188993068610439
+            },
+            {
+              "deg": 234,
+              "tauPoint": 0.004318632623929487,
+              "tauFinite": 0.004938782375315913
+            },
+            {
+              "deg": 235,
+              "tauPoint": 0.004888631442039916,
+              "tauFinite": 0.005764715018384026
+            },
+            {
+              "deg": 236,
+              "tauPoint": 0.0056354592297813,
+              "tauFinite": 0.006705306174084428
+            },
+            {
+              "deg": 237,
+              "tauPoint": 0.006587932763917926,
+              "tauFinite": 0.0077777011675507135
+            },
+            {
+              "deg": 238,
+              "tauPoint": 0.007745449251135398,
+              "tauFinite": 0.008972383772954708
+            },
+            {
+              "deg": 239,
+              "tauPoint": 0.009075251384735826,
+              "tauFinite": 0.010252232270817688
+            },
+            {
+              "deg": 240,
+              "tauPoint": 0.010512862468569067,
+              "tauFinite": 0.011555994752830786
+            },
+            {
+              "deg": 241,
+              "tauPoint": 0.011966290222045152,
+              "tauFinite": 0.012805436641150166
+            },
+            {
+              "deg": 242,
+              "tauPoint": 0.013324309906033881,
+              "tauFinite": 0.013914768710486176
+            },
+            {
+              "deg": 243,
+              "tauPoint": 0.014468510791353343,
+              "tauFinite": 0.014800686543871807
+            },
+            {
+              "deg": 244,
+              "tauPoint": 0.015287920127055172,
+              "tauFinite": 0.015391527778262514
+            },
+            {
+              "deg": 245,
+              "tauPoint": 0.01569415276496985,
+              "tauFinite": 0.015634580394425276
+            },
+            {
+              "deg": 246,
+              "tauPoint": 0.015634502898445805,
+              "tauFinite": 0.015501196976404816
+            },
+            {
+              "deg": 247,
+              "tauPoint": 0.015100477672603118,
+              "tauFinite": 0.014989808505921583
+            },
+            {
+              "deg": 248,
+              "tauPoint": 0.014130057185199177,
+              "tauFinite": 0.014127036430490252
+            },
+            {
+              "deg": 249,
+              "tauPoint": 0.012803268996261712,
+              "tauFinite": 0.012966921039082238
+            },
+            {
+              "deg": 250,
+              "tauPoint": 0.011232087414434105,
+              "tauFinite": 0.011588023956826848
+            },
+            {
+              "deg": 251,
+              "tauPoint": 0.009546755071822592,
+              "tauFinite": 0.010088070196518847
+            },
+            {
+              "deg": 252,
+              "tauPoint": 0.007881063828125458,
+              "tauFinite": 0.008576023771450676
+            },
+            {
+              "deg": 253,
+              "tauPoint": 0.006358871709104349,
+              "tauFinite": 0.007162012183737752
+            },
+            {
+              "deg": 254,
+              "tauPoint": 0.005083371914485664,
+              "tauFinite": 0.005946130577272247
+            },
+            {
+              "deg": 255,
+              "tauPoint": 0.004129704687147028,
+              "tauFinite": 0.005007608040209777
+            },
+            {
+              "deg": 256,
+              "tauPoint": 0.00354073645298129,
+              "tauFinite": 0.0043959339320466355
+            },
+            {
+              "deg": 257,
+              "tauPoint": 0.00332542494720393,
+              "tauFinite": 0.0041253104736491825
+            },
+            {
+              "deg": 258,
+              "tauPoint": 0.003459185308118603,
+              "tauFinite": 0.004173328148099516
+            },
+            {
+              "deg": 259,
+              "tauPoint": 0.003885971431747889,
+              "tauFinite": 0.004484171013869644
+            },
+            {
+              "deg": 260,
+              "tauPoint": 0.00452220018930553,
+              "tauFinite": 0.004976008899674686
+            },
+            {
+              "deg": 261,
+              "tauPoint": 0.005262951130382155,
+              "tauFinite": 0.005551556981665556
+            },
+            {
+              "deg": 262,
+              "tauPoint": 0.005990873676797129,
+              "tauFinite": 0.0061101795218940205
+            },
+            {
+              "deg": 263,
+              "tauPoint": 0.006587816858303826,
+              "tauFinite": 0.0065595790668150624
+            },
+            {
+              "deg": 264,
+              "tauPoint": 0.0069483997444446865,
+              "tauFinite": 0.006825243139348298
+            },
+            {
+              "deg": 265,
+              "tauPoint": 0.006993780336198712,
+              "tauFinite": 0.006856455442598094
+            },
+            {
+              "deg": 266,
+              "tauPoint": 0.006683121655170695,
+              "tauFinite": 0.006628607032406821
+            },
+            {
+              "deg": 267,
+              "tauPoint": 0.006020089977345696,
+              "tauFinite": 0.006142386378411683
+            },
+            {
+              "deg": 268,
+              "tauPoint": 0.0050523940762006725,
+              "tauFinite": 0.005420847868178347
+            },
+            {
+              "deg": 269,
+              "tauPoint": 0.0038638193967889182,
+              "tauFinite": 0.004505249570673289
+            },
+            {
+              "deg": 270,
+              "tauPoint": 0.002560019197192856,
+              "tauFinite": 0.003450089418473821
+            },
+            {
+              "deg": 271,
+              "tauPoint": 0.0012508883624013853,
+              "tauFinite": 0.0023173075211534513
+            },
+            {
+              "deg": 272,
+              "tauPoint": 0.00003312021067559262,
+              "tauFinite": 0.0011694954819233688
+            },
+            {
+              "deg": 273,
+              "tauPoint": -0.0010237053313768077,
+              "tauFinite": 0.00006229167630929927
+            },
+            {
+              "deg": 274,
+              "tauPoint": -0.0018852709917933223,
+              "tauFinite": -0.000963211493182868
+            },
+            {
+              "deg": 275,
+              "tauPoint": -0.002554202965928884,
+              "tauFinite": -0.0018866348284844734
+            },
+            {
+              "deg": 276,
+              "tauPoint": -0.0030659832779165656,
+              "tauFinite": -0.002711487647757103
+            },
+            {
+              "deg": 277,
+              "tauPoint": -0.0034807004927178,
+              "tauFinite": -0.0034642287895063346
+            },
+            {
+              "deg": 278,
+              "tauPoint": -0.003872531931844308,
+              "tauFinite": -0.004188993068371914
+            },
+            {
+              "deg": 279,
+              "tauPoint": -0.004318632623886119,
+              "tauFinite": -0.004938782375380965
+            },
+            {
+              "deg": 280,
+              "tauPoint": -0.004888631442083284,
+              "tauFinite": -0.005764715018600867
+            },
+            {
+              "deg": 281,
+              "tauPoint": -0.005635459229824668,
+              "tauFinite": -0.006705306174192848
+            },
+            {
+              "deg": 282,
+              "tauPoint": -0.006587932763896242,
+              "tauFinite": -0.007777701167724186
+            },
+            {
+              "deg": 283,
+              "tauPoint": -0.007745449251135398,
+              "tauFinite": -0.008972383773041444
+            },
+            {
+              "deg": 284,
+              "tauPoint": -0.009075251384779194,
+              "tauFinite": -0.010252232270730952
+            },
+            {
+              "deg": 285,
+              "tauPoint": -0.010512862468677487,
+              "tauFinite": -0.01155599475279826
+            },
+            {
+              "deg": 286,
+              "tauPoint": -0.011966290222023468,
+              "tauFinite": -0.012805436641258586
+            },
+            {
+              "deg": 287,
+              "tauPoint": -0.013324309906109775,
+              "tauFinite": -0.01391476871045365
+            },
+            {
+              "deg": 288,
+              "tauPoint": -0.014468510791375027,
+              "tauFinite": -0.014800686544001912
+            },
+            {
+              "deg": 289,
+              "tauPoint": -0.015287920126973857,
+              "tauFinite": -0.015391527778257093
+            },
+            {
+              "deg": 290,
+              "tauPoint": -0.015694152764980693,
+              "tauFinite": -0.015634580394381908
+            },
+            {
+              "deg": 291,
+              "tauPoint": -0.015634502898429544,
+              "tauFinite": -0.01550119697641837
+            },
+            {
+              "deg": 292,
+              "tauPoint": -0.015100477672500119,
+              "tauFinite": -0.014989808505990531
+            },
+            {
+              "deg": 293,
+              "tauPoint": -0.014130057185220861,
+              "tauFinite": -0.014127036430488895
+            },
+            {
+              "deg": 294,
+              "tauPoint": -0.012803268996191238,
+              "tauFinite": -0.012966921039136449
+            },
+            {
+              "deg": 295,
+              "tauPoint": -0.011232087414396158,
+              "tauFinite": -0.011588023956788901
+            },
+            {
+              "deg": 296,
+              "tauPoint": -0.009546755071828013,
+              "tauFinite": -0.010088070196578479
+            },
+            {
+              "deg": 297,
+              "tauPoint": -0.007881063828125458,
+              "tauFinite": -0.008576023771407308
+            },
+            {
+              "deg": 298,
+              "tauPoint": -0.006358871709082665,
+              "tauFinite": -0.007162012184052171
+            },
+            {
+              "deg": 299,
+              "tauPoint": -0.005083371914442296,
+              "tauFinite": -0.005946130577402352
+            },
+            {
+              "deg": 300,
+              "tauPoint": -0.004129704687092818,
+              "tauFinite": -0.005007608040350723
+            },
+            {
+              "deg": 301,
+              "tauPoint": -0.003540736453002974,
+              "tauFinite": -0.0043959339320683195
+            },
+            {
+              "deg": 302,
+              "tauPoint": -0.00332542494720393,
+              "tauFinite": -0.004125310473703393
+            },
+            {
+              "deg": 303,
+              "tauPoint": -0.003459185308107761,
+              "tauFinite": -0.00417332814806699
+            },
+            {
+              "deg": 304,
+              "tauPoint": -0.003885971431693679,
+              "tauFinite": -0.00448417101390217
+            },
+            {
+              "deg": 305,
+              "tauPoint": -0.004522200189338056,
+              "tauFinite": -0.00497600889964216
+            },
+            {
+              "deg": 306,
+              "tauPoint": -0.005262951130403839,
+              "tauFinite": -0.00555155698174145
+            },
+            {
+              "deg": 307,
+              "tauPoint": -0.005990873676818813,
+              "tauFinite": -0.0061101795219157045
+            },
+            {
+              "deg": 308,
+              "tauPoint": -0.00658781685832551,
+              "tauFinite": -0.006559579066793378
+            },
+            {
+              "deg": 309,
+              "tauPoint": -0.006948399744488055,
+              "tauFinite": -0.006825243139348298
+            },
+            {
+              "deg": 310,
+              "tauPoint": -0.006993780336198712,
+              "tauFinite": -0.006856455442858302
+            },
+            {
+              "deg": 311,
+              "tauPoint": -0.006683121655127327,
+              "tauFinite": -0.006628607032363453
+            },
+            {
+              "deg": 312,
+              "tauPoint": -0.006020089977302328,
+              "tauFinite": -0.006142386378411683
+            },
+            {
+              "deg": 313,
+              "tauPoint": -0.0050523940761789884,
+              "tauFinite": -0.005420847868026559
+            },
+            {
+              "deg": 314,
+              "tauPoint": -0.0038638193968973385,
+              "tauFinite": -0.004505249570651605
+            },
+            {
+              "deg": 315,
+              "tauPoint": -0.002560019197192856,
+              "tauFinite": -0.003450089418495505
+            },
+            {
+              "deg": 316,
+              "tauPoint": -0.0012508883623363332,
+              "tauFinite": -0.0023173075211968194
+            },
+            {
+              "deg": 317,
+              "tauPoint": -0.000033120210632224534,
+              "tauFinite": -0.0011694954817715805
+            },
+            {
+              "deg": 318,
+              "tauPoint": 0.0010237053313551236,
+              "tauFinite": -0.00006229167628761523
+            },
+            {
+              "deg": 319,
+              "tauPoint": 0.0018852709918366903,
+              "tauFinite": 0.0009632114932262361
+            },
+            {
+              "deg": 320,
+              "tauPoint": 0.002554202965972252,
+              "tauFinite": 0.0018866348284844734
+            },
+            {
+              "deg": 321,
+              "tauPoint": 0.0030659832779165656,
+              "tauFinite": 0.002711487647757103
+            },
+            {
+              "deg": 322,
+              "tauPoint": 0.003480700492739484,
+              "tauFinite": 0.003464228789636439
+            },
+            {
+              "deg": 323,
+              "tauPoint": 0.003872531931822624,
+              "tauFinite": 0.00418899306824181
+            },
+            {
+              "deg": 324,
+              "tauPoint": 0.004318632623907803,
+              "tauFinite": 0.004938782375424333
+            },
+            {
+              "deg": 325,
+              "tauPoint": 0.004888631442104968,
+              "tauFinite": 0.0057647150185574985
+            },
+            {
+              "deg": 326,
+              "tauPoint": 0.005635459229846352,
+              "tauFinite": 0.00670530617414948
+            },
+            {
+              "deg": 327,
+              "tauPoint": 0.00658793276383119,
+              "tauFinite": 0.007777701167680818
+            },
+            {
+              "deg": 328,
+              "tauPoint": 0.007745449251135398,
+              "tauFinite": 0.00897238377291134
+            },
+            {
+              "deg": 329,
+              "tauPoint": 0.009075251384779194,
+              "tauFinite": 0.01025223227077432
+            },
+            {
+              "deg": 330,
+              "tauPoint": 0.010512862468666645,
+              "tauFinite": 0.011555994752841628
+            },
+            {
+              "deg": 331,
+              "tauPoint": 0.011966290222066836,
+              "tauFinite": 0.012805436641236902
+            },
+            {
+              "deg": 332,
+              "tauPoint": 0.013324309906098933,
+              "tauFinite": 0.01391476871039944
+            },
+            {
+              "deg": 333,
+              "tauPoint": 0.014468510791407553,
+              "tauFinite": 0.01480068654388265
+            },
+            {
+              "deg": 334,
+              "tauPoint": 0.015287920127060593,
+              "tauFinite": 0.01539152777824083
+            },
+            {
+              "deg": 335,
+              "tauPoint": 0.01569415276489938,
+              "tauFinite": 0.015634580394311433
+            },
+            {
+              "deg": 336,
+              "tauPoint": 0.015634502898444452,
+              "tauFinite": 0.015501196976282845
+            },
+            {
+              "deg": 337,
+              "tauPoint": 0.015100477672608201,
+              "tauFinite": 0.014989808506037965
+            },
+            {
+              "deg": 338,
+              "tauPoint": 0.01413005718516123,
+              "tauFinite": 0.01412703643048212
+            },
+            {
+              "deg": 339,
+              "tauPoint": 0.012803268996240028,
+              "tauFinite": 0.012966921039131028
+            },
+            {
+              "deg": 340,
+              "tauPoint": 0.011232087414390737,
+              "tauFinite": 0.01158802395673469
+            },
+            {
+              "deg": 341,
+              "tauPoint": 0.00954675507175754,
+              "tauFinite": 0.010088070196410427
+            },
+            {
+              "deg": 342,
+              "tauPoint": 0.00788106382808209,
+              "tauFinite": 0.00857602377141815
+            },
+            {
+              "deg": 343,
+              "tauPoint": 0.006358871709126033,
+              "tauFinite": 0.00716201218372691
+            },
+            {
+              "deg": 344,
+              "tauPoint": 0.00508337191440977,
+              "tauFinite": 0.00594613057744572
+            },
+            {
+              "deg": 345,
+              "tauPoint": 0.004129704687081976,
+              "tauFinite": 0.005007608040329039
+            },
+            {
+              "deg": 346,
+              "tauPoint": 0.003540736452948764,
+              "tauFinite": 0.0043959339320574775
+            },
+            {
+              "deg": 347,
+              "tauPoint": 0.003325424947279824,
+              "tauFinite": 0.0041253104736817085
+            },
+            {
+              "deg": 348,
+              "tauPoint": 0.003459185308096919,
+              "tauFinite": 0.004173328148077832
+            },
+            {
+              "deg": 349,
+              "tauPoint": 0.003885971431769573,
+              "tauFinite": 0.004484171013750381
+            },
+            {
+              "deg": 350,
+              "tauPoint": 0.004522200189175426,
+              "tauFinite": 0.004976008899761422
+            },
+            {
+              "deg": 351,
+              "tauPoint": 0.005262951130403839,
+              "tauFinite": 0.005551556981719766
+            },
+            {
+              "deg": 352,
+              "tauPoint": 0.005990873676916391,
+              "tauFinite": 0.006110179521828968
+            },
+            {
+              "deg": 353,
+              "tauPoint": 0.006587816858347194,
+              "tauFinite": 0.006559579066771694
+            },
+            {
+              "deg": 354,
+              "tauPoint": 0.006948399744488055,
+              "tauFinite": 0.006825243139261561
+            },
+            {
+              "deg": 355,
+              "tauPoint": 0.006993780336220396,
+              "tauFinite": 0.00685645544279325
+            },
+            {
+              "deg": 356,
+              "tauPoint": 0.006683121655083959,
+              "tauFinite": 0.006628607032471873
+            },
+            {
+              "deg": 357,
+              "tauPoint": 0.006020089977215592,
+              "tauFinite": 0.006142386378563471
+            },
+            {
+              "deg": 358,
+              "tauPoint": 0.0050523940761789884,
+              "tauFinite": 0.005420847868134979
+            },
+            {
+              "deg": 359,
+              "tauPoint": 0.0038638193968106023,
+              "tauFinite": 0.004505249570651605
+            },
+            {
+              "deg": 360,
+              "tauPoint": 0.00256001919721454,
+              "tauFinite": 0.003450089418430453
+            }
+          ]
+        }
+      },
+      {
+        "id": "R04",
+        "createdAt": "2026-12-19T08:50:03.585Z",
+        "version": "3.29.0",
+        "kind": "casimir",
+        "label": "实验D · Casimir 数量级",
+        "params": {
+          "layoutMode": "oc",
+          "ocRotorSides": 8,
+          "ocSlotA": 0,
+          "ocSlotB": 4,
+          "ocSlotC": 8,
+          "ocStatorHeightA": 6,
+          "ocStatorHeightB": 12,
+          "ocStatorHeightC": 18,
+          "ocHeightA": -10,
+          "ocHeightB": -4,
+          "ocHeightC": 2,
+          "ocRotorInitialRpm": 80,
+          "ocRotorDamping": 0.0006,
+          "ocRotorDrive": 0,
+          "ocRotorPhaseDeg": 0,
+          "ocRotorCoulomb": 0,
+          "ocRotorEddy": 0,
+          "ocEfOn": true,
+          "ocEfBearthUT": 50,
+          "ocEfInclDeg": 60,
+          "ocEfDeclDeg": 0,
+          "ocEfTurns": 1000,
+          "ocEfAreaCm2": 1,
+          "ocEfRcoil": 10,
+          "ocEfLcoilMh": 10,
+          "ocEfRload": 10,
+          "ocEfCoilMode": "load",
+          "ocEfShield": false,
+          "ocEfDistUT": 0,
+          "ocEfDistHz": 1,
+          "ocFiniteSeg": 4,
+          "ocCasimirGapNm": 100,
+          "ocCasimirAreaCm2": 1,
+          "ocStatorDampingA": 0.00004,
+          "ocStatorDampingB": 0.00004,
+          "ocStatorDampingC": 0.00004,
+          "ocStatorInitialRpmA": 0,
+          "ocStatorInitialRpmB": 0,
+          "ocStatorInitialRpmC": 0,
+          "ocStatorPhaseA": 0,
+          "ocStatorPhaseB": 0,
+          "ocStatorPhaseC": 0,
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "globalPhaseDeg": 180,
+          "pairPhasesDeg": [
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180
+          ],
+          "pairIndex": 0,
+          "phaseDeg": 22.5,
+          "br": 1.3,
+          "gapMm": 28,
+          "damping": 0.012,
+          "drive": 0,
+          "initialRpm": 0,
+          "simSpeed": 1,
+          "showArrows": false,
+          "hypothesisMode": true,
+          "hypPower": 0.068,
+          "fieldSlice": "right",
+          "fieldSliceOc": "ocB",
+          "showField3D": false,
+          "showFieldShells": true,
+          "showFieldContours": true,
+          "showFieldRotorProjection": true,
+          "showFieldStatorProjection": true,
+          "showLocalLines": true,
+          "showGlobalLines": true,
+          "showFieldProbes": true,
+          "fieldLineFar": true,
+          "fieldLineDensity": 2.5,
+          "fieldProbeSpeed": 1,
+          "showEggOutline": false,
+          "eggSpiralMode": "fibonacci",
+          "eggSpiralN": 14,
+          "eggSpiralTotalDeg": 540,
+          "eggAngleLaw": "uniform",
+          "eggK": 0.6180339887498948,
+          "eggB": 1.618033988749895,
+          "showTorusRef": false,
+          "torusKnotNK": "2,3",
+          "torusTwist": 1,
+          "torusTopology": "single",
+          "torusWidth": 0.14,
+          "torusSeparation": 0.28,
+          "fieldLineColorMode": "termination",
+          "fluxTargetRadius": 0.925,
+          "fluxOuterRadius": 1.5,
+          "showKoilonFlow": false,
+          "koilonR": 1.5,
+          "koilonZ": 1.5,
+          "koilonSkew": 0,
+          "koilonKnifeEps": 0.08,
+          "koilonKnifeN": 3,
+          "koilonM1": 0.08,
+          "koilonSwirl": 2,
+          "koilonPhase": 0.35
+        },
+        "metrics": {
+          "gapNm": 100.00000000000001,
+          "areaCm2": 1,
+          "F_N": 0.0013001257724477532,
+          "U_J": 4.333752574825844e-11,
+          "rotorKE_80rpm_J": 0.04035571577334315,
+          "ratio_U_to_KE80": 1.0738881696873512e-9
+        },
+        "summary": "F=0.00130N · U=4.33375e-11J · U/E_kick80=1.0739e-9",
+        "result": {
+          "gapNm": 100.00000000000001,
+          "areaCm2": 1,
+          "F_N": 0.0013001257724477532,
+          "U_J": 4.333752574825844e-11,
+          "rotorKE_now_J": 0.04035571577334315,
+          "rotorKE_80rpm_J": 0.04035571577334315,
+          "ratio_U_to_KE80": 1.0738881696873512e-9
+        }
+      },
+      {
+        "id": "R05",
+        "createdAt": "2026-12-19T08:50:03.605Z",
+        "version": "3.29.0",
+        "kind": "current",
+        "label": "当前实时快照",
+        "params": {
+          "layoutMode": "oc",
+          "ocRotorSides": 8,
+          "ocSlotA": 0,
+          "ocSlotB": 4,
+          "ocSlotC": 8,
+          "ocStatorHeightA": 6,
+          "ocStatorHeightB": 12,
+          "ocStatorHeightC": 18,
+          "ocHeightA": -10,
+          "ocHeightB": -4,
+          "ocHeightC": 2,
+          "ocRotorInitialRpm": 80,
+          "ocRotorDamping": 0.0006,
+          "ocRotorDrive": 0,
+          "ocRotorPhaseDeg": 0,
+          "ocRotorCoulomb": 0.0002,
+          "ocRotorEddy": 0.00005,
+          "ocEfOn": false,
+          "ocEfBearthUT": 50,
+          "ocEfInclDeg": 60,
+          "ocEfDeclDeg": 0,
+          "ocEfTurns": 1000,
+          "ocEfAreaCm2": 1,
+          "ocEfRcoil": 10,
+          "ocEfLcoilMh": 10,
+          "ocEfRload": 10,
+          "ocEfCoilMode": "open",
+          "ocEfShield": false,
+          "ocEfDistUT": 0,
+          "ocEfDistHz": 1,
+          "ocFiniteSeg": 4,
+          "ocCasimirGapNm": 100,
+          "ocCasimirAreaCm2": 1,
+          "ocStatorDampingA": 0.00004,
+          "ocStatorDampingB": 0.00004,
+          "ocStatorDampingC": 0.00004,
+          "ocStatorInitialRpmA": 0,
+          "ocStatorInitialRpmB": 0,
+          "ocStatorInitialRpmC": 0,
+          "ocStatorPhaseA": 0,
+          "ocStatorPhaseB": 0,
+          "ocStatorPhaseC": 0,
+          "statorCount": 8,
+          "rotorCount": 8,
+          "pattern": "alt-radial",
+          "globalPhaseDeg": 180,
+          "pairPhasesDeg": [
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180,
+            180
+          ],
+          "pairIndex": 0,
+          "phaseDeg": 22.5,
+          "br": 1.3,
+          "gapMm": 28,
+          "damping": 0.012,
+          "drive": 0,
+          "initialRpm": 0,
+          "simSpeed": 1,
+          "showArrows": false,
+          "hypothesisMode": true,
+          "hypPower": 0.068,
+          "fieldSlice": "right",
+          "fieldSliceOc": "ocB",
+          "showField3D": false,
+          "showFieldShells": true,
+          "showFieldContours": true,
+          "showFieldRotorProjection": true,
+          "showFieldStatorProjection": true,
+          "showLocalLines": true,
+          "showGlobalLines": true,
+          "showFieldProbes": true,
+          "fieldLineFar": true,
+          "fieldLineDensity": 2.5,
+          "fieldProbeSpeed": 1,
+          "showEggOutline": false,
+          "eggSpiralMode": "fibonacci",
+          "eggSpiralN": 14,
+          "eggSpiralTotalDeg": 540,
+          "eggAngleLaw": "uniform",
+          "eggK": 0.6180339887498948,
+          "eggB": 1.618033988749895,
+          "showTorusRef": false,
+          "torusKnotNK": "2,3",
+          "torusTwist": 1,
+          "torusTopology": "single",
+          "torusWidth": 0.14,
+          "torusSeparation": 0.28,
+          "fieldLineColorMode": "termination",
+          "fluxTargetRadius": 0.925,
+          "fluxOuterRadius": 1.5,
+          "showKoilonFlow": false,
+          "koilonR": 1.5,
+          "koilonZ": 1.5,
+          "koilonSkew": 0,
+          "koilonKnifeEps": 0.08,
+          "koilonKnifeN": 3,
+          "koilonM1": 0.08,
+          "koilonSwirl": 2,
+          "koilonPhase": 0.35
+        },
+        "metrics": {
+          "rpm": 80,
+          "t_s": 0,
+          "total_J": 0.040399916937479796,
+          "heat_mJ": 0,
+          "work_mJ": 0,
+          "residual_uJ": 0,
+          "envWork_uJ": 0
+        },
+        "summary": "t=0.000s · rpm=80.000000 · 残差=0µJ",
+        "result": {
+          "rpm": 80,
+          "t_s": 0,
+          "total_J": 0.040399916937479796,
+          "heat_mJ": 0,
+          "work_mJ": 0,
+          "hypWork_mJ": 0,
+          "residual_uJ": 0,
+          "envWork_uJ": 0,
+          "guard": false
+        }
+      }
+    ]
+  },
+  "dom": {
+    "hub": true,
+    "cards": 4,
+    "status": true,
+    "runCount": "5 次快照",
+    "progress": "已保存 R05：当前参数与实时遥测（不是已完成的闭环审计）。",
+    "result": "R04 · 实验D · Casimir 数量级\nF=0.00130N · U=4.33375e-11J · U/E_kick80=1.0739e-9\n完整判据已同步到原实验面板；可导出 JSON 或原 CSV。"
+  },
+  "screenshots": {
+    "desktop": {
+      "name": "v329-workbench-desktop.png",
+      "bytes": 813598
+    },
+    "mobile": {
+      "name": "v329-workbench-mobile.png",
+      "bytes": 569858
+    }
+  },
+  "desktopLayout": {
+    "inner": [
+      1418,
+      846
+    ],
+    "overflowX": false,
+    "status": {
+      "x": 43,
+      "y": 494.796875,
+      "w": 522,
+      "h": 55.90625,
+      "bottom": 550.703125,
+      "right": 565
+    },
+    "hud": {
+      "x": 24,
+      "y": 480.796875,
+      "w": 560,
+      "h": 345.203125,
+      "bottom": 826,
+      "right": 584
+    },
+    "panel": {
+      "x": 1004.96875,
+      "y": 16,
+      "w": 397.03125,
+      "h": 814,
+      "bottom": 830,
+      "right": 1402
+    },
+    "hub": {
+      "x": 1025.96875,
+      "y": 131.859375,
+      "w": 355.03125,
+      "h": 406.421875,
+      "bottom": 538.28125,
+      "right": 1381
+    }
+  },
+  "mobile": {
+    "inner": [
+      390,
+      844
+    ],
+    "overflowX": false,
+    "statusVisible": true,
+    "hubVisible": true,
+    "panelOpen": true,
+    "panel": {
+      "x": 12,
+      "y": 12,
+      "w": 366,
+      "h": 820,
+      "bottom": 832,
+      "right": 378
+    },
+    "hub": {
+      "x": 33,
+      "y": 127.578125,
+      "w": 324,
+      "h": 389.046875,
+      "bottom": 516.625,
+      "right": 357
+    },
+    "cards": 4,
+    "version": "3.29.0"
+  },
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "failures": [],
+  "pass": true,
+  "generatedAt": "2026-12-19T08:50:07.388Z"
+}

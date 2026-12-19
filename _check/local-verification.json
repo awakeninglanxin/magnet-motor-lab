@@ -1,26 +1,36 @@
 {
   "kind": "local rebuild + QA evidence (not GitHub Pages deployment)",
-  "generatedAt": "2026-12-18T23:36:15.4031248+08:00",
+  "generatedAt": "2026-12-19T16:58:26.9310046+08:00",
   "checkout": "current working tree (portable; no absolute path recorded)",
-  "appVersion": "v3.28.0",
-  "indexBytes": 2590890,
-  "indexSha256": "252fb15f1d894a54256c467a57935ecca5288eb90310e325b65007fb2c9133c5",
+  "appVersion": "v3.29.0",
+  "indexBytes": 2619973,
+  "indexSha256": "16d50e302ef3a44ca5886ee9972ce283a222ceb77ac764edc3ba5f4395038e13",
   "indexMatchesShaFile": true,
   "qa": {
     "pageErrors": 0,
     "consoleErrors": 0,
     "logErrors": 0,
     "fps": 20,
-    "triangles": 168198
+    "triangles": 167118,
+    "ocV329Pass": true,
+    "coastRpm": -0.008739008650656022,
+    "zeroRuns": 16,
+    "efClosePct": 0.022490700046662405,
+    "workbenchRuns": 5
+  },
+  "negativeControls": {
+    "pass": true,
+    "originalAccepted": true,
+    "mutationsRejected": 2
   },
   "pixel": {
     "ok": true,
-    "screenshots": 31
+    "screenshots": 33
   },
   "static": {
     "passed": 6,
     "total": 6,
-    "bytes": 2590890
+    "bytes": 2619973
   },
   "browserProbe": {
     "desktop": "6/6",
@@ -30,6 +40,9 @@
     "screenshots": "screenshots/qa-report.json",
     "package": "_check/package_report.json",
     "gif": "_check/gif_report.json",
-    "ocProbe": "_check/repro/oc-long-run-v315.json"
+    "ocProbe": "_check/repro/oc-long-run-v315.json",
+    "ocV328": "_check/repro/oc-audit-v328.json",
+    "ocV329": "screenshots/qa-report.json#/ocV329",
+    "negativeControls": "_check/repro/oc-negative-controls-v329.json"
   }
 }

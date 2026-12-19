@@ -271,6 +271,46 @@
         <p class="hint">OC依据<a href="https://studfile.net/preview/8196430/" target="_blank" rel="noopener">公开OC MPMM资料</a>与本地图纸39935703：底板8.50×7.75in、半径3.375in的13等分定子槽、转子盘R2.875in、<b>8枚K&amp;J D48轴向充磁圆柱</b>（非D48DIA）。图纸红箭头指N极：每个圆柱<b>横卧平放</b>在八卦形八条边槽的居中中点，磁轴沿边方向，N端交替顺/逆时针切向（红=N端、蓝=S端）；不是径向充磁、不是竖立。<b>外圈三枚是R834DIA径向/直径充磁带孔圆环</b>（N/S在相对弧侧），套在螺杆上靠孔-杆径向间隙可滑动/摆动/转动，<b>没有轴承</b>；本版只对其转动自由度积分，螺杆材料/磁性未建模。默认槽位 #0/#4/#8（间隔4/4/5格，非正三角）。<b>v3.18整组贴近台面</b>：转子盘中心在台面上16.0mm、盘底净空6.48mm；最低A环中心离台面4mm、环底净空约2.02mm。高度−12/0/+12mm相对转子面可独立调；原夹心布局参数在lab模式保留/恢复。</p>
       </div>
       <div id="ocControls">
+        <section class="experiment-hub" id="experimentHub" aria-label="OC可复核实验工作台">
+          <div class="experiment-hub-head">
+            <div><span class="experiment-kicker">REPRODUCIBLE EXPERIMENTS</span><h3>实验工作台 <em>v3.29</em></h3></div>
+            <span class="experiment-count" id="runCount">0 次快照</span>
+          </div>
+          <p class="experiment-intro">先选实验条件，再一键运行。所有实验使用同一套 OC 物理内核；结果保留参数、判据、版本和 CSV，不把模型结果写成实测。</p>
+          <div class="preset-row">
+            <label for="workbenchPreset">实验预设</label>
+            <select id="workbenchPreset" aria-label="OC实验预设">
+              <option value="baseline">v3.28 基线 · 外驱 +50 mN·m</option>
+              <option value="coast" selected>零外驱 · 标准阻尼滑行</option>
+              <option value="ef-open">地磁 + 线圈开路（A）</option>
+              <option value="ef-load">地磁 + 闭路负载（B）</option>
+              <option value="ef-shield">屏蔽地磁 + 闭路负载（C）</option>
+              <option value="losses">损耗分解 · 粘滞 + 库仑 + 涡流</option>
+            </select>
+            <button class="mini-btn" id="btnApplyWorkbenchPreset" type="button">应用预设</button>
+          </div>
+          <div class="experiment-grid">
+            <button class="experiment-card" type="button" data-oc-experiment="zero"><span class="experiment-letter">A</span><span><b>零外驱闭环</b><small>8 初相位 × 正/反初速<br>判据：无加速、残差受控</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="ef"><span class="experiment-letter">B</span><span><b>地磁三组对照</b><small>开路 / 闭路 / 屏蔽<br>判据：Lenz 与能量闭合</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="finite"><span class="experiment-letter">C</span><span><b>有限尺寸对照</b><small>点偶极 vs 分段磁体<br>判据：RMS 差与闭合积分</small></span></button>
+            <button class="experiment-card" type="button" data-oc-experiment="casimir"><span class="experiment-letter">D</span><span><b>Casimir 数量级</b><small>理想平行板估算<br>判据：不冒充循环净取能</small></span></button>
+          </div>
+          <div class="experiment-progress" id="experimentProgress" role="status" aria-live="polite"><span class="experiment-progress-dot"></span><span id="experimentProgressText">待运行：可先应用预设，也可直接按当前参数实验。</span></div>
+          <pre class="experiment-result" id="experimentResult">尚未从实验工作台运行。原有详细面板和 CSV 按钮全部保留。</pre>
+          <div class="snapshot-actions">
+            <button class="mini-btn" id="btnCaptureRun" type="button" title="保存当前参数和实时遥测，不是已完成审计的替代品">保存当前快照</button>
+            <button class="mini-btn" id="btnExportRunReport" type="button">导出运行报告 JSON</button>
+            <button class="mini-btn" id="btnClearRuns" type="button">清空快照</button>
+          </div>
+          <details class="run-compare" id="runCompareDetails">
+            <summary>运行对比：参数差 + 指标差 <span id="runCompareHint">至少保存 2 次</span><span class="chev" aria-hidden="true"></span></summary>
+            <div class="run-select-row">
+              <label>基准 A<select id="runSelectA" aria-label="运行对比基准A"><option value="">暂无快照</option></select></label>
+              <label>对照 B<select id="runSelectB" aria-label="运行对比对照B"><option value="">暂无快照</option></select></label>
+            </div>
+            <pre class="run-compare-out" id="runCompareOut">保存两次实验或当前状态后，可在这里比较。审计快照保存实验开始前的参数；当前快照保存此刻遥测。</pre>
+          </details>
+        </section>
         <div class="field-row">
           <div class="field"><div class="field-head"><label for="ocStatorCountFixed">外圈定子环 · 每层</label><output id="ocStatorCountFixedOut">3 枚 · 13点位</output></div><input id="ocStatorCountFixed" type="range" min="3" max="3" step="1" value="3" disabled aria-label="OC外圈每层固定3枚R834DIA径向环，分布在13等分槽位，槽位见下"></div>
           <div class="field"><div class="field-head"><label for="ocRotorSides">中间转子 · D48磁体数=边数</label><output id="ocRotorSidesOut">8 枚 / 8 边</output></div><input id="ocRotorSides" type="range" min="3" max="16" step="1" value="8" aria-label="OC水平转子D48磁体数量，即正多边形边数；默认8边形，可调3到16"></div>
@@ -558,6 +598,18 @@
 </aside>
 
 <section class="hud" id="hud" aria-label="实时遥测">
+  <div class="experiment-status" id="experimentStatus" data-tone="zero">
+    <div class="experiment-status-main">
+      <span class="experiment-state-badge" id="experimentStateBadge">零外驱检查中</span>
+      <strong id="experimentConclusion">正在读取当前实验边界…</strong>
+    </div>
+    <div class="experiment-status-metrics" aria-label="外部输入与能量残差">
+      <span>外驱功率 <b id="experimentExternalPower">0 W</b></span>
+      <span>环境输入 <b id="experimentEnvWork">0 µJ</b></span>
+      <span>账本残差 <b id="experimentResidual">0 µJ</b></span>
+      <span>保护 <b id="experimentGuard">正常</b></span>
+    </div>
+  </div>
   <div class="hud-head">
     <div class="hud-title">
       <span>LIVE TELEMETRY</span>
@@ -566,6 +618,7 @@
     </div>
     <div class="hud-tools">
       <span class="status-pill" id="statusBadge">自由衰减</span>
+      <button class="hud-tool" id="btnOpenWorkbench" type="button" title="打开 OC 实验工作台；lab 模式下先引导切换布局">实验台</button>
       <button class="hud-tool" id="btnCameraReset" type="button">镜头回正</button>
     </div>
   </div>
