@@ -4,7 +4,7 @@
 > `磁动gpt的回复.mp4`（第一段，仓库审计）、`磁动机补充.mp4`（第二段，地磁场补充）、`视频要点与建议清单.md`、`OCR原始_*.txt`、`关键帧_第一段/`、`关键帧_第二段/`。
 > 两段视频均为手机端对话录屏、**无语音**：信息全部来自画面 OCR（Windows.Media.Ocr zh-Hans）＋人工逐帧校对，未做语音转写。
 
-本文件是项目侧的「建议 → 实现 → 数值验证 → 边界」总账；参数台账见 [`PARAM_LOG.md`](PARAM_LOG.md)，可复算探针与输出见 [`_check/repro/oc-audit-v328.json`](../_check/repro/oc-audit-v328.json) 与 [`probe_oc_v328_audit.mjs`](../_check/repro/probe_oc_v328_audit.mjs)。
+本文件是项目侧的「建议 → 实现 → 数值验证 → 边界」总账；参数台账见 [`PARAM_LOG.md`](PARAM_LOG.md)，可复算探针与输出见 [`_check/repro/oc-audit-v328.json`](../_check/repro/oc-audit-v328.json) 与 [`probe_oc_v328_audit.mjs`](../_check/repro/probe_oc_v328_audit.mjs)。逐条公式与源码函数对照见 [`FORMULAS_v328.md`](FORMULAS_v328.md)，v3.28 之后的候选与验收见 [`ROADMAP_v329.md`](ROADMAP_v329.md)。
 
 ---
 
@@ -115,3 +115,5 @@
 - **机械**：未建磁滞、孔-杆径向滑动/倾斜/碰撞、轴承摩擦、温升（只给累计耗散能 Q，不给温升数值）与应力；库仑/涡流为新增可选通道且默认 0。
 - **优化**：只提供 5 项实时指标，未做 LHS/Pareto 全局优化器（R7 部分实现）。
 - 任何数值结论只针对本页模型；页面从未声称自持，也不构成装置实测结论。
+
+> 后续：本页数字冻结为 v3.28.0 快照；v3.29 候选（QA 回归固化、一阶温升/退磁、磁滞、环径向滑动、线圈物理化、LHS→Pareto）见 [ROADMAP_v329.md](ROADMAP_v329.md)。

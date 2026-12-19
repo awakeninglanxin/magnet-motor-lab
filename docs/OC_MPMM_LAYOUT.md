@@ -136,3 +136,11 @@ QA范围（v3.15基线，v3.18仍测）：默认lab所有老断言仍通过；�
 - [K&J magnetization direction](https://www.kjmagnetics.com/blog/magnetization-direction)：轴向N/S在两平面端，D48为轴向例子。
 - [K&J R834DIA](https://www.kjmagnetics.com/r834dia-neodymium-diametric-ring-magnet)：1/2×3/16×1/4in ring, diametric。
 - 第一手图纸的PDF元数据/尺寸见§1；视频帧仅作观察参考，未作为能量测量。
+
+---
+
+## 8. v3.28 增补：OC-EF 地磁模块与审计工具（不改本页几何与默认衰减结论）
+
+- **新增（默认关闭）OC-EF 地磁耦合**：均匀静场（25–65 µT，默认 50 µT、倾角 60°、偏角 0°）+ 单频扰动 `B_ac=A·sin(2πft)·ŷ` + 点线圈（中心 (0, 0.22 m, 0)、法线 +y）与 LR 负载电路。势能 `U_earth`、线圈电感储能 `½LI²` 入账，`W_env` 单列为外部显式输入；静态地磁只提供保守势 `−m·B`。默认无外驱/无假说时“6 s 内衰减到近 0 rpm”的结论不变。公式与判据见 [FORMULAS_v328.md](FORMULAS_v328.md) §4–§6，界面/实测见 [VIDEO_REVIEW_v328.md](VIDEO_REVIEW_v328.md)。
+- **新增审计工具**（§7 仍只做转动 `α_j`）：转子库仑 `τ_c·sgn(ω)` 与涡流 `k_e·ω` 通道（默认 0，热分项）；零外驱闭环实验A（16 组×0.8 s，maxKeep 0.1196、全衰减）；有限尺寸分段（每枚 n 段，默认 4，RMS 差 8.35%）；Casimir 数量级；A/B/C 三组对照（B 负载电能来自转子动能、比值 1.00003；C−B 为保守势相位/散热差，闭合差 0.022%）。环的径向滑动/倾斜、磁滞、温升/应力仍**未建模**（见 [ROADMAP_v329.md](ROADMAP_v329.md) P0-2/3/4）。
+- **默认参数未变**：进入 OC 仍为 80 rpm、`c_r=0.0006`、外驱 `+50 mN·m`、三环 `c_s=0.00004`、高度 6/12/18 mm、槽 0/4/8；`index.html` v3.28.0 默认关闭新模块时与 v3.27 基线逐位一致。

@@ -5,7 +5,7 @@
 | 文件 | 性质 | 重跑方式/说明 |
 |---|---|---|
 | `archive-transfer-v315.json` | 归档搬运核对记录（脱敏） | 原始逐文件清单未提交；源与归档各1,261文件/652,133,402B，SHA-256+字节+mtime全部一致；搬后移除源，Git HEAD `38aa348` |
-| `probe_oc_v328_audit.mjs` | 可移植探针：v3.28 OC 审计工具（账本/零外驱实验A/有限尺寸/ Casimir/OC-EF 三组对照/扰动残差） | 从项目根 `node _check/repro/probe_oc_v328_audit.mjs > _check/repro/oc-audit-v328.json`。只读index.html、页面API驱动；验证：baseline 6s与v3.27逐位一致、损耗通道分项、16组零外驱、360θ有限尺寸、Casimir量级、OC-EF静态推导、A/B/C×4相位、扰动±1/5µT残差标度 |
+| `probe_oc_v328_audit.mjs` | 可移植探针：v3.28 OC 审计工具（账本/零外驱实验A/有限尺寸/ Casimir/OC-EF 三组对照/扰动残差） | 从项目根 `node _check/repro/probe_oc_v328_audit.mjs > _check/repro/oc-audit-v328.json`。只读index.html、页面API驱动；验证：baseline 6s与v3.27逐位一致、损耗通道分项、16组零外驱、360θ有限尺寸、Casimir量级、OC-EF静态推导、A/B/C×4相位、扰动±1/5µT残差标度。公式对照见 `../../docs/FORMULAS_v328.md`，建议/验收见 `../../docs/VIDEO_REVIEW_v328.md` |
 | `oc-audit-v328.json` | **当前**v3.28.0探针输出 | 要点：baseline rpm −0.008739/heat 43.378974 mJ/res 0.0327 µJ；zeroDrive maxKeep 0.1196、maxRes 2.03 µJ；finite relRms 8.35%、闭合积分~1e−13 J；Casimir F=1.300 mN、U=43.34 pJ（/E_kick(80rpm)=1.07e−9）；efCompare：rpmA 15.37810742 / rpmB 15.37810624 / rpmC 15.46714409，线圈取走功6.6584e−10 J＝负载3.3289e−10＋线圈3.3289e−10＋½LI²3.77e−14（比值1.00003），C−B 势能对账闭合差 −3.9e−9 J（0.02%）；扰动 residual 0.034 µJ（与无扰动同噪声底） |
 | `probe_oc_long_run.mjs` | 可移植探针：OC布局无隐源长时衰减 | 从项目根 `node _check/repro/probe_oc_long_run.mjs`。脚本按自身位置定位项目根，不写旧路径；只读index.html、无第三方依赖；Chrome headless+CDP；退出时清理profile。它只读取页面API，不修改index/源码 |
 | `oc-long-run-v315.json` | v3.15历史输出（旧转子误作D48DIA径向交替） | **冻结不再代表当前物理**：12个0.5s采样至6s，旧末行`rpm=-0.01, rings=[0,0,0], res_uJ=3.3924`。保留用于对照磁化方向纠正前后差异 |
@@ -16,6 +16,7 @@
 ## 与项目主入口的关系
 
 - 权威端到端回归是项目根 `tools/qa.mjs`（`tools/verify_local.ps1`会调用），它覆盖lab通量/分色/取景/CSV、Koilon球形/联动、转矩台账、OC近地姿态/高度槽位/切回恢复，以及**v3.19逐颗D48轴向横卧/交替切向向量与几何、R834DIA径向带孔环间隙**。这里保留的是按归档要求从临时scratch提升的专项探针和搬运证据，不取代主QA。
+- **v3.28 探针尚未并入主 QA**：`tools/qa.mjs` 目前不覆盖 OC-EF/审计工具；已列入 [ROADMAP_v329.md](../../docs/ROADMAP_v329.md) P0-1（把小规模断言固化并做阴性对照）。在并入前，以 `node _check/repro/probe_oc_v328_audit.mjs`（或提交的 `oc-audit-v328.json`）为准。
 - `probe_oc_long_run.mjs`是工作区原 `v315_long.mjs`的可移植整理版：把旧硬编码ROOT改为`path.resolve(TOOLS,'../..')`，把临时输出改到项目忽略的`_scratch/promoted-probe-out/`，补齐页面导航和finally清理Chrome/profile，输出JSON到stdout。运行示例：
 
 ```powershell

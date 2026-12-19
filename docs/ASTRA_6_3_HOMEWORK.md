@@ -12,6 +12,8 @@
 > 当前机器可读验证摘要：[evidence-summary.json](https://github.com/awakeninglanxin/magnet-motor-lab/blob/main/_check/repro/evidence-summary.json)  
 > 当前QA报告：[qa-report.json](https://github.com/awakeninglanxin/magnet-motor-lab/blob/main/screenshots/qa-report.json)
 
+> **v3.28 状态附注（2026-12-19 补记；原作业书正文保留为 v3.27 快照）**：当前最新为 **v3.28.0**（commit `21ae14c`，`index.html` 2,590,890 B / SHA-256 `252fb15f…c9133c5`）。两段审阅视频已落地：OC-EF 地磁+扰动+拾取线圈（默认关）、账本 `U_earth/E_coil/W_env`、库仑/涡流通道（默认 0）、实验 A（零外驱 16 组）/C（有限尺寸）/D（Casimir 量级）、A/B/C 三组对照；详见 [VIDEO_REVIEW_v328.md](VIDEO_REVIEW_v328.md)、公式见 [FORMULAS_v328.md](FORMULAS_v328.md)、实测见 `_check/repro/oc-audit-v328.json`。本文 §2/§3 的数值与默认状态仍适用于 v3.27；v3.28 新增模块默认关闭时与 v3.27 逐位一致。v3.28 之后待做项（QA 回归固化、一阶温升/退磁、磁滞、环径向滑动、线圈物理化、LHS→Pareto、外部实验账本）见 [ROADMAP_v329.md](ROADMAP_v329.md)。接棒者请以 README 顶部当前版本与最新 QA 报告为准，先重跑再下结论。
+>
 > 使用说明：下面“给 GPT Astra 的正文”可直接复制到一个能访问GitHub并允许读写代码的代理会话。它应先读仓库、重跑测试再提方案；若只能给建议，也必须给可落地的文件级补丁与证据，不允许口头下结论。
 
 ---

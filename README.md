@@ -2,7 +2,7 @@
 
 **打开 [`index.html`](./index.html)**（单文件 **2,590,890 B**；three.js r160 / gifenc1.0.3 / CSS / JS 全内嵌；内嵌 Δx 四联对照缩略图，离线运行）。
 
-**历程归档与交接作业（2026-12-18）**：[项目历程、经验教训与归档说明](docs/PROJECT_JOURNEY_v327_RETROSPECTIVE.md) · [给 GPT Astra 6.3 的正式作业书](docs/ASTRA_6_3_HOMEWORK.md)。后者明确区分已实现事实、工作假设与待验证猜想，并把“最小拨动自持巡航/零点能与Casimir/拓扑缺陷”的终极目标转成可证伪研究任务、代码PR与评分标准。 · **v3.28 审阅视频落地**：[两段审阅视频 → v3.28 实现与验证](docs/VIDEO_REVIEW_v328.md)（视频原件与逐帧 OCR/校对归档在 `D:\AAA我的文件\磁动机\视频归档\2026-12-18_磁动机GPT审阅\`；要点：外驱先入账、零外驱闭环、有限尺寸对照、Casimir 数量级、OC-EF 地磁模块与 A/B/C 三组对照）。
+**历程归档与交接作业（2026-12-18）**：[项目历程、经验教训与归档说明](docs/PROJECT_JOURNEY_v327_RETROSPECTIVE.md) · [给 GPT Astra 6.3 的正式作业书](docs/ASTRA_6_3_HOMEWORK.md)。后者明确区分已实现事实、工作假设与待验证猜想，并把“最小拨动自持巡航/零点能与Casimir/拓扑缺陷”的终极目标转成可证伪研究任务、代码PR与评分标准。 · **v3.28 审阅视频落地**：[两段审阅视频 → v3.28 实现与验证](docs/VIDEO_REVIEW_v328.md)（视频原件与逐帧 OCR/校对归档在 `D:\AAA我的文件\磁动机\视频归档\2026-12-18_磁动机GPT审阅\`；要点：外驱先入账、零外驱闭环、有限尺寸对照、Casimir 数量级、OC-EF 地磁模块与 A/B/C 三组对照） · **公式与下一版**：[公式全集 v3.28](docs/FORMULAS_v328.md)（符号/公式/源码函数/实测/边界） · [v3.29+ 路线图与文档维护](docs/ROADMAP_v329.md)（回归固化/温升退磁/磁滞/径向自由度/线圈物理化/优化器）。
 
 ## 本地启动 / 验证入口（v3.15.0归档便携化 · v3.28.0沿用）
 
@@ -734,6 +734,8 @@ magnet-motor-lab/
 ├─ docs/OC_MPMM_LAYOUT.md  v3.15 OC图纸尺寸来源→点偶极模型、自由三环方程/惯量/默认、独立高度/槽位、衰减实测及证据边界
 ├─ docs/SCRATCH_TRIAGE.md  工作区_scratch整理台账：提升/原样留ignored/不提交清单
 ├─ docs/VIDEO_REVIEW_v328.md  两段审阅视频建议→v3.28实现→探针验证数字→边界（OC-EF 公式表/三组对照判据/复现入口）
+├─ docs/FORMULAS_v328.md  公式全集：符号与单位/几何磁矩/点偶极与有限分段/积分格式与热/OC-EF/账本推导/审计公式/函数索引/实测/边界
+├─ docs/ROADMAP_v329.md  v3.29+ 路线图与文档维护分工：P0 回归+温升退磁+磁滞+径向自由度、P1 有限尺寸/线圈物理化、P2 优化器/实验记录
 ├─ screenshots/              31张截图（新增v3.15 OC水平转子/不等高三环与点偶极场；v3.14 Koilon品红流线与绿色偶极B线同屏；v3.13自动取景/磁通审计；v3.10自适应蛋形反演、v3.11双镜像Möbius；含1920三列、Δx四联、torus等）+qa/pixel报告
 └─ _check/                  static/probes/package/gif报告 + 627格/1125格/154边界CSV + 216行场线终止CSV + 20行转矩台账审计CSV + 两张m0热图/F编号Poincare PNG + 四GIF样例 + local-verification + repro/(归档核验/OC长时探针/OC-v3.28审计探针与输出/证据摘要)
 ```
@@ -751,6 +753,8 @@ node <web3d-validate>/browser_probe.js --page index.html --out _check/mobile --m
 `_check/qa-package-test.zip` 是QA从真实导出按钮拦截的样例数据包；四个GIF样例为巡航|B|18帧、真机−15rpm|B|18帧、带符号Bx24帧、B矢量12帧；`_check/m0-iota-grid.csv`、`_check/m0-extended-br-phase-grid.csv`、`_check/m0-bifurcation-boundary.csv`、`_check/m0-iota-heatmap-egg.png`、`_check/m0-heatmap-br-phase.png`、`_check/m0-poincare-egg-labeled.png`是主网格/扩展网格/边界CSV/热图/编号Poincare证据，分别由`package_report.json`/`gif_report.json`（Python zipfile/Pillow）复验；gif_report四模式均为Pillow独立帧数/延迟复核。`_check/gpu-benchmark.json` 保留WARP/AMD GPU原始1.8s直接rAF数据。研究参考材料未纳入本仓库；`_scratch`、QA 运行日志与Chrome配置目录都只留在本地且被`.gitignore`排除。单文件无外部网络依赖（gifenc已内联，不加载CDN）。
 
 ## 下一步能给老师的增量（预判）
+
+> 更细的优先级、验收判据与文档维护分工见 [docs/ROADMAP_v329.md](docs/ROADMAP_v329.md)；v3.28 的公式总账见 [docs/FORMULAS_v328.md](docs/FORMULAS_v328.md)。以下保留 v3.27 原预判：
 
 1. 给OC布局加三环初相位/是否锁存与锁存角的参数扫描，对每个槽位/高度组合导出R_T与转速时间序列CSV，找能否由实测惯量/阻尼参数复现原视频稳定转速；无隐源仍是默认。
 2. 用图纸有限环/圆柱的真实磁化分布或FEM/多偶极细分替代点偶极，比较预测量（三环初始峰速、拐点、衰减时间）与实验，只有独立测量才能升级模型。
